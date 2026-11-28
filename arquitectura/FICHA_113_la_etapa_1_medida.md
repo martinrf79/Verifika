@@ -45,6 +45,8 @@ pasarle la informacion correcta. Cada uno en lo suyo:
   rubros bien en 133 de 161 mensajes, contra 150 con bajo. **Nunca se midio sin razonamiento con la consigna de solo
   separar.** Si da lo mismo que el bajo, la separacion baja a un segundo y medio.
 
+**Medido el 28-nov, seccion 5:** "no pierde datos" se media solo como palabras presentes; que cada dato quede en su fila no se media. Con el prompt s2, que separa cada cosa sin copiar ni repartir, los errores que quedan, por clase: sin razonamiento, deja afuera el pedido de precio, "dame precio", en 6 corridas, recorta mensajes enteros en 4, pierde la "o" de una alternativa en 2 y parte la pregunta de compatibilidad en 1; con bajo, inventa un nombre en 1, copia palabras a otra fila en 2, parte la compatibilidad en 1 y pierde la "o" en 1.
+
 **Decision de Martin, 28-nov:** se parte de la separacion con razonamiento bajo, unos 3 segundos. Lo de solo separar
 sin razonamiento es la primera medicion pendiente; si no iguala, queda el bajo.
 
@@ -112,7 +114,7 @@ Cada fila se confirma con una medicion y se anota aca con la fecha y el commit, 
 | Proceso | Que se configura | Estado |
 |---|---|---|
 | La vara | juicio a mano de cada salida, con criterio por clase escrito antes de leer; Martin revisa una muestra | por hacer; la casilla del 28-nov no vale |
-| Separar | prompt, ficha, razonamiento | confirmado con bajo; solo separar sin razonamiento, sin medir |
+| Separar | prompt, ficha, razonamiento | 28-nov, `primeros/separar.py`, prompt s2, leido a mano, 190 mensajes por dos corridas: bajo, 374 de 380 corridas sin error, 1,7 s de mediana; sin razonamiento, 357 de 380, 1,0 s. El s1, que copiaba lo global en cada fila, inventaba destinos en el reparto; el v14f1b tambien junta productos ahi |
 | El papel de la fila | Luna lo marca al separar: producto, condicion, pregunta, equipo del cliente, nada | sin medir; es el error que mas se repite |
 | La frase de busqueda | Luna escribe al separar como buscaria cada fila | sin medir; reemplaza a la herramienta |
 | A, traducir directo | prompt, ficha del vocabulario con ejemplos, razonamiento | medido con la etiqueta del examen, no con la vara nueva |
