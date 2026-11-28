@@ -114,7 +114,7 @@ Cada fila se confirma con una medicion y se anota aca con la fecha y el commit, 
 | Proceso | Que se configura | Estado |
 |---|---|---|
 | La vara | juicio a mano de cada salida, con criterio por clase escrito antes de leer; Martin revisa una muestra | por hacer; la casilla del 28-nov no vale |
-| Separar | prompt, ficha, razonamiento | 28-nov, `primeros/separar.py`, prompt s2, leido a mano, 190 mensajes por dos corridas: bajo, 374 de 380 corridas sin error, 1,7 s de mediana; sin razonamiento, 357 de 380, 1,0 s. El s1, que copiaba lo global en cada fila, inventaba destinos en el reparto; el v14f1b tambien junta productos ahi |
+| Separar | prompt, ficha, razonamiento | 28-nov, `primeros/separar.py`, prompt s2, leido a mano, 190 mensajes por dos corridas: bajo, 374 de 380 corridas sin error, 1,7 s de mediana; sin razonamiento, 357 de 380, 1,0 s. El s1, que copiaba lo global en cada fila, inventaba destinos en el reparto; el v14f1b tambien junta productos ahi. Despues, el s3: cortes literales del mensaje que el codigo verifica, `separar.control`; 758 de 760 pasan al primer pedido y 2 al segundo, asi que no pierde ni inventa por construccion. Leido a mano: bajo, 376 de 380 bien agrupadas, 1,8 s; sin razonamiento, 364 de 380, 1,1 s, que separa los atributos de su producto |
 | El papel de la fila | Luna lo marca al separar: producto, condicion, pregunta, equipo del cliente, nada | sin medir; es el error que mas se repite |
 | La frase de busqueda | Luna escribe al separar como buscaria cada fila | sin medir; reemplaza a la herramienta |
 | A, traducir directo | prompt, ficha del vocabulario con ejemplos, razonamiento | medido con la etiqueta del examen, no con la vara nueva |

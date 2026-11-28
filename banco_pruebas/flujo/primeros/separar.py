@@ -30,6 +30,45 @@ Lo que el cliente dice de un solo producto, como "inalambrico" o "el mas barato"
 Si el cliente dice a donde va cada cosa, como "dos mouse y un teclado a Rosario", esas palabras van juntas en un fragmento, tal cual: no repartas destinos ni pagos entre los productos.
 Cada fragmento lleva las palabras del cliente, con solo la ortografia corregida, sin cambiar, traducir ni agregar ninguna. No copies palabras de un fragmento a otro. Los codigos y modelos de producto, como G305 o K120, quedan como estan. No elijas entre opciones y no resuelvas lo que el cliente no dijo."""
 L.ESQUEMAS["s2"] = L.ESQUEMAS["v10"]
+# s3, 28-nov: los errores del s2 que quedan salen de que Luna reescribe: corrige mal, copia, resume. En el s3 cada
+# fragmento es un pedazo literal del mensaje, y `control` lo verifica: que este en el mensaje, sin repetir, y que entre
+# todos cubran el mensaje entero. Si falla, se pide otra vez; si falla de nuevo, el mensaje entero es un fragmento.
+L.PROMPTS["s3"] = """Sos el primer paso de una tienda online. No contestas ni decidis nada.
+Corta el mensaje del cliente en fragmentos. Cada fragmento es un pedazo del mensaje copiado tal cual, letra por letra, aunque tenga errores de ortografia: no corrijas, cambies, agregues ni saques ninguna palabra. Entre todos los fragmentos tiene que estar el mensaje entero, en orden, sin repetir ninguna parte.
+Corta donde empieza otra cosa que el cliente pide, pregunta o indica: cada producto, cada pregunta, cada destino de envio, cada forma de pago, cada presupuesto. Un saludo o un comentario va en su propio fragmento.
+Lo que el cliente dice de un solo producto, como "inalambrico" o "el mas barato", queda con ese producto. Lo que dice para varios, como "dame precio de" en "dame precio de dos teclados y dos mouse", o "los mas baratos", queda en su propio fragmento.
+No cortes una pregunta que relaciona dos cosas, como "el ryzen 5 va en la asus prime" o "que diferencia hay entre el C6 y el AX23", ni una alternativa con o, como "notebook o tablet", ni un destino dicho con sus productos, como "dos mouse y un teclado a Rosario"."""
+L.ESQUEMAS["s3"] = L.ESQUEMAS["v10"]
+LIBRES = {"y", "e"}  # lo unico que puede quedar afuera de los fragmentos
+
+
+def _pal(t):
+    import unicodedata, re
+    t = unicodedata.normalize("NFKD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.findall(r"[a-z0-9]+", t)
+
+
+def control(texto, textos):
+    """Lista de problemas: un fragmento que no esta tal cual en el mensaje o repite una parte, y las palabras del
+    mensaje que no quedaron en ningun fragmento. Vacia si la separacion es un corte del mensaje."""
+    if not textos:
+        return ["sin fragmentos"]
+    msg, usado, prob = _pal(texto), set(), []
+    for f in textos:
+        fw = _pal(f)
+        if not fw:
+            continue
+        pos = next((i for i in range(len(msg) - len(fw) + 1)
+                    if msg[i:i + len(fw)] == fw and not usado & set(range(i, i + len(fw)))), None)
+        if pos is None:
+            prob.append(f"no literal: {f}")
+        else:
+            usado |= set(range(pos, pos + len(fw)))
+    afuera = [w for i, w in enumerate(msg) if i not in usado and w not in LIBRES]
+    if afuera:
+        prob.append("afuera: " + " ".join(afuera))
+    return prob
 
 SALIDA = os.path.join(AQUI, "separar.jsonl")
 VARIANTES = [(c, p + s) for p in ("s1", "s2") for c in ("luna-none", "luna") for s in ("", "#2")]
