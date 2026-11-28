@@ -22,9 +22,17 @@ Separa el mensaje en filas: una por cada producto que pide y una por cada pregun
 En cada fila van las palabras del cliente, con solo la ortografia corregida, sin cambiar, traducir ni agregar ninguna.
 No elijas entre opciones y no resuelvas lo que el cliente no dijo."""
 L.ESQUEMAS["s1"] = L.ESQUEMAS["v10"]
+# s2, 28-nov, Martin: separar cada cosa que el cliente pide o pregunta, sin copiar ni repartir. El s1 copiaba lo global
+# en cada fila, y repartir los destinos es donde Luna inventaba.
+L.PROMPTS["s2"] = """Sos el primer paso de una tienda online. No contestas ni decidis nada. La unica fuente de verdad es el mensaje del cliente.
+Separa el mensaje en fragmentos, en el orden del mensaje: uno por cada cosa que el cliente pide, pregunta o indica. Cada producto es un fragmento, aunque este nombrado junto a otros, como "dos mouse y un teclado". Cada pregunta, cada destino de envio, cada forma de pago y cada presupuesto es otro fragmento.
+Lo que el cliente dice de un solo producto, como "inalambrico" o "el mas barato", va en el fragmento de ese producto. Lo que dice para varios productos o para todo el pedido va en su propio fragmento, una sola vez.
+Si el cliente dice a donde va cada cosa, como "dos mouse y un teclado a Rosario", esas palabras van juntas en un fragmento, tal cual: no repartas destinos ni pagos entre los productos.
+Cada fragmento lleva las palabras del cliente, con solo la ortografia corregida, sin cambiar, traducir ni agregar ninguna. No copies palabras de un fragmento a otro. Los codigos y modelos de producto, como G305 o K120, quedan como estan. No elijas entre opciones y no resuelvas lo que el cliente no dijo."""
+L.ESQUEMAS["s2"] = L.ESQUEMAS["v10"]
 
 SALIDA = os.path.join(AQUI, "separar.jsonl")
-VARIANTES = [("luna-none", "s1"), ("luna-none", "s1#2"), ("luna", "s1"), ("luna", "s1#2")]
+VARIANTES = [(c, p + s) for p in ("s1", "s2") for c in ("luna-none", "luna") for s in ("", "#2")]
 TOPE = 0.40  # dolares; el estimado es de unos 20 centavos
 _lock = threading.Lock()
 
