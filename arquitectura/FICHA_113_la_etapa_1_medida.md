@@ -50,6 +50,16 @@ pasarle la informacion correcta. Cada uno en lo suyo:
 **Decision de Martin, 28-nov:** se parte de la separacion con razonamiento bajo, unos 3 segundos. Lo de solo separar
 sin razonamiento es la primera medicion pendiente; si no iguala, queda el bajo.
 
+**La capa de separar, cerrada el 28-nov:** Luna con razonamiento bajo y el prompt `s3` de `primeros/separar.py`, cortes
+literales del mensaje sin corregir la ortografia, y el codigo controla cada salida con `separar.control`: cada fragmento
+esta tal cual en el mensaje, nada se repite y entre todos cubren el mensaje entero; si falla, se pide otra vez, y si
+falla de nuevo el mensaje entero es un fragmento. Por construccion no pierde ni inventa. Leido a mano, 376 de 380 bien
+agrupados, 1,8 s de mediana y 3,1 s de p90. Lo que queda: juntar dos productos en un fragmento, 2 de 380, y pegar algo
+global a un producto, 2 de 380; lo absorbe la traduccion si elige un concepto por clase. Sin razonamiento, 364 de 380:
+separa los atributos de su producto, y eso se propaga, por eso queda el bajo. Lo que cambia abajo: la traduccion recibe
+el tipeo del cliente tal cual. Sin medir todavia: un conjunto congelado que no se miro al ajustar el prompt, y las
+charlas reales nuevas. Al pasar al bot, el s3 y el control reemplazan la separacion de la llamada 0.
+
 ## 4. Las dos arquitecturas de la traduccion
 
 Las dos empiezan igual: Luna separa en filas literales.
@@ -152,8 +162,8 @@ Cada fila se confirma con una medicion y se anota aca con la fecha y el commit, 
 
 ## 7. Lo que sigue, en este orden, para la sesion nueva
 
-1. **Separar solo, sin razonamiento**, sobre las 52 reales y el examen de 138: si no pierde datos, la separacion baja a
-   un segundo y medio; si pierde, queda el bajo y se parte de los 3 segundos.
+1. **Separar: hecho el 28-nov**, seccion 3. Se sigue por la traduccion con embeddings sobre los fragmentos del s3,
+   `primeros/separar_s3.jsonl`, con el tipeo del cliente tal cual.
 2. **El papel de la fila y la frase de busqueda**, que Luna escribe al separar. Se mide con las 20 y despues con todo.
 3. **Elegir uno por clase en cada fila**, para no perder el rubro en "una compu o algo para jugar".
 4. **Los embeddings de Gemini con la paga** para la base, menos de un centavo: acierto de los candidatos contra el e5
