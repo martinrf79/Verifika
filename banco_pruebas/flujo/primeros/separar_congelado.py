@@ -2,6 +2,7 @@
 `separar_congelado.jsonl`. El juicio es a mano, con `congelado_criterio.md`. 29-nov, FICHA 113.
 
     python3 primeros/separar_congelado.py --correr   # las tres corridas, retoma lo grabado
+    python3 primeros/separar_congelado.py largos40.json --correr   # otro conjunto, graba en separar_largos40.jsonl
     python3 primeros/separar_congelado.py            # cada mensaje con sus tres cortes, latencia y costo
 """
 import concurrent.futures as cf, json, os, statistics, sys, threading, time
@@ -46,7 +47,9 @@ def grabado():
     return {(d["prompt"], d["id"]): d for d in map(json.loads, open(OUT, encoding="utf-8"))}
 
 
-ms = json.load(open(os.path.join(AQUI, "congelado.json"), encoding="utf-8"))
+CONJ = next((a for a in sys.argv[1:] if a.endswith(".json")), "congelado.json")
+ms = json.load(open(os.path.join(AQUI, CONJ), encoding="utf-8"))
+OUT = os.path.join(AQUI, "separar_" + CONJ.replace(".json", ".jsonl"))
 if "--correr" in sys.argv:
     hay = grabado()
     for c, p in CORRIDAS:

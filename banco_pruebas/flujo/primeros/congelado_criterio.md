@@ -44,3 +44,42 @@ al primer pedido, ninguna cayo. Mediana 1,67 s, p90 2,53 s, maximo 5,26 s, 2,36 
 
 Lo que este conjunto no prueba: los mensajes salieron mas limpios de lo pedido, pocos errores de tipeo y ninguno largo
 de verdad; las reales siguen siendo la prueba dura.
+
+## Los 40 largos, criterio agregado antes de leer (29-nov)
+
+`largos40.json`, 40 mensajes de 46 a 110 palabras, escritos por Claude a pedido de Martin, que conoce el s3: no son
+congelado limpio. Valen los puntos de arriba, y ademas:
+
+8. Cantidades, colores y variantes de un producto quedan con el: "3 mouse m170 2 negros y uno gris".
+9. Una correccion o una referencia queda con su producto: "el de 27 no el de 24 el otro".
+10. Una pregunta sobre un producto ya nombrado, "cual es la diferencia", "si entra en mi gabinete", "si le puedo
+    agregar ram", puede ir en su propio fragmento si el producto se nombro antes; es error P solo si el producto y lo
+    que se pide de el quedan cortados en medio de una frase.
+11. El equipo del cliente que se describe para contexto, "tengo una mother a320 y un ryzen 2600", puede ir aparte.
+12. Un producto con su destinatario o su uso, "para mi novia", "el de mi jefa inalambrico", queda junto.
+
+## El juicio de los 40 largos, 29-nov, leidas las 120 salidas
+
+Luna, razonamiento bajo, s3 con control, tres corridas: 99 de 120 bien, 18 errores y 3 dudosos. 29 de los 40 mensajes
+salen bien en las tres. El control paso las 120 al primer pedido: no se perdio ni se invento nada. Mediana 2,85 s, p90
+3,81 s, maximo 5,89 s, 2,47 centavos.
+
+Los errores, por clase:
+- P, la variante o la referencia cortada de su producto, 7: D002 en las tres, "pero el de mi jefa que sea
+  inalambrico" sin "teclados"; D020 en las tres, "y otro para la casa de mi vieja" sin "routers"; D018 corrida 3,
+  "y el de 1tb" sin "ssd". El fragmento queda sin el nombre del producto. Es sistematico, no variacion.
+- P, el tope de precio de cada producto cortado, 2: D005 corridas 2 y 3, "el tiene como 60 lucas", "los mios hasta 40".
+- P, los atributos cortados, 2: D016 corridas 1 y 2, "inalambricos que funcionen con un solo receptor" sin "teclado y
+  mouse".
+- P, la alternativa partida, 3: D028 corrida 2, "o un mousepad grande con luces | o un headset"; D039 corridas 1 y 3,
+  "me prestan o alquilan una placa | o me venden una usada barata".
+- P, la compatibilidad partida, 1: D011 corrida 1, "el mio es un cooler master nr200" aparte de la pregunta.
+- G, 3: D033 en las tres, "y mouse cada una", el "cada una" de monitor, teclado y mouse pegado al mouse.
+- J, juntar: ninguno.
+
+Dudosos: D007 corridas 1 y 3, "necesito urgente para hoy si se puede retirar por el local" pegado al cargador, cuando
+vale para el cargador y el pendrive; D023 corrida 1, "algo que no se rompa facil | y que tenga control parental".
+
+Lectura: en mensajes largos el s3 no junta productos, pero corta de mas, y la clase que pesa es la referencia, "otro",
+"el de mi jefa", "el de 1tb": un corte literal no puede llevarle el nombre del producto. Con los 80 cortos daba 238 de
+240; con los largos, 99 de 120.
