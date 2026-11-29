@@ -58,6 +58,11 @@ MODELOS = {
     # 23-nov, orden de Martin: Luna sin razonamiento, para ver si baja la latencia sin perder rubros. En 20 mensajes,
     # 1,45 s de mediana contra 3,4. Tope de 5 centavos para los 300.
     "luna-none": ("openai", "gpt-6-luna", "none", 0.10, 0.50, 0.05),
+    # 29-nov, orden de Martin: los tres que se proponen para superar a Luna al mismo precio, por OpenRouter, con
+    # razonamiento bajo, sobre la separacion s3 de los 40 largos. Tope de 10 centavos cada uno.
+    "or-haiku": ("openrouter", "anthropic/claude-haiku-5.5", "low", 0.10, 0.50, 0.10),
+    "or-glm": ("openrouter", "z-ai/glm-5.3-flash", "low", 0.15, 0.50, 0.10),
+    "or-minimax": ("openrouter", "minimax/minimax-m3.1-flash", "low", 0.15, 0.60, 0.10),
 }
 TOPE_OPENROUTER = 0.20
 

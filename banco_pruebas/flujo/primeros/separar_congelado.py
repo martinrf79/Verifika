@@ -4,6 +4,7 @@
     python3 primeros/separar_congelado.py --correr   # las tres corridas, retoma lo grabado
     python3 primeros/separar_congelado.py largos40.json --correr   # otro conjunto, graba en separar_largos40.jsonl
     python3 primeros/separar_congelado.py largos40.json --prompt g1 --correr   # agrupar en vez de cortar
+    python3 primeros/separar_congelado.py largos40.json --modelo or-haiku --correr   # otro modelo
     python3 primeros/separar_congelado.py            # cada mensaje con sus tres cortes, latencia y costo
 """
 import concurrent.futures as cf, json, os, statistics, sys, threading, time
@@ -14,7 +15,8 @@ import separar as S, llamada0_modelos as L  # noqa: E402
 sys.argv = _argv
 OUT = os.path.join(AQUI, "separar_congelado.jsonl")
 PROMPT = sys.argv[sys.argv.index("--prompt") + 1] if "--prompt" in sys.argv else "s3"
-CORRIDAS = [("luna", PROMPT), ("luna", PROMPT + "#2"), ("luna", PROMPT + "#3")]
+MOD = sys.argv[sys.argv.index("--modelo") + 1] if "--modelo" in sys.argv else "luna"
+CORRIDAS = [(MOD, PROMPT), (MOD, PROMPT + "#2"), (MOD, PROMPT + "#3")]
 lock = threading.Lock()
 
 
@@ -53,7 +55,7 @@ def uno(c, p, m):
 def grabado():
     if not os.path.exists(OUT):
         return {}
-    return {(d["prompt"], d["id"]): d for d in map(json.loads, open(OUT, encoding="utf-8"))}
+    return {(d["prompt"], d["id"]): d for d in map(json.loads, open(OUT, encoding="utf-8")) if d["corrida"] == MOD}
 
 
 CONJ = next((a for a in sys.argv[1:] if a.endswith(".json")), "congelado.json")
