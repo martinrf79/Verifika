@@ -3,6 +3,7 @@
 
     python3 primeros/separar_congelado.py --correr   # las tres corridas, retoma lo grabado
     python3 primeros/separar_congelado.py largos40.json --correr   # otro conjunto, graba en separar_largos40.jsonl
+    python3 primeros/separar_congelado.py largos40.json --prompt g1 --correr   # agrupar en vez de cortar
     python3 primeros/separar_congelado.py            # cada mensaje con sus tres cortes, latencia y costo
 """
 import concurrent.futures as cf, json, os, statistics, sys, threading, time
@@ -12,7 +13,8 @@ _argv, sys.argv = sys.argv, ["x"]
 import separar as S, llamada0_modelos as L  # noqa: E402
 sys.argv = _argv
 OUT = os.path.join(AQUI, "separar_congelado.jsonl")
-CORRIDAS = [("luna", "s3"), ("luna", "s3#2"), ("luna", "s3#3")]
+PROMPT = sys.argv[sys.argv.index("--prompt") + 1] if "--prompt" in sys.argv else "s3"
+CORRIDAS = [("luna", PROMPT), ("luna", PROMPT + "#2"), ("luna", PROMPT + "#3")]
 lock = threading.Lock()
 
 
@@ -27,15 +29,22 @@ def uno(c, p, m):
                 if r == 3:
                     raise
                 time.sleep(2 ** r)
-        ts = (sal or {}).get("textos") or []
+        gs = [g for g in (sal or {}).get("grupos") or [] if isinstance(g, dict)]
+        frs = [f for f in (sal or {}).get("fragmentos") or [] if isinstance(f, dict)]
+        if frs:
+            gs = [{"tipo": "grupo", "pedazos": g} for g in S.unir(frs)]
+        ts = (sal or {}).get("textos") or [x for g in gs for x in g.get("pedazos") or []]
+        if frs:
+            ts = [f.get("texto") or "" for f in frs]
         pr = S.control(m["texto"], ts)
         seg += sg; dol += dl or 0
-        intentos.append({"textos": ts, "problemas": pr, "seg": sg})
+        intentos.append({"textos": ts, "grupos": gs, "problemas": pr, "seg": sg})
         if not pr:
             break
     cayo = bool(intentos[-1]["problemas"])
     d = {"corrida": c, "prompt": p, "id": m["id"], "intentos": intentos,
-         "textos": [m["texto"]] if cayo else intentos[-1]["textos"], "seg": round(seg, 2), "dolares": dol, "cayo": cayo}
+         "textos": [m["texto"]] if cayo else intentos[-1]["textos"],
+         "grupos": [] if cayo else intentos[-1]["grupos"], "seg": round(seg, 2), "dolares": dol, "cayo": cayo}
     with lock:
         open(OUT, "a", encoding="utf-8").write(json.dumps(d, ensure_ascii=False) + "\n")
     return d
@@ -62,8 +71,13 @@ for m in ms:
         d = hay.get((p, m["id"]))
         if d:
             extra = " CAYO" if d["cayo"] else (" segundo pedido" if len(d["intentos"]) > 1 else "")
-            print(f"  {p:5}{extra}: " + " | ".join(d["textos"]))
-ds = list(hay.values())
+            if d.get("grupos"):
+                print(f"  {p:5}{extra}:")
+                for g in d["grupos"]:
+                    print(f"      {g['tipo']:9} " + " + ".join(x.strip() for x in g["pedazos"]))
+            else:
+                print(f"  {p:5}{extra}: " + " | ".join(d["textos"]))
+ds = [d for (p, _), d in hay.items() if p.split("#")[0] == PROMPT]
 if ds:
     s = sorted(d["seg"] for d in ds)
     print(f"\n{len(ds)} cortes, mediana {statistics.median(s):.2f} s, p90 {s[int(len(s) * .9) - 1]:.2f} s, "

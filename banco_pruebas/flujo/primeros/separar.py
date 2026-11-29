@@ -39,6 +39,43 @@ Corta donde empieza otra cosa que el cliente pide, pregunta o indica: cada produ
 Lo que el cliente dice de un solo producto, como "inalambrico" o "el mas barato", queda con ese producto. Lo que dice para varios, como "dame precio de" en "dame precio de dos teclados y dos mouse", o "los mas baratos", queda en su propio fragmento.
 No cortes una pregunta que relaciona dos cosas, como "el ryzen 5 va en la asus prime" o "que diferencia hay entre el C6 y el AX23", ni una alternativa con o, como "notebook o tablet", ni un destino dicho con sus productos, como "dos mouse y un teclado a Rosario"."""
 L.ESQUEMAS["s3"] = L.ESQUEMAS["v10"]
+# g1, 29-nov, Martin: con 40 mensajes largos el s3 dio 99 de 120, porque un corte seguido no puede llevar el nombre del
+# producto a "otro para la casa de mi vieja". En el g1 se agrupa: cada grupo junta los pedazos literales que le
+# pertenecen, aunque esten separados en el mensaje. El control es el mismo sobre todos los pedazos juntos.
+L.PROMPTS["g1"] = """Sos el primer paso de una tienda online. No contestas ni decidis nada.
+Agrupa el mensaje del cliente por cada cosa que pide. Cada grupo lleva los pedazos del mensaje que le pertenecen, copiados tal cual, letra por letra, aunque tengan errores de ortografia: no corrijas, cambies, agregues ni saques ninguna palabra. Un grupo puede tener varios pedazos de lugares distintos del mensaje. Entre todos los pedazos de todos los grupos tiene que estar el mensaje entero, sin repetir ninguna parte.
+Los tipos de grupo:
+- producto: un grupo por cada producto que pide o por el que pregunta. Lleva todo lo que el cliente dice de ese producto, aunque este lejos del nombre: cantidad, marca, modelo, color, precio tope, uso, para quien es, y las preguntas sobre el, como "cual es la diferencia" o "si entra en mi gabinete". Si se refiere a el sin nombrarlo, como "el de mi jefa", "otro para mi vieja", "el de 1tb" o "los mios hasta 40", ese pedazo va al grupo del producto al que se refiere. Varias unidades del mismo producto con detalles distintos van en un solo grupo. Una alternativa con o, como "notebook o tablet" o "el g502 o si no el g203", es un solo grupo. Una pregunta de compatibilidad va en el grupo del producto, con el equipo del cliente que nombra.
+- pedido: lo que vale para todo el pedido o para varios productos: envio, retiro, pago, cuotas, factura, presupuesto total, urgencia, y palabras como "dame precio de" o "cada una" cuando se aplican a varios productos.
+- consulta: una pregunta a la tienda que no es de un producto, como si revisan equipos o si toman usados.
+- charla: saludo, queja, contexto o comentario que no pide nada."""
+L.ESQUEMAS["g1"] = {"type": "object", "additionalProperties": False, "required": ["grupos"], "properties": {
+    "grupos": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["tipo", "pedazos"],
+               "properties": {"tipo": {"type": "string", "enum": ["producto", "pedido", "consulta", "charla"]},
+                              "pedazos": {"type": "array", "items": {"type": "string"}}}}}}}
+# s4, 29-nov: el g1 dio 91 de 120 en los largos, peor que el s3, porque al agrupar junta productos distintos y falla
+# el control. El s4 es el s3 con un dato mas: cada fragmento dice de cual anterior es parte, si no se entiende solo. El
+# codigo los une. Asi el corte sigue literal y "otro para la casa de mi vieja" vuelve con los routers.
+L.PROMPTS["s4"] = L.PROMPTS["s3"] + """
+Despues de cortar, a cada fragmento ponele en "de" el numero del fragmento anterior del que es parte, contando desde 0, o -1 si se entiende solo. Es parte de otro cuando habla del mismo producto sin nombrarlo o completa lo que el otro pide: "y otra mas chica para la cocina" despues de "dos lamparas", "la del living que sea blanca" despues de "tres sillas", "la mia hasta 20 mil" despues de una mochila, "o si no una de pie" despues de "una lampara de escritorio", "la mia es una mesa de vidrio" despues de "si la silla raya el piso". Un producto nuevo, un saludo o lo que vale para todo el pedido van con -1."""
+L.ESQUEMAS["s4"] = {"type": "object", "additionalProperties": False, "required": ["fragmentos"], "properties": {
+    "fragmentos": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["texto", "de"],
+                   "properties": {"texto": {"type": "string"}, "de": {"type": "integer"}}}}}}
+
+
+def unir(frs):
+    """Los fragmentos del s4 unidos a su padre: lista de grupos, cada uno con sus pedazos en orden. Un "de" que no
+    apunta a un fragmento anterior se toma como -1."""
+    raiz = []
+    for i, f in enumerate(frs):
+        d = f.get("de")
+        raiz.append(raiz[d] if isinstance(d, int) and 0 <= d < i else i)
+    gs = {}
+    for i, f in enumerate(frs):
+        gs.setdefault(raiz[i], []).append(f.get("texto") or "")
+    return list(gs.values())
+
+
 LIBRES = {"y", "e"}  # lo unico que puede quedar afuera de los fragmentos
 
 

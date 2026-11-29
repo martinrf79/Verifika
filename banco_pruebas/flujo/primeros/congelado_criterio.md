@@ -83,3 +83,22 @@ vale para el cargador y el pendrive; D023 corrida 1, "algo que no se rompa facil
 Lectura: en mensajes largos el s3 no junta productos, pero corta de mas, y la clase que pesa es la referencia, "otro",
 "el de mi jefa", "el de 1tb": un corte literal no puede llevarle el nombre del producto. Con los 80 cortos daba 238 de
 240; con los largos, 99 de 120.
+
+Correccion del juicio del s3 en los largos, por coherencia con el punto 9: D025 en las tres corridas deja "y otra para
+adentro que pueda mover con el celular" sin "camara", igual que D020; son 3 P mas. El s3 queda en 96 de 120, 21 errores.
+
+## Dos formas de arreglar la referencia, medidas sobre los 40 largos, 29-nov
+
+- g1, agrupar: cada grupo junta pedazos literales de cualquier parte del mensaje. Arregla las referencias, D002, D005,
+  D020, D024, D026, pero junta productos distintos en un grupo, la notebook con la memoria en D015 en las tres, el
+  microfono con su brazo, y deja palabras afuera: 14 segundos pedidos y 3 caidas. Unos 91 de 120, mediana 3,6 s, p90
+  6,35 s.
+- s4, el s3 con "de": cada fragmento dice de cual anterior es parte y el codigo los une. Los ejemplos del prompt no
+  salen de ningun conjunto: la primera corrida tenia ejemplos de estos mismos 40 y se borro sin leerla. Arregla las
+  referencias, pero une accesorios y productos vecinos: el teclado con los switches y las keycaps, el monitor con su
+  soporte, la impresora con la tinta, el mouse con el pad, los tres productos del colegio. Unos 30 errores de juntar,
+  peor que el s3. Mediana 3,75 s, p90 5,24 s.
+
+Lectura: lo que el s3 hace mal, la referencia sin el nombre, no se arregla en la separacion sin que aparezca el error
+de juntar, que es peor porque mezcla dos productos. El s3 queda: no junta, no pierde, no inventa. La referencia pasa a
+la traduccion, que recibe cada fragmento con el mensaje entero, y se mide ahi.
