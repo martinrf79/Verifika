@@ -23,7 +23,10 @@ from banco_pruebas import agente_replay as R  # noqa: E402
 
 MOTORES = {"luna": ("openai", "gpt-6-luna", "low", 0.10, 0.50),
            "terra": ("openai", "gpt-6.1-terra", "low", 1.00, 5.00),
-           "dspro": ("deepseek", "deepseek-v4-pro", "low", 0.89, 1.50)}
+           "dspro": ("deepseek", "deepseek-v4-pro", "low", 0.89, 1.50),
+           # 29-nov, orden de Martin: un modelo de primera linea en la misma llamada, para ver si el 69 de 75 es del
+           # modelo o de la informacion. Por la clave de Anthropic, con la parte fija del prompt en cache.
+           "sonnet": ("anthropic", "claude-sonnet-5-5", "low", 2.00, 10.00)}
 TOPE = 0.60  # dolares por motor
 E = T.ENCARGO
 RUBROS = [c for c in E["conceptos"] if c.startswith("rubro:")] + ["fuera"]
@@ -77,6 +80,8 @@ def citas_falsas(mensaje, citas):
 
 def pedir(motor, sistema, usuario):
     prov, modelo, esfuerzo, pe, ps = MOTORES[motor]
+    if prov == "anthropic":
+        return pedir_anthropic(modelo, esfuerzo, pe, ps, sistema, usuario)
     from openai import OpenAI
     k = {"model": modelo, "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
          "reasoning_effort": esfuerzo}
@@ -101,6 +106,35 @@ def pedir(motor, sistema, usuario):
     e, s = int(r.usage.prompt_tokens or 0), int(r.usage.completion_tokens or 0)
     sal = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
     return sal, {"seg": round(time.time() - t0, 2), "entrada": e, "salida": s, "dolares": (e * pe + s * ps) / 1e6}
+
+
+def pedir_anthropic(modelo, esfuerzo, pe, ps, sistema, usuario):
+    import anthropic
+    cli = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"], max_retries=0)
+    t0 = time.time()
+    for intento in range(6):
+        try:
+            r = cli.messages.create(
+                model=modelo, max_tokens=8000, messages=[{"role": "user", "content": usuario}],
+                system=[{"type": "text", "text": sistema, "cache_control": {"type": "ephemeral"}}],
+                output_config={"effort": esfuerzo, "format": {"type": "json_schema", "schema": ESQUEMA}})
+            break
+        except anthropic.APIStatusError as ex:
+            if ex.status_code in (400, 401, 402, 403):  # sin saldo o rechazado: se corta, lo grabado queda
+                raise SystemExit(f"anthropic {ex.status_code}: {str(ex)[:200]}")
+            if intento == 5:
+                raise
+            time.sleep(4 * (intento + 1))
+        except Exception:  # noqa: BLE001
+            if intento == 5:
+                raise
+            time.sleep(4 * (intento + 1))
+    txt = next((b.text for b in r.content if b.type == "text"), "")
+    u = r.usage
+    e, cw, cr, s = u.input_tokens, u.cache_creation_input_tokens or 0, u.cache_read_input_tokens or 0, u.output_tokens
+    dol = (e * pe + cw * pe * 1.25 + cr * pe * 0.1 + s * ps) / 1e6
+    sal = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+    return sal, {"seg": round(time.time() - t0, 2), "entrada": e + cw + cr, "cache_leida": cr, "salida": s, "dolares": dol}
 
 
 def usuario(charla, i, ficha):

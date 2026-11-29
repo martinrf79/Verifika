@@ -49,3 +49,22 @@ Ninguna cita falsa en los dos.
   inalambrico?" es el K120, bien resuelto; el bot fallo porque no encontro el dato de la conexion.
 - La memoria: K20 "el teclado era una memoria" y K21, siete turnos con cambios, nombre, reparto y "color indistinto",
   quedan bien en la ficha de Luna.
+
+## Sonnet 5.5, 29-nov, los 75 turnos leidos a mano, orden de Martin
+
+| Motor | Bien | Error | Dudoso | Mediana | p90 | Costo de los 75 |
+|---|---|---|---|---|---|---|
+| Sonnet 5.5, pensando bajo, con cache | 69 | 3 | 3 | 2,39 s | 3,61 s | 49,5 centavos |
+
+Ninguna cita falsa.
+
+- Errores: K17 t1, "y teclados?" sin la condicion, que si lleva en t2; K12 t1, "y algo parecido?" como duda cuando la
+  tienda acababa de ofrecer tablets, igual que Terra; K21 t2 conserva "las menos partes chinas" cuando el cliente dice
+  "como son chinos seria todo igual salvo el precio", que Luna si saca.
+- Dudosos: K13 t2 anota dos notebooks como pedido cuando el cliente pregunta "si te llevo dos"; K20 t1 marca duda sobre
+  cuantas memorias quedan; C55 t1 toma "me gusta el G305" como confirmacion.
+- Mejor que Luna: marca la duda en los mensajes que no cierran, K20 y K21 t0, y en K10 t5 avisa que el HyperX Cloud II
+  que nombra el cliente no es el Cloud Stinger 2 que se le mostro. Pone mayoristas en K13.
+- Lectura: el modelo de primera linea no mueve el numero. Los errores que quedan son de clases que comparten los cuatro
+  motores y que en parte son ambiguas para cualquiera: si una condicion dicha para un producto vale para el siguiente, si
+  "algo parecido" acepta lo que ofrecio la tienda, si "si te llevo dos" es pedido o pregunta.
