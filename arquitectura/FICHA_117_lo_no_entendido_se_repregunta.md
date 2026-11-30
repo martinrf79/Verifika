@@ -161,6 +161,33 @@ Con esto la prueba E queda por encima de D en el dato 2 en las tres corridas, 97
 coincidencia entre corridas esta en los temas y el estado, que no tocan el dato 2. Lo que falta para creerlo fuera de
 lo mirado: la validacion con D011 a D040, con su oro escrito a mano antes de correr.
 
+## 8. La informacion rotativa, prueba G (30-nov, Martin)
+
+Martin: darle a Luna informacion que cambia con cada mensaje, sobre todo en las multipreguntas. `medir.pista` lee cada
+mensaje con lo que la fuente ya trae: los rubros por los alias, los temas por las palabras de la FAQ y de los alias, solo
+los de la lista de Luna, las cifras, las caracteristicas del lexico sin las que se pisan, las marcas y las palabras de
+nombres de productos que estan en pocos modelos. Es un solo lector para toda pregunta: lo rotativo es el resultado, no
+la herramienta. Lo que no reconoce es lo que la fuente no trae escrito, y se suma a la fuente, no a otra herramienta.
+G es E con ese bloque en cada mensaje y una regla: cada cosa del bloque queda donde corresponde o no corresponde.
+
+Tres corridas, con E:
+
+| | E | G |
+|---|---|---|
+| dato 2 bien para el cliente, de 44 | 44, 43, 43 | 44, 44, 43 |
+| turnos con pregunta | 6, 5, 5 | 6, 7, 7 |
+| union, ofrece lo que no sirve | 0, 1, 1 | 0, 0, 0 |
+| destino, de 16 | 14, 13, 14 | 9, 8, 14 |
+| ficha entera, de 44 | 34, 29, 34 | 28, 24, 32 |
+| coinciden sin estado | 31, 34, 31 | 30, 28, 28 |
+
+G no pierde el USB de D009, que es lo que le faltaba a E, y en ninguna corrida ofrece lo que no sirve. Pero el destino
+cae en dos corridas, casi todo en K20 y K21, el mensaje de los siete articulos que no cierra, I1, donde un error se
+repite en hasta seis turnos. La causa no esta probada: por la regla de la FICHA 116 no entra como base. Lo que queda mal
+en el dato 2, con E o con G, son lineas que Luna cuenta o pierde en mensajes largos, I1 e I5: lo siguiente es el
+validador de I1, el codigo cuenta las unidades por destino contra el mensaje y le devuelve a Luna el error concreto una
+vez, que es la informacion rotativa en la otra direccion.
+
 Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
 I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
 que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.

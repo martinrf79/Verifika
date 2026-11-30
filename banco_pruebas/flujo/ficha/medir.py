@@ -117,7 +117,56 @@ def usuario(prueba, charla, i, ficha):
         vs = vistos(charla, i)
         lista = "\n".join(f"- {F.VISTA[k]['nombre']}, ${F.VISTA[k]['precio']:,}".replace(",", ".") for k in vs)
         u = u.replace("\n\nMENSAJE NUEVO", f"\n\nLO QUE LA TIENDA YA LE MOSTRO:\n{lista or '(nada)'}\n\nMENSAJE NUEVO")
+    if prueba == "G":
+        u += f"\n\nLO QUE LA TIENDA RECONOCE EN EL MENSAJE NUEVO:\n{pista(charla[i]['mensaje'])}"
     return u
+
+
+# Prueba G, 30-nov, Martin: la informacion rotativa. Cada mensaje le llega a Luna con lo que la tienda reconoce en el,
+# sacado por codigo de la fuente: los rubros por los alias, los temas por las palabras de la FAQ y de los alias, las
+# cifras, las caracteristicas del lexico y las palabras de modelo poco comunes. No es la lista entera, que en la prueba
+# F le saco atencion a los productos: es lo de este mensaje, para que en un mensaje largo no se pierda nada.
+_ALIAS = json.load(open(os.path.join(F.D, "alias.json"), encoding="utf-8"))
+_RUB_FRASES = sorted({(nrm(x), k) for k, xs in _ALIAS["rubros"].items() for x in xs + [k]}, key=lambda z: -len(z[0]))
+_TEMA_FRASES = {(nrm(x), t) for t, v in _FAQ.items() for x in v.get("keywords") or []} | \
+               {(nrm(x), t) for t, xs in _ALIAS["temas"].items() for x in xs}
+_CUANTOS_MODELOS = collections.Counter(w for k in F.VISTA for w in set(nrm(k[2]).replace("-", " ").split()))
+_MARCAS_TODAS = {nrm(k[1]) for k in F.VISTA}
+
+
+def pista(mensaje):
+    """Lo que la tienda reconoce en el mensaje, en el orden en que aparece."""
+    s = nrm(mensaje)
+    rub, tomado = [], []
+    for f, k in _RUB_FRASES:
+        for m in re.finditer(r"\b" + re.escape(f) + r"(?:s|es)?\b", s):
+            if not any(a < m.end() and m.start() < b for a, b in tomado):
+                tomado.append(m.span())
+                rub.append((m.start(), k))
+    temas = sorted({t for f, t in _TEMA_FRASES if f and re.search(r"\b" + re.escape(f) + r"\b", s)}
+                   & {x.replace("tema:", "") for x in I.TEMAS})
+    cifras = [o["texto"] for o in K.N.leer(mensaje, None) if o["tipo"] != "cantidad"]
+    ds = [d for d in K.escanear(mensaje, None) if d["tipo"] not in ("numero", "marca", "modelo")]
+    # De las que se pisan, "para la play 5" y "play 5", queda la que toma mas texto.
+    ds = [d for d in ds if not any(e is not d and e["pos"] <= d["pos"] and d["pos"] + len(d["texto"]) <= e["pos"] + len(
+        e["texto"]) and len(e["texto"]) > len(d["texto"]) for e in ds)]
+    caract = list(dict.fromkeys(("no: " if d["modo"] == "no" else "") + d["texto"] for d in sorted(ds, key=lambda d: d["pos"])))
+    leidas = {w for d in ds for w in d["texto"].split()}
+    marcas = list(dict.fromkeys(m for m in s.split() if m in _MARCAS_TODAS))
+    nombres = list(dict.fromkeys(w for w in s.replace("-", " ").split()
+                                 if w in VOCABULARIO_MODELOS and _CUANTOS_MODELOS[w] <= 3 and len(w) > 2
+                                 and not w.isdigit() and w not in leidas))
+    partes = [("productos de la tienda que nombra", list(dict.fromkeys(k for _, k in sorted(rub)))),
+              ("marcas", marcas), ("palabras de nombres de productos", nombres), ("caracteristicas", caract),
+              ("cifras", cifras), ("temas", temas)]
+    return "\n".join(f"- {n}: {', '.join(v)}" for n, v in partes if v) or "- nada"
+
+
+_PISTA_REGLA = ("\n- Con el mensaje nuevo llega LO QUE LA TIENDA RECONOCE EN EL MENSAJE, que encontro un programa: puede "
+                "sobrar o faltar algo, y decidis vos. Antes de cerrar la ficha, revisa que cada cosa de esa lista quede "
+                "donde corresponde, en un producto, una condicion, un tema o el pedido, o que no corresponda.")
+assert "\n\nLISTA:" in SISTEMA_E
+SISTEMA_G = SISTEMA_E.replace("\n\nLISTA:", _PISTA_REGLA + "\n\nLISTA:")
 
 
 def grabado_de(prueba, n):
@@ -133,7 +182,7 @@ def correr(prueba, n):
     if prueba == "A":
         esquema, sistema = I.ESQUEMA, I.SISTEMA
     else:
-        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E, "F": SISTEMA_F}.get(prueba, SISTEMA_B)
+        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E, "F": SISTEMA_F, "G": SISTEMA_G}.get(prueba, SISTEMA_B)
     M, hay = muestra(), grabado(prueba, n)
     gasto = [sum(r["dolares"] for r in hay.values())]
 
