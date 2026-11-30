@@ -118,6 +118,12 @@ coinciden menos, sobre todo en los temas, y la causa no esta probada: por la reg
 o no entra. Decide Martin. La diferencia de estado entre corridas, pedido o consultado, la mayoria en turnos donde el oro
 acepta los dos, la cuenta la coincidencia y no el casillero estado.
 
+Prueba F, `medir.SISTEMA_F`, clase I3: D con cada tema explicado por las palabras clave de la FAQ de la tienda. Tres
+corridas: temas 15 de 18, 16 de 18 y 12 de 17, apenas mejor que D, pero rubro 34, 41 y 40 de 44 y destino 7, 8 y 13 de
+16; ficha entera 25, 27 y 26 contra 32, 34 y 30; las corridas coinciden 23, 21 y 25 de 44. La lista mas larga le saca
+atencion a los productos. No entra: I3 sigue abierta, y lo que queda probar es darle a Luna solo los temas que el
+mensaje puede tocar, no la FAQ entera, o reconocer el tema por codigo con las mismas palabras de la FAQ.
+
 Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
 I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
 que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.

@@ -85,6 +85,19 @@ _COND_E = _COND_D.replace("el pago, el precio, el apuro", "el pago, un descuento
     "solo el del total.")
 assert _COND_E != _COND_D
 SISTEMA_E = SISTEMA_B.replace(_COND_B, _COND_E)
+# Prueba F, 30-nov, clase I3 de la FICHA 116: D con cada tema de la lista explicado por las palabras clave de la FAQ de
+# la tienda, que es la fuente: "factura a", "por cantidad". Antes cada tema llegaba solo con su nombre.
+_FAQ = {x["tema"]: x for x in json.load(open(os.path.join(F.D, "faq.json"), encoding="utf-8"))}
+
+
+def _tema_con_palabras(m):
+    kw = (_FAQ.get(m.group(1)) or {}).get("keywords") or []
+    return m.group(0) + (", como: " + ", ".join(kw) if kw else "")
+
+
+SISTEMA_F = SISTEMA_D.replace(I.LISTA, re.sub(r"(?m)^- tema:(\w+): pregunta a la tienda sobre: .*$", _tema_con_palabras,
+                                              I.LISTA))
+assert SISTEMA_F != SISTEMA_D
 
 
 def vistos(charla, i):
@@ -120,7 +133,7 @@ def correr(prueba, n):
     if prueba == "A":
         esquema, sistema = I.ESQUEMA, I.SISTEMA
     else:
-        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E}.get(prueba, SISTEMA_B)
+        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E, "F": SISTEMA_F}.get(prueba, SISTEMA_B)
     M, hay = muestra(), grabado(prueba, n)
     gasto = [sum(r["dolares"] for r in hay.values())]
 
