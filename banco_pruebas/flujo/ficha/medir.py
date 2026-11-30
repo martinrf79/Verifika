@@ -1,0 +1,494 @@
+"""LA FICHA MEDIDA POR CASILLERO (30-nov-2026). Criterio en `medir_criterio.md`, la ficha correcta en `oro.py`.
+
+Prueba 0, sin modelo: el dato 2 con la ficha perfecta, por el codigo que ya existe. Pruebas A, B y C: Luna interpreta
+los 44 turnos de la muestra, dos corridas cada una, y el corrector compara con el oro casillero por casillero.
+
+    python3 banco_pruebas/flujo/ficha/medir.py --oro [--ver]
+    python3 banco_pruebas/flujo/ficha/medir.py A --correr 1
+    python3 banco_pruebas/flujo/ficha/medir.py A [--ver]
+"""
+import collections, concurrent.futures as cf, json, os, re, sys, threading, unicodedata
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FL = os.path.join(AQUI, "..")
+REPO = os.path.abspath(os.path.join(FL, "..", ".."))
+sys.path[:0] = [AQUI, os.path.join(FL, "primeros"), os.path.join(FL, "lab"), REPO]
+sys.dont_write_bytecode = True
+_argv, sys.argv = sys.argv, ["x"]
+import interpretar as I  # noqa: E402
+import condicion as K  # noqa: E402
+import existe as EX  # noqa: E402
+sys.argv = _argv
+from oro import ORO  # noqa: E402
+from app.core.flujo.agente import MEDIOS  # noqa: E402
+
+F, nrm = K.F, K.nrm
+TOPE = 0.30  # dolares por prueba
+CHARLAS = ["C21", "K07", "K10", "K13", "K17", "K20", "K21"]
+_lock = threading.Lock()
+
+
+# ---------------------------------------------------------------- la muestra
+
+def muestra():
+    """{id: [turnos]}, cada turno {mensaje, respuesta}. Por regla, `medir_criterio.md`."""
+    C = I.R._charlas()
+    out = {c: C[c] for c in CHARLAS}
+    pr = os.path.join(FL, "primeros")
+    for x in sorted(json.load(open(os.path.join(pr, "largos40.json"), encoding="utf-8")), key=lambda x: x["id"])[:10]:
+        out[x["id"]] = [{"mensaje": x["texto"], "respuesta": ""}]
+    reales = sorted(json.load(open(os.path.join(pr, "reales.json"), encoding="utf-8")), key=lambda x: x["id"])
+    for x in [x for x in reales if len(x["pedidos"]) > 1 or x["global"]]:
+        out[x["id"]] = [{"mensaje": x["texto"], "respuesta": ""}]
+    return out
+
+
+# ---------------------------------------------------------------- las pruebas: esquema y prompt
+
+S, Ie, A_ = {"type": "string"}, {"type": "integer"}, lambda x: {"type": "array", "items": x}
+EN, obj = I.EN, I.obj
+MEDIO = list(MEDIOS) + [""]
+ESQUEMA_B = obj({
+    "productos": A_(obj({"id": S, "producto": S, "rubro": EN(I.RUBROS), "nombrado": S, "cantidad": Ie, "destino": S,
+                         "conceptos": A_(EN(I.CONCEPTOS)), "condiciones": A_(S), "orden": EN(I.ORDEN),
+                         "estado": EN(["pedido", "consultado", "descartado"])})),
+    "pedido": obj({"destino": S, "pago": A_(obj({"medio": EN(MEDIO), "porcentaje": Ie})), "presupuesto": S,
+                   "nombre": S}),
+    "turno": obj({"acciones": A_(EN(I.ACCIONES)), "sobre": A_(S), "temas": A_(EN(I.TEMAS)), "campos": A_(EN(I.CAMPOS)),
+                  "duda": S, "citas": A_(S)})})
+
+_FICHA_A = I.SISTEMA[I.SISTEMA.index("La ficha:"):I.SISTEMA.index("Las reglas:")]
+_FICHA_B = """La ficha:
+- productos: una linea por producto y por lugar de envio. Si el cliente manda dos mouse a lugares distintos, son dos lineas de un mouse cada una; si los manda al mismo lugar, una linea con cantidad 2. id corto y estable, "p1", "p2": una linea que ya estaba conserva su id. producto: como lo dice el cliente. rubro: de la lista, o "fuera" si no esta. nombrado: marca o modelo que el cliente nombro o eligio de lo que se le mostro, como "Logitech G203"; vacio si no. cantidad: 0 si no la dijo. destino: el nombre del lugar y nada mas, "Rosario"; vacio si no lo dijo. conceptos: los de la lista que pide para esa linea. condiciones: lo que pide y la lista no dice, en sus palabras. orden: de la lista, si para esa linea pide el mas barato, el mas caro u otro orden; vacio si no. estado: pedido si lo quiere, consultado si solo pregunto, descartado si lo saco o lo cambio por otro.
+- pedido: lo que vale para todo: destino, si todo va al mismo lugar; pago, una parte por medio con su porcentaje, el medio de la lista: """ + ", ".join(MEDIOS) + """, o vacio si dijo el porcentaje y no el medio; presupuesto; nombre del cliente.
+- turno: lo que hace este mensaje. acciones: pide_nuevo, pregunta_producto, cambia, saca, confirma, pregunta_tienda, da_dato, charla. sobre: los id de las lineas a las que se refiere. temas y campos: de la lista, lo que pregunta en este turno. duda: si no se puede saber a que se refiere, o las cuentas del mensaje no cierran, decilo; si no, vacio. citas: los pedazos del mensaje nuevo, copiados letra por letra, que justifican lo que entendiste.
+
+"""
+SISTEMA_B = I.SISTEMA.replace(_FICHA_A, _FICHA_B)
+assert SISTEMA_B != I.SISTEMA
+
+
+def vistos(charla, i):
+    """Lo que la tienda le mostro al cliente antes de este turno: los productos del catalogo que nombran las respuestas."""
+    out = []
+    for t in charla[:i]:
+        r = nrm(t["respuesta"])
+        for k, v in F.VISTA.items():
+            if k not in out and re.search(r"\b" + re.escape(nrm(k[1] + " " + k[2])) + r"\b", r):
+                out.append(k)
+    return out
+
+
+def usuario(prueba, charla, i, ficha):
+    u = I.usuario(charla, i, ficha)
+    if prueba == "C":
+        vs = vistos(charla, i)
+        lista = "\n".join(f"- {F.VISTA[k]['nombre']}, ${F.VISTA[k]['precio']:,}".replace(",", ".") for k in vs)
+        u = u.replace("\n\nMENSAJE NUEVO", f"\n\nLO QUE LA TIENDA YA LE MOSTRO:\n{lista or '(nada)'}\n\nMENSAJE NUEVO")
+    return u
+
+
+def grabado_de(prueba, n):
+    return os.path.join(AQUI, f"medir_{prueba}{n}.jsonl")
+
+
+def grabado(prueba, n):
+    f = grabado_de(prueba, n)
+    return {r["clave"]: r for r in map(json.loads, open(f, encoding="utf-8"))} if os.path.exists(f) else {}
+
+
+def correr(prueba, n):
+    if prueba == "A":
+        esquema, sistema = I.ESQUEMA, I.SISTEMA
+    else:
+        esquema, sistema = ESQUEMA_B, SISTEMA_B
+    M, hay = muestra(), grabado(prueba, n)
+    gasto = [sum(r["dolares"] for r in hay.values())]
+
+    def charla(cid):
+        ficha = None
+        for i, t in enumerate(M[cid]):
+            clave = f"{cid}|{i}"
+            if clave in hay:
+                ficha = {k: hay[clave][k] for k in ("productos", "pedido")}
+                continue
+            if gasto[0] > TOPE:
+                raise SystemExit(f"{prueba}: tope de {TOPE} dolares")
+            sal, uso = pedir(esquema, sistema, usuario(prueba, M[cid], i, ficha))
+            r = {"clave": clave, "mensaje": t["mensaje"], **sal, **uso,
+                 "citas_falsas": I.citas_falsas(t["mensaje"], (sal.get("turno") or {}).get("citas") or [])}
+            with _lock:
+                gasto[0] += uso["dolares"]
+                open(grabado_de(prueba, n), "a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
+            ficha = {k: sal.get(k) for k in ("productos", "pedido")}
+    with cf.ThreadPoolExecutor(6) as ex:
+        list(ex.map(charla, sorted(M)))
+    print(f"{prueba}{n}: {gasto[0] * 100:.2f} centavos")
+
+
+def pedir(esquema, sistema, usuario_):
+    """`interpretar.pedir` con Luna y el esquema de la prueba."""
+    viejo = I.ESQUEMA
+    try:
+        I.ESQUEMA = esquema
+        return I.pedir("luna", sistema, usuario_)
+    finally:
+        I.ESQUEMA = viejo
+
+
+# ---------------------------------------------------------------- lo que devolvio Luna, en la forma del oro
+
+PCT = re.compile(r"(\d{1,3})\s*(?:%|por ciento|porciento)")
+
+
+def partes_de_texto(t):
+    """El pago escrito como texto, prueba A: [[medio, porcentaje]] leidos en orden."""
+    # Sin pasar por `nrm`, que borra el signo de porcentaje y la barra de "70/30".
+    t = "".join(c for c in unicodedata.normalize("NFKD", (t or "").lower()) if not unicodedata.combining(c))
+    if not t.strip():
+        return []
+    evs = [(m.start(), "pct", int(m.group(1))) for m in PCT.finditer(t)]
+    for m in re.finditer(r"\b(\d{1,3})\s*/\s*(\d{1,3})\b", t):
+        evs += [(m.start(), "pct", int(m.group(1))), (m.end(), "pct", int(m.group(2)))]
+    for m in re.finditer(r"\bmitad\b", t):
+        evs.append((m.start(), "pct", 50))
+    for medio, rx in MEDIOS.items():
+        for m in re.finditer(r"\b(?:" + rx + r")\b", t):
+            evs.append((m.start(), "medio", medio))
+    evs.sort()
+    pcts = [e for e in evs if e[1] == "pct"]
+    meds = [e for e in evs if e[1] == "medio"]
+    if not pcts:
+        return [[meds[0][2], 100]] if len(meds) == 1 else [[x[2], 0] for x in meds]
+    out = []
+    for j, p in enumerate(pcts):
+        fin = pcts[j + 1][0] if j + 1 < len(pcts) else 10 ** 9
+        sig = [m for m in meds if p[0] < m[0] < fin]
+        out.append([sig[0][2] if sig else "", p[2]])
+    return out
+
+
+def partes_a(pedido):
+    p1, p2 = partes_de_texto(pedido.get("pago")), partes_de_texto(pedido.get("reparto_pago"))
+    if len(p1) >= len(p2):
+        return p1
+    medio = {pc: m for m, pc in p1}
+    return [[medio.get(pc, m), pc] for m, pc in p2]
+
+
+def normal(r, prueba):
+    """{lineas, pago, temas, duda, nombre} de la salida grabada."""
+    t, pd = r.get("turno") or {}, r.get("pedido") or {}
+    lineas = []
+    for p in r.get("productos") or []:
+        o = p.get("orden", "") if prueba != "A" else (t.get("orden") or "" if p["id"] in (t.get("sobre") or []) else "")
+        lineas.append(dict(r=p["rubro"], n=p["cantidad"], d=p["destino"] or pd.get("destino") or "", e=p["estado"],
+                           nom=(p["nombrado"] + " " + p["producto"]).strip(),
+                           dice=" ".join(c.split(":", 1)[-1].replace("_", " ") for c in p["conceptos"]) + " "
+                           + " ".join(p["condiciones"]), o=o))
+    pago = partes_a(pd) if prueba == "A" else [[x["medio"], x["porcentaje"]] for x in pd.get("pago") or []]
+    return dict(lineas=lineas, pago=pago, temas=sorted(set(t.get("temas") or [])), duda=bool((t.get("duda") or "").strip()),
+                nombre=(pd.get("nombre") or "").strip())
+
+
+# ---------------------------------------------------------------- el dato 2 por el codigo que ya existe
+
+ORDENES = {"orden:mas_barato": ("precio", "asc"), "orden:mas_caro": ("precio", "desc")}
+
+
+def _rubro(r):
+    r = r[0] if isinstance(r, list) else r
+    return None if r == "fuera" else r.replace("rubro:", "").replace("_", " ")
+
+
+def _tok(s):
+    return set(nrm(s).replace("-", " ").split())
+
+
+def por_nombre(texto, pool):
+    """Los productos cuyo modelo nombra el texto: los codigos del modelo, sin las capacidades, estan todos en el texto;
+    un modelo sin codigos, con todas sus palabras. Se quedan los de mas palabras."""
+    tt, out = _tok(texto), []
+    for k in pool:
+        mt = _tok(k[2])
+        cod = {w for w in mt if re.search(r"\d", w) and not re.fullmatch(r"\d+(gb|tb)", w)}
+        if (cod and cod <= tt) or (not cod and mt <= tt):
+            out.append((len(mt & tt), k))
+    tope = max((s for s, _ in out), default=0)
+    return [k for s, k in out if s == tope]
+
+
+def codigo(linea):
+    """("ofrece", producto) | ("no_hay", None) | ("duda", candidatos)."""
+    rv = _rubro(linea["r"])
+    if rv is None:
+        return "no_hay", None
+    pool = [k for k in F.VISTA if k[0] == rv]
+    if not pool:
+        return "no_hay", None
+    texto = " ".join([linea.get("nom", ""), linea.get("dice", "")])
+    at = K.escanear(texto, rv, set(nrm(linea.get("nom", "")).split()))
+    if linea.get("o") in ORDENES and not any(d["tipo"] == "orden" for d in at):
+        at.append({"tipo": "orden", "orden": ORDENES[linea["o"]], "modo": "", "texto": linea["o"], "pos": 0})
+    cands = por_nombre(linea.get("nom", ""), pool) if linea.get("nom") else []
+    if linea.get("nom") and not cands and EX.existe(linea["nom"])[0] == "no_hay":
+        return "no_hay", None
+    v, q, _ = K.resolver(at, cands or pool)
+    if v != "ofrece":
+        return "no_hay", None
+    if len(cands) > 1 and len({k[2] for k in q}) > 1:
+        return "duda", q
+    return "ofrece", q[0]
+
+
+def sirven(a, rv):
+    ks = [k for k in F.VISTA if k[0] == rv]
+    v = F.VISTA
+    for c, x in a.items():
+        if c == "modelo_eq":
+            ks = [k for k in ks if k[2] == x]
+        elif c == "modelo":
+            ks = [k for k in ks if any(s in k[2] for s in x)]
+        elif c == "marca":
+            ks = [k for k in ks if k[1] in x]
+        elif c == "marca_no":
+            ks = [k for k in ks if k[1] not in x]
+        elif c == "con":
+            ks = [k for k in ks if set(v[k]["conecta_por"] or []) & set(x)]
+        elif c == "con_no":
+            ks = [k for k in ks if not set(v[k]["conecta_por"] or []) & set(x)]
+        elif c == "color":
+            ks = [k for k in ks if x in (v[k]["color"] or [])]
+        elif c == "mic":
+            ks = [k for k in ks if nrm(v[k]["microfono"] or "").startswith("si")]
+        elif c == "plat":
+            ks = [k for k in ks if x in (v[k]["plataformas"] or [])]
+        elif c == "max":
+            ks = [k for k in ks if (v[k]["precio"] or 0) <= x]
+        elif c in ("cap", "pulg", "hz"):
+            campo = {"cap": "capacidad_gb", "pulg": "pulgadas", "hz": "hz"}[c]
+            ks = [k for k in ks if v[k][campo] == x]
+        elif c == "extra":
+            ks = [k for k in ks if x in nrm(v[k]["extra"])]
+    if a.get("orden") and ks:
+        p = [v[k]["precio"] for k in ks]
+        ks = [k for k in ks if v[k]["precio"] == (min(p) if a["orden"] == "barato" else max(p))]
+    return set(ks)
+
+
+def acierta(a, res, rv, duda_turno=False):
+    if isinstance(a, list):
+        return any(acierta(x, res, rv, duda_turno) for x in a)
+    tipo, x = res
+    if a == "cualquiera":
+        return tipo == "ofrece"
+    if a == "no_hay":
+        return tipo == "no_hay"
+    if a == "duda":
+        return tipo == "duda" or duda_turno
+    return tipo == "ofrece" and x in sirven(a, rv)
+
+
+# ---------------------------------------------------------------- el corrector
+
+def _set(x):
+    return x if isinstance(x, list) else [x]
+
+
+def _lugar(d):
+    return nrm(d or "")
+
+
+def _mismo_lugar(gd, ld):
+    for g in _set(gd):
+        if g == "?":
+            return True
+        a, b = _lugar(g), _lugar(ld)
+        if a == b or (a and b and (a in b or b in a) and len(b.split()) <= 3):
+            return True
+    return False
+
+
+def unidades(lineas, oro):
+    out = []
+    for j, x in enumerate(lineas):
+        if not oro and x["e"] == "descartado":
+            continue
+        n = max(_set(x["n"])) if oro else x["n"]
+        for _ in range(max(1, n)):
+            out.append((j, x))
+    return out
+
+
+def emparejar(oro, luna, con_destino):
+    """(faltan, sobran, pares) entre las unidades del oro y las de Luna. La cantidad del oro que acepta varias, [1, 2],
+    exige la menor y acepta hasta la mayor."""
+    g = []
+    for j, x in enumerate(oro):
+        ns = _set(x["n"])
+        g += [(j, x, False) for _ in range(max(1, min(ns)))] + [(j, x, True) for _ in range(max(ns) - max(1, min(ns)))]
+    lu = unidades(luna, False)
+    usados, pares, faltan = set(), [], []
+
+    def calza(x, y):
+        return y["r"] in _set(x["r"]) and (not con_destino or _mismo_lugar(x["d"], y["d"]))
+
+    for j, x, extra in sorted(g, key=lambda t: (t[1]["opc"] or t[2], t[1]["d"] == "?")):
+        k = next((k for k, (_, y) in enumerate(lu) if k not in usados and calza(x, y)), None)
+        if k is None:
+            if not (x["opc"] or extra):
+                faltan.append(x)
+            continue
+        usados.add(k)
+        pares.append((j, lu[k][0]))
+    sobran = [y for k, (_, y) in enumerate(lu) if k not in usados]
+    return faltan, sobran, pares
+
+
+CASILLEROS = ["rubro", "destino", "estado", "pago", "temas", "duda", "nombre", "dato2"]
+
+
+def corregir(oro, lu):
+    """{casillero: (cuenta, bien, detalle)} de un turno."""
+    out = {}
+    faltan, sobran, pares = emparejar(oro["lineas"], lu["lineas"], False)
+    if oro["lineas"] or lu["lineas"]:
+        out["rubro"] = (True, not faltan and not sobran,
+                        f"falta {[x['r'] for x in faltan]} sobra {[y['r'] for y in sobran]}")
+    fd, sd, pd = emparejar(oro["lineas"], lu["lineas"], True)
+    if any(x["d"] not in ("", ["", "?"]) for x in oro["lineas"]) or any(y["d"] for y in lu["lineas"]):
+        out["destino"] = (True, not fd and not sd,
+                          f"falta {[(x['r'], x['d']) for x in fd]} sobra {[(y['r'], y['d']) for y in sd]}")
+    if pares:
+        mal = [(oro["lineas"][j]["r"], lu["lineas"][k]["e"]) for j, k in pares
+               if lu["lineas"][k]["e"] not in oro["lineas"][j]["e"]]
+        out["estado"] = (True, not mal, f"otro valor {mal}")
+    if oro["pago"] != [[]] or lu["pago"]:
+        canon = sorted(map(tuple, lu["pago"]))
+        ok = any(sorted(map(tuple, op)) == canon for op in oro["pago"])
+        out["pago"] = (True, ok, f"luna {lu['pago']} oro {oro['pago']}")
+    if oro["temas"] or lu["temas"]:
+        falta = set(oro["temas"]) - set(lu["temas"])
+        sobra = set(lu["temas"]) - set(oro["temas"]) - set(oro["temas_ok"])
+        out["temas"] = (True, not falta and not sobra, f"falta {sorted(falta)} sobra {sorted(sobra)}")
+    if oro["duda"] or lu["duda"]:
+        out["duda"] = (True, oro["duda"] == lu["duda"], f"luna {lu['duda']} oro {oro['duda']}")
+    if oro["nombre"] or lu["nombre"]:
+        out["nombre"] = (True, nrm(oro["nombre"]) == nrm(lu["nombre"]), f"luna {lu['nombre']!r} oro {oro['nombre']!r}")
+    # El dato 2 empareja por rubro y destino, y lo que el destino no empareja, por rubro solo: un destino mal escrito
+    # ya cuenta en el casillero destino, no se cuenta dos veces.
+    d2 = dato2_turno(oro, lu, pd + [p for p in pares if p[0] not in {j for j, _ in pd}])
+    if d2:
+        out["dato2"] = (True, all(ok for ok, _ in d2), "; ".join(m for ok, m in d2 if not ok))
+    return out
+
+
+def dato2_turno(oro, lu, pares):
+    """[(bien, motivo)] por cada linea del oro con productos que sirven."""
+    out, de = [], collections.defaultdict(list)
+    for j, k in pares:
+        if k not in de[j]:
+            de[j].append(k)
+    for j, x in enumerate(oro["lineas"]):
+        if x["a"] is None or x["opc"]:
+            continue
+        rv = _rubro(x["r"])
+        if not de[j]:
+            out.append((False, f"{x['r']} sin linea de Luna"))
+            continue
+        y = lu["lineas"][de[j][0]]
+        res = codigo(y)
+        ok = acierta(x["a"], res, rv, lu["duda"])
+        out.append((ok, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: codigo {res[0]} {res[1] if res[0] == 'ofrece' else ''}"
+                        f" con nom={y['nom']!r} dice={y['dice'].strip()!r} o={y['o']!r}"))
+    return out
+
+
+def canon(lu):
+    """La ficha en una forma comparable entre dos corridas."""
+    us = sorted((y["r"], _lugar(y["d"]), y["e"]) for _, y in unidades(lu["lineas"], False))
+    return json.dumps([us, sorted(map(tuple, lu["pago"])), lu["temas"], lu["duda"], nrm(lu["nombre"])])
+
+
+# ---------------------------------------------------------------- las tablas
+
+def tabla(prueba, ver):
+    corridas = [g for g in (grabado(prueba, 1), grabado(prueba, 2)) if g]
+    if not corridas:
+        raise SystemExit(f"{prueba}: sin corridas grabadas")
+    print(f"\nPrueba {prueba}, {len(corridas)} corridas, {len(ORO)} turnos del oro")
+    for n, g in enumerate(corridas, 1):
+        faltan = sorted(set(ORO) - set(g))
+        cuenta, bien, errores = collections.Counter(), collections.Counter(), collections.defaultdict(list)
+        enteras = 0
+        for clave in sorted(ORO):
+            if clave not in g:
+                continue
+            res = corregir(ORO[clave], normal(g[clave], prueba))
+            enteras += all(ok for _, ok, _ in res.values())
+            for c, (_, ok, det) in res.items():
+                cuenta[c] += 1
+                bien[c] += ok
+                if not ok:
+                    errores[c].append(f"{clave}: {det}")
+        hechos = len(set(ORO) & set(g))
+        print(f"\n  corrida {n}: ficha entera bien {enteras} de {hechos}" + (f", faltan {faltan}" if faltan else ""))
+        for c in CASILLEROS:
+            if cuenta[c]:
+                pc = 100 * bien[c] / cuenta[c]
+                print(f"    {c:8} {bien[c]:>3} de {cuenta[c]:>3}  {pc:5.1f}  {'pasa' if pc >= 95 else 'no pasa'}")
+        if ver:
+            for c in CASILLEROS:
+                for e in errores[c]:
+                    print(f"      {c}: {e}")
+        rs = list(g.values())
+        print(f"    costo {sum(r['dolares'] for r in rs) * 100:.2f} centavos, mediana "
+              f"{sorted(r['seg'] for r in rs)[len(rs) // 2]:.2f} s, citas falsas {sum(bool(r['citas_falsas']) for r in rs)}")
+    if len(corridas) == 2:
+        comunes = sorted(set(corridas[0]) & set(corridas[1]) & set(ORO))
+        igual = [c for c in comunes if canon(normal(corridas[0][c], prueba)) == canon(normal(corridas[1][c], prueba))]
+        pc = 100 * len(igual) / len(comunes)
+        print(f"\n  las dos corridas coinciden en {len(igual)} de {len(comunes)} turnos, {pc:.1f}, "
+              f"{'pasa' if pc >= 90 else 'no pasa'}")
+        if ver:
+            print("    distintas:", ", ".join(c for c in comunes if c not in igual))
+
+
+def tabla_oro(ver):
+    """Prueba 0: el dato 2 con la ficha perfecta."""
+    n = bien = 0
+    fallas, unicas = [], {}
+    for clave, oro in sorted(ORO.items()):
+        for x in oro["lineas"]:
+            if x["a"] is None or x["opc"]:
+                continue
+            n += 1
+            res = codigo(x)
+            ok = acierta(x["a"], res, _rubro(x["r"]), oro["duda"])
+            bien += ok
+            # La misma linea repetida en varios turnos de una charla cuenta una vez: K21 repite seis en siete turnos.
+            unicas[(clave[0], repr([x["r"], x["nom"], x["dice"], x["o"], x["a"]]))] = ok
+            if not ok:
+                fallas.append(f"{clave} {x['r']} nom={x['nom']!r} dice={x['dice']!r} o={x['o']!r}: codigo {res[0]} "
+                              f"{res[1] if res[0] != 'no_hay' else ''}, sirven {x['a']}")
+    print(f"Prueba 0, el dato 2 con la ficha perfecta: {bien} de {n} lineas por turno, {100 * bien / n:.1f}")
+    for g, nombre in (("CK", "charlas"), ("D", "largos"), ("P", "reales")):
+        us = [ok for (k, _), ok in unicas.items() if k in g]
+        print(f"  {nombre:8} lineas distintas {sum(us)} de {len(us)}")
+    print(f"  total    lineas distintas {sum(unicas.values())} de {len(unicas)}, "
+          f"{100 * sum(unicas.values()) / len(unicas):.1f}")
+    for f in fallas if ver else []:
+        print("  ", f)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    faltan = set(ORO) - {f"{c}|{i}" for c, ts in muestra().items() for i in range(len(ts))}
+    sobran = {f"{c}|{i}" for c, ts in muestra().items() for i in range(len(ts))} - set(ORO)
+    assert not faltan and not sobran, (faltan, sobran)
+    if "--oro" in a:
+        tabla_oro("--ver" in a)
+    elif "--correr" in a:
+        correr(a[0], int(a[a.index("--correr") + 1]))
+    else:
+        tabla(a[0], "--ver" in a)
