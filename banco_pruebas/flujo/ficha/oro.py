@@ -239,6 +239,10 @@ for _t in ORO.values():
 # - D034: la tienda trae la 4060 Ti solo de 8 y ninguna Asus; la Asus Dual RTX 4060 sin Ti no sirve.
 # - D036, la base refrigerante: el rubro cooler de la tienda es de procesador, no sirve.
 # - Pagos: solo D021 pregunta, sin elegir; se acepta vacio o el medio que compara.
+# Correcciones despues de la primera corrida de H, 30-nov, cada una por un error del oro y no del modelo:
+# - D015 "la compro junto", D024 "quiero 2 parlantes" y D027 "necesito 2 de 8": el estado acepta pedido, la misma
+#   clase que "dame precio"; habia puesto solo consultado.
+# - D033: el Windows estaba declarado opcional arriba y la linea lo exigia.
 NO, SOLO_SL = "no_hay", {"modelo_eq": ""}
 PV, FUE, TAB, PAR, IMP = "rubro:placa_de_video", "rubro:fuente", "rubro:tablet", "rubro:parlante", "rubro:impresora"
 MON, ROU, WEB = "rubro:monitor", "rubro:router", "rubro:webcam"
@@ -267,7 +271,7 @@ ORO_VAL = {
                 temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
     "D015|0": T([L(NB, e=C, nom="Asus TUF Gaming F15", dice="con la rtx 4050, de 16 de ram",
                    a=[{"modelo": ["TUF Gaming F15"]}, "duda"]),
-                 L(MEM, e=C, a=None, opc=True)],
+                 L(MEM, a=None, opc=True)],
                 temas=["tema:garantia"],
                 temas_ok=["tema:stock_disponibilidad", "tema:soporte_configuracion", "tema:especificaciones",
                           "tema:garantia_como_usar", "tema:compatibilidad"]),
@@ -307,8 +311,8 @@ ORO_VAL = {
                  L([NB, TAB, FU], e=C, a=None, opc=True)],
                 temas=["tema:asesoramiento"], temas_ok=["tema:especificaciones"]),
     "D024|0": T([L(PAR, n=[1, 2], dice="con subwoofer, que suenen fuerte", a=[{"extra": "2.1"}, {"modelo": ["Z906"]}]),
-                 L(PAR, e=C, nom="JBL Flip", dice="bluetooth portatil resistente al agua", a={"modelo": ["Flip"]}),
-                 L(PAR, e=C, nom="JBL Charge", dice="bluetooth portatil resistente al agua", a={"modelo": ["Charge"]},
+                 L(PAR, nom="JBL Flip", dice="bluetooth portatil resistente al agua", a={"modelo": ["Flip"]}),
+                 L(PAR, nom="JBL Charge", dice="bluetooth portatil resistente al agua", a={"modelo": ["Charge"]},
                    opc=True)],
                 temas_ok=["tema:especificaciones", "tema:compatibilidad", "tema:asesoramiento"]),
     "D025|0": T([L([FU, WEB], dice="camara de seguridad wifi para el patio", a=NO),
@@ -318,7 +322,7 @@ ORO_VAL = {
     "D026|0": T([L(MON, dice="gamer de 24 de 180hz, ips, no el va", a={"modelo_eq": "G24F 2"}),
                  _f("soporte de pared para monitor")],
                 temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones"]),
-    "D027|0": T([L(MEM, n=2, e=C, dice="de 8 ddr4 3200, iguales a las hyperx fury que tengo",
+    "D027|0": T([L(MEM, n=2, dice="de 8 ddr4 3200, iguales a las hyperx fury que tengo",
                    a={"cap": 8, "con": ["ranura_ddr4"], "modelo": ["3200"]})],
                 temas_ok=["tema:soporte_configuracion", "tema:asesoramiento", "tema:defectuoso",
                           "tema:compatibilidad"]),
@@ -339,7 +343,7 @@ ORO_VAL = {
     "D032|0": T([_f("celular con buena bateria y letra grande", d="Junin"), _f("protector de pantalla", d="Junin"),
                  _f("funda", d="Junin")],
                 temas_ok=["tema:soporte_configuracion", "tema:asesoramiento", "tema:envios"]),
-    "D033|0": T([_f("pc de escritorio para oficina", n=2), _f("windows original", n=2),
+    "D033|0": T([_f("pc de escritorio para oficina", n=2), L(FU, n=2, dice="windows original", a=NO, opc=True),
                  L(MON, n=2, dice=_ofi), L(TE, n=2, dice=_ofi), L(M, n=2, dice=_ofi),
                  L(IMP, dice="laser blanco y negro, para compartir en red", a={"modelo_eq": "HL-1212W"})],
                 temas_ok=["tema:asesoramiento", "tema:marcas_originales"]),
