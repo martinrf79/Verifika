@@ -191,17 +191,48 @@ def _n(x):
     return int(x) if x.isdigit() else _NUMERALES[x]
 
 
+# Lo que el cliente ya tiene, 30-nov, por las falsas alarmas de la validacion, clases cerradas del castellano:
+# - el alcance de "tengo": "tengo un monitor samsung de 32 y una notebook con usb c" llega hasta el proximo verbo de
+#   pedir o preguntar, no seis palabras;
+# - el posesivo despues: "un gabinete chico mini itx, el mio es un nr200".
+_PIDE = re.compile(r"\b(quiero|queria|quisiera|necesito|necesitaria|busco|buscaba|buscando|me interesa|dame|pasame|"
+                   r"mandame|cotizame|agregame|agreguenme|sumame|llevo|compro|comprar|precio|cuanto|cuesta|tienen|hay|"
+                   r"aparte|ademas|tambien)\b")
+_MIO = re.compile(r"\b(mio|mia|mios|mias)\b")
+_MARCAS_FRASES = sorted({nrm(k[1]) for k in F.VISTA if " " in nrm(k[1])}, key=len, reverse=True)
+# "y otra para adentro", "y otro igual": una unidad mas del ultimo producto nombrado.
+_OTRO = re.compile(r"\by\s+(otro|otra)\b")
+
+
+def _ya_lo_tiene(s, i, fin):
+    antes = s[:i]
+    t = [m.end() for m in _TIENE.finditer(antes)]
+    p = [m.end() for m in _PIDE.finditer(antes)]
+    if t and (not p or t[-1] > p[-1]):
+        return True
+    return bool(_MIO.search(" ".join(s[fin:].split()[:5])))
+
+
 def cantidades(mensaje):
     """[(posicion, cantidad, rubro)] de "dos auriculares", "un par de auriculares", "20 webcams"."""
     s, out = nrm(mensaje), []
+    # Una palabra de producto adentro de una marca de la tienda, "un cooler master nr200", no es el producto.
+    marcas = [m.span() for f in _MARCAS_FRASES for m in re.finditer(r"\b" + re.escape(f) + r"\b", s)]
     for f, k in _RUB_FRASES:
         # El numeral pegado al producto: "16 de ram" y "8 gb" son datos del producto, no cantidades.
         for m in re.finditer(r"\b" + _NUM + r"\s+" + re.escape(f) + r"(?:s|es)?\b", s):
+            ini = m.start() + len(m.group(1)) + 1
+            if any(a <= ini < b for a, b in marcas):
+                continue
             # Lo que el cliente dice que ya tiene, "tengo una pc con una mother", no es una cantidad pedida.
-            if _TIENE.search(" ".join(s[:m.start()].split()[-6:])):
+            if _ya_lo_tiene(s, m.start(), m.end()):
                 continue
             if not any(p == m.start() for p, _, _ in out):
                 out.append((m.start(), _n(m.group(1)), k))
+    for m in _OTRO.finditer(s):
+        prev = [x for x in out if x[0] < m.start()]
+        if prev:
+            out.append((m.start(), 1, max(prev)[2]))
     return sorted(out)
 
 
