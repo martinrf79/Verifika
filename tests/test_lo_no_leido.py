@@ -83,6 +83,26 @@ def test_el_orden_del_mensaje_que_la_ficha_no_anoto(M):
     assert "orden_msg" not in M.orden_del_mensaje("el mas barato y el mas caro", lu, {"p2"})["lineas"][1]
 
 
+def test_el_validador_de_la_cuenta(M):
+    """I1: la ficha que no cierra contra el mensaje se marca; la que cierra, y lo que el cliente ya tiene, no."""
+    def lu(*ls, duda=False):
+        return dict(lineas=[dict(id=f"p{j}", r="rubro:" + r, n=n, d=d, e="pedido") for j, (r, n, d) in enumerate(ls)],
+                    duda=duda)
+    msg = "tres mouse, dos teclados y un par de auriculares. dos mouse y un teclado a Rosario, el resto a Neuquen"
+    bien = lu(("mouse", 2, "Rosario"), ("teclado", 1, "Rosario"), ("mouse", 1, "Neuquen"), ("teclado", 1, "Neuquen"),
+              ("auriculares", 2, "Neuquen"))
+    assert M.validar(msg, bien) == []
+    falta = lu(("mouse", 2, "Rosario"), ("teclado", 1, "Rosario"), ("mouse", 1, "Neuquen"), ("teclado", 1, "Neuquen"),
+               ("auriculares", 1, "Neuquen"))
+    assert any("auriculares" in e for e in M.validar(msg, falta))
+    sin = lu(("mouse", 2, "Rosario"), ("teclado", 1, "Rosario"), ("mouse", 1, ""), ("teclado", 1, "Neuquen"),
+             ("auriculares", 2, "Neuquen"))
+    assert any("sin destino" in e for e in M.validar(msg, sin))
+    assert M.validar("tengo una pc con una mother asus y quiero una placa", lu(("placa de video", 1, ""))) == []
+    perdio = M.validar("quiero los mas economicos", lu(("mouse", 1, "")), lu(("mouse", 1, "Rosario")))
+    assert any("perdio" in e for e in perdio)
+
+
 def test_el_mouse_que_no_hace_ruido(M):
     """D004: silencioso existe en la lista, pero su campo es del teclado; el mouse no lo trae."""
     x = next(x for x in M.ORO["D004|0"]["lineas"] if x["r"] == "rubro:mouse")

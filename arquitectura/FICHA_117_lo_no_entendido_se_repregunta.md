@@ -188,6 +188,37 @@ en el dato 2, con E o con G, son lineas que Luna cuenta o pierde en mensajes lar
 validador de I1, el codigo cuenta las unidades por destino contra el mensaje y le devuelve a Luna el error concreto una
 vez, que es la informacion rotativa en la otra direccion.
 
+## 9. El validador de la cuenta, prueba H, clase I1 (30-nov)
+
+`medir.validar` lee las cantidades del mensaje y controla que la ficha de Luna cierre, con cuatro controles
+aritmeticos: por producto, en el primer mensaje, entre la mayor cantidad nombrada y la suma de todas, sin lo que el
+cliente dice que ya tiene; el total dicho, "son 7 articulos", "los otros dos"; el resto, "lo demas", en toda la charla
+del cliente, sin unidades sin destino; y un destino de la ficha anterior no se pierde si el mensaje no habla de
+destinos. Si no cierra, se le devuelve a Luna su ficha y el error concreto una vez, con la salida "si estaba bien,
+devolvela igual; si no se puede saber, ponelo en duda". De la segunda respuesta se toman los productos y la duda; el
+pago, el nombre y el presupuesto quedan los de la primera: en una corrida sin eso Luna rehizo la ficha y perdio el pago
+70/30 por cuatro turnos, `medir_H_rehace_ficha*.jsonl`.
+
+Arnes sin modelo, sobre las once corridas grabadas de B, D, E y G: marca 33 fichas que estan mal y no ve 9; las 18
+que marca bien hechas son K20|0 y K21|0, los mensajes que no cierran y donde el oro pide duda. Con el oro no marca nada
+fuera de esos dos; con una ficha rota no se cae.
+
+Tres corridas de H, que es E con el validador, revisando 3 a 6 turnos por corrida:
+
+| | E | H |
+|---|---|---|
+| dato 2 bien para el cliente, de 44 | 44, 43, 43 | 43, 44, 44 |
+| ofrece lo que no sirve | 0, 1, 1 | 0, 0, 0 |
+| rubro, de 44 | 42, 41, 42 | 42, 43, 44 |
+| destino | 14, 13, 14 | 15 de 16, 13 de 16, 17 de 17 |
+| ficha entera, de 44 | 34, 29, 34 | 34, 31, 35 |
+| coinciden sin estado | 31, 34, 31 | 33, 32, 30 |
+
+H queda igual o mejor que E en todo lo que toca, y en ninguna corrida ofrece lo que no sirve. Lo que no mueve: la
+coincidencia entre corridas sigue lejos del 90 de Martin, y los temas siguen entre 10 y 15 de 16 a 18, I3. La
+variacion de Luna entre corridas pesa tanto como cualquier cambio: tres corridas por prueba es lo minimo para leer
+algo.
+
 Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
 I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
 que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.

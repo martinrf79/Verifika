@@ -162,6 +162,86 @@ def pista(mensaje):
     return "\n".join(f"- {n}: {', '.join(v)}" for n, v in partes if v) or "- nada"
 
 
+# EL VALIDADOR DE LA CUENTA, clase I1 de la FICHA 116, 30-nov. El codigo lee las cantidades del mensaje y controla que
+# la ficha de Luna cierre; si no cierra, le devuelve el error concreto una vez. Tres controles aritmeticos:
+#   1. por producto, la ficha trae por lo menos la mayor cantidad nombrada y como mucho la suma de todas: "dos mouse",
+#      "un mouse a Cordoba" y "un mouse a Concordia" son entre 2 y 4 mouse;
+#   2. el total dicho: "son 7 articulos" son 7 unidades; "los otros dos" deja 2 en el ultimo destino nombrado;
+#   3. el resto: si el mensaje dice "el resto", "lo demas" o "los otros" y la ficha tiene destinos, ninguna unidad queda
+#      sin destino.
+# Los numerales y las palabras del resto son clases cerradas del castellano, no de una tienda ni de un caso.
+_NUMERALES = {"un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+              "ocho": 8, "nueve": 9, "diez": 10, "un par de": 2}
+_NUM = r"(\d{1,3}|un par de|" + "|".join(k for k in _NUMERALES if k != "un par de") + r")"
+_ARTICULOS = r"(?:articulos?|productos?|cosas?|unidades?|items?)"
+_RESTO = re.compile(r"\b(el resto|lo demas|los otros|las otras|lo otro)\b")
+_TIENE = re.compile(r"\b(tengo|tiene|tenemos|ya tengo|mi|mis|nuestra|nuestro)\b")
+
+
+def _n(x):
+    return int(x) if x.isdigit() else _NUMERALES[x]
+
+
+def cantidades(mensaje):
+    """[(posicion, cantidad, rubro)] de "dos auriculares", "un par de auriculares", "20 webcams"."""
+    s, out = nrm(mensaje), []
+    for f, k in _RUB_FRASES:
+        # El numeral pegado al producto: "16 de ram" y "8 gb" son datos del producto, no cantidades.
+        for m in re.finditer(r"\b" + _NUM + r"\s+" + re.escape(f) + r"(?:s|es)?\b", s):
+            # Lo que el cliente dice que ya tiene, "tengo una pc con una mother", no es una cantidad pedida.
+            if _TIENE.search(" ".join(s[:m.start()].split()[-6:])):
+                continue
+            if not any(p == m.start() for p, _, _ in out):
+                out.append((m.start(), _n(m.group(1)), k))
+    return sorted(out)
+
+
+_HABLA_DE_DESTINO = re.compile(r"\b(envio|enviar|envian|mandar|manda|mandame|va|van|a|para|destino|llega)\b")
+
+
+def validar(mensaje, lu, prev=None, antes=""):
+    """Los errores de cuenta de la ficha de Luna contra el mensaje, en palabras para devolverselos. prev: la ficha del
+    turno anterior; sin ella es el primer mensaje de la charla. antes: lo que el cliente escribio en los turnos
+    anteriores, para el resto que dijo antes. Se devuelve aunque Luna haya marcado duda: la devolucion le dice que si no
+    se puede saber, deje la duda."""
+    s, errores = nrm(mensaje), []
+    vivas = [y for y in lu["lineas"] if y["e"] != "descartado" and y["r"] != "fuera"]
+    total = collections.Counter()
+    for y in vivas:
+        total[y["r"].replace("rubro:", "").replace("_", " ")] += max(1, y["n"] or 1)
+    nombradas = collections.defaultdict(list)
+    # Por producto, solo en el primer mensaje: los siguientes hablan de cambios, "el teclado era una memoria".
+    for _, n, k in cantidades(mensaje) if prev is None else []:
+        nombradas[k].append(n)
+    for k, ns in nombradas.items():
+        if not max(ns) <= total[k] <= sum(ns):
+            errores.append(f"el mensaje nombra {k} con estas cantidades: {', '.join(map(str, ns))}; la ficha tiene "
+                           f"{total[k]}")
+    m = re.search(r"\bson\s+" + _NUM + r"\s+" + _ARTICULOS, s)
+    if m and sum(total.values()) != _n(m.group(1)):
+        errores.append(f"el cliente dice que son {_n(m.group(1))} articulos y la ficha suma {sum(total.values())}")
+    destinos = [y["d"] for y in vivas if y["d"]]
+    if destinos:
+        ultimo = max(destinos, key=lambda d: s.rfind(nrm(d).split()[0]) if nrm(d) else -1)
+        m = re.search(r"\b(?:los|las) otr[oa]s\s+" + _NUM + r"\b", s)
+        if m and s.rfind(nrm(ultimo).split()[0]) > m.start():
+            en = sum(max(1, y["n"] or 1) for y in vivas if nrm(y["d"]) == nrm(ultimo))
+            if en != _n(m.group(1)):
+                errores.append(f"el cliente dice que los otros {_n(m.group(1))} van a {ultimo} y la ficha manda {en}")
+        if _RESTO.search(s) or _RESTO.search(nrm(antes)):
+            sin = [y["r"].replace("rubro:", "") for y in vivas if not y["d"]]
+            if sin:
+                errores.append(f"el cliente manda el resto a un destino y quedan sin destino: {', '.join(sin)}")
+    # 4. Lo que ya estaba: un destino de la ficha anterior no se pierde si el mensaje no habla de destinos.
+    if prev is not None and not _HABLA_DE_DESTINO.search(s):
+        antes = {y.get("id"): y["d"] for y in prev["lineas"] if y["d"]}
+        perdidos = [y["r"].replace("rubro:", "") + " a " + antes[y.get("id")] for y in vivas
+                    if y.get("id") in antes and not y["d"]]
+        if perdidos:
+            errores.append(f"el mensaje no habla de destinos y la ficha perdio: {', '.join(perdidos)}")
+    return errores
+
+
 _PISTA_REGLA = ("\n- Con el mensaje nuevo llega LO QUE LA TIENDA RECONOCE EN EL MENSAJE, que encontro un programa: puede "
                 "sobrar o faltar algo, y decidis vos. Antes de cerrar la ficha, revisa que cada cosa de esa lista quede "
                 "donde corresponde, en un producto, una condicion, un tema o el pedido, o que no corresponda.")
@@ -182,7 +262,7 @@ def correr(prueba, n):
     if prueba == "A":
         esquema, sistema = I.ESQUEMA, I.SISTEMA
     else:
-        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E, "F": SISTEMA_F, "G": SISTEMA_G}.get(prueba, SISTEMA_B)
+        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E, "F": SISTEMA_F, "G": SISTEMA_G, "H": SISTEMA_E}.get(prueba, SISTEMA_B)
     M, hay = muestra(), grabado(prueba, n)
     gasto = [sum(r["dolares"] for r in hay.values())]
 
@@ -195,8 +275,26 @@ def correr(prueba, n):
                 continue
             if gasto[0] > TOPE:
                 raise SystemExit(f"{prueba}: tope de {TOPE} dolares")
-            sal, uso = pedir(esquema, sistema, usuario(prueba, M[cid], i, ficha))
-            r = {"clave": clave, "mensaje": t["mensaje"], **sal, **uso,
+            u = usuario(prueba, M[cid], i, ficha)
+            sal, uso = pedir(esquema, sistema, u)
+            revision = []
+            if prueba == "H":
+                # El validador de la cuenta, clase I1: si la ficha no cierra, se le devuelve a Luna el error una vez.
+                antes = " ".join(x["mensaje"] for x in M[cid][:i])
+                revision = validar(t["mensaje"], normal(sal, prueba), normal(ficha, prueba) if ficha else None, antes)
+                if revision:
+                    sal2, uso2 = pedir(esquema, sistema, u + "\n\nLA FICHA QUE DEVOLVISTE:\n" + json.dumps(
+                        {k: sal.get(k) for k in ("productos", "pedido", "turno")}, ensure_ascii=False)
+                        + "\n\nUN PROGRAMA QUE CUENTA ENCONTRO ESTO:\n" + "\n".join(f"- {e}" for e in revision)
+                        + "\nRevisa la ficha contra el mensaje y devolvela corregida. Si estaba bien, devolvela igual. "
+                          "Si no se puede saber, ponelo en duda.")
+                    # La devolucion corrige solo lo que el control senalo, los productos y la duda: el pago, el nombre
+                    # y el presupuesto quedan los de la primera respuesta. En la primera corrida sin esto, Luna rehizo
+                    # la ficha al corregir K21 y perdio el pago 70/30 por cuatro turnos.
+                    turno2 = dict(sal.get("turno") or {}, duda=(sal2.get("turno") or {}).get("duda", ""))
+                    sal = dict(sal, productos=sal2.get("productos", sal.get("productos")), turno=turno2)
+                    uso = {k: uso[k] + uso2[k] if k != "seg" else round(uso[k] + uso2[k], 2) for k in uso}
+            r = {"clave": clave, "mensaje": t["mensaje"], **sal, **uso, "revision": revision,
                  "citas_falsas": I.citas_falsas(t["mensaje"], (sal.get("turno") or {}).get("citas") or [])}
             with _lock:
                 gasto[0] += uso["dolares"]
