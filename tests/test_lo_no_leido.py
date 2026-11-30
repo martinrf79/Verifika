@@ -36,6 +36,22 @@ def test_nada_sin_leer_se_ofrece(M):
     assert not malas
 
 
+def test_el_modelo_que_calza_a_medias_no_se_cambia_por_otro(M):
+    """D4: "Kumara Pro" sin la marca no se ofrece como otro teclado inalambrico; "Kumara" solo es el K552."""
+    base = dict(r="rubro:teclado", conc=["atributo:inalambrico"], conds=[], o="")
+    assert M.codigo(dict(base, nom="Kumara Pro teclado", nombrado="Kumara Pro"))[0] == "no_hay"
+    tipo, k = M.codigo(dict(base, conc=[], nom="Kumara", nombrado="Kumara"))
+    assert tipo == "ofrece" and "Kumara" in k[2]
+
+
+def test_el_numero_con_su_modo(M):
+    """D1: "no el de 24" saca el de 24 en lugar de exigirlo."""
+    x = dict(r="rubro:monitor", nom="LG 27 de 165hz", nombrado="LG 27 de 165hz", conc=[],
+             conds=["27 pulgadas", "165 hz", "no el de 24"], o="")
+    tipo, k = M.codigo(x)
+    assert tipo == "ofrece" and M.F.VISTA[k]["pulgadas"] != 24
+
+
 def test_el_mouse_que_no_hace_ruido(M):
     """D004: silencioso existe en la lista, pero su campo es del teclado; el mouse no lo trae."""
     x = next(x for x in M.ORO["D004|0"]["lineas"] if x["r"] == "rubro:mouse")

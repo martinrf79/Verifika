@@ -55,20 +55,22 @@ Estado: ABIERTA, CERRADA, o ESPERA A MARTIN si es una decision de conducta.
 | I3. El tema que no se reconoce | interpretacion, prompt | factura A, mayoristas | ABIERTA | cada tema con su significado en la lista, como los conceptos | por escribir |
 | I4. La condicion que pasa al producto siguiente | interpretacion | K17, "un mouse que no sea Genius" y despues "y teclados?" | ESPERA A MARTIN | la regla de la tienda la decide Martin; la aplica el codigo | por escribir |
 | I5. Un producto que se pierde o sobra en un mensaje largo | interpretacion | P617 sin los auriculares; un gabinete que el cliente ya tiene | ABIERTA | por estudiar | por escribir |
-| D1. El numero sin modo | dato 2, codigo | "mejor si son 2 de 8" exige las dos; "no el de 24" exige 24 | ABIERTA | la negacion, la preferencia y la alternativa tambien en los numeros | por escribir |
+| D1. El numero sin modo | dato 2, codigo | "mejor si son 2 de 8" exige las dos; "no el de 24" exige 24 | CERRADA 30-nov en el codigo; "mejor si" espera a Martin | `condicion._numero`: el valor exacto toma el modo; falta "mejor si" en `PREFIERE`, que es sumar a una lista | `test_el_numero_con_su_modo`, casos de `condicion.py` |
 | D2. La condicion en palabras sin regla | dato 2, lexico | "que no haga ruido", "usb" en auriculares, "pendrive de 64", "hasta 40" | ABIERTA | por estudiar si sale de la fuente o del lexico | por escribir |
 | D3. La pregunta por una caracteristica que filtra | dato 2, codigo | "y ese tiene bluetooth?" sobre el G305 deja nada cumple | ABIERTA | lo que se pregunta no filtra, se contesta | por escribir |
 | D0. Lo no entendido se ofrece como si cumpliera | dato 2, codigo | "que no haga ruido" ofrece el G Pro X | CERRADA 30-nov en el codigo | sin leer: cada condicion leida sola y el campo que el rubro no trae, FICHA 117, secciones 4 y 5 | `test_lo_no_leido.py` |
-| I6. Una condicion que no es del producto | interpretacion, prompt | "necesito YA", "mejorame el precio", "urgente para hoy" | ABIERTA | el contrato de la FICHA 117, seccion 4, en el prompt B | por escribir |
-| D4. El modelo nombrado que la tienda no trae | dato 2, codigo | "Kumara Pro" ofrece otro teclado inalambrico | ABIERTA | un nombre que calza a medias con un modelo es no hay o duda | por escribir |
+| I6. Una condicion que no es del producto | interpretacion, prompt | "necesito YA", "mejorame el precio", "urgente para hoy" | CERRADA 30-nov, queda la referencia | prueba D: de 7 y 11 a 1 y 2 por corrida; lo que queda es "la misma marca que el mouse" sin resolver | `medir.py D`, la union |
+| I7. El tope de un producto en el presupuesto del total | interpretacion, prompt | D005: "como 60 lucas" y "hasta 40" en el presupuesto | ESPERA A MARTIN | prueba E, FICHA 117, seccion 6: corrige D005 y las corridas coinciden menos | `medir.py E` |
+| D4. El modelo nombrado que la tienda no trae | dato 2, codigo | "Kumara Pro" ofrece otro teclado inalambrico | CERRADA 30-nov | `medir.por_modelo`: las palabras de modelo del nombrado, del vocabulario de la fuente, todas en el modelo ofrecido | `test_el_modelo_que_calza_a_medias_no_se_cambia_por_otro` |
 
 D3 aparecio al cerrar R1: el caso de `--examen` andaba por dos errores que se tapaban, bluetooth como cualquier
 inalambrico y la pregunta tomada como filtro. Baja `--examen` de 114 a 113, y queda a la vista.
 
 ## 5. El orden de lo que sigue
 
-1. D0 quedo cerrada en el codigo el 30-nov, FICHA 117. Sigue I6, el contrato en el prompt B, con Luna, dos corridas.
-   Despues las clases del dato 2 en codigo, D1, D3 y D4, sin modelo, una por vez con el ciclo de la seccion 2.
+1. El 30-nov quedaron cerradas D0, D1 y D4 en el codigo e I6 en el prompt, FICHA 117, secciones 5 y 6; la prueba D es
+   la base. D3, la pregunta que filtra, es del camino de la rueda: en el contrato de la 117 lo preguntado va en campos y
+   no en condiciones, y se mira cuando se cablee. Esperan a Martin I7, la prueba E, y "mejor si" de D1.
 2. I3 y I2, en el prompt, con Luna, dos corridas cada una.
 3. I1, el validador que devuelve el error a Luna.
 4. I4 cuando Martin decida la regla.

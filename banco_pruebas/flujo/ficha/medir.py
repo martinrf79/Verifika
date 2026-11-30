@@ -67,6 +67,25 @@ _FICHA_B = """La ficha:
 SISTEMA_B = I.SISTEMA.replace(_FICHA_A, _FICHA_B)
 assert SISTEMA_B != I.SISTEMA
 
+# Prueba D, 30-nov, clase I6 de la FICHA 116: B con el contrato de la FICHA 117, seccion 4, en la definicion de las
+# condiciones. Una sola variable: lo demas es B. Los ejemplos no estan en la muestra, para no ensenar el examen.
+_COND_B = "condiciones: lo que pide y la lista no dice, en sus palabras."
+_COND_D = ("condiciones: como tiene que ser el producto, cuando la lista no lo dice, en sus palabras: una por cosa que "
+           "pide, con la forma en que la pide, \"si puede ser en negro\", \"que no sea Redragon\", \"de mas de 2 "
+           "metros\". Solo el producto: lo del envio, la entrega, el pago, el precio, el apuro o para quien es, como "
+           "\"que llegue antes del viernes\" o \"es para mi hermano\", no va en condiciones; si es un tema de la lista, "
+           "va en temas. Lo que ya dice un concepto no se repite. Si se refiere a otro producto, \"del mismo color que "
+           "el teclado\", escribi lo que eso es segun la charla y la ficha: \"negro\".")
+assert _COND_B in SISTEMA_B
+SISTEMA_D = SISTEMA_B.replace(_COND_B, _COND_D)
+# Prueba E, 30-nov: D con el tope de plata de cada producto en sus condiciones. En D y en B, D005 dejaba "como 60 lucas"
+# y "hasta 40" en el presupuesto del pedido, que es del total, y el codigo ofrecia sin tope.
+_COND_E = _COND_D.replace("el pago, el precio, el apuro", "el pago, un descuento, el apuro") + (
+    " El tope o el piso de plata de un producto, \"hasta 30 mil\", va en sus condiciones; el presupuesto del pedido es "
+    "solo el del total.")
+assert _COND_E != _COND_D
+SISTEMA_E = SISTEMA_B.replace(_COND_B, _COND_E)
+
 
 def vistos(charla, i):
     """Lo que la tienda le mostro al cliente antes de este turno: los productos del catalogo que nombran las respuestas."""
@@ -101,7 +120,7 @@ def correr(prueba, n):
     if prueba == "A":
         esquema, sistema = I.ESQUEMA, I.SISTEMA
     else:
-        esquema, sistema = ESQUEMA_B, SISTEMA_B
+        esquema, sistema = ESQUEMA_B, {"D": SISTEMA_D, "E": SISTEMA_E}.get(prueba, SISTEMA_B)
     M, hay = muestra(), grabado(prueba, n)
     gasto = [sum(r["dolares"] for r in hay.values())]
 
@@ -183,7 +202,7 @@ def normal(r, prueba):
     for p in r.get("productos") or []:
         o = p.get("orden", "") if prueba != "A" else (t.get("orden") or "" if p["id"] in (t.get("sobre") or []) else "")
         lineas.append(dict(r=p["rubro"], n=p["cantidad"], d=p["destino"] or pd.get("destino") or "", e=p["estado"],
-                           nom=(p["nombrado"] + " " + p["producto"]).strip(),
+                           nom=(p["nombrado"] + " " + p["producto"]).strip(), nombrado=p["nombrado"],
                            dice=" ".join(c.split(":", 1)[-1].replace("_", " ") for c in p["conceptos"]) + " "
                            + " ".join(p["condiciones"]), o=o,
                            conc=[c for c in p["conceptos"] if c in K.CONC], conds=list(p["condiciones"])))
@@ -217,6 +236,19 @@ def por_nombre(texto, pool):
             out.append((len(mt & tt), k))
     tope = max((s for s, _ in out), default=0)
     return [k for s, k in out if s == tope]
+
+
+# Las palabras de los modelos de la tienda, sin las marcas: sale de la fuente, no de una lista escrita.
+_MARCAS_PAL = {w for k in F.VISTA for w in nrm(k[1]).split()}
+VOCABULARIO_MODELOS = {w for k in F.VISTA for w in nrm(k[2]).replace("-", " ").split()} - _MARCAS_PAL
+
+
+def por_modelo(nombrado, pool):
+    """D4 de la FICHA 116, 30-nov: (palabras de modelo del nombrado, productos que las traen todas en su modelo). Un
+    nombre que calza a medias, "Kumara Pro" cuando la tienda trae el Kumara K552, no deja ningun producto: no se ofrece
+    otro en su lugar. Sin palabras de modelo, "Logitech", el nombrado no restringe por aca y lo lee la marca."""
+    w = [x for x in nrm(nombrado).replace("-", " ").split() if x in VOCABULARIO_MODELOS]
+    return w, [k for k in pool if set(w) <= set(nrm(k[2]).replace("-", " ").split())] if w else []
 
 
 TIPO_CONCEPTO = {"color": "color", "atributo": "atributo", "plataforma": "atributo", "origen": "atributo",
@@ -268,13 +300,19 @@ def codigo(linea, con_sin_leer=True):
     cands = por_nombre(linea.get("nom", ""), pool) if linea.get("nom") else []
     if linea.get("nom") and not cands and EX.existe(linea["nom"])[0] == "no_hay":
         return "no_hay", None
+    if not cands:
+        w, cands = por_modelo(linea.get("nombrado", linea.get("nom", "")), pool)
+        if w and not cands:
+            return "no_hay", None
     v, q, _ = K.resolver(at, cands or pool)
     if v != "ofrece":
         return "no_hay", None
     sin_campo = [d["texto"] for d in at if d["tipo"] != "pref" and not K._con_dato(d, pool)]
     if con_sin_leer and (sin_leer or sin_campo):
         return "sin_leer", sin_leer + sin_campo
-    if len(cands) > 1 and len({k[2] for k in q}) > 1:
+    # Varios modelos que calzan con el nombrado son duda, salvo que el cliente diera un orden que elige uno: "la Fury
+    # Beast mas barata" no se pregunta.
+    if len(cands) > 1 and len({k[2] for k in q}) > 1 and not any(d["tipo"] == "orden" for d in at):
         return "duda", q
     return "ofrece", q[0]
 
@@ -449,9 +487,9 @@ def union(oro, lu, pares):
         ok = acierta(x["a"], res, rv, lu["duda"], x.get("sl", False))
         c = clase(dict(y, a=x["a"], sl=x.get("sl", False)), res, lu["duda"])
         if c != "acierta":
-            # A que proceso va: si el codigo acierta con la linea del oro, la falla es de lo que le llego, la
-            # interpretacion; si no, del dato 2, y ya esta en la prueba 0.
-            c = (c, "dato 2" if clase(x, codigo(x), oro["duda"]) != "acierta" else "interpretacion")
+            # A que proceso va: si el codigo hace lo mismo con la linea del oro, es del dato 2 y ya esta en la prueba
+            # 0; si con el oro hace otra cosa, acierta o falla de otra forma, es de lo que le llego, la interpretacion.
+            c = (c, "dato 2" if clase(x, codigo(x), oro["duda"]) == c else "interpretacion")
 
         def del_oro(t):
             return any(nrm(t) in nrm(o) or nrm(o) in nrm(t) for o in x.get("conds", []))

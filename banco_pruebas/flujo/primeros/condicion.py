@@ -227,8 +227,7 @@ def escanear(texto, rubro, marcadas=frozenset()):
         if o["tipo"] == "plata" and re.fullmatch(r"\d+(\.\d+)?", o["texto"]) and not PLATA_ANTES.search(
                 N.nrm(texto)[:max(i, 0)]):
             continue
-        out.append({"tipo": "numero", "cond": [(campo, o["op"], o["valor"])], "modo": "", "texto": o["texto"],
-                    "pos": max(i, 0)})
+        out.append(_numero([(campo, o["op"], o["valor"])], o["texto"], max(i, 0), N.nrm(texto)))
     # Un numero solo, "monitor 27", "ssd 500", "fuente 650": el campo del rubro donde algun producto tiene ese valor, si
     # es uno solo. No la cantidad, "10 mouse", "2 unidades", ni un codigo, "rtx 4080", ni lo que ya leyo otro lector.
     if rubro:
@@ -250,8 +249,7 @@ def escanear(texto, rubro, marcadas=frozenset()):
                 continue
             campos = [c for c in NUMERICOS if any(F.VISTA[k].get(c) == n for k in F.VISTA if nrm(k[0]) == rubro)]
             if len(campos) == 1:
-                out.append({"tipo": "numero", "cond": [(campos[0], "igual", n)], "modo": "", "texto": m.group(1),
-                            "pos": m.start()})
+                out.append(_numero([(campos[0], "igual", n)], m.group(1), m.start(), sn))
     # La correccion del cliente: de dos marcas o colores afirmados con "mejor", "perdon" en el medio, vale lo ultimo.
     def eje(d):  # lo que se corrige: la marca, el color, o el campo de la caracteristica, "sin cable" por "con cable"
         return d["tipo"] if d["tipo"] in ("marca", "color") else ("campo", d["cond"][0][0])
@@ -265,6 +263,16 @@ def escanear(texto, rubro, marcadas=frozenset()):
 
 
 NUMERICOS = ("pulgadas", "capacidad_gb", "ram_gb", "disco_gb", "potencia_w", "hz")
+
+
+def _numero(cond, texto, pos, s):
+    """Un numero leido, clase D1 de la FICHA 116, 30-nov: el valor exacto toma el modo como cualquier condicion, "no el
+    de 24" saca el de 24 y "si puede ser de 8" prefiere. El tope y el piso, "hasta", "no mas de", "que no pase", ya
+    traen su direccion en el operador de `numeros.leer`, y el modo no se les aplica."""
+    modo = _modo(s[:pos], s[pos + len(texto):]) if cond[0][1] == "igual" else ""
+    if modo == "pref":
+        return {"tipo": "pref", "cond": cond, "modo": "", "texto": texto, "pos": pos}
+    return {"tipo": "numero", "cond": cond, "modo": modo, "texto": texto, "pos": pos}
 
 
 def preguntadas(fila):
@@ -650,6 +658,10 @@ CASOS = [  # (fila de Luna, rubro esperado, lo que se tiene que atar como (tipo,
     ("{teclado}[teclado] {que no sea carisimo}[precio ars]", [("orden", "que no sea caro", "")]),
     ("{mouse}[mouse] {que no se caliente}[caracteristicas extra]", []),
     ("{tiene luces}[retroiluminacion] {el teclado}[teclado]?", []),
+    # D1, 30-nov: el valor exacto con su modo.
+    ("{monitor}[monitor] {no el de 24}[pulgadas]", [("numero", "24", "no")]),
+    ("{memoria}[memoria ram] {si puede ser de 8}[capacidad]", [("pref", "8", "")]),
+    ("{mouse}[mouse] {que no pase los 50 mil}[precio ars]", [("numero", "50000", "")]),
 ]
 
 

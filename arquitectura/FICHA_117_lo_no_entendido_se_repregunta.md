@@ -82,5 +82,42 @@ perdido; D006, el 3060 perdido. El codigo no puede ver lo que no le llega.
 Candado: `tests/test_lo_no_leido.py`, ninguna linea de la prueba 0 ofrecida sin servir ni repreguntada de mas, y toda
 linea del oro con su contrato.
 
-Lo que sigue, en este orden: I6 en el prompt B, con el contrato de la seccion 4, dos corridas con Luna, comparando
-todos los casilleros y la union; despues D1, D3 y D4 en codigo, con la prueba 0.
+## 6. Lo hecho despues, 30-nov: el contrato en el prompt y D1 y D4 en el codigo
+
+Una variable por prueba, con Luna y el oro de 44 turnos, y la prueba 0 y la union despues de cada arreglo de codigo.
+
+1. Prueba D, `medir.SISTEMA_D`: B con el contrato de la seccion 4 en la definicion de las condiciones, con ejemplos que no
+   estan en la muestra. Clase I6.
+2. D1 en `primeros/condicion._numero`: el valor exacto toma el modo como cualquier condicion, "no el de 24" saca el de 24;
+   el tope y el piso ya traen su direccion en el operador de `numeros.leer` y el modo no se les aplica. Sobre los cuatro
+   conjuntos de `condicion.py --atar` da lo mismo que antes; tres casos escritos nuevos.
+3. D4 en `medir.por_modelo`: las palabras del nombrado que son del vocabulario de modelos de la tienda, sacado de la
+   fuente, tienen que estar todas en el modelo ofrecido; si ningun producto las trae, no hay, y no se ofrece otro. Varios
+   modelos que calzan son duda salvo que el cliente de un orden, "la Fury Beast mas barata".
+4. Prueba E, `medir.SISTEMA_E`: D con el tope de plata de cada producto en sus condiciones y no en el presupuesto del
+   total. En B y en D, D005 dejaba "como 60 lucas" en el presupuesto y el codigo ofrecia sin tope.
+
+Tres corridas de D y de E, dos de B, con el codigo de los puntos 2 y 3:
+
+| | B | D | E |
+|---|---|---|---|
+| ficha entera, de 44 | 28, 29 | 32, 34, 30 | 32, 29, 34 |
+| dato 2, de 44 | 35, 33 | 37, 36, 36 | 37, 38, 38 |
+| union, ofrece lo que no sirve, de 131 | 4, 2 | 3, 3, 3 | 2, 3, 3 |
+| union, sin leer de mas | 3, 6 | 1, 1, 1 | 1, 1, 1 |
+| condiciones que no son del producto | 7, 11 | 1, 2 | 1, 2 |
+| las corridas coinciden, de a dos | 27 | 34, 33, 34 | 29, 30, 29 |
+| coinciden sin contar el estado | 27 | 35, 33, 35 | 31, 34, 31 |
+
+Prueba 0: 59 de 63 lineas bien, ninguna ofrecida sin servir; D003 pasa por D1. Lo que queda: D001, "mejor si son 2 de 8"
+exige las dos, porque "mejor si" no esta entre las formas de preferir de `condicion.PREFIERE`, y sumarla es sumar una
+expresion a una lista, que se consulta con Martin; y los tres sin leer honestos de D2.
+
+D queda como base: mejora a B en todo. E corrige D005 en las tres corridas, un dato 2 mas por corrida, pero sus corridas
+coinciden menos, sobre todo en los temas, y la causa no esta probada: por la regla de la FICHA 116, lo que baja se explica
+o no entra. Decide Martin. La diferencia de estado entre corridas, pedido o consultado, la mayoria en turnos donde el oro
+acepta los dos, la cuenta la coincidencia y no el casillero estado.
+
+Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
+I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
+que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.
