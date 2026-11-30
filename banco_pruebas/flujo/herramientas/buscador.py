@@ -80,10 +80,25 @@ def _cumple(v, campo, x):
     raise ValueError(f"campo desconocido: {campo}")
 
 
+# Un valor que esta en varias columnas, como wifi en conecta_por, requiere y provee, va a la primera de LISTAS.
+_VALOR_DE = {n(y): c for c in reversed(LISTAS) for v in F.VISTA.values() for y in (v[c] or [])}
+
+
+def _atajo(campo, x):
+    """Un valor de una columna de listas escrito como campo, {"bluetooth": false} o {"wifi": true}, como lo escribio
+    Luna el 30-nov: es {"conecta_por_no": "bluetooth"} o {"conecta_por": "wifi"}."""
+    base = campo[:-3] if campo.endswith("_no") else campo
+    if base in LISTAS + SI_NO + TEXTOS + NUMEROS or n(base) not in _VALOR_DE or not isinstance(x, bool):
+        return campo, x
+    niega = campo.endswith("_no") == x
+    return _VALOR_DE[n(base)] + ("_no" if niega else ""), base
+
+
 def filtrar(rubro, filtros):
     """Las claves que cumplen el rubro y cada filtro. Un filtro que termina en _no excluye."""
     ks = [k for k in CLAVES if not rubro or n(k[0]) == n(rubro)]
     for campo, x in (filtros or {}).items():
+        campo, x = _atajo(campo, x)
         if campo.endswith("_no"):
             ks = [k for k in ks if not _cumple(F.VISTA[k], campo[:-3], x)]
         else:
@@ -123,12 +138,23 @@ def por_palabras(texto, ks):
     return out
 
 
+_CACHE = {}
+
+
 def _vector(texto):
-    cache = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
-    if texto not in cache:
-        cache[texto] = [round(x, 5) for x in V.consultas([texto], TIENDA)[texto]]
-        json.dump(cache, gzip.open(CACHE, "wt", encoding="utf-8"))
-    return cache[texto]
+    """El vector de la busqueda, guardado. Se escribe a un archivo temporal y se renombra, y antes se vuelve a leer lo
+    que haya: dos corridas a la vez no se pisan ni rompen el archivo, como paso el 30-nov."""
+    if not _CACHE and os.path.exists(CACHE):
+        _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
+    if texto not in _CACHE:
+        _CACHE[texto] = [round(x, 5) for x in V.consultas([texto], TIENDA)[texto]]
+        disco = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
+        _CACHE.update({k: v for k, v in disco.items() if k not in _CACHE})
+        tmp = f"{CACHE}.{os.getpid()}"
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
+            json.dump(_CACHE, f)
+        os.replace(tmp, CACHE)
+    return _CACHE[texto]
 
 
 def _coseno(q, doc):
