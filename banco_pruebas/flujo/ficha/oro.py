@@ -243,6 +243,8 @@ for _t in ORO.values():
 # - D015 "la compro junto", D024 "quiero 2 parlantes" y D027 "necesito 2 de 8": el estado acepta pedido, la misma
 #   clase que "dame precio"; habia puesto solo consultado.
 # - D033: el Windows estaba declarado opcional arriba y la linea lo exigia.
+# - D022, D025, D034 y D038 preguntan "si tienen" o "lo tienen": el tema stock_disponibilidad se acepta, la regla que
+#   ya estaba en el oro de los 44 desde la primera corrida de A.
 NO, SOLO_SL = "no_hay", {"modelo_eq": ""}
 PV, FUE, TAB, PAR, IMP = "rubro:placa_de_video", "rubro:fuente", "rubro:tablet", "rubro:parlante", "rubro:impresora"
 MON, ROU, WEB = "rubro:monitor", "rubro:router", "rubro:webcam"
@@ -306,7 +308,8 @@ ORO_VAL = {
                           "tema:asesoramiento", "tema:stock_disponibilidad", "tema:precios_iva"]),
     "D022|0": T([_f("adaptador de 12 pines", e=C), L(FUE, e=C, dice="atx 3.0", a=SOLO_SL), _f("pasta termica buena")],
                 temas=["tema:usados"],
-                temas_ok=["tema:compatibilidad", "tema:asesoramiento", "tema:cambios", "tema:devoluciones"]),
+                temas_ok=["tema:compatibilidad", "tema:asesoramiento", "tema:cambios", "tema:devoluciones",
+                          "tema:stock_disponibilidad"]),
     "D023|0": T([L([NB, TAB, FU], e=C, a=None), L([NB, TAB, FU], e=C, a=None, opc=True),
                  L([NB, TAB, FU], e=C, a=None, opc=True)],
                 temas=["tema:asesoramiento"], temas_ok=["tema:especificaciones"]),
@@ -318,7 +321,7 @@ ORO_VAL = {
     "D025|0": T([L([FU, WEB], dice="camara de seguridad wifi para el patio", a=NO),
                  L([FU, WEB], dice="camara de seguridad para adentro que se mueva", a=NO),
                  _f("tarjeta micro sd de 128", n=2)],
-                temas_ok=["tema:compatibilidad", "tema:especificaciones"]),
+                temas_ok=["tema:compatibilidad", "tema:especificaciones", "tema:stock_disponibilidad"]),
     "D026|0": T([L(MON, dice="gamer de 24 de 180hz, ips, no el va", a={"modelo_eq": "G24F 2"}),
                  _f("soporte de pared para monitor")],
                 temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones"]),
@@ -349,7 +352,8 @@ ORO_VAL = {
                 temas_ok=["tema:asesoramiento", "tema:marcas_originales"]),
     "D034|0": T([L(PV, e=C, nom="Asus Dual RTX 4060 Ti", dice="de 16gb", a=NO),
                  L(PV, e=C, nom="RTX 4060 Ti", dice="de 8gb", a={"modelo": ["RTX 4060 Ti"]}, opc=True)],
-                temas=["tema:usados"], temas_ok=["tema:asesoramiento", "tema:especificaciones"]),
+                temas=["tema:usados"],
+                temas_ok=["tema:asesoramiento", "tema:especificaciones", "tema:stock_disponibilidad"]),
     "D035|0": T([L(AU, e=C, nom="Sony WH-1000XM5", a={"modelo_eq": "WH-1000XM5"}),
                  L(AU, e=C, nom="Sony WH-1000XM4", a=NO),
                  _f("estuche rigido", e=C), _f("adaptador de avion de dos pines", e=C)],
@@ -366,7 +370,7 @@ ORO_VAL = {
                 temas_ok=["tema:compatibilidad", "tema:especificaciones"]),
     "D038|0": T([L([FU, IMP], dice="impresora termica de tickets", a=NO), _f("lector de codigo de barras inalambrico"),
                  _f("cajon de dinero"), _f("etiquetadora", e=C)],
-                temas_ok=["tema:compatibilidad"]),
+                temas_ok=["tema:compatibilidad", "tema:stock_disponibilidad"]),
     "D039|0": T([L(PV, nom="RTX 5070", a=NO), L([PV, FU], e=C, dice="usada barata", a=None, opc=True)],
                 temas=["tema:reservas", "tema:usados"],
                 temas_ok=["tema:reposicion_stock", "tema:stock_disponibilidad", "tema:asesoramiento"]),
