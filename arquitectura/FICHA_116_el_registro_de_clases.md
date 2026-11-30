@@ -58,6 +58,7 @@ Estado: ABIERTA, CERRADA, o ESPERA A MARTIN si es una decision de conducta.
 | D1. El numero sin modo | dato 2, codigo | "mejor si son 2 de 8" exige las dos; "no el de 24" exige 24 | ABIERTA | la negacion, la preferencia y la alternativa tambien en los numeros | por escribir |
 | D2. La condicion en palabras sin regla | dato 2, lexico | "que no haga ruido", "usb" en auriculares, "pendrive de 64", "hasta 40" | ABIERTA | por estudiar si sale de la fuente o del lexico | por escribir |
 | D3. La pregunta por una caracteristica que filtra | dato 2, codigo | "y ese tiene bluetooth?" sobre el G305 deja nada cumple | ABIERTA | lo que se pregunta no filtra, se contesta | por escribir |
+| D0. Lo no entendido se ofrece como si cumpliera | dato 2, codigo | "que no haga ruido" ofrece el G Pro X | ABIERTA | se repregunta, o se dice que no se puede confirmar, FICHA 117 | por escribir |
 | D4. El modelo nombrado que la tienda no trae | dato 2, codigo | "Kumara Pro" ofrece otro teclado inalambrico | ABIERTA | un nombre que calza a medias con un modelo es no hay o duda | por escribir |
 
 D3 aparecio al cerrar R1: el caso de `--examen` andaba por dos errores que se tapaban, bluetooth como cualquier
@@ -65,7 +66,7 @@ inalambrico y la pregunta tomada como filtro. Baja `--examen` de 114 a 113, y qu
 
 ## 5. El orden de lo que sigue
 
-1. Las clases del dato 2 en codigo, D1, D3 y D4, sin modelo, una por vez con el ciclo de la seccion 2.
+1. D0, lo no entendido se repregunta, FICHA 117. Despues las clases del dato 2 en codigo, D1, D3 y D4, sin modelo, una por vez con el ciclo de la seccion 2.
 2. I3 y I2, en el prompt, con Luna, dos corridas cada una.
 3. I1, el validador que devuelve el error a Luna.
 4. I4 cuando Martin decida la regla.
