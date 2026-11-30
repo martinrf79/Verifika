@@ -90,7 +90,7 @@ def test_piso(K, capsys):
         for x in oro["lineas"]:
             if x["a"] is None or x["opc"]:
                 continue
-            ok = M.acierta(x["a"], M.codigo(x), M._rubro(x["r"]), oro["duda"])
+            ok = M.acierta(x["a"], M.codigo(x), M._rubro(x["r"]), oro["duda"], x.get("sl", False))
             unicas[(clave[0], repr([x["r"], x["nom"], x["dice"], x["o"], x["a"]]))] = ok
     K.casos()
     casos = capsys.readouterr().out.splitlines()[-1]

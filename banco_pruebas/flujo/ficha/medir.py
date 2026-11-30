@@ -185,7 +185,8 @@ def normal(r, prueba):
         lineas.append(dict(r=p["rubro"], n=p["cantidad"], d=p["destino"] or pd.get("destino") or "", e=p["estado"],
                            nom=(p["nombrado"] + " " + p["producto"]).strip(),
                            dice=" ".join(c.split(":", 1)[-1].replace("_", " ") for c in p["conceptos"]) + " "
-                           + " ".join(p["condiciones"]), o=o))
+                           + " ".join(p["condiciones"]), o=o,
+                           conc=[c for c in p["conceptos"] if c in K.CONC], conds=list(p["condiciones"])))
     pago = partes_a(pd) if prueba == "A" else [[x["medio"], x["porcentaje"]] for x in pd.get("pago") or []]
     return dict(lineas=lineas, pago=pago, temas=sorted(set(t.get("temas") or [])), duda=bool((t.get("duda") or "").strip()),
                 nombre=(pd.get("nombre") or "").strip())
@@ -218,24 +219,61 @@ def por_nombre(texto, pool):
     return [k for s, k in out if s == tope]
 
 
-def codigo(linea):
-    """("ofrece", producto) | ("no_hay", None) | ("duda", candidatos)."""
+TIPO_CONCEPTO = {"color": "color", "atributo": "atributo", "plataforma": "atributo", "origen": "atributo",
+                 "preferencia": "pref"}
+
+
+def de_concepto(cid):
+    """Un concepto de la lista cerrada, atado por su condicion de `conceptos.json`, sin volver a leer su nombre."""
+    c = K.CONC[cid]
+    if c["tipo"] == "orden":
+        campo, _, sentido = c["cond"][0]
+        return {"tipo": "orden", "orden": (campo, sentido), "modo": "", "texto": cid, "pos": 0}
+    return {"tipo": TIPO_CONCEPTO[c["tipo"]], "cond": [tuple(x) for x in c["cond"]], "modo": "", "texto": nrm(c["nombre"]),
+            "pos": 0}
+
+
+def leer(linea):
+    """(atadas, sin leer) de una linea con el contrato de la FICHA 117: el nombrado, los conceptos por su condicion, y
+    cada condicion leida sola. Una condicion de la que ninguna regla lee nada queda sin leer, entera."""
+    rv, nom = _rubro(linea["r"]), linea.get("nom", "")
+    marcadas = set(nrm(nom).split())
+    at = K.escanear(nom, rv, marcadas) if nom else []
+    at += [de_concepto(c) for c in linea.get("conc") or []]
+    sin = []
+    for frase in linea.get("conds") or []:
+        ds = K.escanear(frase, rv, marcadas)
+        if not ds:
+            sin.append(frase)
+        at += ds
+    at = [d for d in at if d["modo"] != "anulado"]
+    if linea.get("o") in ORDENES and not any(d["tipo"] == "orden" for d in at):
+        at.append({"tipo": "orden", "orden": ORDENES[linea["o"]], "modo": "", "texto": linea["o"], "pos": 0})
+    return at, sin
+
+
+def codigo(linea, con_sin_leer=True):
+    """("ofrece", producto) | ("no_hay", None) | ("duda", candidatos) | ("sin_leer", lo no leido).
+    Sin leer, FICHA 117: lo que cumple todo lo leido existe, pero el cliente dijo algo que ninguna regla lee, o que la
+    tienda no trae como campo en ese rubro. No se ofrece como si cumpliera: se repregunta o se dice que no se puede
+    confirmar. La preferencia sin dato no cuenta: filtra solo si deja algo, y no se pregunta. Nada cumple sigue siendo
+    no hay, porque ya lo leido no lo tiene ningun producto."""
     rv = _rubro(linea["r"])
     if rv is None:
         return "no_hay", None
     pool = [k for k in F.VISTA if k[0] == rv]
     if not pool:
         return "no_hay", None
-    texto = " ".join([linea.get("nom", ""), linea.get("dice", "")])
-    at = K.escanear(texto, rv, set(nrm(linea.get("nom", "")).split()))
-    if linea.get("o") in ORDENES and not any(d["tipo"] == "orden" for d in at):
-        at.append({"tipo": "orden", "orden": ORDENES[linea["o"]], "modo": "", "texto": linea["o"], "pos": 0})
+    at, sin_leer = leer(linea)
     cands = por_nombre(linea.get("nom", ""), pool) if linea.get("nom") else []
     if linea.get("nom") and not cands and EX.existe(linea["nom"])[0] == "no_hay":
         return "no_hay", None
     v, q, _ = K.resolver(at, cands or pool)
     if v != "ofrece":
         return "no_hay", None
+    sin_campo = [d["texto"] for d in at if d["tipo"] != "pref" and not K._con_dato(d, pool)]
+    if con_sin_leer and (sin_leer or sin_campo):
+        return "sin_leer", sin_leer + sin_campo
     if len(cands) > 1 and len({k[2] for k in q}) > 1:
         return "duda", q
     return "ofrece", q[0]
@@ -276,7 +314,10 @@ def sirven(a, rv):
     return set(ks)
 
 
-def acierta(a, res, rv, duda_turno=False):
+def acierta(a, res, rv, duda_turno=False, sl=False):
+    """sl: el oro acepta sin leer en esa linea, `oro.PARTES`."""
+    if res[0] == "sin_leer":
+        return sl
     if isinstance(a, list):
         return any(acierta(x, res, rv, duda_turno) for x in a)
     tipo, x = res
@@ -385,6 +426,13 @@ def corregir(oro, lu):
 
 def dato2_turno(oro, lu, pares):
     """[(bien, motivo)] por cada linea del oro con productos que sirven."""
+    return [(ok, m) for ok, m, _ in union(oro, lu, pares)]
+
+
+def union(oro, lu, pares):
+    """[(bien, motivo, (clase, lo sin leer que el oro no tiene))] por linea del oro con productos que sirven. Lo sin leer
+    que el oro no tiene en sus condiciones es de la interpretacion: Luna puso como condicion algo que no es del producto
+    o lo partio de otra forma. Lo que el oro tambien tiene es del dato 2."""
     out, de = [], collections.defaultdict(list)
     for j, k in pares:
         if k not in de[j]:
@@ -394,13 +442,23 @@ def dato2_turno(oro, lu, pares):
             continue
         rv = _rubro(x["r"])
         if not de[j]:
-            out.append((False, f"{x['r']} sin linea de Luna"))
+            out.append((False, f"{x['r']} sin linea de Luna", ("sin linea", [])))
             continue
         y = lu["lineas"][de[j][0]]
         res = codigo(y)
-        ok = acierta(x["a"], res, rv, lu["duda"])
-        out.append((ok, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: codigo {res[0]} {res[1] if res[0] == 'ofrece' else ''}"
-                        f" con nom={y['nom']!r} dice={y['dice'].strip()!r} o={y['o']!r}"))
+        ok = acierta(x["a"], res, rv, lu["duda"], x.get("sl", False))
+        c = clase(dict(y, a=x["a"], sl=x.get("sl", False)), res, lu["duda"])
+        if c != "acierta":
+            # A que proceso va: si el codigo acierta con la linea del oro, la falla es de lo que le llego, la
+            # interpretacion; si no, del dato 2, y ya esta en la prueba 0.
+            c = (c, "dato 2" if clase(x, codigo(x), oro["duda"]) != "acierta" else "interpretacion")
+
+        def del_oro(t):
+            return any(nrm(t) in nrm(o) or nrm(o) in nrm(t) for o in x.get("conds", []))
+        de_luna = [t for t in res[1] if t in y["conds"] and not del_oro(t)] if res[0] == "sin_leer" else []
+        out.append((ok, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: codigo {res[0]} "
+                        f"{res[1] if res[0] in ('ofrece', 'sin_leer') else ''} con nom={y['nom']!r} conc={y['conc']} "
+                        f"conds={y['conds']} o={y['o']!r}", (c, de_luna)))
     return out
 
 
@@ -441,6 +499,20 @@ def tabla(prueba, ver):
             for c in CASILLEROS:
                 for e in errores[c]:
                     print(f"      {c}: {e}")
+        # La union, FICHA 117, seccion 4: lo que hace el codigo con la linea de Luna, por clase, y lo sin leer que es de
+        # la interpretacion porque el oro no lo tiene.
+        cs, de_luna = collections.Counter(), []
+        for clave in sorted(set(ORO) & set(g)):
+            o, lu = ORO[clave], normal(g[clave], prueba)
+            _, _, pd = emparejar(o["lineas"], lu["lineas"], True)
+            _, _, pr = emparejar(o["lineas"], lu["lineas"], False)
+            for _, _, (c, dl) in union(o, lu, pd + [p for p in pr if p[0] not in {j for j, _ in pd}]):
+                cs[c] += 1
+                de_luna += [f"{clave}: {t}" for t in dl]
+        print(f"    union, {sum(cs.values())} lineas: acierta {cs['acierta']}")
+        for c, n_ in sorted(((c, n_) for c, n_ in cs.items() if c != "acierta"), key=str):
+            print(f"      {c if isinstance(c, str) else c[0] + ', de ' + c[1]}: {n_}")
+        print(f"    condiciones de Luna que no son del producto, {len(de_luna)}: " + "; ".join(de_luna))
         rs = list(g.values())
         print(f"    costo {sum(r['dolares'] for r in rs) * 100:.2f} centavos, mediana "
               f"{sorted(r['seg'] for r in rs)[len(rs) // 2]:.2f} s, citas falsas {sum(bool(r['citas_falsas']) for r in rs)}")
@@ -454,31 +526,45 @@ def tabla(prueba, ver):
             print("    distintas:", ", ".join(c for c in comunes if c not in igual))
 
 
-def tabla_oro(ver):
-    """Prueba 0: el dato 2 con la ficha perfecta."""
-    n = bien = 0
-    fallas, unicas = [], {}
+CLASES = ["acierta", "sin leer, honesto", "sin leer de mas", "ofrece lo que no sirve", "no hay de mas", "otro"]
+
+
+def clase(x, res, duda_turno):
+    """Lo que hizo el codigo con una linea, FICHA 117, seccion 3. Ofrecer lo que no sirve es lo que no puede pasar; sin
+    leer de mas es repreguntar algo que sin la regla de la 117 se contestaba bien."""
+    rv, sl = _rubro(x["r"]), x.get("sl", False)
+    if acierta(x["a"], res, rv, duda_turno, sl):
+        return "acierta"
+    if res[0] == "sin_leer":
+        return "sin leer de mas" if acierta(x["a"], codigo(x, False), rv, duda_turno) else "sin leer, honesto"
+    return {"ofrece": "ofrece lo que no sirve", "no_hay": "no hay de mas"}.get(res[0], "otro")
+
+
+def lineas_oro():
+    """{(grupo, linea): (turno, linea, clase, resultado)}. La misma linea repetida en varios turnos de una charla cuenta
+    una vez: K21 repite seis en siete turnos."""
+    out = {}
     for clave, oro in sorted(ORO.items()):
         for x in oro["lineas"]:
             if x["a"] is None or x["opc"]:
                 continue
-            n += 1
             res = codigo(x)
-            ok = acierta(x["a"], res, _rubro(x["r"]), oro["duda"])
-            bien += ok
-            # La misma linea repetida en varios turnos de una charla cuenta una vez: K21 repite seis en siete turnos.
-            unicas[(clave[0], repr([x["r"], x["nom"], x["dice"], x["o"], x["a"]]))] = ok
-            if not ok:
-                fallas.append(f"{clave} {x['r']} nom={x['nom']!r} dice={x['dice']!r} o={x['o']!r}: codigo {res[0]} "
-                              f"{res[1] if res[0] != 'no_hay' else ''}, sirven {x['a']}")
-    print(f"Prueba 0, el dato 2 con la ficha perfecta: {bien} de {n} lineas por turno, {100 * bien / n:.1f}")
-    for g, nombre in (("CK", "charlas"), ("D", "largos"), ("P", "reales")):
-        us = [ok for (k, _), ok in unicas.items() if k in g]
-        print(f"  {nombre:8} lineas distintas {sum(us)} de {len(us)}")
-    print(f"  total    lineas distintas {sum(unicas.values())} de {len(unicas)}, "
-          f"{100 * sum(unicas.values()) / len(unicas):.1f}")
-    for f in fallas if ver else []:
-        print("  ", f)
+            out[(clave[0], repr([x["r"], x["nom"], x["dice"], x["o"], x["a"]]))] = (clave, x, clase(x, res, oro["duda"]),
+                                                                                   res)
+    return out
+
+
+def tabla_oro(ver):
+    """Prueba 0: el dato 2 con la ficha perfecta, en la forma del contrato de la FICHA 117."""
+    us = lineas_oro()
+    print(f"Prueba 0, el dato 2 con la ficha perfecta: {len(us)} lineas distintas")
+    for g, nombre in (("CK", "charlas"), ("D", "largos"), ("P", "reales"), ("CKDP", "total")):
+        cs = collections.Counter(c for (k, _), (_, _, c, _) in us.items() if k in g)
+        print(f"  {nombre:8} " + ", ".join(f"{c} {cs[c]}" for c in CLASES if cs[c]))
+    for clave, x, c, res in us.values() if ver else []:
+        if c != "acierta":
+            print(f"   {c}: {clave} {x['r']} nom={x['nom']!r} conc={x['conc']} conds={x['conds']} o={x['o']!r}: "
+                  f"codigo {res[0]} {res[1] if res[0] in ('ofrece', 'sin_leer') else ''}, sirven {x['a']}")
 
 
 if __name__ == "__main__":

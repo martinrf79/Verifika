@@ -171,3 +171,50 @@ ORO = {
     "P642|0": T([L(M, nom="Logitech G305", dice="negro", a={"modelo": ["G305"], "color": "Negro"}),
                  L(M, nom="G203", dice="negro", a={"modelo": ["G203"], "color": "Negro"})]),
 }
+
+# EL CONTRATO ENTRE LA INTERPRETACION Y EL DATO 2, FICHA 117, seccion 4 (30-nov). Lo que `dice` cada linea, en la forma
+# en que lo entrega el esquema B: (conceptos de la lista cerrada, condiciones en palabras del cliente, sl).
+#   - conceptos: los de la lista que dicen lo pedido; lo que un concepto ya dice no se repite como condicion.
+#   - condiciones: una por cosa que pide del producto, con su modo pegado, "mejor si son 2 de 8"; nada que no sea del
+#     producto, "si hay", "urgente", "para la facu"; la referencia a otra linea resuelta, "la misma marca que el mouse".
+#   - sl: el oro acepta "sin leer" en esa linea, repreguntar o decir que no se puede confirmar, porque lo correcto depende
+#     de algo que la tienda no trae como campo en ese rubro. D004: el mouse silencioso, que solo dice el nombre del M220.
+# Escrito despues de ver las corridas B grabadas, sesgo declarado: los conceptos se copiaron de lo que Luna eligio donde
+# el contrato lo pide igual. Los veredictos `a` no se tocaron.
+PARTES = {
+    "negro": (["color:negro"], [], False),
+    "negros": (["color:negro"], [], False),
+    "gris si hay": (["color:gris"], [], False),
+    "16 de ram, mejor si son 2 de 8": ([], ["16 de ram", "mejor si son 2 de 8"], False),
+    "de 1tb": ([], ["de 1tb"], False),
+    "con cable, cualquiera que sea barato": (["atributo:con_cable"], [], False),
+    "inalambrico, en lo posible de la misma marca que el mouse": (["atributo:inalambrico"], ["en lo posible Logitech"],
+                                                                  False),
+    "lg 27 de 165hz, no el de 24": ([], ["27 pulgadas", "165 hz", "no el de 24"], False),
+    "inalambrico chiquito que no haga ruido al hacer click": (["atributo:inalambrico", "atributo:silencioso"],
+                                                              ["chiquito"], True),
+    "para la play 5 con microfono, como 60 lucas": (["plataforma:ps5", "atributo:con_microfono"], ["como 60 lucas"],
+                                                    False),
+    "in ear bluetooth para correr que no se caigan, hasta 40": (["atributo:bluetooth"],
+                                                                ["in ear", "que no se caigan al correr", "hasta 40"],
+                                                                False),
+    "una 3060": ([], [], False),
+    "ddr4": ([], ["ddr4"], False),
+    "para notebook hp de 65w punta azul o compatible con la hp 240 g8": (
+        ["plataforma:notebook"], ["65w", "punta azul o compatible con la hp 240 g8"], False),
+    "pendrive de 64 rapido usb 3": ([], ["pendrive de 64", "rapido", "usb 3"], False),
+    "wireless": (["atributo:inalambrico"], [], False),
+    "con microfono usb": (["atributo:con_microfono"], ["usb"], False),
+    "con microfono": (["atributo:con_microfono"], [], False),
+    "con microfono, para la play 5": (["atributo:con_microfono", "plataforma:ps5"], [], False),
+    "que no sea Genius ni Logitech": ([], ["que no sea Genius ni Logitech"], False),
+    CHINAS: ([], [CHINAS], False),
+    "los mas economicos de cada clase": ([], [], False),
+    "barato": ([], [], False),
+    "gamer": (["preferencia:uso_gamer"], [], False),
+    "": ([], [], False),
+}
+for _t in ORO.values():
+    for _x in _t["lineas"]:
+        if (_x["r"][0] if isinstance(_x["r"], list) else _x["r"]) != FU and _x["a"] is not None:
+            _x["conc"], _x["conds"], _x["sl"] = PARTES[_x["dice"]]
