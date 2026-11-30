@@ -215,7 +215,7 @@ def normal(r, prueba):
     for p in r.get("productos") or []:
         o = p.get("orden", "") if prueba != "A" else (t.get("orden") or "" if p["id"] in (t.get("sobre") or []) else "")
         lineas.append(dict(r=p["rubro"], n=p["cantidad"], d=p["destino"] or pd.get("destino") or "", e=p["estado"],
-                           nom=(p["nombrado"] + " " + p["producto"]).strip(), nombrado=p["nombrado"],
+                           nom=(p["nombrado"] + " " + p["producto"]).strip(), nombrado=p["nombrado"], id=p["id"],
                            dice=" ".join(c.split(":", 1)[-1].replace("_", " ") for c in p["conceptos"]) + " "
                            + " ".join(p["condiciones"]), o=o,
                            conc=[c for c in p["conceptos"] if c in K.CONC], conds=list(p["condiciones"])))
@@ -294,7 +294,21 @@ def leer(linea):
     at = [d for d in at if d["modo"] != "anulado"]
     if linea.get("o") in ORDENES and not any(d["tipo"] == "orden" for d in at):
         at.append({"tipo": "orden", "orden": ORDENES[linea["o"]], "modo": "", "texto": linea["o"], "pos": 0})
+    if linea.get("orden_msg") and not any(d["tipo"] == "orden" for d in at):
+        at.append(linea["orden_msg"])
     return at, sin
+
+
+def orden_del_mensaje(mensaje, lu, sobre):
+    """El orden que dice el mensaje y la ficha no anoto, 30-nov: el codigo lee el mensaje con el mismo lexico, como
+    control del otro lado. "Cual es el mas barato de esos teclados?" es una pregunta, y Luna no lo pone como orden de la
+    linea. Va a las lineas a las que se refiere el turno, `sobre`, que no traen orden; si el mensaje dice dos ordenes
+    distintos, no se sabe cual es de cual y no se pone ninguno."""
+    ords = {d["orden"]: d for d in K.escanear(mensaje, None) if d["tipo"] == "orden"}
+    if len(ords) != 1:
+        return lu
+    d = next(iter(ords.values()))
+    return dict(lu, lineas=[dict(y, orden_msg=d) if y.get("id") in sobre and not y["o"] else y for y in lu["lineas"]])
 
 
 def codigo(linea, con_sin_leer=True):
@@ -319,7 +333,13 @@ def codigo(linea, con_sin_leer=True):
             return "no_hay", None
     v, q, _ = K.resolver(at, cands or pool)
     if v != "ofrece":
-        return "no_hay", None
+        # Nada cumple todo, 30-nov: no hay, y lo mas cercano dicho con lo que no cumple, nunca como si cumpliera.
+        # `condicion.resolver` ya lo ordena por cuantas condiciones falla; el banco lo tiraba y contaba solo no hay.
+        if not q:
+            return "no_hay", None
+        duras = [d for d in at if d["tipo"] not in ("orden", "pref", "modelo")]
+        return "cercano", (q[0], [d["texto"] for d in duras if K._con_dato(d, pool) and (
+            K._cumple1(F.VISTA[q[0]], d, pool) if d["modo"] == "no" else not K._cumple1(F.VISTA[q[0]], d, pool))])
     sin_campo = [d["texto"] for d in at if d["tipo"] != "pref" and not K._con_dato(d, pool)]
     if con_sin_leer and (sin_leer or sin_campo):
         return "sin_leer", sin_leer + sin_campo
@@ -369,8 +389,14 @@ def acierta(a, res, rv, duda_turno=False, sl=False):
     """sl: el oro acepta sin leer en esa linea, `oro.PARTES`."""
     if res[0] == "sin_leer":
         return sl
+    if res[0] == "dos":
+        # Las dos lecturas mostradas al cliente, 30-nov: vale si una de las dos sirve, y cuenta como pregunta.
+        return any(acierta(a, r, rv, duda_turno, sl) for r in res[1])
     if isinstance(a, list):
         return any(acierta(x, res, rv, duda_turno) for x in a)
+    if res[0] == "cercano":
+        # No hay, con lo mas cercano y lo que no cumple: acierta si la tienda no lo tiene, o si lo cercano igual sirve.
+        return a in ("no_hay", "cualquiera") or isinstance(a, dict) and res[1][0] in sirven(a, rv)
     tipo, x = res
     if a == "cualquiera":
         return tipo == "ofrece"
@@ -480,10 +506,38 @@ def dato2_turno(oro, lu, pares):
     return [(ok, m) for ok, m, _ in union(oro, lu, pares)]
 
 
-def union(oro, lu, pares):
-    """[(bien, motivo, (clase, lo sin leer que el oro no tiene))] por linea del oro con productos que sirven. Lo sin leer
-    que el oro no tiene en sus condiciones es de la interpretacion: Luna puso como condicion algo que no es del producto
-    o lo partio de otra forma. Lo que el oro tambien tiene es del dato 2."""
+def _igual(r1, r2):
+    def clave(r):
+        return (r[0], r[1] if r[0] == "ofrece" else r[1][0] if r[0] == "cercano" else None)
+    return clave(r1) == clave(r2)
+
+
+def con_lecturas(y, lu, prev):
+    """Lo que el codigo hace con una linea de Luna, con la lectura que hereda, 30-nov. Un producto que aparece en este
+    turno sin condiciones propias, "y teclados?", se lee tambien con las condiciones de los productos que ya estaban:
+    "lo que el cliente dijo antes y no cambio sigue valiendo" puede ser o no para el producto nuevo. No se decide entre
+    las dos: si el catalogo da lo mismo con las dos, se contesta; si da productos distintos, se muestran los dos y el
+    cliente elige. La lectura que hereda algo que el rubro no trae no se usa: no es una lectura de ese producto."""
+    res = codigo(y)
+    # prev: la ficha de antes del turno en que aparecio el producto. Lo dicho en el mismo mensaje, "un mouse negro y un
+    # teclado", no se hereda.
+    if prev is None or y["conc"] or y["conds"]:
+        return res
+    viejas = [p for p in prev["lineas"] if p["r"] != y["r"] and (p["conc"] or p["conds"])]
+    if not viejas:
+        return res
+    otra = codigo(dict(y, conc=sorted({c for p in viejas for c in p["conc"]}),
+                       conds=list(dict.fromkeys(c for p in viejas for c in p["conds"]))))
+    if otra[0] in ("sin_leer", "no_hay") or _igual(res, otra):
+        return res
+    return "dos", [res, otra]
+
+
+def union(oro, lu, pares, prev=None):
+    """[(bien, motivo, (clase, lo sin leer que el oro no tiene, resultado))] por linea del oro con productos que sirven.
+    Lo sin leer que el oro no tiene en sus condiciones es de la interpretacion: Luna puso como condicion algo que no es
+    del producto o lo partio de otra forma. Lo que el oro tambien tiene es del dato 2. prev: la ficha de Luna del turno
+    anterior, para la lectura que hereda, `con_lecturas`."""
     out, de = [], collections.defaultdict(list)
     for j, k in pares:
         if k not in de[j]:
@@ -493,10 +547,10 @@ def union(oro, lu, pares):
             continue
         rv = _rubro(x["r"])
         if not de[j]:
-            out.append((False, f"{x['r']} sin linea de Luna", ("sin linea", [])))
+            out.append((False, f"{x['r']} sin linea de Luna", ("sin linea", [], ("no_hay", None))))
             continue
         y = lu["lineas"][de[j][0]]
-        res = codigo(y)
+        res = con_lecturas(y, lu, prev(y) if prev else None)
         ok = acierta(x["a"], res, rv, lu["duda"], x.get("sl", False))
         c = clase(dict(y, a=x["a"], sl=x.get("sl", False)), res, lu["duda"])
         if c != "acierta":
@@ -509,8 +563,26 @@ def union(oro, lu, pares):
         de_luna = [t for t in res[1] if t in y["conds"] and not del_oro(t)] if res[0] == "sin_leer" else []
         out.append((ok, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: codigo {res[0]} "
                         f"{res[1] if res[0] in ('ofrece', 'sin_leer') else ''} con nom={y['nom']!r} conc={y['conc']} "
-                        f"conds={y['conds']} o={y['o']!r}", (c, de_luna)))
+                        f"conds={y['conds']} o={y['o']!r}", (c, de_luna, res)))
     return out
+
+
+def union_turno(g, clave, prueba):
+    """`union` de un turno grabado, con la ficha de Luna del turno anterior de la misma charla."""
+    o, lu = ORO[clave], normal(g[clave], prueba)
+    lu = orden_del_mensaje(g[clave]["mensaje"], lu, set((g[clave].get("turno") or {}).get("sobre") or []))
+    cid, i = clave.split("|")
+    fichas = [normal(g[f"{cid}|{t}"], prueba) for t in range(int(i))]
+
+    def antes_de(y):
+        """La ficha de antes del turno en que aparecio la linea y, por su id."""
+        t = len(fichas)
+        while t > 0 and y.get("id") in {p.get("id") for p in fichas[t - 1]["lineas"]}:
+            t -= 1
+        return fichas[t - 1] if t > 0 else None
+    _, _, pd = emparejar(o["lineas"], lu["lineas"], True)
+    _, _, pr = emparejar(o["lineas"], lu["lineas"], False)
+    return union(o, lu, pd + [p for p in pr if p[0] not in {j for j, _ in pd}], antes_de)
 
 
 def canon(lu):
@@ -552,18 +624,24 @@ def tabla(prueba, ver):
                     print(f"      {c}: {e}")
         # La union, FICHA 117, seccion 4: lo que hace el codigo con la linea de Luna, por clase, y lo sin leer que es de
         # la interpretacion porque el oro no lo tiene.
-        cs, de_luna = collections.Counter(), []
+        cs, de_luna, turnos = collections.Counter(), [], []
         for clave in sorted(set(ORO) & set(g)):
-            o, lu = ORO[clave], normal(g[clave], prueba)
-            _, _, pd = emparejar(o["lineas"], lu["lineas"], True)
-            _, _, pr = emparejar(o["lineas"], lu["lineas"], False)
-            for _, _, (c, dl) in union(o, lu, pd + [p for p in pr if p[0] not in {j for j, _ in pd}]):
+            u = union_turno(g, clave, prueba)
+            for _, _, (c, dl, _) in u:
                 cs[c] += 1
                 de_luna += [f"{clave}: {t}" for t in dl]
+            if u:
+                turnos.append((clave, all((c if isinstance(c, str) else c[0]) in SEGURAS for _, _, (c, _, _) in u),
+                               any(pregunta(r) for _, _, (_, _, r) in u)))
         print(f"    union, {sum(cs.values())} lineas: acierta {cs['acierta']}")
         for c, n_ in sorted(((c, n_) for c, n_ in cs.items() if c != "acierta"), key=str):
             print(f"      {c if isinstance(c, str) else c[0] + ', de ' + c[1]}: {n_}")
         print(f"    condiciones de Luna que no son del producto, {len(de_luna)}: " + "; ".join(de_luna))
+        seg = sum(s for _, s, _ in turnos)
+        print(f"    dato 2 bien para el cliente, lo que acierta, repregunta o dice que no puede confirmar: {seg} de "
+              f"{len(turnos)} turnos, {100 * seg / len(turnos):.1f}, {'pasa' if 100 * seg / len(turnos) >= 95 else 'no pasa'}"
+              f"; turnos con pregunta {sum(p for _, _, p in turnos)}"
+              + (f"; mal: {', '.join(c for c, s, _ in turnos if not s)}" if ver else ""))
         rs = list(g.values())
         print(f"    costo {sum(r['dolares'] for r in rs) * 100:.2f} centavos, mediana "
               f"{sorted(r['seg'] for r in rs)[len(rs) // 2]:.2f} s, citas falsas {sum(bool(r['citas_falsas']) for r in rs)}")
@@ -588,7 +666,18 @@ def clase(x, res, duda_turno):
         return "acierta"
     if res[0] == "sin_leer":
         return "sin leer de mas" if acierta(x["a"], codigo(x, False), rv, duda_turno) else "sin leer, honesto"
-    return {"ofrece": "ofrece lo que no sirve", "no_hay": "no hay de mas"}.get(res[0], "otro")
+    if res[0] == "dos":
+        return "las dos lecturas no sirven"
+    return {"ofrece": "ofrece lo que no sirve", "no_hay": "no hay de mas", "cercano": "no hay de mas"}.get(res[0], "otro")
+
+
+# Lo que se cuenta como bien para el cliente, Martin, 30-nov: lo que acierta, y lo que repregunta o dice que no puede
+# confirmar sin ofrecer lo que no sirve. Las preguntas se cuentan aparte, para que el bot no se vuelva pregunton.
+SEGURAS = {"acierta", "sin leer, honesto", "sin leer de mas"}
+
+
+def pregunta(res):
+    return res[0] in ("sin_leer", "dos", "duda")
 
 
 def lineas_oro():

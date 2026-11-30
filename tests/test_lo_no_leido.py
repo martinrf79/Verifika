@@ -52,6 +52,37 @@ def test_el_numero_con_su_modo(M):
     assert tipo == "ofrece" and M.F.VISTA[k]["pulgadas"] != 24
 
 
+def test_nada_cumple_ofrece_lo_cercano_con_lo_que_no_cumple(M):
+    """D001: "16 de ram" y "2 de 8" no los cumple ningun modulo a la vez: no hay, con lo mas cercano y lo que no cumple."""
+    x = next(x for x in M.ORO["D001|0"]["lineas"] if x["r"] == "rubro:memoria_ram")
+    tipo, (k, falta) = M.codigo(x)
+    assert tipo == "cercano" and falta and M.acierta(x["a"], (tipo, (k, falta)), "memoria ram")
+
+
+def _linea(i, r, conds=(), o=""):
+    return dict(id=i, r=r, nom="", nombrado="", conc=[], conds=list(conds), o=o)
+
+
+def test_dos_lecturas_cuando_el_catalogo_las_separa(M):
+    """K17: "y teclados?" despues de "un mouse que no sea Genius ni Logitech". No se decide si la condicion pasa al
+    teclado: con y sin ella el catalogo da teclados distintos, y se muestran los dos."""
+    antes = dict(lineas=[_linea("p1", "rubro:mouse", ["que no sea Genius ni Logitech"])])
+    tecl = _linea("p2", "rubro:teclado")
+    r = M.con_lecturas(tecl, None, antes)
+    assert r[0] == "dos" and any(x[0] == "ofrece" and x[1][1] not in ("Genius", "Logitech") for x in r[1])
+    # Lo dicho en el mismo mensaje no se hereda, y lo que el rubro nuevo no trae como campo no es una lectura suya.
+    assert M.con_lecturas(tecl, None, None)[0] == "ofrece"
+    mic = dict(lineas=[dict(_linea("p1", "rubro:auriculares"), conc=["atributo:con_microfono"])])
+    assert M.con_lecturas(_linea("p2", "rubro:cargador"), None, mic)[0] != "dos"
+
+
+def test_el_orden_del_mensaje_que_la_ficha_no_anoto(M):
+    lu = dict(lineas=[_linea("p1", "rubro:mouse"), _linea("p2", "rubro:teclado")])
+    con = M.orden_del_mensaje("cual es el mas barato de esos teclados?", lu, {"p2"})
+    assert "orden_msg" in con["lineas"][1] and "orden_msg" not in con["lineas"][0]
+    assert "orden_msg" not in M.orden_del_mensaje("el mas barato y el mas caro", lu, {"p2"})["lineas"][1]
+
+
 def test_el_mouse_que_no_hace_ruido(M):
     """D004: silencioso existe en la lista, pero su campo es del teclado; el mouse no lo trae."""
     x = next(x for x in M.ORO["D004|0"]["lineas"] if x["r"] == "rubro:mouse")

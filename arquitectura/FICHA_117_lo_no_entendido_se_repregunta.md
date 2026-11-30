@@ -124,6 +124,43 @@ corridas: temas 15 de 18, 16 de 18 y 12 de 17, apenas mejor que D, pero rubro 34
 atencion a los productos. No entra: I3 sigue abierta, y lo que queda probar es darle a Luna solo los temas que el
 mensaje puede tocar, no la FAQ entera, o reconocer el tema por codigo con las mismas palabras de la FAQ.
 
+## 7. Que ninguna decision pise a otra: las lecturas se comparan en el catalogo (30-nov, Martin)
+
+Martin, 30-nov: si se elige un camino entre A, B y C, las preguntas de los otros quedan mal y las funciones chocan. Lo
+que se cuenta como bien, por pedido suyo: lo que acierta, y lo que repregunta o dice que no tiene el dato sin que se
+caiga la venta. El codigo no elige una lectura: las calcula contra la fuente y decide por el resultado, como la
+aclaracion selectiva de la literatura, CLAM y "Clarify When Necessary": se pregunta solo si las lecturas dan respuestas
+distintas.
+
+1. Nada cumple todo: no hay, con lo mas cercano y lo que no cumple, `medir.codigo`, veredicto cercano. Ya lo calculaba
+   `condicion.resolver`; el banco lo tiraba. D001 sale sin decidir si "mejor si son 2 de 8" exige o prefiere.
+2. Las dos lecturas, `medir.con_lecturas`: un producto sin condiciones propias se lee tambien con las condiciones de lo
+   que el cliente habia dicho antes de pedirlo. Si el catalogo da lo mismo, se contesta; si da distinto, se muestran los
+   dos. K17 sale sin decidir si la condicion pasa al teclado. Lo dicho en el mismo mensaje no se hereda, y lo que el
+   rubro no trae como campo no es una lectura suya.
+3. El orden del mensaje, `medir.orden_del_mensaje`: el codigo lee el mensaje con el mismo lexico y agrega el orden a las
+   lineas a las que se refiere el turno, si no lo traen. Luna pierde "cual es el mas barato de esos teclados?" en seis de
+   ocho corridas, porque lo toma como pregunta.
+
+Dato 2 bien para el cliente, por turno, de 44, y turnos que terminan en pregunta:
+
+| | corrida 1 | corrida 2 | corrida 3 |
+|---|---|---|---|
+| B | 42, 7 preguntas | 44, 11 | |
+| D | 43, 6 | 42, 6 | 41, 7 |
+| E | 44, 6 | 43, 5 | 43, 5 |
+
+Las dos lecturas se activan solo en K17|1 y K17|2, en las ocho corridas: no hay preguntas de mas por esta regla. Con
+la ficha perfecta, 60 de 63 lineas bien y las 3 restantes sin leer honestos.
+
+Lo que queda mal, por proceso: en D, D005, el tope en el presupuesto, que es justo lo que corrige E, y lineas que Luna
+pierde en mensajes largos, D008, K20 y K21, clase I5; en E, D009, donde Luna pierde "USB" en dos corridas. El codigo no
+ve lo que no le llega.
+
+Con esto la prueba E queda por encima de D en el dato 2 en las tres corridas, 97,7 a 100 contra 93,2 a 97,7, y su menor
+coincidencia entre corridas esta en los temas y el estado, que no tocan el dato 2. Lo que falta para creerlo fuera de
+lo mirado: la validacion con D011 a D040, con su oro escrito a mano antes de correr.
+
 Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
 I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
 que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.
