@@ -6,6 +6,9 @@ los 44 turnos de la muestra, dos corridas cada una, y el corrector compara con e
     python3 banco_pruebas/flujo/ficha/medir.py --oro [--ver]
     python3 banco_pruebas/flujo/ficha/medir.py A --correr 1
     python3 banco_pruebas/flujo/ficha/medir.py A [--ver]
+
+Con --val, todo lo mismo sobre la validacion, D011 a D040 de `primeros/largos40.json` con su oro `oro.ORO_VAL`, escrito
+antes de correr, FICHA 116, seccion 2; las corridas se graban aparte, `medir_<prueba>V<n>.jsonl`.
 """
 import collections, concurrent.futures as cf, json, os, re, sys, threading, unicodedata
 
@@ -19,11 +22,14 @@ import interpretar as I  # noqa: E402
 import condicion as K  # noqa: E402
 import existe as EX  # noqa: E402
 sys.argv = _argv
-from oro import ORO  # noqa: E402
+from oro import ORO, ORO_VAL  # noqa: E402
 from app.core.flujo.agente import MEDIOS  # noqa: E402
 
 F, nrm = K.F, K.nrm
 TOPE = 0.30  # dolares por prueba
+VAL = "--val" in sys.argv
+if VAL:
+    ORO = ORO_VAL
 CHARLAS = ["C21", "K07", "K10", "K13", "K17", "K20", "K21"]
 _lock = threading.Lock()
 
@@ -31,10 +37,13 @@ _lock = threading.Lock()
 # ---------------------------------------------------------------- la muestra
 
 def muestra():
-    """{id: [turnos]}, cada turno {mensaje, respuesta}. Por regla, `medir_criterio.md`."""
+    """{id: [turnos]}, cada turno {mensaje, respuesta}. Por regla, `medir_criterio.md`. Con --val, D011 a D040."""
+    pr = os.path.join(FL, "primeros")
+    if VAL:
+        return {x["id"]: [{"mensaje": x["texto"], "respuesta": ""}] for x in sorted(
+            json.load(open(os.path.join(pr, "largos40.json"), encoding="utf-8")), key=lambda x: x["id"])[10:40]}
     C = I.R._charlas()
     out = {c: C[c] for c in CHARLAS}
-    pr = os.path.join(FL, "primeros")
     for x in sorted(json.load(open(os.path.join(pr, "largos40.json"), encoding="utf-8")), key=lambda x: x["id"])[:10]:
         out[x["id"]] = [{"mensaje": x["texto"], "respuesta": ""}]
     reales = sorted(json.load(open(os.path.join(pr, "reales.json"), encoding="utf-8")), key=lambda x: x["id"])
@@ -250,7 +259,7 @@ SISTEMA_G = SISTEMA_E.replace("\n\nLISTA:", _PISTA_REGLA + "\n\nLISTA:")
 
 
 def grabado_de(prueba, n):
-    return os.path.join(AQUI, f"medir_{prueba}{n}.jsonl")
+    return os.path.join(AQUI, f"medir_{prueba}{'V' if VAL else ''}{n}.jsonl")
 
 
 def grabado(prueba, n):
@@ -741,7 +750,7 @@ def canon(lu):
 # ---------------------------------------------------------------- las tablas
 
 def tabla(prueba, ver):
-    corridas = [g for g in (grabado(prueba, 1), grabado(prueba, 2)) if g]
+    corridas = [g for g in (grabado(prueba, 1), grabado(prueba, 2), grabado(prueba, 3)) if g]
     if not corridas:
         raise SystemExit(f"{prueba}: sin corridas grabadas")
     print(f"\nPrueba {prueba}, {len(corridas)} corridas, {len(ORO)} turnos del oro")
@@ -792,11 +801,11 @@ def tabla(prueba, ver):
         rs = list(g.values())
         print(f"    costo {sum(r['dolares'] for r in rs) * 100:.2f} centavos, mediana "
               f"{sorted(r['seg'] for r in rs)[len(rs) // 2]:.2f} s, citas falsas {sum(bool(r['citas_falsas']) for r in rs)}")
-    if len(corridas) == 2:
-        comunes = sorted(set(corridas[0]) & set(corridas[1]) & set(ORO))
-        igual = [c for c in comunes if canon(normal(corridas[0][c], prueba)) == canon(normal(corridas[1][c], prueba))]
+    for a_, b_ in [(a_, b_) for a_ in range(len(corridas)) for b_ in range(a_ + 1, len(corridas))]:
+        comunes = sorted(set(corridas[a_]) & set(corridas[b_]) & set(ORO))
+        igual = [c for c in comunes if canon(normal(corridas[a_][c], prueba)) == canon(normal(corridas[b_][c], prueba))]
         pc = 100 * len(igual) / len(comunes)
-        print(f"\n  las dos corridas coinciden en {len(igual)} de {len(comunes)} turnos, {pc:.1f}, "
+        print(f"\n  las corridas {a_ + 1} y {b_ + 1} coinciden en {len(igual)} de {len(comunes)} turnos, {pc:.1f}, "
               f"{'pasa' if pc >= 90 else 'no pasa'}")
         if ver:
             print("    distintas:", ", ".join(c for c in comunes if c not in igual))

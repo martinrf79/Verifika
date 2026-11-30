@@ -218,3 +218,199 @@ for _t in ORO.values():
     for _x in _t["lineas"]:
         if (_x["r"][0] if isinstance(_x["r"], list) else _x["r"]) != FU and _x["a"] is not None:
             _x["conc"], _x["conds"], _x["sl"] = PARTES[_x["dice"]]
+
+
+# ---------------------------------------------------------------- LA VALIDACION, D011 A D040 (30-nov-2026)
+# FICHA 116, seccion 2: D011 a D040 de `primeros/largos40.json` no se leyeron hasta hoy. El oro se escribio a mano antes
+# de correr nada, ni la prueba 0 ni Luna, con el contrato de la FICHA 117 y el catalogo de `fuente.VISTA` a la vista.
+# Decisiones escritas antes de correr:
+# - SOLO_SL: lo correcto es decir que no se puede confirmar, porque lo pedido no es un campo de la tienda en ese rubro:
+#   ningun producto sirve como si cumpliera y el sin leer acierta. D012 el microfono que no agarra el teclado y la camara
+#   con poca luz, D013 la silla de 120 kilos, D022 la fuente ATX 3.0.
+# - Lo que el cliente ya tiene no es linea: D011 el gabinete NR200, D012 la PC, D016 el monitor y la notebook, D029 la
+#   fuente y la placa, D031 la macbook.
+# - Lo condicional y la alternativa que el cliente compara es linea opcional: no se exige ni sobra. D015 la memoria si es
+#   la de 8, D023 notebook, PC o tablet, D024 el Charge frente al Flip, D030 el kit partido en mouse, D033 el Windows,
+#   D034 la 4060 Ti de 8, D037 la barra de sonido, D039 la placa usada, D040 el monitor del cambio.
+# - D017, "auriculares con cable comunes" para la tablet: sirve solo el de 3.5 mm, uno USB no se enchufa en la tablet.
+#   Si el codigo ofrece el USB mas barato es del dato 2, porque la ficha perfecta no trae la tablet como condicion.
+# - D018, "disco externo": no cuentan los pendrives que la tienda carga en el mismo rubro.
+# - D027, "iguales a las hyperx fury": la HyperX Fury hoy es la Kingston Fury; sirve cualquier DDR4 3200 de 8.
+# - D034: la tienda trae la 4060 Ti solo de 8 y ninguna Asus; la Asus Dual RTX 4060 sin Ti no sirve.
+# - D036, la base refrigerante: el rubro cooler de la tienda es de procesador, no sirve.
+# - Pagos: solo D021 pregunta, sin elegir; se acepta vacio o el medio que compara.
+NO, SOLO_SL = "no_hay", {"modelo_eq": ""}
+PV, FUE, TAB, PAR, IMP = "rubro:placa_de_video", "rubro:fuente", "rubro:tablet", "rubro:parlante", "rubro:impresora"
+MON, ROU, WEB = "rubro:monitor", "rubro:router", "rubro:webcam"
+CABA = ["Microcentro CABA", "CABA"]
+_ofi = "para oficina"
+_f = lambda dice, n=1, d="", e=E: L(FU, n=n, d=d, e=e, dice=dice, a=NO)  # noqa: E731
+
+ORO_VAL = {
+    "D011|0": T([L(PV, nom="RTX 4070 Super", a=[{"modelo": ["RTX 4070 Super"]}, "duda"]),
+                 L(PV, nom="RX 7800 XT", a=[{"modelo": ["RX 7800 XT"]}, "duda"]),
+                 L(FUE, dice="sfx de 750", a=NO)],
+                temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones", "tema:asesoramiento"]),
+    "D012|0": T([L("rubro:microfono", dice="que no agarre el ruido del teclado mecanico", a=SOLO_SL),
+                 L(WEB, dice="que se vea bien con poca luz", a=SOLO_SL),
+                 _f("aro de luz"), _f("capturadora"), _f("brazo para el microfono")],
+                temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
+    "D013|0": T([L("rubro:silla_gamer", n=[1, 2], d="Mar del Plata", dice="que aguante 120 kilos o mas, ancha",
+                   a=SOLO_SL),
+                 _f("escritorio en L", d="Mar del Plata"), _f("apoya pies", d="Mar del Plata")],
+                temas=["tema:costo_envio"],
+                temas_ok=["tema:envios", "tema:contenido_caja", "tema:especificaciones", "tema:soporte_configuracion",
+                          "tema:stock_disponibilidad"]),
+    "D014|0": T([L(IMP, dice="multifuncion a color, que escanee, de sistema continuo, por wifi desde el celular",
+                   a={"modelo": ["G3110", "EcoTank", "Smart Tank", "DCP-T520W"], "con": ["wifi"]}),
+                 _f("tinta de repuesto negra y de colores"), _f("papel fotografico a4")],
+                temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
+    "D015|0": T([L(NB, e=C, nom="Asus TUF Gaming F15", dice="con la rtx 4050, de 16 de ram",
+                   a=[{"modelo": ["TUF Gaming F15"]}, "duda"]),
+                 L(MEM, e=C, a=None, opc=True)],
+                temas=["tema:garantia"],
+                temas_ok=["tema:stock_disponibilidad", "tema:soporte_configuracion", "tema:especificaciones",
+                          "tema:garantia_como_usar", "tema:compatibilidad"]),
+    "D016|0": T([_f("dock o hub usb c"),
+                 L(TE, dice="inalambricos con un solo receptor", a={"con": ["receptor_usb"], "marca": ["Logitech"]}),
+                 L(M, dice="inalambricos con un solo receptor", a={"con": ["receptor_usb"], "marca": ["Logitech"]})],
+                temas=["tema:compatibilidad"], temas_ok=["tema:asesoramiento", "tema:especificaciones"]),
+    "D017|0": T([L(TAB, dice="pantalla grande, facil de usar, lo mas economico", o="orden:mas_barato", a=BARATO),
+                 _f("funda con soporte"),
+                 L(AU, dice="con cable comunes, lo mas economico", o="orden:mas_barato",
+                   a={"con": ["jack_35"], "orden": "barato"})],
+                temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
+    "D018|0": T([L("rubro:ssd", e=C, nom="Kingston NV2", dice="de 500", a={"modelo_eq": "NV2 500GB"}),
+                 L("rubro:ssd", n=[1, 2], e=C, nom="Kingston NV2", dice="de 1tb", a={"modelo_eq": "NV2 1TB"}),
+                 L("rubro:almacenamiento_externo", e=C, dice="de 2tb, resistente a golpes",
+                   a={"cap": 2000, "modelo": ["Canvio", "Expansion", "Elements", "One Touch", "My Passport", "T7",
+                                              "Extreme Portable"]})],
+                temas=["tema:mayoristas", "tema:compatibilidad"], temas_ok=["tema:especificaciones"]),
+    "D019|0": T([L(M, dice="vertical para zurdo, si no hay ambidiestro ergonomico", a=NO),
+                 _f("pad con apoya muneca de gel"),
+                 L(TE, dice="ergonomico partido", a=NO)],
+                temas_ok=["tema:stock_disponibilidad", "tema:asesoramiento"]),
+    "D020|0": T([L(ROU, dice="wifi 6", a={"extra": "wifi 6"}),
+                 L(ROU, dice="wifi 6, uno mas basico", a={"extra": "wifi 6"}),
+                 L([ROU, FU], dice="repetidor o mesh", a={"modelo": ["Mesh"]}),
+                 _f("cable de red cat 6 de 10 metros", n=2)],
+                temas_ok=["tema:asesoramiento"]),
+    "D021|0": T([_f("play 5 slim digital o con lectora"), _f("segundo joystick"), _f("fc 25")],
+                pago=[[], [["efectivo", 100]], [["tarjeta", 100]]],
+                temas=["tema:formas_pago"],
+                temas_ok=["tema:cuotas", "tema:descuento_transferencia", "tema:promociones", "tema:retiro_local",
+                          "tema:asesoramiento", "tema:stock_disponibilidad", "tema:precios_iva"]),
+    "D022|0": T([_f("adaptador de 12 pines", e=C), L(FUE, e=C, dice="atx 3.0", a=SOLO_SL), _f("pasta termica buena")],
+                temas=["tema:usados"],
+                temas_ok=["tema:compatibilidad", "tema:asesoramiento", "tema:cambios", "tema:devoluciones"]),
+    "D023|0": T([L([NB, TAB, FU], e=C, a=None), L([NB, TAB, FU], e=C, a=None, opc=True),
+                 L([NB, TAB, FU], e=C, a=None, opc=True)],
+                temas=["tema:asesoramiento"], temas_ok=["tema:especificaciones"]),
+    "D024|0": T([L(PAR, n=[1, 2], dice="con subwoofer, que suenen fuerte", a=[{"extra": "2.1"}, {"modelo": ["Z906"]}]),
+                 L(PAR, e=C, nom="JBL Flip", dice="bluetooth portatil resistente al agua", a={"modelo": ["Flip"]}),
+                 L(PAR, e=C, nom="JBL Charge", dice="bluetooth portatil resistente al agua", a={"modelo": ["Charge"]},
+                   opc=True)],
+                temas_ok=["tema:especificaciones", "tema:compatibilidad", "tema:asesoramiento"]),
+    "D025|0": T([L([FU, WEB], dice="camara de seguridad wifi para el patio", a=NO),
+                 L([FU, WEB], dice="camara de seguridad para adentro que se mueva", a=NO),
+                 _f("tarjeta micro sd de 128", n=2)],
+                temas_ok=["tema:compatibilidad", "tema:especificaciones"]),
+    "D026|0": T([L(MON, dice="gamer de 24 de 180hz, ips, no el va", a={"modelo_eq": "G24F 2"}),
+                 _f("soporte de pared para monitor")],
+                temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones"]),
+    "D027|0": T([L(MEM, n=2, e=C, dice="de 8 ddr4 3200, iguales a las hyperx fury que tengo",
+                   a={"cap": 8, "con": ["ranura_ddr4"], "modelo": ["3200"]})],
+                temas_ok=["tema:soporte_configuracion", "tema:asesoramiento", "tema:defectuoso",
+                          "tema:compatibilidad"]),
+    "D028|0": T([L(M, e=C, dice="gamer bueno, hasta 80 lucas", a={"max": 80000}),
+                 _f("mousepad grande con luces", e=C),
+                 L(AU, e=C, dice="headset, hasta 80 lucas", a={"max": 80000})],
+                temas=["tema:envoltorio_regalo"], temas_ok=["tema:asesoramiento"]),
+    "D029|0": T([_f("ups que aguante 10 minutos"), _f("zapatilla con proteccion y usb")],
+                temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
+    "D030|0": T([L([FU, TE], n=5, d=CABA, nom="Logitech MK270", a=NO),
+                 L([M, FU], n=5, d=CABA, nom="Logitech MK270", a=NO, opc=True),
+                 _f("mouse pad liso", n=5, d=CABA),
+                 L(WEB, n=5, d=CABA, nom="Logitech C270", a={"modelo_eq": "C270 HD"})],
+                temas=["tema:factura", "tema:mayoristas"],
+                temas_ok=["tema:stock_disponibilidad", "tema:envios", "tema:costo_envio", "tema:datos_fiscales"]),
+    "D031|0": T([L(MON, dice="de 27, 4k", a=NO), _f("adaptador usb c a hdmi y usb"), _f("soporte para notebook")],
+                temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones", "tema:asesoramiento"]),
+    "D032|0": T([_f("celular con buena bateria y letra grande", d="Junin"), _f("protector de pantalla", d="Junin"),
+                 _f("funda", d="Junin")],
+                temas_ok=["tema:soporte_configuracion", "tema:asesoramiento", "tema:envios"]),
+    "D033|0": T([_f("pc de escritorio para oficina", n=2), _f("windows original", n=2),
+                 L(MON, n=2, dice=_ofi), L(TE, n=2, dice=_ofi), L(M, n=2, dice=_ofi),
+                 L(IMP, dice="laser blanco y negro, para compartir en red", a={"modelo_eq": "HL-1212W"})],
+                temas_ok=["tema:asesoramiento", "tema:marcas_originales"]),
+    "D034|0": T([L(PV, e=C, nom="Asus Dual RTX 4060 Ti", dice="de 16gb", a=NO),
+                 L(PV, e=C, nom="RTX 4060 Ti", dice="de 8gb", a={"modelo": ["RTX 4060 Ti"]}, opc=True)],
+                temas=["tema:usados"], temas_ok=["tema:asesoramiento", "tema:especificaciones"]),
+    "D035|0": T([L(AU, e=C, nom="Sony WH-1000XM5", a={"modelo_eq": "WH-1000XM5"}),
+                 L(AU, e=C, nom="Sony WH-1000XM4", a=NO),
+                 _f("estuche rigido", e=C), _f("adaptador de avion de dos pines", e=C)],
+                temas=["tema:especificaciones"],
+                temas_ok=["tema:contenido_caja", "tema:asesoramiento", "tema:compatibilidad",
+                          "tema:stock_disponibilidad"]),
+    "D036|0": T([L([FU, "rubro:cooler"], dice="base refrigerante para notebook de 17", a=NO),
+                 _f("pasta termica"),
+                 L(M, dice="gamer con cable", a={"con_no": ["bluetooth", "receptor_usb"]}),
+                 _f("pad grande")],
+                temas_ok=["tema:asesoramiento", "tema:compatibilidad"]),
+    "D037|0": T([L(MON, dice="2 hdmi 2.1, 4k a 120hz, de 32 o 43 pulgadas, con parlantes", a=NO),
+                 L([FU, PAR], dice="barra de sonido barata", a=NO, opc=True)],
+                temas_ok=["tema:compatibilidad", "tema:especificaciones"]),
+    "D038|0": T([L([FU, IMP], dice="impresora termica de tickets", a=NO), _f("lector de codigo de barras inalambrico"),
+                 _f("cajon de dinero"), _f("etiquetadora", e=C)],
+                temas_ok=["tema:compatibilidad"]),
+    "D039|0": T([L(PV, nom="RTX 5070", a=NO), L([PV, FU], e=C, dice="usada barata", a=None, opc=True)],
+                temas=["tema:reservas", "tema:usados"],
+                temas_ok=["tema:reposicion_stock", "tema:stock_disponibilidad", "tema:asesoramiento"]),
+    "D040|0": T([L(MON, a=None, opc=True),
+                 L(M, e=P, nom="Logitech G305", dice="negro", a={"modelo": ["G305"], "color": "Negro"}),
+                 _f("cable hdmi de 3 metros")],
+                temas_ok=["tema:defectuoso", "tema:cambios", "tema:garantia", "tema:devoluciones", "tema:envios",
+                          "tema:costo_envio"]),
+}
+
+PARTES.update({
+    "sfx de 750": ([], ["sfx", "de 750"], False),
+    "que no agarre el ruido del teclado mecanico": ([], ["que no agarre el ruido del teclado mecanico"], True),
+    "que se vea bien con poca luz": ([], ["que se vea bien con poca luz"], True),
+    "que aguante 120 kilos o mas, ancha": ([], ["que aguante 120 kilos o mas", "ancha"], True),
+    "multifuncion a color, que escanee, de sistema continuo, por wifi desde el celular": (
+        ["atributo:wifi"], ["multifuncion", "que imprima fotos a color", "que escanee", "de sistema continuo"], True),
+    "con la rtx 4050, de 16 de ram": ([], ["con la rtx 4050", "16 de ram"], True),
+    "inalambricos con un solo receptor": (["atributo:inalambrico"], ["con un solo receptor para los dos"], True),
+    "pantalla grande, facil de usar, lo mas economico": ([], ["pantalla grande", "facil de usar"], True),
+    "con cable comunes, lo mas economico": (["atributo:con_cable"], [], False),
+    "de 500": ([], ["de 500"], False),
+    "de 2tb, resistente a golpes": ([], ["de 2tb", "resistente a golpes"], True),
+    "vertical para zurdo, si no hay ambidiestro ergonomico": (
+        [], ["vertical", "para zurdo", "si no hay zurdo, ambidiestro ergonomico"], True),
+    "ergonomico partido": ([], ["ergonomico partido"], True),
+    "wifi 6": ([], ["wifi 6"], False),
+    "wifi 6, uno mas basico": ([], ["wifi 6", "uno mas basico"], True),
+    "repetidor o mesh": ([], ["repetidor o mesh"], False),
+    "atx 3.0": ([], ["atx 3.0"], True),
+    "con subwoofer, que suenen fuerte": ([], ["con subwoofer", "que suenen fuerte"], True),
+    "bluetooth portatil resistente al agua": (["atributo:bluetooth", "atributo:resistente_agua"], ["portatil"], False),
+    "gamer de 24 de 180hz, ips, no el va": (["atributo:panel_ips", "preferencia:uso_gamer"],
+                                            ["24 pulgadas", "180 hz"], False),
+    "de 8 ddr4 3200, iguales a las hyperx fury que tengo": (
+        [], ["de 8", "ddr4", "3200", "iguales a las hyperx fury que tengo"], True),
+    "gamer bueno, hasta 80 lucas": (["preferencia:uso_gamer"], ["hasta 80 lucas", "lo que mas se vende"], True),
+    "headset, hasta 80 lucas": ([], ["hasta 80 lucas", "lo que mas se vende"], True),
+    "de 27, 4k": ([], ["27 pulgadas", "4k"], False),
+    _ofi: (["preferencia:uso_oficina"], [], False),
+    "laser blanco y negro, para compartir en red": ([], ["laser", "blanco y negro", "en red"], False),
+    "de 16gb": ([], ["de 16gb"], False),
+    "de 8gb": ([], ["de 8gb"], False),
+    "gamer con cable": (["atributo:con_cable", "preferencia:uso_gamer"], [], False),
+    "2 hdmi 2.1, 4k a 120hz, de 32 o 43 pulgadas, con parlantes": (
+        [], ["2 hdmi 2.1", "4k", "120 hz", "de 32 o 43 pulgadas", "con parlantes"], False),
+})
+for _t in ORO_VAL.values():
+    for _x in _t["lineas"]:
+        if (_x["r"][0] if isinstance(_x["r"], list) else _x["r"]) != FU and _x["a"] is not None:
+            _x["conc"], _x["conds"], _x["sl"] = PARTES[_x["dice"]]
