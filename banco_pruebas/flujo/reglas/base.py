@@ -63,7 +63,10 @@ def cumple(v, cond):
 BASE = [
     ("inalambrico", [("conecta_por", "alguno", ["bluetooth", "receptor_usb"])],
      ["inalambrico", "inalambricos", "sin cable", "sin cables", "wireless", "sin hilos", "que no tenga cable",
-      "con bluetooth", "bluetooth", "blutu", "con receptor", "a pila", "inalambrica"]),
+      "con receptor", "a pila", "inalambrica"]),
+    # Bluetooth es una forma de inalambrico, no todas: estaba tambien entre las de inalambrico y la misma palabra
+    # tenia dos significados, 30-nov, `tests/test_reglas_sin_choques.py`.
+    ("bluetooth", [("conecta_por", "alguno", ["bluetooth"])], ["bluetooth", "con bluetooth", "por bluetooth", "blutu"]),
     ("con_cable", [("conecta_por", "ninguno", ["bluetooth", "receptor_usb"])],
      ["con cable", "cableado", "de cable", "alambrico", "que se enchufe", "por usb", "con cablecito"]),
     ("gamer", [("uso", "empieza", ["gaming"])],

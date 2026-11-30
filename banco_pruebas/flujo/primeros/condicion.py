@@ -122,6 +122,60 @@ def _modo(antes, despues=""):
     return ""
 
 
+# LA POLITICA CUANDO DOS REGLAS TOCAN EL MISMO TEXTO, 30-nov, como las tablas de decision. Antes ganaba la primera de
+# la lista, sin que nadie lo decidiera: "la play 5" quedaba PS4 o PS5 y "por usb c" perdia el USB C.
+#   1. Una expresion tiene un solo significado: dos reglas con la misma expresion y distinta salida no se aceptan.
+#   2. Si dos reglas se solapan y se pueden cumplir a la vez en el catalogo, valen las dos: "la play" y "play 5" dejan
+#      PS5; "por usb" y "usb c" dejan con cable y USB C.
+#   3. Si se contradicen, nada del catalogo cumple las dos, gana la que toma mas texto: "sin luces" sobre "luces".
+# Lo sostiene `tests/test_reglas_sin_choques.py`: la regla 1, que cada expresion leida sola da su propio significado, y
+# que un solape parcial que se contradice este decidido en `SOLAPES_DECIDIDOS`.
+SOLAPES_DECIDIDOS = {}  # "frase que junta las dos": la salida que vale; hoy ninguno se contradice
+
+
+def _patron(expr):
+    if expr.endswith(("o", "a")):
+        return re.escape(expr[:-1]) + r"(?:o|a|os|as|isimo|isima|isimos|isimas|ito|ita|itos|itas)"
+    return re.escape(expr) + r"(?:s|es)?"
+
+
+_PATRONES = [(re.compile(r"\b" + _patron(e) + r"\b"), e, t, d) for e, t, d in LEX]
+_CUMPLEN = {}
+
+
+def cumplen(tipo, datos):
+    """Los productos del catalogo que cumplen la regla; None si es un orden, que no filtra."""
+    if tipo == "orden":
+        return None
+    clave = repr(datos)
+    if clave not in _CUMPLEN:
+        _CUMPLEN[clave] = frozenset(k for k, v in F.VISTA.items() if all(CO.cumple(v, c) for c in datos))
+    return _CUMPLEN[clave]
+
+
+def compatibles(x, y):
+    """Si dos reglas se pueden cumplir a la vez: dos ordenes solo si son el mismo; un orden y un filtro, siempre."""
+    (_, _, tx, dx), (_, _, ty, dy) = x, y
+    if tx == "orden" or ty == "orden":
+        return tx != ty or dx == dy
+    return bool(cumplen(tx, dx) & cumplen(ty, dy))
+
+
+def resolver_solapes(s):
+    """[((a, b), expr, tipo, datos)] de las reglas del lexico que el texto dice, con la politica de arriba."""
+    cand = [(m.span(), e, t, d) for rx, e, t, d in _PATRONES for m in rx.finditer(s)]
+    cand.sort(key=lambda c: (-(c[0][1] - c[0][0]), c[0][0]))
+    elegidas = []
+    for c in cand:
+        (a, b) = c[0]
+        tocan = [k for k in elegidas if a < k[0][1] and k[0][0] < b]
+        if any(k[0] == c[0] and (k[1] == c[1] or (k[2], repr(k[3])) == (c[2], repr(c[3]))) for k in tocan):
+            continue  # el mismo texto con el mismo significado, "inalambrico" e "inalambrica": cuenta una vez
+        if all(compatibles(c, k) for k in tocan):
+            elegidas.append(c)
+    return sorted(elegidas, key=lambda c: c[0][0])
+
+
 def escanear(texto, rubro, marcadas=frozenset()):
     """[{"tipo", "cond" u "orden", "modo", "texto", "pos"}] de lo que el texto dice como condicion, por codigo.
     marcadas: las palabras que Luna marco como marca o modelo; solo en ellas se busca una marca aproximada."""
@@ -131,22 +185,15 @@ def escanear(texto, rubro, marcadas=frozenset()):
     def libre(a, b):
         return not any(a < y and x < b for x, y in tomado)
 
-    for expr, tipo, datos in LEX:
-        if expr.endswith(("o", "a")):
-            patron = re.escape(expr[:-1]) + r"(?:o|a|os|as|isimo|isima|isimos|isimas|ito|ita|itos|itas)"
-        else:
-            patron = re.escape(expr) + r"(?:s|es)?"
-        for m in re.finditer(r"\b" + patron + r"\b", s):
-            if not libre(*m.span()):
-                continue
-            tomado.append(m.span())
-            d = {"tipo": tipo, "modo": _modo(s[:m.start()], s[m.end():]), "texto": expr, "pos": m.start()}
-            d["orden" if tipo == "orden" else "cond"] = datos
-            if tipo == "orden" and d["modo"] == "no":  # "que no sea caro" ordena del mas barato
-                d["orden"], d["modo"] = (datos[0], "asc" if datos[1] == "desc" else "desc"), ""
-            if d["modo"] == "pref":
-                d["tipo"], d["modo"] = ("orden" if tipo == "orden" else "pref"), ""
-            out.append(d)
+    for (a, b), expr, tipo, datos in resolver_solapes(s):
+        tomado.append((a, b))
+        d = {"tipo": tipo, "modo": _modo(s[:a], s[b:]), "texto": expr, "pos": a}
+        d["orden" if tipo == "orden" else "cond"] = datos
+        if tipo == "orden" and d["modo"] == "no":  # "que no sea caro" ordena del mas barato
+            d["orden"], d["modo"] = (datos[0], "asc" if datos[1] == "desc" else "desc"), ""
+        if d["modo"] == "pref":
+            d["tipo"], d["modo"] = ("orden" if tipo == "orden" else "pref"), ""
+        out.append(d)
     for marca_n, marca in MARCAS.items():
         for m in re.finditer(r"\b" + re.escape(marca_n) + r"\b", s):
             if libre(*m.span()):
