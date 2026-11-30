@@ -222,3 +222,43 @@ algo.
 Lo que todavia ofrece lo que no sirve en la union de D es de la interpretacion: K17, la condicion que no pasa al teclado,
 I4, espera a Martin; D005, el tope en el presupuesto, I7, lo que mide E. La referencia a otra linea, "de la misma marca
 que el mouse", Luna no la resuelve aunque el prompt lo pide: sale sin leer, honesto.
+
+## 10. La validacion fuera de lo mirado, D011 a D040 (30-nov)
+
+Lo pedido en la FICHA 116, seccion 2: los treinta largos que no se habian leido, con el oro escrito a mano antes de
+correr, `ficha/oro.ORO_VAL`, y la base H corrida tres veces, `medir.py H --val`. Antes de creer los numeros se reviso el
+corrector contra lo grabado: tres errores del oro, corregidos en sus commits y escritos en `oro.py`, y ninguno del
+corrector que cambie un veredicto. Queda anotado que el dato 2 empareja por rubro en orden: en D020 y D034 la linea del
+oro cayo con otra de Luna del mismo rubro, y con la pareja correcta el resultado era el mismo.
+
+Prueba 0, la ficha perfecta por el codigo, 81 lineas: acierta 74, sin leer honesto 4, sin leer de mas 1, y ofrece lo
+que no sirve 2, contra 0 en los 44. Las dos son clases nuevas: "wifi 6" leido como wifi, y el auricular USB para una
+tablet.
+
+| | los 44 mirados, H | los 30 de la validacion, H |
+|---|---|---|
+| dato 2 bien para el cliente | 43, 44 y 44 de 44 | 24, 21 y 23 de 29 |
+| ofrece lo que no sirve, lineas | 0, 0, 0 | 2, 2, 3 |
+| rubro | 42, 43, 44 de 44 | 28, 25, 27 de 30 |
+| temas | 10 a 15 de 16 a 18 | 14, 12, 13 de 18 a 19 |
+| ficha entera | 34, 31, 35 de 44 | 14, 11, 14 de 30 |
+| coinciden, por par | 30 a 33 de 44 | 15 y 16 de 30 |
+
+Lo arreglado no generaliza entero. Los 19 turnos mal para el cliente en las tres corridas, por clase:
+
+- 9, D5, el nombrado: el codigo lee el nombrado solo contra los modelos. El modelo escrito junto, "wh1000xm5", da no hay;
+  "rtx", del vocabulario de las placas, deja sin la TUF F15 a la notebook "con la RTX 4050"; lo que no es modelo,
+  "ergonomico partido", "laser", "ATX 3.0", se pierde sin avisar y se ofrece cualquiera o se dice no hay. Es del dato 2,
+  en el codigo, y sin modelo: lo no leido del nombrado tiene que quedar sin leer, como las condiciones.
+- 5, I9, el rubro vecino: Luna pone los routers mesh como fuera y la tarjeta micro SD como almacenamiento externo, donde
+  el codigo ofreceria un pendrive. Es de la interpretacion.
+- 2, R1 ampliada: "red" se lee como el color rojo y "blanco y negro" como dos colores; y "wifi 6" se lee a medias.
+- 2, I7 ampliada: el tope "hasta 80 lucas" dicho para dos alternativas queda en una sola.
+- 1, I5: los mouse pads de la oficina se pierden en el mensaje largo.
+
+Lo que no cambia de los 44: Luna sigue poniendo como condicion lo que no es del producto, "para editar video", "uno para
+cada PC", que sale sin leer, honesto; marca duda de mas, I2; y los temas no llegan, I3. Lo nuevo de la interpretacion
+es el rubro vecino. Las corridas coinciden en la mitad de los turnos, peor que en los 44: los mensajes largos varian mas.
+
+Los candados de lo que queda abierto, como tests que fallan: `tests/test_validacion_fuera_de_lo_mirado.py`. Lo que
+sigue, por peso: D5 en el codigo, sin modelo; despues R1 en el lexico; despues I9 e I3 en la interpretacion.
