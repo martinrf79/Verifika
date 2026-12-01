@@ -84,6 +84,44 @@ def cuentas(renglones, pago=None):
     return out
 
 
+def _pesos(x):
+    return "$" + f"{int(x):,}".replace(",", ".")
+
+
+def redactar(c, tope=None):
+    """El presupuesto en palabras, con los montos de `cuentas`: el paso 4 de la FICHA 119, la redaccion por codigo. La
+    venta no escribe sumas ni costos de envio; los pone esto, debajo de su texto. tope: el del pedido entero, si lo dijo."""
+    if not c or not c.get("renglones"):
+        return ""
+    lin = ["Presupuesto:"]
+    destinos = list(c["subtotal_por_destino"])
+    for d in destinos:
+        if len(destinos) > 1:
+            lin.append(f"A {d}:" if d else "Sin destino:")
+        for r in [r for r in c["renglones"] if r["destino"] == d]:
+            k = tuple(r["id"].split(" | "))
+            lin.append(f"- {r['cantidad']} x {k[1]} {k[2]}: {_pesos(r['subtotal'])}")
+        env = c["envio_por_destino"].get(d)
+        if isinstance(env, int):
+            lin.append(f"- Envio{' a ' + d if d else ''}: {'gratis' if env == 0 else _pesos(env)}")
+        elif isinstance(env, str) and env.startswith("entre"):
+            a, b = [int(x) for x in env.split(",")[0].replace("entre", "").split(" y ")]
+            lin.append(f"- Envio a {d}: entre {_pesos(a)} y {_pesos(b)} segun la localidad")
+        elif d and env:
+            lin.append(f"- Envio a {d}: para cotizarlo necesito la provincia o el codigo postal")
+    abierto = any(isinstance(v, str) for d, v in c["envio_por_destino"].items() if d)
+    lin.append(f"Total{' de productos' if abierto else ''}: {_pesos(c['total_productos'] if abierto else c['total_con_envios_fijos'])}"
+               + (" mas el envio" if abierto else ""))
+    for p in c.get("pago") or []:
+        lin.append(f"- {p['medio'].capitalize()} {p['porcentaje']}%{' de los productos' if abierto else ''}: "
+                   f"{_pesos(p['monto'])}")
+    if tope:
+        total = c["total_productos"]
+        lin.append(f"Queda dentro de tu tope de {_pesos(tope)}." if total <= tope else
+                   f"Se pasa de tu tope de {_pesos(tope)} por {_pesos(total - tope)}.")
+    return "\n".join(lin)
+
+
 if __name__ == "__main__":
     print(json.dumps(faq("hacen factura a?"), ensure_ascii=False)[:400])
     print(json.dumps(faq("si compro dos me hacen precio?"), ensure_ascii=False)[:300])

@@ -148,11 +148,74 @@ Cada pieza con quien la hace, que configura y como se mide. Las fallas son las d
 | 6 Control | codigo | texto, informacion 1 | aprobado o el texto del codigo | clases | `alucinaciones.py` | inyeccion | 8 |
 | 7 Memoria | codigo | informacion 1 | memoria | ninguna | a construir | turnos siguientes | sin medir |
 
-## 7. Lo que espera a Martin
+## 7. Lo que decidio Martin, 1-dic
 
-- **El CUIT:** la respuesta curada de factura en `faq.json` pide CUIT, contra CLAUDE.md. La fuente no se toca sin permiso.
-- **"Un par de auriculares":** una unidad o dos.
-- **Los tres campos de dependencia** en la traduccion, propuesta 3.
-- **El orden de trabajo propuesto:** primero lo de ingenieria, 6, 11, 12 y 13; despues el paso de atar lo literal y la
-  informacion 2 anotada, 1, 2 y 10, medidos sin modelo; despues las dependencias y la eleccion por rondas; al final la
-  venta y el control.
+- **El CUIT de la FAQ se queda.** La falla 8 no es falla: la venta puede pedir CUIT para la factura A.
+- **"Un par de auriculares" son 2.**
+- **No se suman campos de dependencia a la traduccion.** Las dependencias las resuelve Luna en la eleccion, con los
+  candidatos anotados de cada fila delante: la regla va en el prompt de la venta, punto 1.
+- **El orden de trabajo, a criterio de la sesion:** se hizo el de la seccion 8.
+
+## 8. Lo hecho y lo medido, 1-dic
+
+Todo en el banco, `banco_pruebas/flujo/herramientas/`; el bot no se toco.
+
+1. **El lector de cifras,** `conceptos/numeros.py`: la negacion antepuesta invierte, "no mas de 600 mil" es tope y se
+   leia como piso; un numero suelto es plata solo si algo antes lo dice, "con la rtx 4050" se leia como tope de 4.050.
+   21 de 21 casos. Queda vieja: "ryzen 5" se lee como cantidad 5; el banco no usa esa cantidad.
+2. **La informacion 2 nueva,** `informacion2.py`, que llama `navegante.sistema`: ata cada concepto a su columna con el
+   par de `conceptos/conceptos.py`, que ya existia; filtra, ordena lo que cumple y rankea por texto lo demas; trae todas
+   las variantes del modelo nombrado; marca preferida sin filtrar y marca negada excluida; preferencias que ordenan y no se
+   exigen; cada candidato con lo que cumple: si, no, o la fuente no dice; por cuanto se pasa del tope; las condiciones
+   que no se ataron, nombradas como no comprobables; y el costo de envio cuando hay destino. 8 de 8 casos sin modelo.
+3. **Las cantidades que cierra el codigo:** la sin decir es 1 y "un par" es 2 si el rubro tiene una sola fila.
+4. **El presupuesto por codigo,** `otras.redactar`: renglones, envio por destino, total, pago partido y el tope del
+   pedido entero. Va debajo del texto de la venta.
+5. **La venta con reglas cerradas:** no escribe sumas ni envios ni la comparacion con el tope; una duda va al final y
+   no frena el resto; no nombra piezas internas; no contradice lo anotado; resuelve una fila con lo elegido en otra.
+6. **Un id mal escrito se ata por codigo** si calza con una sola opcion por rubro y modelo.
+7. **El corrector:** D024, una linea del oro de varias unidades se lleva todas las copias de la misma linea de Luna;
+   D013, todo numero de un resultado cuenta como visto; y la medida nueva del texto, `agente.texto_mal`: cada producto
+   ofrecido nombrado en el texto y ninguna pieza interna. Revisada contra lo grabado: "ficha" no cuenta, es la ficha
+   tecnica del producto. La medida es aparte; las cuentas de antes no cambian.
+8. **El reintento con la paga para embeddings** vive ahora en `buscador.consultas`, el unico lugar que pide vectores.
+
+**Sin modelo, si lo que sirve llega,** `navegante74.py --arnes`, sobre las cuatro traducciones grabadas:
+
+| Traduccion | Antes | Ahora |
+|---|---|---|
+| E1 | 49 de 51 | 51 de 51 |
+| E2 | 46 de 50 | 49 de 50 |
+| R1 | 48 de 50 | 49 de 50 |
+| R2 | 47 de 51 | 50 de 51 |
+
+**Con Luna, la cadena sobre las mismas traducciones,** A1 sobre E1 y A2 sobre E2, una sola cosa cambia: todo lo que va
+despues de la traduccion. `navegante74.py --tabla`:
+
+| Corrida | Lineas acierta | Bien para el cliente | Texto bien | Enteros y texto bien | Inventados | Total p90 |
+|---|---|---|---|---|---|---|
+| E1 | 117 de 144 | 139 | 50 de 54 | 47 | 0 | 12,9 s |
+| A1 | 120 de 144 | 139 | 54 de 54 | 49 | 0 | 11,3 s |
+| E2 | 119 de 144 | 140 | 50 de 54 | 46 | 0 | 10,5 s |
+| A2 | 124 de 144 | 140 | 54 de 54 | 50 | 0 | 11,2 s |
+
+Una corrida anterior de A1, antes de la nota de lo no atado, dio 125 lineas: la variacion de Luna entre corridas es de
+unas cinco lineas en "acierta". El multipregunta X3, con todo lo nuevo: las seis opciones del mouse inalambricas,
+Logitech primero y otras marcas para el "si no hay", y el presupuesto con el envio a Mendoza y el tope. P617 cuenta dos
+auriculares y contesta todo; D002 dice "gris no hay" en las dos corridas.
+
+**Las fallas de la primera tanda A, clasificadas,** que llevaron a los arreglos 1, 2 y 6: silencioso atado a una columna
+que el mouse no trae, D004; la preferencia de uso anotada como exigida, D033; "rtx 4050" como tope, D015; un id sin
+marca, D036; Luna restando contra el tope, D005.
+
+**Lo que queda, por clase:**
+- **Traduccion:** descarta rubros antes de buscar, el FC 25 y la micro SD, D021 y D025, en todas las corridas; en E2,
+  D024 manda los parlantes de PC a fuera. Es el paso 1 de la 119, "si duda del rubro, se busca en toda la tienda".
+- **La casilla contra la fuente, para Martin:** D018, la fuente lista el NV2 solo para PC y notebook; el oro lo da por
+  bueno para PS5. Con la anotacion, Luna dice que no.
+- **El oro, discutible:** D024, el cliente pregunta cual tiene mas bateria entre el Flip y el Charge; Luna ofrece el
+  Charge primero y el oro pide el Flip.
+- **Eleccion de Luna, ruido:** D017 en una corrida eligio un auricular USB para una tablet con el de jack entre las
+  opciones; D016 en una corrida dijo no hay ante "un solo receptor".
+- **El envio gratis** se calcula por destino; si la FAQ lo dice por compra, cambia P617. Es la decision de K20 que ya
+  espera a Martin.

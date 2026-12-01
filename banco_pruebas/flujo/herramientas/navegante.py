@@ -26,6 +26,7 @@ import json, os, sys, time, zlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import agente as AG  # noqa: E402
+import informacion2 as I2  # noqa: E402
 
 P, B, O, M, ORO = AG.P, AG.B, AG.O, AG.M, AG.ORO
 FICHA = os.path.join(AQUI, "..", "ficha")
@@ -39,13 +40,19 @@ lo sabes.
 
 Como trabajar:
 1. Por cada fila, elegi la opcion que cumple lo que pidio el cliente; si pidio el mas barato o el mas caro, la que
-   corresponde por precio entre las que cumplen. Si ninguna cumple, no_hay. Si lo que pide no figura en los datos de
-   las opciones, no lo confirmes: no_se_puede_confirmar, y ofrece lo que cumple todo lo demas. Si no se puede saber que
-   quiere, pregunta.
+   corresponde por precio entre las que cumplen. Cada opcion trae en "cumple" lo que pidio el cliente que el sistema
+   pudo comprobar en los datos, si o no: no lo contradigas. Si ninguna cumple, no_hay, y ofrece la mas cercana diciendo
+   que le falta. Si lo que pide no figura en los datos de las opciones, no lo confirmes: no_se_puede_confirmar, y ofrece
+   lo que cumple todo lo demas. Si una fila depende de otra, como "de la misma marca que el mouse", resolvela con lo
+   que elegiste para esa otra. Si no se puede saber que quiere, pregunta.
 2. Las preguntas de envio, pago, factura y demas se contestan con las respuestas de la tienda que te pasa el sistema.
 3. Vende: se breve, ofrece con el precio de cada producto, y cerra con una pregunta que lleve a la compra.
-4. No escribas subtotales, totales ni costos de envio: el sistema agrega el presupuesto con los montos.
-5. Termina con responder, una linea por fila de la ficha, con su id de fila.
+4. No escribas sumas, subtotales, totales, costos de envio ni si el pedido entra en el presupuesto del cliente: el
+   sistema agrega debajo de tu texto el presupuesto con esos montos.
+5. Si hay algo que preguntar, preguntalo en una linea al final y contesta igual todo lo demas: una duda no frena el
+   resto de la respuesta.
+6. El cliente no sabe como trabaja el sistema: no nombres la ficha, el sistema, las opciones, las filas ni los ids.
+7. Termina con responder, una linea por fila de la ficha, con su id de fila.
 
 Rubros de la tienda: {", ".join(AG.RUBROS)}. Lo que no esta en esa lista no se vende: rubro "fuera".
 """
@@ -147,50 +154,10 @@ def _trad(clave, n):
 # - la FAQ: los temas que marco Luna y los dos mas parecidos al mensaje por embeddings y palabras.
 # Nada sale del oro.
 
-def _tope(textos):
-    vs = [o["valor"] for t in textos for o in M.K.N.leer(t, None) if o["tipo"] == "plata" and o["op"] == "max"]
-    return min(vs) if vs else None
-
-
 def sistema(mensaje, ficha):
-    out = {}
-    for p in ficha["productos"]:
-        if p.get("estado") == "descartado":
-            continue
-        rv = M._rubro(p.get("rubro")) if p.get("rubro") and p.get("rubro") != "fuera" else None
-        texto = " ".join([p.get("producto") or "", p.get("nombrado") or ""] + list(p.get("condiciones") or [])).strip()
-        nota = ""
-        if rv:
-            if p.get("orden") in M.ORDENES:
-                campo, sentido = M.ORDENES[p["orden"]]
-                orden = B.buscar("", rv, orden={"campo": campo, "sentido": sentido}, cuantos=6)["filas"]
-                extra = bool(p.get("nombrado") or p.get("condiciones"))
-                filas = orden[:3] + (B.buscar(texto, rv, cuantos=6)["filas"] if extra else orden[3:])
-                nota = f"el sistema ordeno todo el rubro por {campo}, {'de menor a mayor' if sentido == 'asc' else 'de mayor a menor'}"
-            else:
-                filas = B.buscar(texto, rv, cuantos=6)["filas"]
-            no_vende = []
-        else:
-            r = B.buscar(texto or mensaje, "", cuantos=5)
-            filas, no_vende = r["filas"], r["no_vende"]
-        # La plata la compara el codigo, 30-nov: en S2 D028 Luna dijo que un headset de 62.500 se pasaba de "hasta 80
-        # lucas". El tope de la fila, o el del pedido si la fila no dice, con el lector de cifras del banco; las tres mas
-        # parecidas dentro del tope van primero, y cada opcion lleva si entra o no.
-        tope = _tope(list(p.get("condiciones") or [])) or _tope([ficha["pedido"].get("presupuesto") or ""])
-        if tope and rv:
-            dentro = B.buscar(texto, rv, filtros={"precio": {"max": tope}}, cuantos=3)["filas"]
-            filas = dentro + filas
-            nota = (nota + "; " if nota else "") + f"tope de precio que dijo el cliente: {tope}"
-        filas = list({f["id"]: f for f in filas}.values())[:6]
-        if tope and rv:
-            filas = [dict(f, dentro_del_tope=f["precio"] <= tope) for f in filas]
-        if no_vende:
-            nota = (nota + "; " if nota else "") + "la tienda declara que no vende: " + ", ".join(no_vende)
-        out[p["id"]] = {"opciones": filas, "nota": nota}
-    temas = [t.replace("tema:", "") for t in (ficha.get("turno") or {}).get("temas") or []]
-    temas += [t["tema"] for t in O.faq(mensaje, 2)["temas"]]
-    faq = [{"tema": t, "respuesta": O._POR_TEMA[t]["respuesta"]} for t in dict.fromkeys(temas) if t in O._POR_TEMA]
-    return out, faq
+    """Desde el 1-dic, la informacion 2 con lo literal atado, `informacion2.traer`, FICHA 120. Lo que hacia antes, el
+    rubro ordenado sin filtrar y el tope del pedido aplicado a cada fila, esta en git y en las corridas S y n74."""
+    return I2.traer(mensaje, ficha)
 
 
 def seg_embeddings(mensaje, ficha):
@@ -198,7 +165,7 @@ def seg_embeddings(mensaje, ficha):
     textos = [mensaje] + [" ".join([p.get("producto") or "", p.get("nombrado") or ""] + list(p.get("condiciones") or []))
                           + f" {time.time()}" for p in ficha["productos"]]
     t0 = time.time()
-    B.V.consultas(textos, B.TIENDA)
+    B.consultas(textos)
     return round(time.time() - t0, 2)
 
 
@@ -242,13 +209,18 @@ def turno(cli, clave, n, modo="navegante"):
         h = _ficha(clave, n)
     else:
         h = _trad(clave, n)
+        # Las cantidades que el codigo puede cerrar solo, FICHA 120: la sin decir es 1, y "un par" son 2 si el rubro
+        # tiene una sola fila. El validador vuelve a mirar la ficha ajustada y marca lo que queda.
+        h = dict(h, productos=I2.ajustar(h["mensaje"], h["productos"], M.cantidades(h["mensaje"])))
+        h["revision"] = M.validar(h["mensaje"], M.normal(h, "E"))
     ficha = {k: h[k] for k in ("productos", "pedido", "turno")}
     ops, faq = opciones(clave, ficha) if modo == "navegante" else sistema(h["mensaje"], ficha)
     seg_emb = seg_embeddings(h["mensaje"], ficha) if modo != "navegante" else 0
     aviso = ""
     if h.get("revision") and modo != "navegante":
         aviso = ("\n\nEL SISTEMA NO PUDO CERRAR LA CUENTA DEL PEDIDO:\n" + "\n".join(f"- {e}" for e in h["revision"])
-                 + "\nNo lo resuelvas por tu cuenta: preguntaselo al cliente en una linea.")
+                 + "\nNo lo resuelvas por tu cuenta: preguntaselo al cliente en una linea, al final, y contesta igual todo "
+                   "lo demas.")
     usuario = (f"MENSAJE DEL CLIENTE:\n{h['mensaje']}\n\nLA FICHA:\n{json.dumps(ficha['productos'], ensure_ascii=False)}"
                f"\nPEDIDO: {json.dumps(ficha['pedido'], ensure_ascii=False)}\n\nLAS OPCIONES POR FILA, no hay otras:\n"
                + "\n".join(f"{f}: {('(' + o['nota'] + ') ') if o['nota'] else ''}"
@@ -262,16 +234,32 @@ def turno(cli, clave, n, modo="navegante"):
         AG.SISTEMA = old
     seg = round(time.time() - t0, 2)
     final = next((json.loads(c.arguments or "{}") for c in r.output if c.type == "function_call"), None)
+    # Un id mal escrito se ata por codigo, 1-dic, FICHA 120, D036: "mouse | Cobra M711" es "mouse | Redragon | Cobra M711"
+    # si una sola opcion pasada tiene ese rubro y ese modelo. Si no calza con una sola, queda y cuenta como inventado.
+    pasados = [f["id"] for o in ops.values() for f in o["opciones"]]
+    for l in (final or {}).get("lineas", []):
+        ids = []
+        for i in l.get("ids") or []:
+            ps = i.split(" | ")
+            mismo = list(dict.fromkeys(x for x in pasados if x.split(" | ")[0] == ps[0] and x.split(" | ")[-1] == ps[-1]))
+            ids.append(mismo[0] if i not in pasados and len(mismo) == 1 else i)
+        l["ids"] = ids
     # El codigo: el presupuesto con los elegidos y el destino de cada fila de la ficha.
     por_fila = {p["id"]: p for p in ficha["productos"]}
     reng = [{"id": l["ids"][0], "cantidad": int(l.get("cantidad") or por_fila.get(l.get("fila"), {}).get("cantidad") or 1),
              "destino": (por_fila.get(l.get("fila"), {}).get("destino") or ficha["pedido"].get("destino") or "")}
             for l in (final or {}).get("lineas", []) if l.get("veredicto") == "ofrece" and l.get("ids")]
     cuentas = O.cuentas(reng, ficha["pedido"].get("pago") or None) if reng else None
+    # La redaccion, paso 4 de la FICHA 119: el presupuesto lo escribe el codigo debajo del texto de la venta, con el tope
+    # del pedido entero si el cliente lo dijo. Asi la suma y la comparacion con el tope nunca las escribe el modelo.
+    presupuesto = O.redactar(cuentas, I2.tope([ficha["pedido"].get("presupuesto") or ""]))
+    if final and presupuesto:
+        final = dict(final, texto_venta=final.get("texto", ""), texto=(final.get("texto") or "") + "\n\n" + presupuesto)
     vistos = {f["id"] for o in ops.values() for f in o["opciones"]}
     traza = [{"herramienta": "navegante", "resultado": {"filas": [f for o in ops.values() for f in o["opciones"]],
                                                          "faq": faq}},
-             {"herramienta": "cuentas", "resultado": cuentas or {}}]
+             {"herramienta": "cuentas", "resultado": cuentas or {}},
+             {"herramienta": "redaccion", "resultado": {"presupuesto": presupuesto}}]
     e, s = r.usage.input_tokens or 0, r.usage.output_tokens or 0
     return {"clave": clave, "mensaje": h["mensaje"], "control": False, "ficha": ficha, "opciones": ops, "final": final,
             "cuentas": cuentas, "traza": traza, "seg_traduccion": h["seg"], "seg_venta": seg, "seg_embeddings": seg_emb,

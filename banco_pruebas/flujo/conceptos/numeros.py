@@ -70,10 +70,21 @@ def leer(frase, rubro=None):
         if not u and "$" not in m.group(0):
             if n < 1000 or re.search(r"\b(gb|tb|w|hz|de ram|teras?|gigas?)\b", s[m.end():m.end() + 8]):
                 continue
+            # Un numero suelto es plata solo si algo antes lo dice, 1-dic, FICHA 120: "con la rtx 4050" es un modelo y se
+            # leia como un tope de 4.050 pesos.
+            if not re.search(r"\b(hasta|menos de|mas de|maximo|minimo|tope|presupuesto|tengo|gastar|pagar|desde|arriba de|"
+                             r"debajo de|mayor a|menor a|sale|cuesta|vale|precio)\s*(de\s*)?$", antes):
+                continue
         valor = int(n * MILES.get(u or "", 1))
         if valor < 1000:
             continue
-        op = "min" if re.search(r"\b(mas de|desde|minimo|arriba de|mayor a)\s*$", antes) else "max"
+        # La negacion antepuesta invierte, 1-dic, FICHA 120: "no mas de 600 mil" es un tope y "no menos de 50 mil" un
+        # piso. Antes "no mas de" se leia como minimo.
+        m_op = re.search(r"\b(no\s+)?(mas de|desde|minimo|arriba de|mayor a|menos de|hasta|maximo|debajo de|menor a)\s*$",
+                         antes)
+        op = "min" if m_op and m_op.group(2) in ("mas de", "desde", "minimo", "arriba de", "mayor a") else "max"
+        if m_op and m_op.group(1):
+            op = "max" if op == "min" else "min"
         poner("plata", "precio", op, valor, m.group(0).strip(), m)
     # capacidad
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(gb|g|gigas?|tb|teras?|t)?\s*(de (ram|memoria|disco|ssd|almacenamiento))?\b", s):
@@ -124,6 +135,13 @@ CASOS = [  # (frase, rubro, lo que tiene que salir como (tipo, campo, op, valor)
     ("memoria ram de 16gb", "memoria ram", [("capacidad", "capacidad_gb", "igual", 16)]),
     ("algo de mas de $150.000", None, [("plata", "precio", "min", 150000)]),
     ("que le corra a ciento cuarenta y cuatro hz", None, [("hz", "hz", "min", 144)]),
+    ("todo por no más de 600 mil", None, [("plata", "precio", "max", 600000)]),
+    ("algo de no menos de 50 lucas", None, [("plata", "precio", "min", 50000)]),
+    ("que no pase de 80 lucas", None, [("plata", "precio", "max", 80000)]),
+    ("hasta 200 mil", None, [("plata", "precio", "max", 200000)]),
+    ("la asus tuf f15 con la rtx 4050", "notebook", []),
+    ("tengo 900000 para gastar", None, [("plata", "precio", "max", 900000)]),
+    ("el procesador 5600x hasta 200000", None, [("plata", "precio", "max", 200000)]),
 ]
 
 if __name__ == "__main__":

@@ -11,7 +11,6 @@ import json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-import navegante74  # noqa: E402,F401  reintento ante 429 de los embeddings gratis
 import navegante as N  # noqa: E402
 
 M = N.M

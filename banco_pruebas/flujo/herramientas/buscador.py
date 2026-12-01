@@ -139,6 +139,30 @@ def por_palabras(texto, ks):
 
 
 _CACHE = {}
+REINTENTOS = []  # un 1 por cada 429 reintentado: `navegante74` los cuenta para no meter la espera en la latencia
+
+# Martin, 30-nov y 1-dic: "si se traba, utiliza la paga". Solo los embeddings, y solo con BANCO_CLAVE_PAGA=true y la marca
+# MARTIN_AUTORIZO_LA_PAGA en el comando, como pide `scripts/guard_clave.sh`: tres 429 seguidos y el pedido va con la paga.
+# Vivia en `navegante74`; desde el 1-dic esta aca, el unico lugar que pide vectores, para que lo use todo el banco.
+_PAGA = os.environ.get("GEMINI_API_KEY_PROD") if os.environ.get("MARTIN_AUTORIZO_LA_PAGA") \
+    and os.environ.get("BANCO_CLAVE_PAGA") == "true" else None
+
+
+def consultas(textos):
+    """Los vectores de unos textos, con reintento ante 429 de la clave gratis, que es la regla del repo."""
+    import time
+    from app.config import get_settings
+    for i in range(8):
+        try:
+            return V.consultas(textos, TIENDA)
+        except Exception as ex:  # noqa: BLE001
+            if "429" not in str(ex) or i == 7:
+                raise
+            REINTENTOS.append(1)
+            if _PAGA and i >= 2:
+                get_settings().GEMINI_API_KEY = _PAGA
+                continue
+            time.sleep(10 * (i + 1))
 
 
 def _vector(texto):
@@ -147,7 +171,7 @@ def _vector(texto):
     if not _CACHE and os.path.exists(CACHE):
         _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
     if texto not in _CACHE:
-        _CACHE[texto] = [round(x, 5) for x in V.consultas([texto], TIENDA)[texto]]
+        _CACHE[texto] = [round(x, 5) for x in consultas([texto])[texto]]
         disco = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
         _CACHE.update({k: v for k, v in disco.items() if k not in _CACHE})
         tmp = f"{CACHE}.{os.getpid()}"

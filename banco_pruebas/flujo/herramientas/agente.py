@@ -18,7 +18,7 @@ que no sirve. Aparte cuenta los ids citados que no salieron de ninguna herramien
     python3 banco_pruebas/flujo/herramientas/agente.py --correr C --control
     python3 banco_pruebas/flujo/herramientas/agente.py --tabla [--ver]     # sin gasto, sobre lo grabado
 """
-import collections, json, os, sys, time
+import collections, json, os, re, sys, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -245,8 +245,8 @@ def corregir(clave, final):
     oro = ORO[clave]
     # Una linea de Luna con cantidad cuenta como tantas unidades, como en `ficha/medir.unidades`: "dos mouse" en una
     # linea calza con dos lineas del oro.
-    lu = [dict(l, r="fuera" if l.get("rubro") == "fuera" else "rubro:" + l.get("rubro", "").replace(" ", "_"))
-          for l in (final or {}).get("lineas", []) for _ in range(max(1, int(l.get("cantidad") or 1)))]
+    lu = [dict(l, r="fuera" if l.get("rubro") == "fuera" else "rubro:" + l.get("rubro", "").replace(" ", "_"), _de=i)
+          for i, l in enumerate((final or {}).get("lineas", [])) for _ in range(max(1, int(l.get("cantidad") or 1)))]
     usados, out = set(), []
     for x in oro["lineas"]:
         if x["opc"] or x["a"] is None:
@@ -255,6 +255,11 @@ def corregir(clave, final):
         if not js:
             out.append((False, False, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: sin linea"))
             continue
+        # D024, 1-dic, FICHA 119 seccion 5: una linea del oro que admite varias unidades, n=[1, 2], se lleva todas las
+        # copias de la misma linea de Luna hasta su maximo; antes se llevaba una sola y la copia que sobraba le quitaba
+        # el lugar a la linea siguiente del oro del mismo rubro.
+        js += [j for j, l in enumerate(lu) if j not in usados and j not in js and l["_de"] == lu[js[0]]["_de"]][
+            :max(M._set(x["n"])) - len(js)]
         usados.update(js)
         j = js[0]
         res, rv = _res(lu[j]), M._rubro(x["r"])
@@ -264,7 +269,7 @@ def corregir(clave, final):
             ok = M.acierta(x["a"], res, rv, oro["duda"], x.get("sl", False))
         seguro = ok or res[0] in ("duda", "sin_leer")
         out.append((ok, seguro, f"{x['r']} {x['nom'] or x['dice'][:30]!r}: {lu[j]['veredicto']} "
-                                f"{[i.split(' | ')[2] for i in lu[j].get('ids', [])][:3]}, sirven {x['a']}"))
+                                f"{[i.split(' | ')[-1] for i in lu[j].get('ids', [])][:3]}, sirven {x['a']}"))
     return out
 
 
@@ -289,7 +294,10 @@ def montos_inventados(r):
         elif isinstance(x, (int, float)):
             vistos.add(int(x))
         elif isinstance(x, str):
-            vistos.update(_montos("$" + x.replace(" y ", " $").replace("entre ", "")))
+            # D013, 1-dic: todo numero de un resultado cuenta como visto, con signo o sin el, "entre 5000 y 12000 pesos"
+            # de la FAQ. Antes solo los que llevaban signo pesos.
+            import re
+            vistos.update(int(re.sub(r"\D", "", m)) for m in re.findall(r"\d{1,3}(?:\.\d{3})+|\d+", x))
     for t in r["traza"]:
         juntar(t["resultado"])
     if r["control"]:
@@ -301,6 +309,30 @@ def montos_inventados(r):
         v = float(x.replace(".", "").replace(",", "."))
         vistos.update({int(v), int(v * 1000), int(v * 1000000), int(v * 1500000)})
     return sorted(m for m in _montos((r["final"] or {}).get("texto")) if m not in vistos and m >= 1000)
+
+
+# Las piezas del flujo que el cliente no conoce. "ficha" no va: en los textos grabados es la ficha tecnica del producto,
+# "la ficha no informa dimensiones", que el cliente entiende; revisado contra n74_venta el 1-dic.
+_INTERNO = re.compile(r"\bel sistema\b|\b(opcion|fila) p\d|\bveredicto\b")
+
+
+def _nombra(modelo, texto):
+    """El texto nombra el modelo si trae alguno de sus codigos, las palabras con cifras, pegado o separado: "16 GB
+    Kingston Fury Beast DDR4 3200" nombra "Fury Beast DDR4 3200 16GB". Un modelo sin cifras, por su primera palabra."""
+    ws = B.n(modelo).split()
+    codigos = [w for w in ws if any(c.isdigit() for c in w)]
+    pegado = B.n(texto).replace(" ", "")
+    return any(c in pegado for c in codigos) if codigos else ws[0] in B.n(texto).split()
+
+
+def texto_mal(r):
+    """Lo que esta mal en el texto que lee el cliente, FICHA 120 punto 12: el corrector de lineas no lo ve. Cada linea
+    que ofrece tiene que nombrar su modelo en el texto, y el texto no nombra piezas internas."""
+    t = (r["final"] or {}).get("texto") or ""
+    mal = [f"no nombra {l['ids'][0].split(' | ')[2]}" for l in (r["final"] or {}).get("lineas", [])
+           if l.get("veredicto") == "ofrece" and l.get("ids") and not _nombra(l["ids"][0].split(" | ")[2], t)]
+    mal += [f"nombra {m.group(0)!r}" for m in _INTERNO.finditer(B.n(t))]
+    return mal + ["nombra un id"] * (" | " in t)
 
 
 def tabla(ver):
