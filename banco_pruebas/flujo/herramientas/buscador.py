@@ -180,12 +180,24 @@ def precargar(textos):
     if faltan:
         vs = consultas(faltan)
         _CACHE.update({t: [round(x, 5) for x in vs[t]] for t in faltan})
-        disco = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
-        _CACHE.update({k: v for k, v in disco.items() if k not in _CACHE})
-        tmp = f"{CACHE}.{os.getpid()}"
-        with gzip.open(tmp, "wt", encoding="utf-8") as f:
-            json.dump(_CACHE, f)
-        os.replace(tmp, CACHE)
+        if not _NUEVOS:
+            import atexit
+            atexit.register(_guardar)
+        _NUEVOS.update(faltan)
+
+
+_NUEVOS = set()
+
+
+def _guardar():
+    """El archivo se escribe una vez, al terminar. FICHA 122: escribirlo en cada vector nuevo tardaba 11 segundos y se
+    contaba como latencia de la busqueda; un embedding solo tarda medio segundo."""
+    disco = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
+    disco.update({k: _CACHE[k] for k in _NUEVOS})
+    tmp = f"{CACHE}.{os.getpid()}"
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=1) as f:
+        json.dump(disco, f, separators=(",", ":"))
+    os.replace(tmp, CACHE)
 
 
 def _coseno(q, doc):
