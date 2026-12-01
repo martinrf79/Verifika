@@ -27,12 +27,6 @@ TIENDA = F.TIENDA
 CACHE = os.path.join(AQUI, "consultas.json.gz")
 RRF = 60  # la constante usual de la fusion por rango reciproco
 
-LISTAS = ["color", "conecta_por", "plataformas", "requiere", "provee"]
-SI_NO = ["microfono", "cancelacion_ruido", "resistencia_agua", "retroiluminacion", "bateria"]
-TEXTOS = ["marca", "panel", "switch_teclado", "uso", "material", "resolucion"]
-NUMEROS = ["precio", "peso", "hz", "pulgadas", "capacidad_gb", "ram_gb", "disco_gb", "nucleos", "potencia_w",
-           "memoria_video_gb", "fuente_recomendada_w"]
-
 
 def n(t):
     t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
@@ -43,45 +37,132 @@ def ident(k):
     return " | ".join(k)
 
 
+# ---------------------------------------------------------------- la fuente entera, con el tipo de cada columna
+#
+# 2-dic, FICHA 122: la herramienta leia una lista de columnas escrita a mano, y la fuente trae mas: bluetooth, wifi,
+# puertos, procesador, garantia, contenido de la caja, no compatible. Y no miraba el stock: se podia ofrecer un modelo o un
+# color agotado. Ahora toda columna de los tres archivos de la tienda entra, y su tipo sale de los datos, no de una lista:
+#   LISTAS: las columnas de compatibilidad con valores separados por barra, y el color de las variantes con stock.
+#   SI_NO: las columnas donde todo valor empieza con si o no; la fila muestra el texto entero.
+#   NUMEROS: los que la vista ya saca del texto, mas la garantia en meses.
+#   TEXTOS: todo lo demas; el filtro vale si el texto de la columna contiene las palabras pedidas, en orden.
+# Una columna nueva de la tienda entra sola con su tipo. Las internas son las que repiten otras o no son del producto.
+INTERNAS = {"id", "nombre", "categoria", "precio_ars", "stock", "descripcion", "descripcion_rica", "tags", "peso_gramos",
+            "marca", "modelo", "color", "uso_recomendado", "caracteristicas_extra"}
+# Las columnas de specs cuyo numero ya saca la vista, `conceptos/fuente.vista`, con el nombre que lleva el numero.
+_NUM_DE = {"hz": "hz", "potencia": "potencia_w", "pulgadas": "pulgadas", "nucleos": "nucleos",
+           "memoria_video": "memoria_video_gb", "fuente_recomendada": "fuente_recomendada_w"}
+NUMEROS = ["precio", "peso", "hz", "pulgadas", "capacidad_gb", "ram_gb", "disco_gb", "nucleos", "potencia_w",
+           "memoria_video_gb", "fuente_recomendada_w", "garantia_meses"]
+_SI_NO_RE = re.compile(r"^(si|no)\b")
+
+
+def _columnas():
+    """(LISTAS, SI_NO, TEXTOS) leidas de los encabezados y los valores de la fuente."""
+    filas_p = F._leer("productos.csv")
+    compat, specs = list(F.COMPAT.values()), list(F.SPECS.values())
+    listas = ["color"] + [c for c in (compat[0] if compat else {}) if c not in ("marca", "modelo", "categoria")
+                          and any("|" in (r[c] or "") for r in compat)]
+    si_no, textos = [], ["marca", "uso", "extra"]
+    for origen, filas in (("specs", specs), ("compat", compat), ("productos", filas_p)):
+        for c in (filas[0] if filas else {}):
+            if c in INTERNAS or c in listas or c in _NUM_DE or c in ("marca", "modelo", "categoria") \
+                    or c == "garantia_meses":
+                continue
+            vals = [n(r[c]) for r in filas if (r[c] or "").strip()]
+            if vals and all(_SI_NO_RE.match(x) for x in vals):
+                si_no.append(c)
+            elif c not in textos:
+                textos.append(c)
+    return listas, si_no, textos
+
+
+LISTAS, SI_NO, TEXTOS = _columnas()
+
+
+def _vista(k):
+    """La fila entera de un modelo: la vista de siempre mas las columnas que no leia, el stock por color y la garantia."""
+    v = dict(F.VISTA[k])
+    variantes = F.MOD[k]
+    v["stock"] = sum(int(f["stock"] or 0) for f in variantes)
+    v["color"] = [f["color"] for f in variantes if f["color"] and int(f["stock"] or 0) > 0]
+    v["sin_stock_color"] = [f["color"] for f in variantes if f["color"] and int(f["stock"] or 0) <= 0]
+    p, c, s = variantes[0], F.COMPAT.get(k, {}), F.SPECS.get(k, {})
+    v["garantia_meses"] = float(p["garantia_meses"]) if p.get("garantia_meses") else None
+    for col in SI_NO + TEXTOS + LISTAS:
+        if col in ("color",) or col in ("marca", "uso", "extra"):
+            continue
+        for fuente_ in (s, c, p):
+            if col in fuente_:
+                v[col] = (F._lista(fuente_[col]) if col in LISTAS else (fuente_[col] or "").strip())
+                break
+    return v
+
+
 _, ALIAS, RUBROS, MODELOS = NR.fuente(TIENDA)
-CLAVES = list(F.VISTA)
-DOCS = {k: NR.doc_producto(k, MODELOS[k], ALIAS) for k in CLAVES}
+TODAS = list(F.VISTA)
+FUENTE = {k: _vista(k) for k in TODAS}
+# Lo que se ofrece: los modelos con stock en alguna variante. Los agotados se informan aparte, `sin_stock`.
+CLAVES = [k for k in TODAS if FUENTE[k]["stock"] > 0]
+DOCS = {k: NR.doc_producto(k, MODELOS[k], ALIAS) for k in TODAS}
 NO_VENDE = [d for _, d in NR.indice_rubros(RUBROS, ALIAS, TIENDA) if d.startswith(NR.NO_SE_VENDE)]
+SIN_DATO = "la fuente no dice"
 
 
 # ---------------------------------------------------------------- lo que la tienda tiene, para el modelo
 
 def vocabulario():
-    """Los rubros, los campos y sus valores, sacados de la fuente: lo que el modelo puede pedir como filtro exacto."""
-    vals = {c: sorted({str(y) for v in F.VISTA.values() for y in (v[c] or [])}) for c in LISTAS}
-    vals.update({c: sorted({str(v[c]) for v in F.VISTA.values() if v[c]}) for c in ("marca", "panel", "switch_teclado",
-                                                                                      "uso", "material", "resolucion")})
-    return {"rubros": sorted({k[0] for k in CLAVES}), "valores": vals, "si_no": SI_NO, "numeros": NUMEROS}
+    """Los rubros, los campos y sus valores, sacados de la fuente: lo que el modelo puede pedir como filtro."""
+    vals = {c: sorted({str(y) for v in FUENTE.values() for y in (v.get(c) or [])}) for c in LISTAS}
+    vals.update({c: sorted({str(v[c]) for v in FUENTE.values() if v.get(c)}) for c in TEXTOS})
+    return {"rubros": sorted({k[0] for k in TODAS}), "valores": vals, "si_no": SI_NO, "numeros": NUMEROS}
 
 
 # ---------------------------------------------------------------- los filtros, literales
 
+def tiene_dato(v, campo):
+    return v.get(campo) not in (None, "", [])
+
+
+def _contiene(texto, quiere):
+    return re.search(r"(^| )" + re.escape(n(quiere)) + r"( |$)", n(texto)) is not None if n(quiere) else False
+
+
 def _cumple(v, campo, x):
+    """True o False segun la fuente. Sin dato en esa columna es None: la fuente no dice, y no pasa ningun filtro, ni el
+    que pide ni el que excluye."""
+    if campo not in LISTAS + SI_NO + TEXTOS + NUMEROS:
+        raise ValueError(f"campo desconocido: {campo}")
+    if not tiene_dato(v, campo):
+        return None
     if campo in LISTAS:
         quiere = x if isinstance(x, list) else [x]
-        return bool({n(y) for y in (v[campo] or [])} & {n(q) for q in quiere})
+        return bool({n(y) for y in v[campo]} & {n(q) for q in quiere})
     if campo in SI_NO:
-        return n(v[campo]).startswith("si") if x else n(v[campo]).startswith("no")
+        return n(v[campo]).startswith("si") == bool(x)
     if campo in TEXTOS:
+        # Una columna de texto donde la fuente contesta que no empezando con "no", como wifi, "no, este modelo se
+        # conecta solo por USB", se puede pedir con si o no.
+        if isinstance(x, bool) or n(x) in ("si", "no", "true", "false"):
+            quiere_si = x if isinstance(x, bool) else n(x) in ("si", "true")
+            return (not _SI_NO_RE.match(n(v[campo])) or n(v[campo]).startswith("si")) == quiere_si
         quiere = x if isinstance(x, list) else [x]
-        return n(v[campo]) in {n(q) for q in quiere}
-    if campo in NUMEROS:
-        val = v[campo]
-        if val is None:
-            return False
-        if isinstance(x, dict):
-            return (x.get("min") is None or val >= x["min"]) and (x.get("max") is None or val <= x["max"])
-        return float(val) == float(x)
-    raise ValueError(f"campo desconocido: {campo}")
+        return any(n(v[campo]) == n(q) or _contiene(v[campo], q) for q in quiere)
+    val = v[campo]
+    if isinstance(x, dict):
+        return (x.get("min") is None or val >= x["min"]) and (x.get("max") is None or val <= x["max"])
+    return float(val) == float(x)
+
+
+def cumple(v, campo, x):
+    """El filtro como lo pide la busqueda, con el _no que excluye: True, False o None si la fuente no dice."""
+    niega = campo.endswith("_no")
+    r = _cumple(v, campo[:-3] if niega else campo, x)
+    return r if r is None or not niega else not r
 
 
 # Un valor que esta en varias columnas, como wifi en conecta_por, requiere y provee, va a la primera de LISTAS.
-_VALOR_DE = {n(y): c for c in reversed(LISTAS) for v in F.VISTA.values() for y in (v[c] or [])}
+_VALOR_DE = {n(y): c for c in reversed(LISTAS) for v in FUENTE.values() for y in (v.get(c) or [])}
 
 
 def _atajo(campo, x):
@@ -94,15 +175,17 @@ def _atajo(campo, x):
     return _VALOR_DE[n(base)] + ("_no" if niega else ""), base
 
 
-def filtrar(rubro, filtros):
-    """Las claves que cumplen el rubro y cada filtro. Un filtro que termina en _no excluye."""
-    ks = [k for k in CLAVES if not rubro or n(k[0]) == n(rubro)]
-    for campo, x in (filtros or {}).items():
-        campo, x = _atajo(campo, x)
-        if campo.endswith("_no"):
-            ks = [k for k in ks if not _cumple(F.VISTA[k], campo[:-3], x)]
-        else:
-            ks = [k for k in ks if _cumple(F.VISTA[k], campo, x)]
+def normalizar(filtros):
+    """Los filtros con el atajo resuelto: [(campo, valor)]."""
+    return [_atajo(c, x) for c, x in (filtros or {}).items()]
+
+
+def filtrar(rubro, filtros, claves=None):
+    """Las claves que cumplen el rubro y cada filtro. Un filtro que termina en _no excluye. claves: de donde se filtra;
+    por defecto, los modelos con stock."""
+    ks = [k for k in (CLAVES if claves is None else claves) if not rubro or n(k[0]) == n(rubro)]
+    for campo, x in normalizar(filtros):
+        ks = [k for k in ks if cumple(FUENTE[k], campo, x) is True]
     return ks
 
 
@@ -112,8 +195,13 @@ def _tokens(t):
     return n(t).split()
 
 
-_DOC_TOK = {k: set(_tokens(" ".join([k[0], k[1], k[2], F.VISTA[k]["nombre"], F.VISTA[k]["extra"], F.VISTA[k]["uso"]])))
-            for k in CLAVES}
+# Las palabras de cada modelo: el nombre, las palabras de busqueda que escribio la tienda, `tags`, y el texto de toda
+# columna de la fuente. Asi el texto libre encuentra lo que esta en cualquier columna, "wifi 6" o "hdmi 2.1".
+_TAGS = {k: " ".join(f["tags"] for f in F.MOD[k]) for k in TODAS}
+_DOC_TOK = {k: set(_tokens(" ".join([k[0], k[1], k[2], FUENTE[k]["nombre"], _TAGS[k]]
+                                    + [str(FUENTE[k].get(c) or "") for c in TEXTOS + SI_NO]
+                                    + [" ".join(FUENTE[k].get(c) or []) for c in LISTAS])))
+            for k in TODAS}
 _DF = {}
 for _ts in _DOC_TOK.values():
     for _w in _ts:
@@ -130,9 +218,9 @@ def por_palabras(texto, ks):
         s = 0.0
         for w in q:
             if w in _DOC_TOK[k]:
-                s += math.log(len(CLAVES) / _DF[w])
+                s += math.log(len(TODAS) / _DF[w])
             elif len(w) >= 4 and w in compacto:
-                s += math.log(len(CLAVES))
+                s += math.log(len(TODAS))
         if s:
             out[k] = s
     return out
@@ -178,7 +266,9 @@ def precargar(textos):
         _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
     faltan = list(dict.fromkeys(t for t in textos if t and t not in _CACHE))
     if faltan:
-        vs = consultas(faltan)
+        vs = {}
+        for i in range(0, len(faltan), 100):  # la API de embeddings acepta hasta cien textos por pedido
+            vs.update(consultas(faltan[i:i + 100]))
         _CACHE.update({t: [round(x, 5) for x in vs[t]] for t in faltan})
         if not _NUEVOS:
             import atexit
@@ -200,6 +290,18 @@ def _guardar():
     os.replace(tmp, CACHE)
 
 
+def cache_del_arnes():
+    """Los arneses de `probar_catalogo` piden miles de vectores, cada modelo escrito de cuatro formas y cada palabra clave
+    de la FAQ: van a su propio archivo, fuera de git, y no engordan el de las corridas de Luna. Se regeneran solos."""
+    global CACHE
+    if CACHE.endswith("consultas_arnes.json.gz"):
+        return
+    precargar([])  # lo de las corridas, que el arnes tambien puede usar, queda en memoria
+    CACHE = os.path.join(AQUI, "consultas_arnes.json.gz")
+    if os.path.exists(CACHE):
+        _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
+
+
 def _coseno(q, doc):
     pos, v, d = V.indice(TIENDA)
     i = pos[doc]
@@ -211,43 +313,134 @@ def por_embeddings(texto, ks):
     return {k: _coseno(q, DOCS[k]) for k in ks}
 
 
+def nombra(texto, k):
+    """El texto nombra el modelo k si trae todos sus codigos, las palabras del modelo con cifras, pegados o separados:
+    "wh1000xm5" o "WH-1000XM5". Un modelo sin cifras, si trae todas sus palabras."""
+    ws = n(k[2]).split()
+    codigos = [w for w in ws if any(c.isdigit() for c in w)]
+    pegado = n(texto).replace(" ", "")
+    if codigos:
+        return all(c in pegado for c in codigos if len(c) > 1) and any(len(c) > 1 for c in codigos)
+    return bool(ws) and set(ws) <= set(n(texto).split())
+
+
 def _rangos(puntajes):
     return {k: i for i, k in enumerate(sorted(puntajes, key=lambda k: -puntajes[k]))}
 
 
 # ---------------------------------------------------------------- la herramienta
 
+# Lo que en un rubro es igual para todos sus modelos, como lo que trae la caja, no ayuda a elegir: va una vez en el
+# indice del rubro y no en cada fila.
+_COMUN = {}
+for _r in {k[0] for k in TODAS}:
+    _ks = [k for k in TODAS if k[0] == _r]
+    _COMUN[_r] = {c: FUENTE[_ks[0]].get(c) for c in TEXTOS + SI_NO
+                  if len(_ks) > 1 and tiene_dato(FUENTE[_ks[0]], c)
+                  and all(FUENTE[k].get(c) == FUENTE[_ks[0]].get(c) for k in _ks)}
+
+
 def fila(k):
-    """Lo que el modelo ve de un producto: el identificador y los campos que tiene."""
-    v = F.VISTA[k]
+    """Lo que el modelo ve de un producto: el identificador y cada columna de la fuente que trae dato, salvo lo comun a
+    todo el rubro. Los colores agotados van aparte."""
+    v = FUENTE[k]
     out = {"id": ident(k), "rubro": k[0], "marca": k[1], "modelo": k[2], "precio": v["precio"]}
-    for c in LISTAS + SI_NO + TEXTOS[1:] + NUMEROS[1:] + ["extra", "origen"]:
-        if v.get(c) not in (None, "", []):
+    for c in LISTAS + SI_NO + TEXTOS[1:] + NUMEROS[1:]:
+        if tiene_dato(v, c) and c not in _COMUN[k[0]]:
             out[c] = v[c]
+    if v["sin_stock_color"]:
+        out["colores_agotados"] = v["sin_stock_color"]
     return out
 
 
-def buscar(texto="", rubro="", filtros=None, orden=None, cuantos=10):
-    """{"filas", "total", "no_vende"}. orden: {"campo": ..., "sentido": "asc" | "desc"} sobre todo lo filtrado; sin
-    orden, por texto. no_vende: lo que la tienda declara que no vende y se parece al texto mas que cualquier producto."""
-    ks = filtrar(rubro, filtros)
-    out = {"total": len(ks), "filas": [], "no_vende": []}
-    if not ks:
-        return out
+def _ordenar(ks, texto, orden):
     if orden:
         campo, desc = orden["campo"], orden.get("sentido") == "desc"
-        ks = [k for k in ks if F.VISTA[k][campo] is not None]
-        ks = sorted(ks, key=lambda k: (-F.VISTA[k][campo] if desc else F.VISTA[k][campo], k))
-    elif texto.strip():
+        ks = [k for k in ks if FUENTE[k][campo] is not None]
+        return sorted(ks, key=lambda k: (-FUENTE[k][campo] if desc else FUENTE[k][campo], k))
+    if texto.strip():
         rp, re_ = _rangos(por_palabras(texto, ks)), _rangos(por_embeddings(texto, ks))
         rrf = {k: 1 / (RRF + re_[k]) + (1 / (RRF + rp[k]) if k in rp else 0) for k in ks}
-        ks = sorted(ks, key=lambda k: -rrf[k])
-        q = _vector(texto)
-        mejor = max(_coseno(q, DOCS[k]) for k in ks[:5])
-        out["no_vende"] = [d[len(NR.NO_SE_VENDE):] for d in NO_VENDE if _coseno(q, d) > mejor]
-    else:
-        ks = sorted(ks, key=lambda k: (F.VISTA[k]["precio"], k))
+        return sorted(ks, key=lambda k: -rrf[k])
+    return sorted(ks, key=lambda k: (FUENTE[k]["precio"], k))
+
+
+def _nombre_filtro(campo, x):
+    if isinstance(x, dict):
+        return f"{campo} " + " ".join(f"{a} {x[a]:g}" for a in ("min", "max") if x.get(a) is not None)
+    return f"{campo} {x}"
+
+
+def buscar(texto="", rubro="", filtros=None, orden=None, cuantos=10):
+    """{"total", "filas", "no_vende", y cuando hace falta "sin_stock", "casi" y "ningun_producto_tiene"}.
+
+    orden: {"campo": ..., "sentido": "asc" | "desc"} sobre todo lo filtrado; sin orden, por texto; sin texto, por precio.
+    no_vende: lo que la tienda declara que no vende y se parece al texto mas que cualquier producto.
+    sin_stock: los modelos agotados que cumplen lo pedido y se nombran en el texto, o todos si no queda ninguno con stock.
+    casi: si nada cumple todos los filtros, los que cumplen todos menos uno, cada uno con lo que cumple: si, no o la
+    fuente no dice. ningun_producto_tiene: los filtros que ningun modelo del rubro cumple, ni agotado. Es la evidencia de
+    que no hay, por codigo: el modelo no tiene que deducirla."""
+    ks = filtrar(rubro, filtros)
+    out = {"total": len(ks), "filas": [], "no_vende": []}
+    q = _vector(texto) if texto.strip() else None
+    ks = _ordenar(ks, texto, orden)
     out["filas"] = [fila(k) for k in ks[:cuantos]]
+    if q is not None:
+        pool = ks[:5] or [k for k in CLAVES if not rubro or n(k[0]) == n(rubro)]
+        mejor = max((_coseno(q, DOCS[k]) for k in pool), default=-1.0)
+        out["no_vende"] = [d[len(NR.NO_SE_VENDE):] for d in NO_VENDE if _coseno(q, d) > mejor]
+    # Los agotados que cumplen lo pedido: si no queda ninguno con stock, todos, porque es lo que hay que decir; si quedan,
+    # solo los que el texto nombra, "el G24F 2", y no los que comparten una palabra suelta con el texto.
+    agotados = filtrar(rubro, filtros, [k for k in TODAS if FUENTE[k]["stock"] <= 0])
+    if ks:
+        agotados = [k for k in agotados if nombra(texto, k)]
+    if agotados:
+        out["sin_stock"] = [ident(k) for k in _ordenar(agotados, texto, orden)[:3]]
+    fs = normalizar(filtros)
+    if not ks and fs:
+        rub = [k for k in TODAS if not rubro or n(k[0]) == n(rubro)]
+        out["ningun_producto_tiene"] = [_nombre_filtro(c, x) for c, x in fs
+                                        if not any(cumple(FUENTE[k], c, x) is True for k in rub)]
+        if len(fs) > 1 or rubro:
+            casi = [k for k in CLAVES if (not rubro or n(k[0]) == n(rubro))
+                    and sum(cumple(FUENTE[k], c, x) is True for c, x in fs) >= len(fs) - 1]
+            filas = []
+            for k in _ordenar(casi, texto, orden)[:cuantos]:
+                f = fila(k)
+                f["cumple"] = {_nombre_filtro(c, x): (lambda r: SIN_DATO if r is None else r)(cumple(FUENTE[k], c, x))
+                               for c, x in fs}
+                filas.append(f)
+            out["casi"] = filas
+    return out
+
+
+# ---------------------------------------------------------------- compatibles, FICHA 122 F6
+
+def _prod(k):
+    return {"marca": k[1], "modelo": k[2], "categoria": k[0], "nombre": FUENTE[k]["nombre"]}
+
+
+def compatibles(id_, rubro, cuantos=10):
+    """Lo del rubro que va con un producto ya elegido: la fuente para esa placa, la memoria para esa notebook. Usa la
+    compatibilidad del bot vivo, `app/core/compatibilidad.evaluar_par`, que cruza lo que uno requiere contra lo que el
+    otro provee, por familia de conector, y el no compatible explicito. Tres grupos: compatibles, incompatibles con el
+    motivo, y sin dato, cuando ninguno de los dos declara la familia que hace falta: eso no es un si ni un no."""
+    from app.core import compatibilidad as C
+    k = tuple(str(id_).split(" | "))
+    if k not in FUENTE:
+        return {"error": f"no existe el producto {id_}"}
+    out = {"compatibles": [], "incompatibles": [], "sin_dato": 0}
+    for j in _ordenar([j for j in CLAVES if n(j[0]) == n(rubro) and j != k], "", None):
+        v, motivo = C.evaluar_par(_prod(k), _prod(j), TIENDA)
+        if v == "compatible":
+            out["compatibles"].append(fila(j))
+        elif v == "incompatible":
+            out["incompatibles"].append({"id": ident(j), "motivo": motivo})
+        else:
+            out["sin_dato"] += 1
+    out["total_compatibles"] = len(out["compatibles"])
+    out["compatibles"] = out["compatibles"][:cuantos]
+    out["incompatibles"] = out["incompatibles"][:3]
     return out
 
 

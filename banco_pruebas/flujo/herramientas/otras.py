@@ -19,6 +19,18 @@ _TD = NT.docs(_FAQ, _TALIAS)
 _POR_TEMA = {f["tema"]: f for f in _FAQ}
 
 
+def _raiz(w):
+    """La palabra sin plural ni genero, para que "usada" encuentre la clave "usados" y "cuota" la clave "cuotas": la
+    comparacion de palabras clave no depende de como se flexiona la palabra. 2-dic, FICHA 122 F7."""
+    if len(w) > 4 and w.endswith("es") and w[-3] not in "aeiou":
+        w = w[:-2]
+    elif len(w) > 3 and w.endswith("s"):
+        w = w[:-1]
+    if len(w) > 3 and w[-1] in "aoe":
+        w = w[:-1]
+    return w
+
+
 def faq(texto, cuantos=3):
     q = B._vector(texto)
     pos = B.V.indice(B.TIENDA)[0]
@@ -26,9 +38,10 @@ def faq(texto, cuantos=3):
     for t, d in _TD:
         if d in pos:
             mejor[t] = max(mejor.get(t, -1.0), B._coseno(q, d))
-    palabras = set(B._tokens(texto))
+    palabras = {_raiz(w) for w in B._tokens(texto)}
     for t, f in _POR_TEMA.items():
-        claves = {w for k in str(f.get("keywords") or "").strip("[]").replace("'", "").split(",") for w in B._tokens(k)}
+        claves = {_raiz(w) for k in str(f.get("keywords") or "").strip("[]").replace("'", "").split(",")
+                  for w in B._tokens(k)}
         if palabras & claves:
             mejor[t] = mejor.get(t, -1.0) + 0.05 * len(palabras & claves)
     temas = sorted(mejor, key=lambda t: -mejor[t])[:cuantos]
@@ -51,6 +64,9 @@ def cuentas(renglones, pago=None):
         k = tuple(r["id"].split(" | "))
         if k not in B.F.VISTA:
             errores.append(f"no existe el producto {r['id']}")
+            continue
+        if B.FUENTE[k]["stock"] <= 0:
+            errores.append(f"el producto {r['id']} esta agotado: no se cotiza")
             continue
         sub = B.F.VISTA[k]["precio"] * int(r.get("cantidad") or 1)
         d = (r.get("destino") or "").strip()

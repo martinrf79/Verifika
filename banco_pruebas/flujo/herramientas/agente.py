@@ -119,36 +119,55 @@ def _indice():
     for k in B.CLAVES:
         r = idx.setdefault(k[0], {"n": 0, "c": {}})
         r["n"] += 1
-        v = B.F.VISTA[k]
+        v = B.FUENTE[k]
         for c in B.LISTAS + B.TEXTOS:
-            for y in (v[c] if isinstance(v[c], list) else [v[c]]):
+            for y in (v.get(c) if isinstance(v.get(c), list) else [v.get(c)]):
                 if y not in (None, ""):
                     r["c"].setdefault(c, set()).add(str(y))
         for c in B.SI_NO:
-            if v[c] not in (None, ""):
-                r["c"].setdefault(c, set()).add("si")
+            if v.get(c) not in (None, ""):
+                r["c"].setdefault(c, set()).add("si" if B.n(v[c]).startswith("si") else "no")
         for c in B.NUMEROS:
-            if v[c] is not None:
+            if v.get(c) is not None:
                 r["c"].setdefault(c, set()).add(float(v[c]))
     return idx
 
 
 INDICE = _indice()
 COLUMNAS = B.LISTAS + B.SI_NO + B.TEXTOS + B.NUMEROS
+# Un texto se lista con sus valores si son pocos y cortos; si no, el indice dice que se filtra por palabras que contiene.
+LISTAR_HASTA, LARGO_HASTA = 15, 40
+
+
+def _listable(s, total=None):
+    """Un texto se lista si sus valores son pocos, cortos y agrupan productos: las dimensiones, una por modelo, no."""
+    return len(s) <= LISTAR_HASTA and all(len(y) <= LARGO_HASTA for y in s) \
+        and (total is None or len(s) <= max(2, total // 2))
+
+
+def _num(x):
+    return f"{x:.0f}" if x == int(x) else f"{x:g}"
 
 
 def indice_texto():
     out = []
     for rb, r in sorted(INDICE.items()):
-        ps = []
+        ps, libres = [], []
         for c, s in r["c"].items():
+            if c in B._COMUN[rb]:
+                continue
             if c in B.NUMEROS:
-                ps.append(f"{c} de {min(s):g} a {max(s):g}")
+                ps.append(f"{c} {_num(min(s))}" if min(s) == max(s) else f"{c} de {_num(min(s))} a {_num(max(s))}")
             elif c in B.SI_NO:
-                ps.append(f"{c} si o no")
+                ps.append(f"{c} {' o '.join(sorted(s))}")
+            elif c in B.LISTAS or _listable(s, r["n"]):
+                ps.append(f"{c}: {' | '.join(sorted(s))}")
             else:
-                ps.append(f"{c}: {', '.join(sorted(s))}")
-        out.append(f"- {rb}, {r['n']} productos. " + "; ".join(ps))
+                libres.append(c)
+        if libres:
+            ps.append(f"texto libre, se filtra por palabras que contiene: {', '.join(libres)}")
+        comun = "; ".join(f"{c}: {x}" for c, x in B._COMUN[rb].items())
+        out.append(f"- {rb}, {r['n']} productos. " + "; ".join(ps) + (f". Igual en todo el rubro, {comun}" if comun else ""))
     return "\n".join(out)
 
 
@@ -200,7 +219,14 @@ def herramientas_d(forma):
     p["properties"]["preguntas"] = {"type": "array", "items": {"type": "integer"},
                                     "description": "los numeros de las preguntas de la lista que el texto contesta"}
     p["required"] += ["lista", "preguntas"]
-    return [buscar, HERRAMIENTAS[1], HERRAMIENTAS[2], resp]
+    compat = {"type": "function", "function": {
+        "name": "compatibles", "strict": True,
+        "description": "Lo de un rubro que va con un producto ya elegido o que el cliente tiene y la tienda vende, por "
+                       "lo que uno requiere y el otro provee: compatibles, incompatibles con el motivo, y cuantos sin dato.",
+        "parameters": {"type": "object", "additionalProperties": False, "properties": {
+            "id": {"type": "string", "description": "el id de una fila que trajo una busqueda"},
+            "rubro": {"type": "string", "enum": RUBROS}}, "required": ["id", "rubro"]}}}
+    return [buscar, compat, HERRAMIENTAS[1], HERRAMIENTAS[2], resp]
 
 
 def validar_busqueda(args, mensaje, forma):
@@ -241,11 +267,18 @@ def validar_busqueda(args, mensaje, forma):
             filtros[clave] = v in ("si", "true")
         else:
             validos = {B.n(y): y for y in cols[c]}
-            if B.n(x.get("valor")) not in validos:
+            if c in B.TEXTOS and B.n(x.get("valor")) in ("si", "no"):
+                v = B.n(x.get("valor"))  # si: la fuente trae el dato y no dice que no; no: dice que no
+            elif c in B.TEXTOS and B.n(x.get("valor")) not in validos \
+                    and any(B._contiene(y, x.get("valor")) for y in cols[c]):
+                v = x.get("valor")  # un texto se filtra por las palabras que contiene, si alguna fila del rubro las tiene
+            elif B.n(x.get("valor")) not in validos:
+                muestra = ' | '.join(sorted(cols[c])) if c in B.LISTAS or _listable(cols[c]) else "es texto libre"
                 rech.append(("D1", f"el valor {x.get('valor')!r} no existe en {c}; los que existen: "
-                                   f"{', '.join(sorted(cols[c]))}. Si lo pidio el cliente, ningun producto del rubro lo tiene: es no_hay"))
+                                   f"{muestra}. Si lo pidio el cliente, ningun producto del rubro lo tiene: es no_hay"))
                 continue
-            v = validos[B.n(x.get("valor"))]
+            else:
+                v = validos[B.n(x.get("valor"))]
             previo = filtros.get(clave)
             filtros[clave] = (previo if isinstance(previo, list) else [previo] if previo else []) + [v]
     return rech, filtros
@@ -302,7 +335,14 @@ def ejecutar(nombre, args):
         return O.faq(args["texto"])
     if nombre == "hacer_cuentas":
         return O.cuentas(args["renglones"], args.get("pago"))
+    if nombre == "compatibles":
+        return B.compatibles(args["id"], args["rubro"])
     raise ValueError(nombre)
+
+
+def filas_de(res):
+    """Las filas de producto de un resultado de herramienta: las que puede citar la respuesta, D2."""
+    return [f for c in ("filas", "compatibles", "casi") for f in res.get(c) or []]
 
 
 def informacion_correcta(clave):
@@ -455,37 +495,69 @@ def arnes():
 VUELTAS_BUSQUEDA = 3
 
 
-def turno_d(cli, clave, forma):
-    """El turno con el indice y las defensas, FICHA 122. forma A: D1 a D3; forma B: D1 a D4."""
-    texto = _texto(clave)
+def _args(c):
+    """Los argumentos de una llamada, o None si el JSON llego roto o cortado."""
+    try:
+        a = json.loads(c.arguments or "{}")
+        return a if isinstance(a, dict) else None
+    except ValueError:
+        return None
+
+
+# Lo que sale cuando el modelo no llega a una respuesta valida: vacio, como en el bot vivo, donde
+# `flujo/turno.procesar_turno` pregunta en que puede ayudar. FICHA 122 F9: el turno termina sin inventar.
+SIN_RESPUESTA = {"texto": "", "lineas": [], "lista": [], "preguntas": []}
+
+SISTEMA_D += """- No escribas montos, sumas, totales ni costos de envio en el texto: si hay que cotizar, llama a hacer_cuentas y el
+  sistema pone el presupuesto debajo de tu texto, con los montos de la tienda.
+"""
+
+
+def turno_d(cli, clave, forma, llamar=None, mensaje=None):
+    """El turno con el indice y las defensas, FICHA 122. forma A: D1 a D3; forma B: D1 a D4. llamar: la llamada al
+    modelo, para probar el turno con respuestas rotas sin gastar; por defecto `_llamar`."""
+    texto = mensaje if mensaje is not None else _texto(clave)
+    llamar = llamar or _llamar
     hs = herramientas_d(forma)
     r0 = len(B.REINTENTOS)
     entrada = [{"role": "user", "content": f"MENSAJE DEL CLIENTE:\n{texto}"}]
     traza, rechazos, vistos, buscados, e, s, t0 = [], [], set(), set(), 0, 0, time.time()
-    final, llamada, busquedas, t_modelo = None, 0, 0, 0.0
+    final, llamada, busquedas, t_modelo, fallo = None, 0, 0, 0.0, ""
     while final is None and llamada < VUELTAS_BUSQUEDA + 3:
         forzada = busquedas >= VUELTAS_BUSQUEDA
         t1 = time.time()
-        r = _llamar(cli, entrada, hs, SISTEMA_D,
-                    {"type": "function", "name": "responder"} if forzada else "required")
-        e += r.usage.input_tokens or 0
-        s += r.usage.output_tokens or 0
+        try:
+            r = llamar(cli, entrada, hs, SISTEMA_D,
+                       {"type": "function", "name": "responder"} if forzada else "required")
+        except Exception as ex:  # noqa: BLE001 — el modelo cayo o tardo de mas: el turno termina sin inventar
+            fallo = f"el modelo no contesto: {type(ex).__name__}: {str(ex)[:120]}"
+            break
+        e += getattr(r.usage, "input_tokens", 0) or 0
+        s += getattr(r.usage, "output_tokens", 0) or 0
         entrada += [x.model_dump(exclude_none=True) for x in r.output]
         busco = False
         llamadas = [x for x in r.output if x.type == "function_call"]
         t_modelo += time.time() - t1
         # Los vectores de todas las busquedas de la vuelta, en un solo pedido.
-        textos = [json.loads(c.arguments or "{}") for c in llamadas]
+        textos = [_args(c) or {} for c in llamadas]
         B.precargar([a.get("texto") for c, a in zip(llamadas, textos)
                      if c.name in ("buscar_catalogo", "consultar_faq") and not a.get("orden")])
         for c in llamadas:
-            args = json.loads(c.arguments or "{}")
+            args = _args(c)
             rech = []
-            if c.name == "responder":
+            if args is None:
+                res = {"error": "los argumentos llegaron rotos, no son un JSON completo", "hace": "volve a llamar"}
+                args = {"crudo": (c.arguments or "")[:300]}
+            elif c.name == "responder":
                 rech = validar_respuesta(args, vistos, buscados)
-                # La llamada forzada con rechazos se acepta igual y queda anotada: en el bot sale el texto del codigo.
-                if not rech or forzada:
+                # La llamada forzada con rechazos se acepta si solo falta algo, D3; si cita un id que no trajo ninguna
+                # herramienta, D2, no sale: el turno termina sin inventar.
+                if not rech or (forzada and not any(d == "D2" for d, _ in rech)):
                     final = args
+                elif forzada:
+                    fallo = "la respuesta forzada cita ids que no trajo ninguna herramienta"
+                    llamada += 1
+                    break
                 res = {"ok": True} if not rech else {"rechazado": [m for _, m in rech],
                                                      "hace": "corregi y volve a responder"}
             elif c.name == "buscar_catalogo":
@@ -502,20 +574,90 @@ def turno_d(cli, clave, forma):
                     res = ejecutar(c.name, args)
                 except Exception as ex:  # noqa: BLE001
                     res = {"error": str(ex)[:200]}
-            vistos |= {f["id"] for f in res.get("filas", [])}
+                if c.name == "compatibles" and "error" not in res:
+                    buscados.add(args.get("rubro") or "")
+            vistos |= {f["id"] for f in filas_de(res)}
             rechazos += [{"vuelta": llamada, "herramienta": c.name, "defensa": d, "motivo": m,
                           "final": c.name == "responder" and forzada} for d, m in rech]
             traza.append({"vuelta": llamada, "seg": round(time.time() - t1, 2), "herramienta": c.name,
                           "args": args, "resultado": res})
             entrada.append({"type": "function_call_output", "call_id": c.call_id,
                             "output": json.dumps(res, ensure_ascii=False)})
-        busquedas += busco
-        llamada += 1
-    return {"clave": clave, "mensaje": texto, "control": False, "forma": forma, "final": final, "traza": traza,
+        else:
+            busquedas += busco
+            llamada += 1
+            continue
+        break
+    if final is None:
+        fallo = fallo or "el modelo no llego a una respuesta valida"
+        final = dict(SIN_RESPUESTA)
+    else:
+        # El presupuesto, por codigo, debajo del texto: la ultima cuenta sin errores que pidio el modelo. F8.
+        cuenta = next((t["resultado"] for t in reversed(traza) if t["herramienta"] == "hacer_cuentas"
+                       and not t["resultado"].get("errores") and t["resultado"].get("renglones")), None)
+        if cuenta:
+            final = dict(final, texto="\n\n".join(x for x in [str(final.get("texto") or "").strip(),
+                                                                O.redactar(cuenta)] if x),
+                         presupuesto=O.redactar(cuenta))
+    return {"clave": clave, "mensaje": texto, "control": False, "forma": forma, "final": final, "fallo": fallo,
+            "traza": traza,
             "rechazos": rechazos, "vueltas": llamada, "seg": round(time.time() - t0, 2),
             "seg_modelo": round(t_modelo, 2), "reintentos_429": len(B.REINTENTOS) - r0, "entrada": e, "salida": s,
             "dolares": (e * PRECIO_E + s * PRECIO_S) / 1e6,
             "inventados": sorted({i for l in (final or {}).get("lineas", []) for i in l.get("ids", [])} - vistos)}
+
+
+def rota():
+    """FICHA 122 F9, sin modelo: el turno con un modelo de mentira que cae, tarda, devuelve JSON cortado, no llama a
+    nada o cita un id inventado. El turno tiene que terminar siempre, sin inventar: o con una respuesta cuyos ids salieron
+    de una herramienta, o vacio. Y con un modelo correcto, con el presupuesto del codigo debajo."""
+    from types import SimpleNamespace as NS
+    B.cache_del_arnes()
+
+    def llamada(nombre, args, i):
+        crudo = args if isinstance(args, str) else json.dumps(args)
+        x = NS(type="function_call", name=nombre, arguments=crudo, call_id=f"c{i}")
+        x.model_dump = lambda **_: {"type": "function_call", "name": nombre, "arguments": crudo, "call_id": f"c{i}"}
+        return x
+
+    def guion(*vueltas):
+        it = iter(vueltas)
+
+        def llamar(*_a, **_k):
+            v = next(it, None)
+            if isinstance(v, Exception):
+                raise v
+            return NS(output=[llamada(n, a, i) for i, (n, a) in enumerate(v or [])],
+                      usage=NS(input_tokens=0, output_tokens=0))
+        return llamar
+    k = next(k for k in B.CLAVES if k[0] == "mouse")
+    busca = ("buscar_catalogo", {"texto": k[2], "rubro": "mouse", "filtros": [], "orden": None, "cuantos": 5})
+    linea = {"pedido": "un mouse", "rubro": "mouse", "cantidad": 1, "ids": [B.ident(k)], "veredicto": "ofrece", "item": 1}
+    bien = ("responder", {"texto": f"Tengo el {k[2]}.", "lineas": [linea], "lista": [{"n": 1, "que": "mouse",
+                                                                                      "tipo": "producto"}],
+                          "preguntas": [], "temas": []})
+    inventa = ("responder", dict(bien[1], lineas=[dict(linea, ids=["mouse | Logitech | M999"])]))
+    cuentas = ("hacer_cuentas", {"renglones": [{"id": B.ident(k), "cantidad": 2, "destino": "Rosario"}]})
+    casos = {
+        "el modelo cae": (guion(TimeoutError("tardo")), "vacio"),
+        "JSON cortado siempre": (guion(*[[("responder", '{"texto": "Tengo el')]] * 9), "vacio"),
+        "no llama a nada": (guion(*[[]] * 9), "vacio"),
+        "cita un id inventado hasta la forzada": (guion([busca], [busca], [busca], [inventa], [inventa]), "vacio"),
+        "JSON cortado y despues bien": (guion([busca], [("responder", '{"texto"')], [bien]), "bien"),
+        "id inventado y despues corrige": (guion([busca], [inventa], [bien]), "bien"),
+        "con cuentas: el presupuesto lo pone el codigo": (guion([busca], [cuentas], [bien]), "presupuesto"),
+    }
+    ok_n = 0
+    for nombre, (llamar, espera) in casos.items():
+        r = turno_d(None, "x", "A", llamar=llamar, mensaje="quiero un mouse")
+        f = r["final"]
+        ids = {i for l in f.get("lineas", []) for i in l.get("ids", [])}
+        sin_inventar = not r["inventados"] and ids <= {B.ident(x) for x in B.CLAVES}
+        ok = sin_inventar and {"vacio": not f["texto"] and r["fallo"], "bien": f["texto"] and not r["fallo"],
+                               "presupuesto": "Presupuesto:" in f["texto"] and "Rosario" in f["texto"]}[espera]
+        ok_n += bool(ok)
+        print(f"{'ok ' if ok else 'MAL'} {nombre}: texto {f['texto'][:60]!r}, fallo {r['fallo'][:60]!r}")
+    print(f"el turno con el modelo roto: {ok_n} de {len(casos)} terminan sin inventar")
 
 
 _TEXTOS = None
@@ -566,6 +708,36 @@ def _res(l):
     if v == "no_se_puede_confirmar":
         return ("sin_leer", [])
     return ("no_hay", None)
+
+
+def divergencia(r):
+    """FICHA 122 F10: por cada linea del oro que Luna no acierta, el primer punto donde se aparto, sobre lo grabado:
+    no busco en ese rubro; busco y ninguna herramienta trajo lo que sirve; lo trajo y eligio otra cosa o dijo no hay;
+    o el oro dice no hay y ofrecio. Asi cada falla con modelo se clasifica sola, sin mirarla a mano."""
+    out = []
+    vistos = {tuple(f["id"].split(" | ")) for t in r["traza"] for f in filas_de(t["resultado"])}
+    rubros = {B.n(t["args"].get("rubro") or "") for t in r["traza"]
+              if t["herramienta"] in ("buscar_catalogo", "compatibles") and not t["resultado"].get("rechazado")}
+    for (ok, seguro, motivo), x in zip(corregir(r["clave"], r["final"]),
+                                        [x for x in ORO[r["clave"]]["lineas"] if not x["opc"] and x["a"] is not None]):
+        if ok:
+            continue
+        rv = next((M._rubro(y) for y in M._set(x["r"]) if M._rubro(y)), None)
+        ops = [a for a in (x["a"] if isinstance(x["a"], list) else [x["a"]]) if isinstance(a, dict) or a == "cualquiera"]
+        sirven = {k for a in ops for k in (M.sirven(a, rv) if isinstance(a, dict) else
+                                           {k for k in B.CLAVES if k[0] == rv})}
+        if not ops:
+            causa = "eligio mal: el oro dice no hay y ofrecio o pregunto"
+        elif rv and B.n(rv) not in rubros and "" not in rubros:
+            causa = "no busco en ese rubro"
+        elif not sirven & vistos:
+            causa = "busco y la herramienta no trajo lo que sirve" if sirven & set(B.CLAVES) else \
+                "lo que sirve segun el oro esta agotado"
+        else:
+            causa = "lo trajo y eligio otra cosa"
+        out.append((causa, motivo))
+    out += [("redacto mal", m) for m in texto_mal(r)]
+    return out
 
 
 def corregir(clave, final):
@@ -689,6 +861,13 @@ def tabla(ver):
                     print(f"   {et} {clave} ids inventados: {r['inventados']}")
                 if mi:
                     print(f"   {et} {clave} montos que no salieron de una herramienta: {mi}")
+        div = collections.Counter(c for clave in MENSAJES if clave in g for c, _ in divergencia(g[clave]))
+        if div:
+            print(f"{et}: primer punto de divergencia {dict(div.most_common())}")
+            if ver:
+                for clave in MENSAJES:
+                    for c, m in divergencia(g[clave]) if clave in g else []:
+                        print(f"   {et} {clave} {c}: {m[:120]}")
         rch = collections.Counter(x["defensa"] for r in g.values() for x in r.get("rechazos", []))
         if rch:
             quedan = sum(1 for r in g.values() for x in r.get("rechazos", []) if x["final"])
@@ -711,5 +890,7 @@ if __name__ == "__main__":
         correr(a[a.index("--correr") + 1], "--control" in a, a[a.index("--forma") + 1] if "--forma" in a else None)
     elif "--arnes" in a:
         arnes()
+    elif "--rota" in a:
+        rota()
     else:
         tabla("--ver" in a)
