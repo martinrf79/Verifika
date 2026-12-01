@@ -166,19 +166,26 @@ def consultas(textos):
 
 
 def _vector(texto):
-    """El vector de la busqueda, guardado. Se escribe a un archivo temporal y se renombra, y antes se vuelve a leer lo
+    precargar([texto])
+    return _CACHE[texto]
+
+
+def precargar(textos):
+    """Los vectores de varias busquedas en un solo pedido, guardados. FICHA 122: las busquedas de una vuelta piden sus
+    vectores juntos, no uno detras de otro. Se escribe a un archivo temporal y se renombra, y antes se vuelve a leer lo
     que haya: dos corridas a la vez no se pisan ni rompen el archivo, como paso el 30-nov."""
     if not _CACHE and os.path.exists(CACHE):
         _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
-    if texto not in _CACHE:
-        _CACHE[texto] = [round(x, 5) for x in consultas([texto])[texto]]
+    faltan = list(dict.fromkeys(t for t in textos if t and t not in _CACHE))
+    if faltan:
+        vs = consultas(faltan)
+        _CACHE.update({t: [round(x, 5) for x in vs[t]] for t in faltan})
         disco = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
         _CACHE.update({k: v for k, v in disco.items() if k not in _CACHE})
         tmp = f"{CACHE}.{os.getpid()}"
         with gzip.open(tmp, "wt", encoding="utf-8") as f:
             json.dump(_CACHE, f)
         os.replace(tmp, CACHE)
-    return _CACHE[texto]
 
 
 def _coseno(q, doc):

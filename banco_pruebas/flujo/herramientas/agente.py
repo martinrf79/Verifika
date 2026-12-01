@@ -101,18 +101,192 @@ HERRAMIENTAS = [
 ]
 
 
+# ---------------------------------------------------------------- las defensas de la primera etapa, FICHA 122
+#
+# Orden de Martin, 1-dic: Luna busca como un agente, FICHA 121, y la primera etapa no tenia defensas contra lo que Luna
+# inventa al buscar. Cuatro defensas, todas por codigo, sin leer las palabras del cliente salvo la cuarta, que solo compara:
+#   D1, el esquema: columnas en lista cerrada por la API, y el valor validado contra el indice del rubro.
+#   D2, los ids: la respuesta solo lleva ids que trajo alguna busqueda del turno.
+#   D3, lo pedido: Luna anota la lista de lo que pidio el cliente; cada producto tiene su linea, cada linea que ofrece o
+#       dice no hay tiene su busqueda, y cada pregunta su respuesta.
+#   D4, la cita, solo en la forma B: cada filtro lleva el pedazo literal del mensaje de donde sale, y tiene que estar.
+# Un rechazo se le devuelve a Luna con el motivo y cuenta como vuelta. Tres vueltas de busqueda como maximo; la cuarta
+# llamada es responder, forzada.
+
+def _indice():
+    """Por rubro, cuantos productos y que columnas trae, con los valores que existen: lo que Luna ve de la tienda."""
+    idx = {}
+    for k in B.CLAVES:
+        r = idx.setdefault(k[0], {"n": 0, "c": {}})
+        r["n"] += 1
+        v = B.F.VISTA[k]
+        for c in B.LISTAS + B.TEXTOS:
+            for y in (v[c] if isinstance(v[c], list) else [v[c]]):
+                if y not in (None, ""):
+                    r["c"].setdefault(c, set()).add(str(y))
+        for c in B.SI_NO:
+            if v[c] not in (None, ""):
+                r["c"].setdefault(c, set()).add("si")
+        for c in B.NUMEROS:
+            if v[c] is not None:
+                r["c"].setdefault(c, set()).add(float(v[c]))
+    return idx
+
+
+INDICE = _indice()
+COLUMNAS = B.LISTAS + B.SI_NO + B.TEXTOS + B.NUMEROS
+
+
+def indice_texto():
+    out = []
+    for rb, r in sorted(INDICE.items()):
+        ps = []
+        for c, s in r["c"].items():
+            if c in B.NUMEROS:
+                ps.append(f"{c} de {min(s):g} a {max(s):g}")
+            elif c in B.SI_NO:
+                ps.append(f"{c} si o no")
+            else:
+                ps.append(f"{c}: {', '.join(sorted(s))}")
+        out.append(f"- {rb}, {r['n']} productos. " + "; ".join(ps))
+    return "\n".join(out)
+
+
+SISTEMA_D = SISTEMA.replace("Rubros de la tienda:", "EL INDICE DE LA TIENDA, cada rubro con sus columnas y los valores que "
+                            "existen. Un filtro solo puede usar estas columnas y estos valores:\n" + indice_texto()
+                            + "\n\nRubros de la tienda:") + """
+Reglas de esta tienda para buscar:
+- Hace todas las busquedas que no dependen de nada juntas, en la primera vuelta. Lo que depende de otra cosa, "de la misma
+  marca que el mouse", va en la vuelta siguiente, con lo que ya encontraste. Para un "si no hay X, Y", busca X e Y juntos.
+- Tenes tres vueltas de busqueda como maximo. Despues respondes con lo que tengas y preguntas lo que falte.
+- En responder, la lista del pedido: cada producto y cada pregunta del cliente, numerados desde 1, en el orden del
+  mensaje. Cada linea dice a que numero responde.
+"""
+
+_FILTRO = {"type": "object", "additionalProperties": False, "properties": {
+    "campo": {"type": "string", "enum": COLUMNAS},
+    "valor": {"type": ["string", "null"], "description": "el valor literal del indice; para si o no, si o no"},
+    "min": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]},
+    "niega": {"type": "boolean", "description": "true excluye lo que cumple"}},
+    "required": ["campo", "valor", "min", "max", "niega"]}
+_FILTRO_B = {**_FILTRO, "properties": {**_FILTRO["properties"], "cita": {
+    "type": "string", "description": "el pedazo literal del mensaje del cliente de donde sale este filtro, copiado tal cual"}},
+    "required": _FILTRO["required"] + ["cita"]}
+
+
+def herramientas_d(forma):
+    f = _FILTRO_B if forma == "B" else _FILTRO
+    buscar = {"type": "function", "function": {
+        "name": "buscar_catalogo", "strict": True,
+        "description": "Busca productos de la tienda. Devuelve filas con id y datos.",
+        "parameters": {"type": "object", "additionalProperties": False, "properties": {
+            "texto": {"type": "string", "description": "lo que busca, en palabras; vacio si alcanza con filtros"},
+            "rubro": {"type": "string", "enum": RUBROS + [""]},
+            "filtros": {"type": "array", "items": f},
+            "orden": {"type": ["object", "null"], "additionalProperties": False, "properties": {
+                "campo": {"type": "string", "enum": B.NUMEROS}, "sentido": {"type": "string", "enum": ["asc", "desc"]}},
+                "required": ["campo", "sentido"]},
+            "cuantos": {"type": "integer"}},
+            "required": ["texto", "rubro", "filtros", "orden", "cuantos"]}}}
+    resp = json.loads(json.dumps(HERRAMIENTAS[3]))
+    p = resp["function"]["parameters"]
+    p["properties"]["lista"] = {"type": "array", "description": "todo lo que pidio el cliente, numerado desde 1 en el orden",
+                                "items": {"type": "object", "properties": {
+                                    "n": {"type": "integer"}, "que": {"type": "string"},
+                                    "tipo": {"type": "string", "enum": ["producto", "pregunta"]}},
+                                    "required": ["n", "que", "tipo"]}}
+    p["properties"]["lineas"]["items"]["properties"]["item"] = {"type": "integer"}
+    p["properties"]["lineas"]["items"]["required"].append("item")
+    p["properties"]["preguntas"] = {"type": "array", "items": {"type": "integer"},
+                                    "description": "los numeros de las preguntas de la lista que el texto contesta"}
+    p["required"] += ["lista", "preguntas"]
+    return [buscar, HERRAMIENTAS[1], HERRAMIENTAS[2], resp]
+
+
+def validar_busqueda(args, mensaje, forma):
+    """D1 y D4. Los rechazos, [(defensa, motivo)], y los filtros como los lee `buscador.buscar`."""
+    rech, filtros = [], {}
+    rb = args.get("rubro") or ""
+    cols = INDICE[rb]["c"] if rb in INDICE else {c: s for r in INDICE.values() for c, s in r["c"].items()}
+    for x in args.get("filtros") or []:
+        c = x.get("campo")
+        if c not in COLUMNAS:
+            rech.append(("D1", f"la columna {c} no existe; las del rubro: {', '.join(cols)}"))
+            continue
+        if c not in cols:
+            rech.append(("D1", f"el rubro {rb or 'todos'} no trae la columna {c}; trae: {', '.join(cols)}"))
+            continue
+        if forma == "B":
+            cita = B.n(x.get("cita"))
+            if len(cita) < 2 or cita not in B.n(mensaje):
+                rech.append(("D4", f"la cita {x.get('cita')!r} del filtro {c} no esta en el mensaje del cliente; "
+                                   "un filtro sin una cita literal no se usa"))
+                continue
+        clave = c + ("_no" if x.get("niega") else "")
+        if c in B.NUMEROS:
+            if x.get("min") is None and x.get("max") is None:
+                if x.get("valor") in (None, ""):
+                    continue  # un filtro vacio no dice nada: se ignora, no es un invento
+                try:
+                    filtros[clave] = float(x["valor"])
+                except ValueError:
+                    rech.append(("D1", f"el filtro {c} es un numero, no {x['valor']!r}"))
+                continue
+            filtros[clave] = {"min": x.get("min"), "max": x.get("max")}
+        elif c in B.SI_NO:
+            v = B.n(x.get("valor"))
+            if v not in ("si", "no", "true", "false"):
+                rech.append(("D1", f"el filtro {c} es si o no, no {x.get('valor')!r}"))
+                continue
+            filtros[clave] = v in ("si", "true")
+        else:
+            validos = {B.n(y): y for y in cols[c]}
+            if B.n(x.get("valor")) not in validos:
+                rech.append(("D1", f"el valor {x.get('valor')!r} no existe en {c}; los que existen: "
+                                   f"{', '.join(sorted(cols[c]))}. Si lo pidio el cliente, ningun producto del rubro lo tiene: es no_hay"))
+                continue
+            v = validos[B.n(x.get("valor"))]
+            previo = filtros.get(clave)
+            filtros[clave] = (previo if isinstance(previo, list) else [previo] if previo else []) + [v]
+    return rech, filtros
+
+
+def validar_respuesta(final, vistos, buscados):
+    """D2 y D3 sobre responder. buscados: los rubros que tuvieron alguna busqueda, "" si fue en toda la tienda. Una linea
+    que ofrece se sostiene con sus ids, D2; una que dice no hay, con una busqueda de su rubro o de toda la tienda. La
+    primera version ataba cada busqueda a un numero de la lista, y Luna numeraba distinto al buscar y al responder."""
+    rech = []
+    lista = {int(x.get("n") or 0): x for x in final.get("lista") or []}
+    lineas = final.get("lineas") or []
+    for l in lineas:
+        malos = [i for i in l.get("ids") or [] if i not in vistos]
+        if malos:
+            rech.append(("D2", f"los ids {malos} no salieron de ninguna busqueda de este turno"))
+        # Un rubro de la tienda se sostiene con una busqueda en ese rubro; lo de afuera, con cualquier busqueda.
+        if l.get("veredicto") == "no_hay" and not (buscados if l.get("rubro") == "fuera" else l.get("rubro") in buscados):
+            rech.append(("D3", f"la linea {l.get('pedido')!r} dice no_hay sin ninguna busqueda en {l.get('rubro')}: "
+                               "busca antes de decir que no hay"))
+    con_linea = {l.get("item") for l in lineas}
+    for nro, x in lista.items():
+        if x.get("tipo") == "producto" and nro not in con_linea:
+            rech.append(("D3", f"el producto {nro}, {x.get('que')!r}, no tiene linea en la respuesta"))
+        if x.get("tipo") == "pregunta" and nro not in set(final.get("preguntas") or []) | con_linea:
+            rech.append(("D3", f"la pregunta {nro}, {x.get('que')!r}, no esta contestada"))
+    return rech
+
+
 def _cliente():
     from openai import OpenAI
     return OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=180, max_retries=0)
 
 
-def _llamar(cli, entrada, herramientas):
+def _llamar(cli, entrada, herramientas, sistema=None, eleccion="required"):
     """Por la interfaz responses: la de chat no deja usar herramientas con razonamiento en este modelo."""
     hs = [{"type": "function", **h["function"]} for h in herramientas]
     for intento in range(6):
         try:
-            return cli.responses.create(model=MODELO, instructions=SISTEMA, input=entrada, tools=hs,
-                                        tool_choice="required", reasoning={"effort": "low"})
+            return cli.responses.create(model=MODELO, instructions=sistema or SISTEMA, input=entrada, tools=hs,
+                                        tool_choice=eleccion, reasoning={"effort": "low"})
         except Exception as ex:  # noqa: BLE001
             if intento == 5:
                 raise
@@ -190,6 +364,160 @@ def turno(cli, clave, control=False):
             "inventados": sorted({i for l in (final or {}).get("lineas", []) for i in l.get("ids", [])} - vistos)}
 
 
+def _a_lista(filtros):
+    """Los filtros grabados en la forma vieja, un diccionario, a la forma del esquema de la FICHA 122."""
+    out = []
+    for campo, x in (filtros or {}).items():
+        campo, x = B._atajo(campo, x)
+        niega = campo.endswith("_no")
+        c = campo[:-3] if niega else campo
+        base = {"campo": c, "valor": None, "min": None, "max": None, "niega": niega}
+        if isinstance(x, dict):
+            out.append({**base, "min": x.get("min"), "max": x.get("max")})
+        elif isinstance(x, bool):
+            out.append({**base, "valor": "si" if x else "no"})
+        else:
+            out += [{**base, "valor": str(y)} for y in (x if isinstance(x, list) else [x])]
+    return out
+
+
+def arnes():
+    """Sin modelo, FICHA 122: las defensas sobre las busquedas y respuestas grabadas de agente_1 y agente_2, tal cual,
+    para contar falsas alarmas, y con fallas inyectadas, para contar cuantas caza cada una."""
+    import random
+    rnd = random.Random(122)
+    reales, falsas, cazadas = 0, [], collections.Counter()
+    inyectadas = collections.Counter()
+    for et in ("1", "2"):
+        for clave, r in grabado(et).items():
+            msg = r["mensaje"]
+            vistos = {f["id"] for t in r["traza"] for f in t["resultado"].get("filas", [])}
+            for t in r["traza"]:
+                if t["herramienta"] != "buscar_catalogo":
+                    continue
+                a = dict(t["args"], filtros=_a_lista(t["args"].get("filtros")))
+                reales += 1
+                rech, _ = validar_busqueda(a, msg, "A")
+                falsas += [(clave, m) for _, m in rech]
+                rb = a.get("rubro") or ""
+                cols = INDICE[rb]["c"] if rb in INDICE else {}
+                ajena = next((c for c in B.SI_NO + B.NUMEROS if c not in cols), None)
+                pruebas = {
+                    "D1 columna que no existe": [{"campo": "wifi6", "valor": "si", "min": None, "max": None, "niega": False}],
+                    "D1 valor que no existe": [{"campo": "marca", "valor": "Logitec", "min": None, "max": None,
+                                                "niega": False}],
+                }
+                if ajena and rb in INDICE:
+                    pruebas["D1 columna de otro rubro"] = [{"campo": ajena, "valor": "si", "min": 1, "max": None,
+                                                            "niega": False}]
+                for nombre, extra in pruebas.items():
+                    inyectadas[nombre] += 1
+                    cazadas[nombre] += bool(validar_busqueda(dict(a, filtros=a["filtros"] + extra), msg, "A")[0])
+                # D4: la misma busqueda con un filtro de marca inventado, con una cita que no esta en el mensaje y con
+                # un pedazo real del mensaje que no tiene que ver: la segunda no la caza, es el limite de la defensa.
+                pal = msg.split()
+                trozo = " ".join(pal[(i := rnd.randrange(max(1, len(pal) - 3))):i + 3])
+                for nombre, cita in (("D4 cita inventada", "la marca que me recomendaste"),
+                                     ("D4 cita real que no sostiene el filtro", trozo)):
+                    inv = {"campo": "marca", "valor": sorted(cols.get("marca", {"Logitech"}))[0], "min": None,
+                           "max": None, "niega": False, "cita": cita}
+                    ok = [dict(x, cita=trozo) for x in a["filtros"]]
+                    inyectadas[nombre] += 1
+                    cazadas[nombre] += any(d == "D4" for d, _ in validar_busqueda(dict(a, filtros=ok + [inv]), msg, "B")[0])
+            f = r["final"] or {}
+            lineas = [dict(l, item=i + 1) for i, l in enumerate(f.get("lineas", []))]
+            if not lineas:
+                continue
+            lista = [{"n": i + 1, "que": l["pedido"], "tipo": "producto"} for i, l in enumerate(lineas)]
+            buscados = {t["args"].get("rubro") or "" for t in r["traza"] if t["herramienta"] == "buscar_catalogo"}
+            base = {"lista": lista, "lineas": lineas, "preguntas": []}
+            falsas += [(clave, m) for _, m in validar_respuesta(base, vistos, buscados)]
+            otro = next(k for k in map(B.ident, B.CLAVES) if k not in vistos)
+            casos = {
+                "D2 id real no traido": dict(base, lineas=[dict(lineas[0], ids=[otro])] + lineas[1:]),
+                "D2 id inventado": dict(base, lineas=[dict(lineas[0], ids=["mouse | Logitech | M999"])] + lineas[1:]),
+                "D3 producto sin linea": dict(base, lineas=lineas[1:]),
+                "D3 no hay sin busqueda": dict(base, lineas=lineas + [{"pedido": "x", "item": 99, "ids": [],
+                                                                        "rubro": "cooler", "veredicto": "no_hay"}]),
+                "D3 pregunta sin contestar": dict(base, lista=lista + [{"n": 99, "que": "envio", "tipo": "pregunta"}]),
+            }
+            for nombre, fin in casos.items():
+                inyectadas[nombre] += 1
+                cazadas[nombre] += bool(validar_respuesta(fin, vistos, buscados))
+    print(f"busquedas grabadas reales {reales}; respuestas grabadas reales {len(grabado('1')) + len(grabado('2'))}; "
+          f"rechazos sobre lo real {len(falsas)}")
+    for c, m in falsas:
+        print(f"   {c}: {m[:150]}")
+    for nombre in inyectadas:
+        print(f"{nombre}: caza {cazadas[nombre]} de {inyectadas[nombre]}")
+
+
+VUELTAS_BUSQUEDA = 3
+
+
+def turno_d(cli, clave, forma):
+    """El turno con el indice y las defensas, FICHA 122. forma A: D1 a D3; forma B: D1 a D4."""
+    texto = _texto(clave)
+    hs = herramientas_d(forma)
+    r0 = len(B.REINTENTOS)
+    entrada = [{"role": "user", "content": f"MENSAJE DEL CLIENTE:\n{texto}"}]
+    traza, rechazos, vistos, buscados, e, s, t0 = [], [], set(), set(), 0, 0, time.time()
+    final, llamada, busquedas, t_modelo = None, 0, 0, 0.0
+    while final is None and llamada < VUELTAS_BUSQUEDA + 3:
+        forzada = busquedas >= VUELTAS_BUSQUEDA
+        t1 = time.time()
+        r = _llamar(cli, entrada, hs, SISTEMA_D,
+                    {"type": "function", "name": "responder"} if forzada else "required")
+        e += r.usage.input_tokens or 0
+        s += r.usage.output_tokens or 0
+        entrada += [x.model_dump(exclude_none=True) for x in r.output]
+        busco = False
+        llamadas = [x for x in r.output if x.type == "function_call"]
+        t_modelo += time.time() - t1
+        # Los vectores de todas las busquedas de la vuelta, en un solo pedido.
+        textos = [json.loads(c.arguments or "{}") for c in llamadas]
+        B.precargar([a.get("texto") for c, a in zip(llamadas, textos)
+                     if c.name in ("buscar_catalogo", "consultar_faq") and not a.get("orden")])
+        for c in llamadas:
+            args = json.loads(c.arguments or "{}")
+            rech = []
+            if c.name == "responder":
+                rech = validar_respuesta(args, vistos, buscados)
+                # La llamada forzada con rechazos se acepta igual y queda anotada: en el bot sale el texto del codigo.
+                if not rech or forzada:
+                    final = args
+                res = {"ok": True} if not rech else {"rechazado": [m for _, m in rech],
+                                                     "hace": "corregi y volve a responder"}
+            elif c.name == "buscar_catalogo":
+                busco = True
+                rech, filtros = validar_busqueda(args, texto, forma)
+                if rech:
+                    res = {"rechazado": [m for _, m in rech], "hace": "corregi la busqueda"}
+                else:
+                    res = B.buscar(args.get("texto") or "", args.get("rubro") or "", filtros, args.get("orden"),
+                                   max(1, min(int(args.get("cuantos") or 10), 20)))
+                    buscados.add(args.get("rubro") or "")
+            else:
+                try:
+                    res = ejecutar(c.name, args)
+                except Exception as ex:  # noqa: BLE001
+                    res = {"error": str(ex)[:200]}
+            vistos |= {f["id"] for f in res.get("filas", [])}
+            rechazos += [{"vuelta": llamada, "herramienta": c.name, "defensa": d, "motivo": m,
+                          "final": c.name == "responder" and forzada} for d, m in rech]
+            traza.append({"vuelta": llamada, "seg": round(time.time() - t1, 2), "herramienta": c.name,
+                          "args": args, "resultado": res})
+            entrada.append({"type": "function_call_output", "call_id": c.call_id,
+                            "output": json.dumps(res, ensure_ascii=False)})
+        busquedas += busco
+        llamada += 1
+    return {"clave": clave, "mensaje": texto, "control": False, "forma": forma, "final": final, "traza": traza,
+            "rechazos": rechazos, "vueltas": llamada, "seg": round(time.time() - t0, 2),
+            "seg_modelo": round(t_modelo, 2), "reintentos_429": len(B.REINTENTOS) - r0, "entrada": e, "salida": s,
+            "dolares": (e * PRECIO_E + s * PRECIO_S) / 1e6,
+            "inventados": sorted({i for l in (final or {}).get("lineas", []) for i in l.get("ids", [])} - vistos)}
+
+
 _TEXTOS = None
 
 
@@ -213,7 +541,7 @@ def grabado(et):
     return {r["clave"]: r for r in map(json.loads, open(f, encoding="utf-8"))} if os.path.exists(f) else {}
 
 
-def correr(et, control):
+def correr(et, control, forma=None):
     cli, hay = _cliente(), grabado(et)
     gasto = sum(r["dolares"] for r in hay.values())
     for clave in MENSAJES:
@@ -221,7 +549,7 @@ def correr(et, control):
             continue
         if gasto > TOPE:
             raise SystemExit(f"tope de {TOPE} dolares")
-        r = turno(cli, clave, control)
+        r = turno_d(cli, clave, forma) if forma else turno(cli, clave, control)
         gasto += r["dolares"]
         open(grabado_de(et), "a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
         print(clave, r["vueltas"], "vueltas", r["seg"], "s", f"{r['dolares'] * 100:.3f} centavos")
@@ -361,6 +689,14 @@ def tabla(ver):
                     print(f"   {et} {clave} ids inventados: {r['inventados']}")
                 if mi:
                     print(f"   {et} {clave} montos que no salieron de una herramienta: {mi}")
+        rch = collections.Counter(x["defensa"] for r in g.values() for x in r.get("rechazos", []))
+        if rch:
+            quedan = sum(1 for r in g.values() for x in r.get("rechazos", []) if x["final"])
+            print(f"{et}: rechazos por defensa {dict(sorted(rch.items()))}, en la respuesta forzada {quedan}")
+            if ver:
+                for r in g.values():
+                    for x in r.get("rechazos", []):
+                        print(f"   {et} {r['clave']} {x['defensa']} vuelta {x['vuelta']}: {x['motivo'][:160]}")
         n = len(lineas)
         segs.sort()
         print(f"{et}: {len(segs)} mensajes, lineas acierta {sum(o for o, _, _ in lineas)} de {n}, bien para el cliente "
@@ -372,6 +708,8 @@ def tabla(ver):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--correr" in a:
-        correr(a[a.index("--correr") + 1], "--control" in a)
+        correr(a[a.index("--correr") + 1], "--control" in a, a[a.index("--forma") + 1] if "--forma" in a else None)
+    elif "--arnes" in a:
+        arnes()
     else:
         tabla("--ver" in a)
