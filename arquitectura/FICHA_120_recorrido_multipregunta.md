@@ -7,7 +7,8 @@ procesos y de las funciones. Nada de esto toca el bot. Se lee junto con la 119.
 Lo recorrido:
 - **D002 y P617**, grabados en `banco_pruebas/flujo/herramientas/n74_venta_{E1,E2,R1,R2}.jsonl`, cuatro corridas cada uno.
 - **X**, un mensaje nuevo con lo que esos dos no traen, corrido con Luna: `herramientas/multipregunta.py`, grabado en
-  `multipregunta_X1.json`. La segunda corrida no se pudo: la clave gratis de embeddings se agoto, y no se paso a la paga.
+  `multipregunta_X1.json` y `multipregunta_X2.json`. La segunda, con la paga solo para los embeddings por orden de
+  Martin del 1-dic, porque la gratis se agoto: 10,7 s y menos de un centavo.
 
 ## 1. Los tipos de pregunta compleja
 
@@ -68,6 +69,12 @@ Comparar dos productos, CMP, no tiene nexo en la 119: hoy cae en el de condicion
    codigo. No da el costo del envio a Mendoza: la FAQ trae el rango del interior, pero el tema del costo no llego, solo
    el de envios.
 5. **Cuentas.** 152.000 y el envio "entre 5000 y 12000". No llegan al texto.
+
+**La segunda corrida, X2.** La traduccion cambia de una corrida a otra: cantidad 1 en vez de 0, sin el orden "mas barato"
+en el mouse, y el teclado sin la marca resuelta de antemano. Lo elegido es lo mismo, M170, K120 y Cloud II, y la venta
+repite lo de la primera: mezcla de inalambricos y con cable en las opciones del mouse, "suman menos de $200.000" escrito
+por la venta, y sin el costo del envio a Mendoza. La traduccion de este mensaje no es estable entre corridas; la
+eleccion si, porque los candidatos alcanzaron. Con candidatos peores, la diferencia de traduccion pesaria.
 
 ## 3. Lo encontrado, por clase y por lugar
 
