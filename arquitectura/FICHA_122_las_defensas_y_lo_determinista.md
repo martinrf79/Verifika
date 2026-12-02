@@ -427,6 +427,52 @@ suma lo hace una herramienta.
     python3 banco_pruebas/flujo/herramientas/luna_lotes.py --tabla L1 --lote 54|nuevas [--ver]
     python3 banco_pruebas/flujo/herramientas/luna_lotes.py --estabilidad L1 L2 --lote 54|nuevas
 
+### 7.10 El contrato cerrado y su tabla de cobertura, 2-dic
+
+Lo que paso con la seccion 7.9: el arnes probo el codigo con la llamada perfecta, escrita a mano desde el oro, y se dijo
+"robusto" sin decir ese alcance. Con el modelo aparecieron entradas que nadie escribio: un destino compuesto, una consulta
+a la FAQ con cinco preguntas, una comparacion de numeros en el texto. Las cuatro pasaron por un campo de texto libre. Desde
+aca, nada se dice robusto sin su alcance en una linea: con que entradas se probo y con cuales no.
+
+El rumbo, acordado con Martin: un contrato cerrado entre Luna y el codigo, sacado de la fuente, sin nada escrito por rubro.
+Cinco niveles: el producto, la condicion, la relacion entre productos, el pedido y la tienda; arriba, el plan del turno, con
+lo que depende de otra cosa nombrado por su numero. Las operaciones, en `contrato_cobertura.py`: buscar, compatibles,
+leer, evaluar, comparar, contar, equipo, cuentas, faq por temas de la lista, y el filtro que toma su valor de otro producto,
+"de la misma marca que el mouse". Sin operacion: preguntar y no se puede confirmar.
+
+**La tabla de cobertura.** Cada cosa que pide cada uno de los 120 mensajes, los 54 y los 66 reales de las preguntas nuevas,
+no solo las lineas del oro, escrita a mano como operacion del contrato, y un validador que controla cada valor contra el
+indice, la lista de temas, el padron de localidades y los medios de pago. Sin modelo y sin gasto.
+
+| Nivel | Expresable con el contrato |
+|---|---|
+| producto | 185 de 185 |
+| condicion | 70 de 73 |
+| relacion, incluida la compatibilidad y lo que mezcla rubros | 32 de 38 |
+| pedido | 22 de 26 |
+| tienda | 55 de 55 |
+| total | 364 de 377 |
+
+**Los 13 huecos, por causa:**
+- **Siete son memoria de la charla:** "sumala al pedido", "el segundo", "uno a Cordoba", el producto del turno anterior. El
+  contrato de un turno no lo tiene; lo cubre la ficha del pedido de la FICHA 111, que es otra capa.
+- **Tres son el equipo del cliente, que no esta en la fuente:** su mother A320M, su notebook HP 240 G8, su gabinete NR200.
+  La operacion equipo lo puede expresar con valores cerrados, pero que la A320M es socket AM4 lo sabe el modelo, no la
+  tienda. Se decide con Martin: o se acepta ese dato del modelo marcado como supuesto, o se repregunta.
+- **Tres son limites de la fuente:** "las menos partes chinas" es un grado y la fuente da solo el pais; procesador y
+  memoria no se conectan directo sino por una motherboard que el cliente no pidio.
+
+**Lo que el validador encontro en el codigo actual:** siete operaciones rechazadas. Cinco son correctas: piden un valor que
+no existe, como el mouse gris o rojo, y el rechazo es la evidencia de que no hay. Dos son un defecto: excluir un valor que
+no existe, "memorias que no sean fabricadas en China", hoy D1 lo rechaza con "ningun producto lo tiene: es no_hay", y es
+falso: la fuente dice "Fabricado en Taiwan o China segun linea", que es no se puede confirmar.
+
+**El alcance de esta tabla:** la escribio la sesion, que tambien diseno el contrato, y puede ser generosa al expresar. Las
+operaciones nuevas, evaluar, comparar, contar, equipo, el filtro igual_a y la FAQ por temas, todavia no existen en el
+codigo: la tabla dice que el idioma alcanza, no que el codigo lo cumple.
+
+    python3 banco_pruebas/flujo/herramientas/contrato_cobertura.py [--ver]
+
 ## 8. LOS COMANDOS
 
     python3 banco_pruebas/flujo/herramientas/agente.py --arnes                      # las defensas sin modelo
