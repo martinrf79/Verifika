@@ -48,10 +48,14 @@ def faq(texto, cuantos=3):
     return {"temas": [{"tema": t, "respuesta": _POR_TEMA[t]["respuesta"]} for t in temas]}
 
 
-def _envio_faq():
-    vs = _POR_TEMA["costo_envio"]["valores"]
+def _valores(tema):
+    vs = _POR_TEMA.get(tema, {}).get("valores") or []
     vs = vs if isinstance(vs, list) else json.loads(str(vs).replace("'", '"'))
     return {v["concepto"]: v for v in vs}
+
+
+def _envio_faq():
+    return _valores("costo_envio")
 
 
 def cuentas(renglones, pago=None):
@@ -92,11 +96,19 @@ def cuentas(renglones, pago=None):
     out = {"renglones": detalle, "subtotal_por_destino": por_destino, "envio_por_destino": envios,
            "total_productos": productos, "total_con_envios_fijos": productos + fijos, "errores": errores}
     if pago:
-        if sum(int(p.get("porcentaje") or 0) for p in pago) != 100:
-            out["errores"].append("los porcentajes del pago no suman 100")
+        # El reparto y el descuento por transferencia los hace la funcion del bot vivo, `app/core/pago_split`, con el
+        # porcentaje y la condicion de la FAQ: antes esto repartia sin descuento y cotizaba mas caro que lo que la tienda
+        # promete. 2-dic, FICHA 122 seccion 7.7.
+        from app.core.pago_split import calcular_split
+        vd = _valores("descuento_transferencia")
+        dv = next((v for v in vd.values() if (v.get("unidad") or "").lower() == "porcentaje"), {})
+        s = calcular_split(productos + fijos, pago, int(dv.get("monto") or 0), str(dv.get("condicion") or ""))
+        if not s["ok"]:
+            out["errores"].append(f"el pago no se puede repartir: {s['motivo']}")
         else:
-            out["pago"] = [{"medio": p["medio"], "porcentaje": p["porcentaje"],
-                            "monto": round((productos + fijos) * int(p["porcentaje"]) / 100)} for p in pago]
+            out["pago"] = [{"medio": p["medio"], "porcentaje": p["porcentaje"], "monto": p["monto_final_ars"],
+                            "descuento": p["descuento_ars"]} for p in s["partes"]]
+            out["total_a_pagar"] = s["total_final_ars"]
     return out
 
 
@@ -129,8 +141,11 @@ def redactar(c, tope=None):
     lin.append(f"Total{' de productos' if abierto else ''}: {_pesos(c['total_productos'] if abierto else c['total_con_envios_fijos'])}"
                + (" mas el envio" if abierto else ""))
     for p in c.get("pago") or []:
-        lin.append(f"- {p['medio'].capitalize()} {p['porcentaje']}%{' de los productos' if abierto else ''}: "
-                   f"{_pesos(p['monto'])}")
+        lin.append(f"- {p['medio'].capitalize()} {p['porcentaje']:g}%{' de los productos' if abierto else ''}: "
+                   f"{_pesos(p['monto'])}" + (f", ya con {_pesos(p['descuento'])} de descuento" if p.get("descuento")
+                                              else ""))
+    if any(p.get("descuento") for p in c.get("pago") or []):
+        lin.append(f"Total a pagar{' de los productos' if abierto else ''}: {_pesos(c['total_a_pagar'])}")
     if tope:
         total = c["total_productos"]
         lin.append(f"Queda dentro de tu tope de {_pesos(tope)}." if total <= tope else

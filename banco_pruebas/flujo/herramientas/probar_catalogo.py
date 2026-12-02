@@ -104,28 +104,56 @@ class Oraculo:
         return re.sub(r"[^a-z0-9]+", " ", __import__("unicodedata").normalize("NFKD", t.lower())
                       .encode("ascii", "ignore").decode()).split()
 
+    # El peso y las medidas son de cada color y se leen crudos, de los colores con stock. Tomados de la vista, el oraculo
+    # heredaba el defecto de la vista, que daba un solo peso sacado de todas las variantes, agotadas incluidas, y las
+    # medidas de la primera, y no lo cazaba. Arreglado el 2-dic: un modelo cumple si lo cumple alguno de sus colores.
+    POR_COLOR = {"peso": "peso_gramos", "dimensiones": "dimensiones"}
+
+    def por_color(self, k, c):
+        col = self.POR_COLOR[c]
+        return [int(v[col]) if c == "peso" else v[col].strip()
+                for v in self.prod[k] if int(v["stock"]) > 0 and (v[col] or "").strip()]
+
+    def valor(self, k, c, sentido="asc"):
+        """El numero de la columna c del modelo k; por color, el mas chico de menor a mayor y el mas grande al reves."""
+        if c in self.POR_COLOR:
+            vs = self.por_color(k, c)
+            return ((max if sentido == "desc" else min)(vs)) if vs else None
+        if c == "garantia_meses":
+            g = self.prod[k][0]["garantia_meses"]
+            return float(g) if g else None
+        return CA.F.VISTA[k].get(c)
+
     def cumple(self, k, c, x, niega=False):
         """True, False o None si la fuente no trae el dato."""
-        if c in CA.NUMEROS:
-            val = CA.F.VISTA[k].get(c) if c != "garantia_meses" else (
-                float(self.prod[k][0]["garantia_meses"]) if self.prod[k][0]["garantia_meses"] else None)
+        if c in self.POR_COLOR:
+            vs = self.por_color(k, c)
+            if not vs:
+                return None
+            r = any(self._compara(c, y, x) for y in vs)
+        elif c in CA.NUMEROS:
+            val = self.valor(k, c)
             if val is None:
                 return None
-            r = (x.get("min") is None or val >= x["min"]) and (x.get("max") is None or val <= x["max"])
+            r = self._compara(c, val, x)
         else:
             v = self.crudo(k, c)
             if not v:
                 return None
-            if c in CA.LISTAS:
-                r = any(self._w(y) == self._w(x) for y in v)
-            elif c in CA.SI_NO or x in ("si", "no"):
-                dice_no = self._w(v)[0] == "no"
-                dice_si = self._w(v)[0] == "si" or (c not in CA.SI_NO and not dice_no)
-                r = dice_si if x == "si" else dice_no
-            else:
-                w, q = self._w(v), self._w(x)
-                r = any(w[i:i + len(q)] == q for i in range(len(w) - len(q) + 1))
+            r = self._compara(c, v, x)
         return (not r) if niega else r
+
+    def _compara(self, c, v, x):
+        if c in CA.NUMEROS:
+            return (x.get("min") is None or v >= x["min"]) and (x.get("max") is None or v <= x["max"])
+        if c in CA.LISTAS:
+            return any(self._w(y) == self._w(x) for y in v)
+        if c in CA.SI_NO or x in ("si", "no"):
+            dice_no = self._w(v)[0] == "no"
+            dice_si = self._w(v)[0] == "si" or (c not in CA.SI_NO and not dice_no)
+            return dice_si if x == "si" else dice_no
+        w, q = self._w(v), self._w(x)
+        return any(w[i:i + len(q)] == q for i in range(len(w) - len(q) + 1))
 
 
 def _filtro(c, valor=None, mn=None, mx=None, niega=False):
@@ -169,7 +197,7 @@ def arnes_fuente(ver=False):
             if c not in cols:
                 continue
             valores = sorted(cols[c]) if c not in CA.TEXTOS else sorted(
-                {v for k in stock for v in [O.crudo(k, c)] if v})
+                {v for k in stock for v in (O.por_color(k, c) if c in O.POR_COLOR else [O.crudo(k, c)]) if v})
             pedidos = list(valores)
             if c in CA.TEXTOS:
                 # Las palabras sueltas y los pares de palabras de cada valor, ademas del valor entero.
@@ -201,8 +229,7 @@ def arnes_fuente(ver=False):
                 conv = [k for k in stock if O.cumple(k, c, {}) is not None]
                 if not conv:
                     continue
-                val = (lambda k: O.cumple(k, c, {"min": None, "max": None}) and (
-                    CA.F.VISTA[k].get(c) if c != "garantia_meses" else float(O.prod[k][0]["garantia_meses"])))
+                val = (lambda k: O.valor(k, c, sentido))
                 extremo = (min if sentido == "asc" else max)(val(k) for k in conv)
                 r = CA.buscar("", rb, {}, {"campo": c, "sentido": sentido}, 1)
                 primero = tuple(r["filas"][0]["id"].split(" | ")) if r["filas"] else None
@@ -231,6 +258,32 @@ def arnes_fuente(ver=False):
             control("casi: uno solo no cumple", ok and bool(r.get("casi")) == any(
                 sum(O.cumple(k, c, x if c in CA.LISTAS else ("si" if x else "no")) is True for c, x in fs.items()) == 1
                 for k in stock), f"{rb} {fs}: casi {len(r.get('casi', []))}")
+    # 4b. En toda la tienda, sin rubro: cada valor de cada columna de lista y si o no, y las palabras sueltas de los
+    #     textos, pedido y excluido. Lo agrego el 2-dic, las preguntas nuevas: D1 validaba contra el ultimo rubro.
+    for c in CA.LISTAS + CA.SI_NO + CA.TEXTOS:
+        if c in CA.TEXTOS:
+            pal = collections.Counter(p for k in O.con_stock for p in set(O._w(" ".join(
+                O.por_color(k, c) if c in O.POR_COLOR else [O.crudo(k, c) or ""]))) if len(p) > 3)
+            pedidos = [p for p, _ in pal.most_common(15)]
+        else:
+            pedidos = sorted(A.TODA.get(c, set()))
+        for x in pedidos:
+            for niega in (False, True):
+                esperado = {k for k in O.con_stock if O.cumple(k, c, x, niega) is True}
+                rech, r = por_camino("", [_filtro(c, x, niega=niega)])
+                control(f"toda la tienda, filtro{' excluye' if niega else ''}", not rech and _ids(r) == esperado,
+                        f"{c}={x!r}{' _no' if niega else ''}: rechazo {rech[:1]} trae {len(_ids(r)) if r else '-'} "
+                        f"espera {len(esperado)}")
+    # 4c. Lo que la fuente da por color, el peso y las medidas: la fila dice el de cada color con stock, y si es uno
+    #     solo, ese. Lo agrego el 2-dic: la fila decia un peso de otro color, a veces de uno agotado.
+    for k in sorted(O.con_stock):
+        f = CA.fila(k)
+        for col, campo in (("peso_gramos", "peso"), ("dimensiones", "dimensiones")):
+            crudo_c = {v["color"] or "unico": v[col].strip() for v in O.prod[k] if int(v["stock"]) > 0 and v[col]}
+            dice = f.get(campo, CA.FUENTE[k].get(campo))
+            dice = {kk: str(vv).strip() for kk, vv in dice.items()} if isinstance(dice, dict) else \
+                {kk: str(dice).strip() for kk in crudo_c}
+            control(f"dato por color: {campo}", dice == crudo_c, f"{k} {campo}: dice {dice}, la fuente {crudo_c}")
     # 5. Agotados: un modelo sin stock no sale en las filas y sale en sin_stock cuando se lo nombra.
     for k in sorted(set(O.prod) - O.con_stock):
         r = CA.buscar(f"{k[1]} {k[2]}", k[0], {})
@@ -970,7 +1023,9 @@ def arnes_nuevas(ver=False):
                 ok = bool(ks) and ks[0] in x["esperado"]
                 if ok and "valor" in x:
                     campo, fn = x["valor"]
-                    ok = r["filas"][0].get(campo) == fn(ks[0])
+                    dice = r["filas"][0].get(campo)
+                    # Un dato por color llega como {color: valor}: vale si el del color que cumple es el de la fuente.
+                    ok = fn(ks[0]) in dice.values() if isinstance(dice, dict) else dice == fn(ks[0])
                     det = f"{campo} dice {r['filas'][0].get(campo)}, la fuente {fn(ks[0])}"
                 det = det or f"primero {ks[:1]}, sirven {sorted(x['esperado'])[:3]}"
             elif t == "primeros":
@@ -1014,7 +1069,8 @@ def arnes_nuevas(ver=False):
             rech, r = correr(x["b"])
             f = la_fila(r, x["k"])
             crudo_c = [int(v["peso_gramos"]) for v in O.prod[x["k"]] if v["color"] == x["color"]]
-            ok = f is not None and f.get(x["campo"]) in crudo_c
+            dice = f and f.get(x["campo"])
+            ok = f is not None and (dice.get(x["color"]) if isinstance(dice, dict) else dice) in crudo_c
             det = f"la fila dice {f and f.get(x['campo'])}, la fuente para {x['color']} {crudo_c}, " \
                   f"todas {[(v['color'], v['peso_gramos']) for v in O.prod[x['k']]]}"
         elif t == "color_agotado":

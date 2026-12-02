@@ -96,6 +96,15 @@ def _vista(k):
             if col in fuente_:
                 v[col] = (F._lista(fuente_[col]) if col in LISTAS else (fuente_[col] or "").strip())
                 break
+    # Lo que la fuente da por color, el peso y las medidas, sale de los colores con stock: el numero que se filtra y se
+    # ordena es el del color mas liviano que se puede vender, y si los colores difieren, la fila dice el de cada uno. Antes
+    # el peso era el minimo de todas las variantes, agotadas incluidas, y las medidas las de la primera.
+    vendibles = [f for f in variantes if int(f["stock"] or 0) > 0] or variantes
+    for col, campo, conv in (("peso_gramos", "peso", int), ("dimensiones", "dimensiones", str.strip)):
+        por_color = {f["color"] or "unico": conv(f[col]) for f in vendibles if f.get(col)}
+        if por_color:
+            v[campo] = min(por_color.values()) if campo == "peso" else next(iter(por_color.values()))
+            v[campo + "_por_color"] = por_color if len(set(por_color.values())) > 1 else None
     return v
 
 
@@ -135,6 +144,10 @@ def _cumple(v, campo, x):
         raise ValueError(f"campo desconocido: {campo}")
     if not tiene_dato(v, campo):
         return None
+    if v.get(campo + "_por_color"):
+        # Un dato que cambia por color cumple si lo cumple alguno de los colores con stock: ese es el que se vende.
+        return any(_cumple({**v, campo: y, campo + "_por_color": None}, campo, x)
+                   for y in v[campo + "_por_color"].values())
     if campo in LISTAS:
         quiere = x if isinstance(x, list) else [x]
         return bool({n(y) for y in v[campo]} & {n(q) for q in quiere})
@@ -348,6 +361,9 @@ def fila(k):
     for c in LISTAS + SI_NO + TEXTOS[1:] + NUMEROS[1:]:
         if tiene_dato(v, c) and c not in _COMUN[k[0]]:
             out[c] = v[c]
+    for c in ("peso", "dimensiones"):
+        if v.get(c + "_por_color"):
+            out[c] = v[c + "_por_color"]
     if v["sin_stock_color"]:
         out["colores_agotados"] = v["sin_stock_color"]
     return out
@@ -357,7 +373,12 @@ def _ordenar(ks, texto, orden):
     if orden:
         campo, desc = orden["campo"], orden.get("sentido") == "desc"
         ks = [k for k in ks if FUENTE[k][campo] is not None]
-        return sorted(ks, key=lambda k: (-FUENTE[k][campo] if desc else FUENTE[k][campo], k))
+
+        def val(k):
+            # Por color: de menor a mayor cuenta el color mas chico, de mayor a menor el mas grande.
+            pc = FUENTE[k].get(campo + "_por_color")
+            return (max if desc else min)(pc.values()) if pc else FUENTE[k][campo]
+        return sorted(ks, key=lambda k: (-val(k) if desc else val(k), k))
     if texto.strip():
         rp, re_ = _rangos(por_palabras(texto, ks)), _rangos(por_embeddings(texto, ks))
         rrf = {k: 1 / (RRF + re_[k]) + (1 / (RRF + rp[k]) if k in rp else 0) for k in ks}

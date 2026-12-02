@@ -123,19 +123,28 @@ def _indice():
         r["n"] += 1
         v = B.FUENTE[k]
         for c in B.LISTAS + B.TEXTOS:
-            for y in (v.get(c) if isinstance(v.get(c), list) else [v.get(c)]):
+            # Un dato por color entra con el valor de cada color con stock, no solo con uno.
+            for y in (list(v[c + "_por_color"].values()) if v.get(c + "_por_color") else
+                      v.get(c) if isinstance(v.get(c), list) else [v.get(c)]):
                 if y not in (None, ""):
                     r["c"].setdefault(c, set()).add(str(y))
         for c in B.SI_NO:
             if v.get(c) not in (None, ""):
                 r["c"].setdefault(c, set()).add("si" if B.n(v[c]).startswith("si") else "no")
         for c in B.NUMEROS:
-            if v.get(c) is not None:
-                r["c"].setdefault(c, set()).add(float(v[c]))
+            for y in (list(v[c + "_por_color"].values()) if v.get(c + "_por_color") else [v.get(c)]):
+                if y is not None:
+                    r["c"].setdefault(c, set()).add(float(y))
     return idx
 
 
 INDICE = _indice()
+# Una busqueda en toda la tienda valida contra lo que tiene cualquier rubro: la union de los valores, no los del ultimo
+# rubro que trae la columna. Sin la union, "origen estados unidos" se rechazaba porque el ultimo rubro no lo tenia.
+TODA = {}
+for _r in INDICE.values():
+    for _c, _s in _r["c"].items():
+        TODA.setdefault(_c, set()).update(_s)
 COLUMNAS = B.LISTAS + B.SI_NO + B.TEXTOS + B.NUMEROS
 # Un texto se lista con sus valores si son pocos y cortos; si no, el indice dice que se filtra por palabras que contiene.
 LISTAR_HASTA, LARGO_HASTA = 15, 40
@@ -231,7 +240,7 @@ def validar_busqueda(args, mensaje=None, forma=None):
     las llamadas viejas: D4, que leia el mensaje, se saco el 2-dic."""
     rech, filtros = [], {}
     rb = args.get("rubro") or ""
-    cols = INDICE[rb]["c"] if rb in INDICE else {c: s for r in INDICE.values() for c, s in r["c"].items()}
+    cols = INDICE[rb]["c"] if rb in INDICE else TODA
     for x in args.get("filtros") or []:
         c = x.get("campo")
         if c not in COLUMNAS:
