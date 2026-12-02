@@ -323,12 +323,58 @@ Los vectores del arnes van en `consultas_arnes.json.gz`, fuera de git: se regene
    despues sobre los que no se usaron para escribir nada. La puerta de la seccion 5 esta abierta: el arnes con la entrada
    perfecta trae lo correcto en 144 de 144 lineas del oro, incluidas las de no hay.
 
+### 7.8 La revision con preguntas nuevas, 2-dic
+
+Martin pidio corroborar lo determinista con preguntas que no se usaron para escribirlo. Se tomaron 80 lineas de mensajes
+reales de produccion fuera de los 54, de `banco_pruebas/cosecha_produccion.jsonl` y `banco_pruebas/examen_real/charlas.json`:
+extremos de toda la tienda, filtros sin rubro, nombrar un modelo y leer su fila, un color agotado, lo que no se vende,
+compatibles entre procesador y motherboard, la FAQ, y cuentas con varios destinos, pago partido, tope y una condicion de
+precio. Lo correcto lo calcula un oraculo sobre los CSV crudos y la FAQ cruda. El oro se commiteo antes de correrlo,
+`1f816d3`. La traduccion de Luna no se mide aca, FICHA 108.
+
+**La primera corrida dio 76 de 80. Las cuatro fallas eran de ingenieria, en tres clases, y se arreglaron por clase:**
+
+1. **D1 sin rubro validaba contra un solo rubro.** En una busqueda en toda la tienda, los valores validos de cada columna se
+   armaban pisando un rubro con el siguiente, y quedaban los del ultimo. "Algun producto con origen Estados Unidos" se
+   rechazaba aunque muchos productos lo tienen. Ahora es la union, `agente.TODA`. El arnes de la fuente probaba cada rubro y
+   nunca la tienda entera: se sumo esa operacion, 656 controles.
+2. **El peso y las medidas son de cada color, y la fila daba uno solo.** En todos los modelos con mas de un color, el peso
+   y las medidas cambian por color. La vista tomaba el peso minimo de todas las variantes, agotadas incluidas, y las medidas
+   de la primera: del G203 negro se decia 100 gramos y la fuente dice 144. Ahora salen de los colores con stock; si
+   difieren, la fila los da por color; un filtro cumple si lo cumple algun color, y el orden usa el menor de menor a mayor y
+   el mayor al reves. El oraculo de la fuente tomaba el peso de la misma vista y por eso no lo cazaba: ahora lo lee crudo.
+   Se sumo el control del dato por color, sobre cada modelo con stock, y el filtro de texto por medidas por cada color.
+3. **Las cuentas no aplicaban el descuento por transferencia de la FAQ.** El bot vivo lo aplica en `app/core/pago_split`;
+   las cuentas del agente repartian sin descuento y cotizaban mas caro de lo que la tienda promete. Ahora las cuentas usan
+   esa misma funcion, con el porcentaje y la condicion de la FAQ, y el presupuesto dice el descuento y el total a pagar.
+
+Dos chequeos del oro nuevo se adaptaron a la representacion por color, `{color: valor}`, sin cambiar lo que exigen: que el
+peso que se dice sea el de la fuente para ese color.
+
+**Lo medido despues, sin modelo:**
+
+| Que | Comando | Resultado |
+|---|---|---|
+| Las preguntas nuevas, con la llamada perfecta | `probar_catalogo.py --nuevas` | 80 de 80: 77 del techo y 3 fuera |
+| La fuente entera, con la tienda sin rubro y el dato por color | `probar_catalogo.py --fuente` | 93.879 de 93.879 |
+| El oro de los 54, la FAQ, el turno roto y las defensas | `--oro`, `--faq`, `agente.py --rota`, `--arnes` | sin cambios: 144 de 144, 28 y 644, 9 de 9, todo cazado |
+| La busqueda regular | `probar_catalogo.py --regular` | igual que antes: 33, 13 y 20 de 23 |
+
+**Lo que queda fuera del techo, verificado contra la fuente:** cual placa calienta menos y los DPI de un mouse, que la
+fuente no trae; y en que hay mas stock, que la fuente trae pero la herramienta no muestra a proposito. Ahi Luna repregunta
+o dice que no lo puede confirmar.
+
+**Conclusion.** Con preguntas que nadie uso para escribir el codigo, la parte determinista trae lo correcto en todo lo que
+se puede expresar con las seis operaciones, y las tres clases que aparecieron quedaron cubiertas en el arnes de la fuente
+entera, no solo en estos casos. La puerta de la seccion 6 sigue abierta: la latencia y el modelo.
+
 ## 8. LOS COMANDOS
 
     python3 banco_pruebas/flujo/herramientas/agente.py --arnes                      # las defensas sin modelo
     python3 banco_pruebas/flujo/herramientas/agente.py --rota                       # el turno con el modelo roto
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --fuente            # la fuente entera, unos 10 minutos
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --oro               # las 144 lineas del oro de los 54
+    python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --nuevas            # las 80 preguntas nuevas, seccion 7.8
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --faq               # la FAQ y las cuentas
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --regular           # la busqueda con algo de menos
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py                     # las busquedas correctas a mano
