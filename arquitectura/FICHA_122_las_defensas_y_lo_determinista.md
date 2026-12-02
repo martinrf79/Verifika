@@ -368,6 +368,65 @@ o dice que no lo puede confirmar.
 se puede expresar con las seis operaciones, y las tres clases que aparecieron quedaron cubiertas en el arnes de la fuente
 entera, no solo en estos casos. La puerta de la seccion 6 sigue abierta: la latencia y el modelo.
 
+### 7.9 Luna con el modelo sobre los dos oros, 2-dic
+
+Orden de Martin: probar lo configurado con las respuestas del modelo, sin mirar la latencia. `luna_lotes.py` corre
+`agente.turno_d` sobre los 54 mensajes y sobre los 66 mensajes reales que traen las 80 preguntas nuevas. El mensaje que no
+es el primero de su charla lleva antes lo que escribio el cliente, sin lo que contesto el bot, que no esta grabado. Dos
+casilleros por linea, FICHA 108: el dato 1, si alguna herramienta trajo lo que sirve o la evidencia de no hay, y el dato
+2, si la eleccion esta bien para el cliente. El corrector se probo antes de gastar: con lo perfecto, 44 de 44 y 172 de
+172; con respuestas malas, 44 de 44 cazadas. Dos corridas por lote, L1 y L2, unos 80 centavos de dolar con la clave de
+Luna; los embeddings con la paga, por orden de Martin en la sesion, porque la gratis agoto su cuota del dia.
+
+| Lote | Que | L1 | L2 |
+|---|---|---|---|
+| 54 | dato 1, productos | 144 de 144 | 144 de 144 |
+| 54 | dato 1, temas de la FAQ | 19 de 28 | 12 de 28 |
+| 54 | dato 2, bien para el cliente | 139 de 144, 96,5% | 135 de 144, 93,8% |
+| 54 | turnos enteros bien | 49 de 54 | 46 de 54 |
+| 54 | las dos corridas coinciden | 40 de 54 turnos | |
+| nuevas | dato 1 | 60 de 80 | 61 de 80 |
+| nuevas | dato 2 automatico | 34 de 44 | 30 de 44 |
+| nuevas | las dos corridas coinciden | 52 de 66 turnos | |
+| los dos | ids o montos inventados | 0 | 0 |
+| los dos | turnos sin respuesta | 0 | 2 |
+
+**Revisado contra lo grabado, L1 de las nuevas.** De las 24 lineas a mano, 22 estan bien: los datos de fila, los colores, lo
+que no se vende, lo compatible y lo que la fuente no trae. Mal: "en que hay mas de 5 tipos" no lista los rubros, y "el
+K120 inalambrico" dice que no lo encontro en vez de decir que existe con cable. De las fallas automaticas, cinco son de la
+casilla, no del bot: P091 todas tienen 16 GB y lo dice; P098 tres Redragon blancos y pregunta cual; P102 no vende
+celulares sin buscar, por la lista de rubros; P133|5 da el mas caro y el mas barato en una sola linea; e993 confirma el
+precio y pregunta si reserva, sin cuentas. Tres dependen de lo que contesto el bot antes, que no se le paso: P017|2,
+P018|1 y P124|3. P067 tiene un reparto ambiguo en el mensaje.
+
+**Las clases que quedan, por orden de lo que importa para no alucinar:**
+
+1. **Luna compara o suma numeros por su cuenta y lo dice mal.** P011|2: suma el indice y dice 512 productos, son 463.
+   P133|5: dice que los dos procesadores superan el minimo del envio gratis, y el de 95.000 no. D5 solo mira montos con
+   signo pesos y modelos: una cuenta o una comparacion en palabras pasa.
+2. **Las cuentas aceptan un destino compuesto.** 06d02631b7: Luna mando "2 Rosario, 1 Neuquen" como un solo destino y el
+   presupuesto que lee el cliente dice "Envio a 2 Rosario, 1 Neuquen". Es de ingenieria: la herramienta tiene que pedir un
+   lugar por renglon.
+3. **La FAQ: el dato 1 de los productos esta entero y el de la FAQ no.** Luna arma una sola consulta con todas las
+   preguntas del mensaje, y los tres temas que vuelven son de una sola. Con una consulta por pregunta, el arnes daba 28 de
+   28. La clase se arregla en la herramienta, una consulta por pregunta, no en el prompt.
+4. **D3 sin salida.** P129|2 y 06d02631b7 en L2: Luna contesta bien, D3 rechaza por un numero de la lista, Luna vuelve a
+   responder sin buscar, y como no busco nunca llega a la respuesta forzada: el turno sale vacio.
+5. **Luna no busca lo que puede buscar.** P001|3: busca la notebook mas barata, no la mas cara, y dice que no la puede
+   identificar. P004: busca origen Estados Unidos como texto, sin filtro.
+6. **La estabilidad esta debajo del umbral:** 74% de los turnos coinciden entre corridas en los 54, contra el 90 que pide
+   Martin.
+
+**Lectura.** La busqueda de productos, que es lo determinista mas el modelo eligiendo herramientas, esta en el techo: 144
+de 144 dos veces. Cero ids y cero montos inventados en 240 turnos. El dato 2 de los 54 roza el 95 y no es estable. Lo que
+falla no es traer: es la FAQ, dos defectos de ingenieria y que Luna razona numeros. Antes de cambiar de modelo, las
+clases 2, 3 y 4 son de codigo y se miden sin gasto; la 1 se le saca al modelo, como los montos: lo que se compara o se
+suma lo hace una herramienta.
+
+    python3 banco_pruebas/flujo/herramientas/luna_lotes.py --perfecto
+    python3 banco_pruebas/flujo/herramientas/luna_lotes.py --tabla L1 --lote 54|nuevas [--ver]
+    python3 banco_pruebas/flujo/herramientas/luna_lotes.py --estabilidad L1 L2 --lote 54|nuevas
+
 ## 8. LOS COMANDOS
 
     python3 banco_pruebas/flujo/herramientas/agente.py --arnes                      # las defensas sin modelo
