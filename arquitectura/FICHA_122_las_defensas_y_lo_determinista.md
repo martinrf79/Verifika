@@ -401,7 +401,7 @@ P018|1 y P124|3. P067 tiene un reparto ambiguo en el mensaje.
 
 **Las clases que quedan, por orden de lo que importa para no alucinar:**
 
-1. **Luna compara o suma numeros por su cuenta y lo dice mal.** P011|2: suma el indice y dice 512 productos, son 463.
+1. **Luna compara o suma numeros por su cuenta y lo dice mal.** P011|2: suma el indice y da un total de productos equivocado.
    P133|5: dice que los dos procesadores superan el minimo del envio gratis, y el de 95.000 no. D5 solo mira montos con
    signo pesos y modelos: una cuenta o una comparacion en palabras pasa.
 2. **Las cuentas aceptan un destino compuesto.** 06d02631b7: Luna mando "2 Rosario, 1 Neuquen" como un solo destino y el
