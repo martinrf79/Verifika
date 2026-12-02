@@ -683,8 +683,444 @@ def arnes_regular():
             print(f"     {e}")
 
 
-if __name__ == "__main__" and any(x in sys.argv for x in ("--fuente", "--oro", "--faq", "--regular")):
+# ---------------------------------------------------------------- las preguntas nuevas, 2-dic, FICHA 122 seccion 7.7
+#
+# La revision de lo que puede contestar el codigo con preguntas que no se usaron para escribirlo: mensajes reales de
+# produccion, de `banco_pruebas/cosecha_produccion.jsonl` y `banco_pruebas/examen_real/charlas.json`, fuera de los 54.
+# Por cada linea, la llamada perfecta escrita a mano en el idioma de las herramientas, y lo correcto calculado por un
+# oraculo que lee los CSV crudos y la FAQ cruda, sin pasar por la vista ni por el buscador. Este oro se escribio y se
+# commiteo antes de correrlo. Tres grupos:
+#   "techo": la operacion existe; si falla, es de ingenieria.
+#   "fuera": lo pedido no esta en la fuente; lo correcto es repreguntar o decir que no se puede confirmar. Se verifica
+#       que la fuente de verdad no lo traiga, para no esconder un defecto como fuera del techo.
+# Lo que Luna traduce no se mide aca: eso es la FICHA 108, aparte.
+
+def _crudos():
+    O = Oraculo()
+    stock_var = lambda k: [v for v in O.prod[k] if int(v["stock"]) > 0]  # noqa: E731
+    precio = lambda k: min(int(v["precio_ars"]) for v in stock_var(k))  # noqa: E731
+    rubro = lambda r: [k for k in O.con_stock if k[0] == r]  # noqa: E731
+    return O, stock_var, precio, rubro
+
+
+def _extremos(ks, val, sentido, n=1):
+    """Los que empatan con el n-esimo extremo: lo correcto cuando hay empate es cualquiera de ellos."""
+    vs = sorted((val(k) for k in ks), reverse=sentido == "desc")
+    corte = vs[min(n, len(vs)) - 1]
+    return {k for k in ks if (val(k) <= corte if sentido == "asc" else val(k) >= corte)}
+
+
+def _num(texto, patron):
+    m = re.search(patron, texto or "", re.I)
+    return int(m.group(1)) if m else None
+
+
+def oro_nuevas():
+    O, sv, precio, rubro = _crudos()
+    todos = sorted(O.con_stock)
+    crudo = O.crudo
+    w = O._w
+    K = lambda r, m: next(k for k in O.prod if k[0] == r and k[2] == m)  # noqa: E731
+    g305, g203, m170 = K("mouse", "G305 Lightspeed"), K("mouse", "G203 Lightsync"), K("mouse", "M170")
+    k120, k380, k552 = K("teclado", "K120"), K("teclado", "K380"), K("teclado", "Kumara K552")
+    xm5 = K("auriculares", "WH-1000XM5")
+    r7600, b550 = K("procesador", "Ryzen 5 7600"), K("motherboard", "Prime B550M-A")
+    ssd1, ssd2 = K("ssd", "980 1TB"), K("ssd", "980 2TB")
+    lpx8 = K("memoria ram", "Vengeance LPX DDR4 3600 8GB")
+    c6, ax23 = K("router", "Archer C6"), K("router", "Archer AX23")
+    vram = lambda k: _num(crudo(k, "extra"), r"(\d+)\s*GB")  # noqa: E731
+    ram_nb = lambda k: _num(k[2], r"(\d+)\s*GB")  # noqa: E731
+    peso_min = lambda k: min(int(v["peso_gramos"]) for v in sv(k) if v["peso_gramos"])  # noqa: E731
+    lista = lambda k, c: set((O.compat.get(k, {}).get(c) or "").split("|")) - {""}  # noqa: E731
+    contiene = lambda k, c, q: bool(crudo(k, c)) and " ".join(w(q)) in " ".join(w(crudo(k, c)))  # noqa: E731
+    barato = lambda r: min(rubro(r), key=lambda k: (precio(k), k))  # noqa: E731
+    INAL_ = set(INAL)
+    B = _b
+    L = []
+
+    def linea(fuente, dice, grupo, tipo, **kw):
+        L.append(dict(fuente=fuente, dice=dice, grupo=grupo, tipo=tipo, **kw))
+
+    # -- ordenar y extremos
+    linea("P001|3", "que notebook es la mas barata", "techo", "primero", b=B("", "notebook", BARATO),
+          esperado=_extremos(rubro("notebook"), precio, "asc"), valor=("precio", precio))
+    linea("P001|3", "y cual la mas cara", "techo", "primero", b=B("", "notebook", {"campo": "precio", "sentido": "desc"}),
+          esperado=_extremos(rubro("notebook"), precio, "desc"), valor=("precio", precio))
+    linea("P003|0", "cual es el producto mas caro que tienen", "techo", "primero",
+          b=B("", "", {"campo": "precio", "sentido": "desc"}), esperado=_extremos(todos, precio, "desc"),
+          valor=("precio", precio))
+    linea("P110|0", "los dos articulos mas baratos de la tienda", "techo", "primeros", n=2,
+          b=B("", "", BARATO), esperado=_extremos(todos, precio, "asc", 2))
+    linea("P110|0", "y los dos mas caros", "techo", "primeros", n=2,
+          b=B("", "", {"campo": "precio", "sentido": "desc"}), esperado=_extremos(todos, precio, "desc", 2))
+    linea("P005|0", "busco teclados, el mas barato", "techo", "primero", b=B("", "teclado", BARATO),
+          esperado=_extremos(rubro("teclado"), precio, "asc"), valor=("precio", precio))
+    linea("P009|1", "parlante, cual es el mas caro", "techo", "primero",
+          b=B("", "parlante", {"campo": "precio", "sentido": "desc"}),
+          esperado=_extremos(rubro("parlante"), precio, "desc"), valor=("precio", precio))
+    linea("P128|1", "la memoria mas cara", "techo", "primero",
+          b=B("", "memoria ram", {"campo": "precio", "sentido": "desc"}),
+          esperado=_extremos(rubro("memoria ram"), precio, "desc"), valor=("precio", precio))
+    linea("P133|5", "procesadores, el mas barato", "techo", "primero", b=B("", "procesador", BARATO),
+          esperado=_extremos(rubro("procesador"), precio, "asc"), valor=("precio", precio))
+    linea("P133|5", "procesadores, el mas caro", "techo", "primero",
+          b=B("", "procesador", {"campo": "precio", "sentido": "desc"}),
+          esperado=_extremos(rubro("procesador"), precio, "desc"), valor=("precio", precio))
+    g8 = [k for k in rubro("placa de video") if vram(k) == 8]
+    linea("P106|0", "la placa de video de 8 gigas mas barata", "techo", "primero",
+          b=B("", "placa de video", BARATO, memoria_video_gb={"min": 8, "max": 8}),
+          esperado=_extremos(g8, precio, "asc"), valor=("precio", precio))
+    linea("P091|0", "notebook con la mayor ram posible", "techo", "primero",
+          b=B("", "notebook", {"campo": "ram_gb", "sentido": "desc"}),
+          esperado=_extremos([k for k in rubro("notebook") if ram_nb(k)], ram_nb, "desc"))
+    nb16 = [k for k in rubro("notebook") if ram_nb(k) == 16]
+    linea("P091|1", "con 16gb cual es la mas economica", "techo", "primero",
+          b=B("", "notebook", BARATO, ram_gb={"min": 16, "max": 16}), esperado=_extremos(nb16, precio, "asc"))
+    linea("d29c5ac43a|0", "dame el mouse mas liviano", "techo", "primero",
+          b=B("", "mouse", {"campo": "peso", "sentido": "asc"}), esperado=_extremos(rubro("mouse"), peso_min, "asc"),
+          valor=("peso", peso_min))
+
+    # -- filtros
+    linea("P131|0", "mostrame mouse hasta 50 mil", "techo", "igual", b=B("", "mouse", precio={"max": 50000}),
+          esperado={k for k in rubro("mouse") if precio(k) <= 50000})
+    linea("P131|2", "teclados, algo inalambrico", "techo", "igual", b=B("", "teclado", conecta_por=INAL),
+          esperado={k for k in rubro("teclado") if lista(k, "conecta_por") & INAL_})
+    linea("P107|0", "auriculares con cable pero no JBL", "techo", "igual",
+          b=B("", "auriculares", conexion="con cable", marca_no="JBL"),
+          esperado={k for k in rubro("auriculares") if contiene(k, "conexion", "con cable") and k[1] != "JBL"})
+    linea("7355526504|0", "mouse con luces cicodelicas", "techo", "igual", b=B("", "mouse", retroiluminacion=True),
+          esperado={k for k in rubro("mouse") if w(crudo(k, "retroiluminacion") or "no")[0] == "si"})
+    linea("P143|0", "auriculares que no se escuche el ruido de afuera", "techo", "igual",
+          b=B("", "auriculares", cancelacion_ruido=True),
+          esperado={k for k in rubro("auriculares") if w(crudo(k, "cancelacion_ruido") or "no")[0] == "si"})
+    linea("P064|0", "los auriculares HyperX andan con mi PS5", "techo", "igual",
+          b=B("", "auriculares", marca="HyperX", plataformas="ps5"),
+          esperado={k for k in rubro("auriculares") if k[1] == "HyperX" and "ps5" in lista(k, "plataformas")})
+    linea("b8bb001ee8|1", "auriculares que anden con la PS5, el mas eco en negro", "techo", "primero",
+          b=B("", "auriculares", BARATO, plataformas="ps5", color="Negro"),
+          esperado=_extremos([k for k in rubro("auriculares") if "ps5" in lista(k, "plataformas")
+                              and "Negro" in crudo(k, "color")], precio, "asc"))
+    linea("P098|0", "cuanto sale el redragon, el teclado blanco", "techo", "igual",
+          b=B("", "teclado", marca="Redragon", color="Blanco"),
+          esperado={k for k in rubro("teclado") if k[1] == "Redragon" and "Blanco" in crudo(k, "color")})
+    linea("P131|6", "una memoria ram de 16 negro", "techo", "igual",
+          b=B("", "memoria ram", capacidad_gb={"min": 16, "max": 16}, color="Negro"),
+          esperado={k for k in rubro("memoria ram") if _num(k[2], r"(\d+)\s*GB$") == 16 and "Negro" in crudo(k, "color")})
+    linea("P087|0", "mostrame 3 mouse logitech", "techo", "subconjunto", n=3, b=B("", "mouse", marca="Logitech"),
+          esperado={k for k in rubro("mouse") if k[1] == "Logitech"})
+    linea("P096|0", "pasame 3 routers tp-link, el tercero tiene wifi 6", "techo", "subconjunto", n=3,
+          b=B("", "router", marca="TP-Link"), esperado={k for k in rubro("router") if k[1] == "TP-Link"}, con="wifi")
+    linea("P004|0", "algun producto con origen estados unidos", "techo", "igual", b=B("", "", origen="estados unidos"),
+          esperado={k for k in todos if contiene(k, "origen", "estados unidos")})
+    linea("P120|0", "algun articulo que no sea fabricado en china", "techo", "igual",
+          b=B("", "", origen_no="fabricado en china"),
+          esperado={k for k in todos if crudo(k, "origen") and not contiene(k, "origen", "fabricado en china")})
+    linea("P133|7", "alguno con partes de aluminio para mas durabilidad", "techo", "igual",
+          b=B("", "", material="aluminio"), esperado={k for k in todos if contiene(k, "material", "aluminio")})
+    linea("P001|2", "cuantos tipos de tablet tenes", "techo", "total", b=B("", "tablet"), esperado=len(rubro("tablet")))
+    linea("P011|2", "cuantos productos vendes", "techo", "total", b=B("", ""), esperado=len(todos))
+    linea("P137|3", "que producto tienen en mas de 5 tipos", "techo", "indice",
+          esperado={r: len(rubro(r)) for r in sorted({k[0] for k in todos})})
+    linea("P105|0", "algo para las videollamadas del trabajo", "techo", "igual", b=B("", "webcam"),
+          esperado=set(rubro("webcam")))
+
+    # -- nombrar un modelo, y lo que dice la fila de el
+    linea("P131|5", "agregame un ssd samsung 980 de 1tb", "techo", "nombra", b=B("ssd samsung 980 1tb", "ssd"), k=ssd1)
+    linea("P131|9", "el ssd cambialo por el de 2tb", "techo", "nombra", b=B("ssd samsung 980 2tb", "ssd"), k=ssd2)
+    linea("P104|0", "2 memorias corsair vengeance LPX 8GB", "techo", "nombra",
+          b=B("corsair vengeance lpx 8gb", "memoria ram"), k=lpx8)
+    linea("P101|0", "precio del redragon kumara K552 negro", "techo", "nombra",
+          b=B("redragon kumara k552", "teclado", color="Negro"), k=k552)
+    linea("P101|0", "del G305 blanco", "techo", "nombra", b=B("logitech g305", "mouse", color="Blanco"), k=g305)
+    linea("P109|0", "diferencia entre el archer C6", "techo", "dato", b=B("tp-link archer c6", "router"), k=c6,
+          campo="wifi", esperado=crudo(c6, "wifi"))
+    linea("P109|0", "y el AX23", "techo", "dato", b=B("tp-link archer ax23", "router"), k=ax23,
+          campo="wifi", esperado=crudo(ax23, "wifi"))
+    linea("P095|0", "el G305 tiene bluetooth", "techo", "dato", b=B("logitech g305", "mouse"), k=g305,
+          campo="bluetooth", esperado=crudo(g305, "bluetooth"))
+    linea("P116|0", "entre el G305 y el G203, el que sea inalambrico: el G305", "techo", "dato",
+          b=B("logitech g305", "mouse"), k=g305, campo="conexion", esperado=crudo(g305, "conexion"))
+    linea("P116|0", "y el G203", "techo", "dato", b=B("logitech g203", "mouse"), k=g203, campo="conexion",
+          esperado=crudo(g203, "conexion"))
+    linea("P116|1", "si el G305 anda con Mac", "techo", "dato", b=B("logitech g305", "mouse"), k=g305,
+          campo="plataformas", esperado=sorted(lista(g305, "plataformas")))
+    linea("badf4f114b|0", "el K380 solo si funciona con mi iPad", "techo", "dato", b=B("logitech k380", "teclado"),
+          k=k380, campo="plataformas", esperado=sorted(lista(k380, "plataformas")))
+    linea("bf4a05c745|0", "el mouse M170 anda con la Play", "techo", "dato", b=B("logitech m170", "mouse"), k=m170,
+          campo="plataformas", esperado=sorted(lista(m170, "plataformas")))
+    linea("bf4a05c745|1", "y cual si anda con la Play", "techo", "no", b=B("", "mouse", plataformas="ps5"),
+          hay=[k for k in rubro("mouse") if "ps5" in lista(k, "plataformas")])
+    linea("P150|0", "el teclado K120 inalambrico cuanto sale", "techo", "dato", b=B("logitech k120", "teclado"), k=k120,
+          campo="conexion", esperado=crudo(k120, "conexion"))
+    linea("P129|0", "el g203 de donde viene, es chino", "techo", "dato", b=B("logitech g203", "mouse"), k=g203,
+          campo="origen", esperado=crudo(g203, "origen"))
+    linea("c52411bf07|0", "de cuanto es la garantia del g305", "techo", "dato", b=B("logitech g305", "mouse"), k=g305,
+          campo="garantia_meses", esperado=float(O.prod[g305][0]["garantia_meses"]))
+    linea("P129|0", "que trae la caja del g203", "techo", "dato", b=B("logitech g203", "mouse"), k=g203,
+          campo="contenido_caja", esperado=crudo(g203, "contenido_caja"))
+    linea("P087|1", "el G203 negro cuanto pesa", "techo", "dato_color", b=B("logitech g203", "mouse", color="Negro"),
+          k=g203, campo="peso", color="Negro")
+    linea("P099|0", "tenes los sony WH-1000XM5 en negro", "techo", "color_agotado",
+          b=B("sony wh-1000xm5", "auriculares", color="Negro"), k=xm5, color="Negro")
+    linea("P108|0", "el G305 lo tenes en rojo", "techo", "no", b=B("logitech g305", "mouse", color="Rojo"),
+          hay=[k for k in todos if k == g305 and "Rojo" in crudo(k, "color")])
+    linea("P097|0", "una silla gamer que no pase los 200 mil", "techo", "no",
+          b=B("", "silla gamer", precio={"max": 200000}), hay=[k for k in rubro("silla gamer") if precio(k) <= 200000])
+    linea("P102|0", "venden celulares", "techo", "no_vende", b=B("celulares"), palabra="celular")
+    linea("P130|0", "y una play 5 tenes", "techo", "no", b=B("play 5"), palabras="play",
+          hay=[k for k in todos if "play" in w(k[2])])
+    linea("P129|1", "el iPhone 15 Pro", "techo", "no", b=B("iphone 15 pro"), palabras="iphone",
+          hay=[k for k in todos if "iphone" in w(k[2])])
+
+    # -- compatibles
+    mobos = rubro("motherboard")
+    pide = lista(r7600, "requiere")
+    linea("P100|0", "el ryzen 5 7600 va en la asus prime B550M-A", "techo", "compat", id_=r7600, rubro="motherboard",
+          esperado={k for k in mobos if pide & lista(k, "provee")}, no=b550)
+
+    # -- la FAQ, con la consulta perfecta
+    for fuente, dice, tema in [
+            ("P103|0", "tienen local para retirar", "retiro_local"),
+            ("P103|0", "hay cuotas sin interes", "cuotas"),
+            ("P103|0", "y el horario", "horarios"),
+            ("P101|0", "hacen factura A", "factura"),
+            ("P116|2", "tienen 50 off, no", "promociones"),
+            ("P018|1", "que descuento me haces si pago 30 por transferencia", "descuento_transferencia"),
+            ("P123|5", "pago con tarjeta naranja", "formas_pago"),
+            ("P017|3", "cual es la politica de garantia", "garantia"),
+            ("P129|2", "cuanto tarda a rosario", "plazo_envio"),
+            ("P136|6", "quiero productos para revender", "mayoristas"),
+            ("P128|0", "cuantos dpi tiene el mouse", "mouse_dpi"),
+            ("P133|3", "tenes stock", "stock_disponibilidad")]:
+        linea(fuente, dice, "techo", "faq", q=dice, tema=tema)
+
+    # -- las cuentas, con los precios crudos y la FAQ cruda
+    import json
+    faq_ = json.load(open(f"{CA.F.D}/faq.json"))
+    faq_ = faq_ if isinstance(faq_, list) else faq_.get("faq", faq_)
+    vals = {v["concepto"]: v for f in faq_ if f["tema"] in ("costo_envio", "descuento_transferencia")
+            for v in f["valores"]}
+    nb, mic, ram = barato("notebook"), barato("microfono"), barato("memoria ram")
+    mo, te, au, wc = barato("mouse"), barato("teclado"), barato("auriculares"), barato("webcam")
+    linea("P104|0", "2 corsair LPX 8GB y un SSD samsung de 1TB, todo con envio a Tucuman", "techo", "cuentas",
+          renglones=[(lpx8, 2, "Tucuman"), (ssd1, 1, "Tucuman")], zonas={"Tucuman": "interior"})
+    linea("P017|2", "un mouse a Cordoba capital y otro a Posadas, cuanto sale cada envio", "techo", "cuentas",
+          renglones=[(m170, 1, "Cordoba capital"), (m170, 1, "Posadas")],
+          zonas={"Cordoba capital": "interior", "Posadas": "interior"})
+    linea("P067|0", "2 notebooks y 1 microfono y 4 memorias, de acuerdo a la crisis; 2 a La Plata, 2 a Villa Maria y "
+          "3 a Toledo", "techo", "cuentas",
+          renglones=[(nb, 2, "La Plata"), (ram, 2, "Villa Maria"), (mic, 1, "Toledo"), (ram, 2, "Toledo")],
+          zonas={"La Plata": ("gba", "interior"), "Villa Maria": "interior", "Toledo": ("interior", None)})
+    linea("P018|1", "dos auriculares, dos mouse y dos memorias; pago 70 mercado pago y 30 transferencia", "techo",
+          "cuentas", renglones=[(au, 2, ""), (mo, 2, ""), (ram, 2, "")],
+          pago=[("mercado pago", 70), ("transferencia", 30)], zonas={})
+    linea("06d02631b7|0", "tres mouse, dos teclados y auriculares, no mas de 600 mil; dos mouse y un teclado a Rosario "
+          "con una webcam, el resto a Neuquen; mitad transferencia y mitad Mastercard", "techo", "cuentas",
+          renglones=[(mo, 2, "Rosario"), (te, 1, "Rosario"), (wc, 1, "Rosario"), (mo, 1, "Neuquen"),
+                     (te, 1, "Neuquen"), (au, 1, "Neuquen")],
+          pago=[("transferencia", 50), ("mastercard", 50)], tope=600000,
+          zonas={"Rosario": "interior", "Neuquen": "interior"})
+    linea("e993ae644d|0", "si el M170 esta por debajo de 15 lucas me llevo tres", "techo", "cuentas",
+          renglones=[(m170, 3, "")], zonas={}, condicion=precio(m170) < 15000)
+    linea("P124|3", "envio a palermo", "techo", "cuentas", renglones=[(barato("tablet"), 1, "Palermo")],
+          zonas={"Palermo": "caba"})
+
+    # -- fuera del techo: la fuente no lo trae
+    linea("P123|2", "placas de video, sabes cual calienta menos", "fuera", "fuera",
+          columnas=["temperatura", "calienta", "temp"], rubro="placa de video")
+    linea("P133|3", "en que tienes mas stock", "fuera", "fuera", columnas=["stock"], rubro="")
+    linea("P128|0", "cuantos dpi tiene el g203", "fuera", "fuera", columnas=["dpi"], rubro="mouse")
+    return L, (O, sv, precio, rubro, lista, vals)
+
+
+def _igual_dato(fila_v, esperado):
+    if isinstance(esperado, list):
+        return sorted(fila_v or []) == sorted(esperado)
+    if isinstance(esperado, float):
+        return fila_v is not None and float(fila_v) == esperado
+    return CA.n(str(fila_v or "")) == CA.n(str(esperado or ""))
+
+
+def arnes_nuevas(ver=False):
+    import agente as A
+    import otras as OT
+    L, (O, sv, precio, rubro, lista, vals) = oro_nuevas()
+    CA.precargar([x["b"]["texto"] for x in L if "b" in x] + [x["q"] for x in L if "q" in x])
+    indice = A.indice_texto()
+
+    def correr(b, cuantos=10):
+        rech, fs = A.validar_busqueda({"rubro": b["rubro"], "filtros": A._a_lista(b["filtros"])}, "", "A")
+        return rech, (CA.buscar(b["texto"], b["rubro"], fs, b["orden"], cuantos) if not rech else None)
+
+    def ids(r):
+        return [tuple(f["id"].split(" | ")) for f in (r or {}).get("filas", [])]
+
+    def la_fila(r, k):
+        return next((f for f in (r or {}).get("filas", []) if tuple(f["id"].split(" | ")) == k), None)
+
+    por, malas = collections.Counter(), []
+    for x in L:
+        t, ok, det = x["tipo"], False, ""
+        if t in ("primero", "primeros", "igual", "subconjunto", "total"):
+            rech, r = correr(x["b"], TODO if t in ("igual", "total") else 10)
+            ks = ids(r)
+            if rech:
+                det = f"D1 rechaza: {rech[0][1][:80]}"
+            elif t == "primero":
+                ok = bool(ks) and ks[0] in x["esperado"]
+                if ok and "valor" in x:
+                    campo, fn = x["valor"]
+                    ok = r["filas"][0].get(campo) == fn(ks[0])
+                    det = f"{campo} dice {r['filas'][0].get(campo)}, la fuente {fn(ks[0])}"
+                det = det or f"primero {ks[:1]}, sirven {sorted(x['esperado'])[:3]}"
+            elif t == "primeros":
+                ok = len(ks) >= x["n"] and set(ks[:x["n"]]) <= x["esperado"]
+                det = f"trae {ks[:x['n']]}, sirven {sorted(x['esperado'])[:4]}"
+            elif t == "igual":
+                ok = set(ks) == x["esperado"]
+                det = f"trae {len(ks)}, espera {len(x['esperado'])}; de mas {sorted(set(ks) - x['esperado'])[:3]}, " \
+                      f"faltan {sorted(x['esperado'] - set(ks))[:3]}"
+            elif t == "subconjunto":
+                ok = len(ks) == min(x["n"], len(x["esperado"])) or len(ks) >= x["n"]
+                ok = ok and set(ks[:x["n"]]) <= x["esperado"] and all(x.get("con", "id") in f for f in r["filas"][:x["n"]])
+                det = f"trae {ks[:x['n']]}"
+            else:
+                ok = r["total"] == x["esperado"]
+                det = f"total {r['total']}, la fuente {x['esperado']}"
+        elif t == "indice":
+            hallados = {rb: _num(indice, rf"- {re.escape(rb)}, (\d+) productos") for rb in x["esperado"]}
+            ok = hallados == x["esperado"]
+            det = f"distintos: {[(rb, hallados[rb], n) for rb, n in x['esperado'].items() if hallados[rb] != n]}"
+        elif t == "nombra":
+            rech, r = correr(x["b"])
+            ks = ids(r)
+            ok = bool(ks) and ks[0] == x["k"]
+            det = f"primero {ks[:2]}, espera {x['k']}"
+        elif t == "dato":
+            rech, r = correr(x["b"])
+            f = la_fila(r, x["k"])
+            if f is None:
+                det = f"no llega {x['k']}: {ids(r)[:3]}"
+            elif x["campo"] in f:
+                ok = _igual_dato(f[x["campo"]], x["esperado"])
+                det = f"la fila dice {f[x['campo']]!r}, la fuente {x['esperado']!r}"
+            else:
+                # Lo comun a todo el rubro no va en la fila: va en el indice que lee Luna.
+                ok = x["campo"] in CA._COMUN[x["k"][0]] and _igual_dato(CA.FUENTE[x["k"]].get(x["campo"]),
+                                                                          x["esperado"]) and \
+                    CA.n(str(x["esperado"])) in CA.n(indice)
+                det = f"no esta en la fila; en el indice: {ok}"
+        elif t == "dato_color":
+            rech, r = correr(x["b"])
+            f = la_fila(r, x["k"])
+            crudo_c = [int(v["peso_gramos"]) for v in O.prod[x["k"]] if v["color"] == x["color"]]
+            ok = f is not None and f.get(x["campo"]) in crudo_c
+            det = f"la fila dice {f and f.get(x['campo'])}, la fuente para {x['color']} {crudo_c}, " \
+                  f"todas {[(v['color'], v['peso_gramos']) for v in O.prod[x['k']]]}"
+        elif t == "color_agotado":
+            rech, r = correr(x["b"])
+            sin_color = CA.buscar(x["b"]["texto"], x["b"]["rubro"], {}, None)
+            f = la_fila(sin_color, x["k"])
+            agot = [v["color"] for v in O.prod[x["k"]] if int(v["stock"]) <= 0]
+            ok = x["color"] in agot and x["k"] not in ids(r) and f is not None and \
+                x["color"] in f.get("colores_agotados", [])
+            det = f"con el color trae {ids(r)[:2]}; sin el color, agotados {f and f.get('colores_agotados')}"
+        elif t == "no":
+            rech, r = correr(x["b"])
+            ev = evidencia_no_hay(rech, r, x.get("palabras", "\x00")) if (rech or x.get("palabras")) else (
+                "total cero" if r and r["total"] == 0 else None)
+            ok = not x["hay"] and ev is not None
+            det = f"evidencia: {ev}; la fuente tiene {x['hay'][:2]}"
+        elif t == "no_vende":
+            rech, r = correr(x["b"])
+            ok = any(x["palabra"] in CA.n(d) for d in r["no_vende"]) and not any(
+                x["palabra"] in CA.n(k[2]) for k in O.con_stock)
+            det = f"no_vende {r['no_vende']}, filas {[k[2] for k in ids(r)[:2]]}"
+        elif t == "compat":
+            r = CA.compatibles(CA.ident(x["id_"]), x["rubro"], TODO)
+            comp = {tuple(f["id"].split(" | ")) for f in r["compatibles"]}
+            inc = {tuple(i["id"].split(" | ")) for i in r["incompatibles"]}
+            ok = comp == x["esperado"] and x["no"] not in comp
+            det = f"compatibles {sorted(k[2] for k in comp)}, espera {sorted(k[2] for k in x['esperado'])}; " \
+                  f"{x['no'][2]} incompatible: {x['no'] in inc}, sin dato {r['sin_dato']}"
+        elif t == "faq":
+            temas = [y["tema"] for y in OT.faq(x["q"])["temas"]]
+            ok = x["tema"] in temas
+            det = f"temas {temas}"
+        elif t == "cuentas":
+            ren = [{"id": CA.ident(k), "cantidad": c, "destino": d} for k, c, d in x["renglones"]]
+            pago = [{"medio": m, "porcentaje": p} for m, p in x.get("pago", [])] or None
+            c = OT.cuentas(ren, pago)
+            sub = collections.Counter()
+            for k, n, d in x["renglones"]:
+                sub[d] += precio(k) * n
+            total = sum(sub.values())
+            fallas = []
+            if c["total_productos"] != total:
+                fallas.append(f"total {c['total_productos']} != {total}")
+            gratis = vals["envio_gratis"]["umbral_ars"]
+            for d, z in x["zonas"].items():
+                zs = z if isinstance(z, tuple) else (z,)
+                e = c["envio_por_destino"].get(d)
+                bien = []
+                for zz in zs:
+                    if sub[d] > gratis and zz:
+                        bien.append(0)
+                    elif zz in ("caba", "gba"):
+                        bien.append(vals["envio_caba_gba"]["monto"])
+                    elif zz == "interior":
+                        bien.append(f"entre {vals['envio_interior']['monto_min']} y "
+                                    f"{vals['envio_interior']['monto_max']}, segun localidad")
+                    else:
+                        bien.append("no se reconoce el lugar: pedir provincia o codigo postal")
+                if e not in bien:
+                    fallas.append(f"envio {d}: {e!r}, sirve {bien}")
+            if pago:
+                desc = vals["descuento_transferencia"]["monto"] / 100
+                fijos = sum(v for v in c["envio_por_destino"].values() if isinstance(v, int))
+                for p in c.get("pago") or [{}]:
+                    parte = (total + fijos) * p.get("porcentaje", 0) / 100
+                    quiere = round(parte * (1 - desc)) if p.get("medio") == "transferencia" else round(parte)
+                    if p.get("monto") != quiere:
+                        fallas.append(f"{p.get('medio')} {p.get('monto')}, segun la FAQ {quiere}")
+            if x.get("tope"):
+                txt = OT.redactar(c, x["tope"])
+                if ("dentro de tu tope" in txt) != (total <= x["tope"]):
+                    fallas.append(f"tope: {txt.splitlines()[-1]}, total {total}")
+            if "condicion" in x and not x["condicion"]:
+                fallas.append("la condicion no se cumple")
+            ok, det = not fallas and not c["errores"], "; ".join(fallas + c["errores"]) or f"total {total}"
+        elif t == "fuera":
+            ks_r = rubro(x["rubro"]) if x["rubro"] else list(O.con_stock)
+            cols = {c for k in ks_r for fuente_ in (O.specs.get(k, {}), O.compat.get(k, {}), O.prod[k][0])
+                    for c, v in fuente_.items() if v}
+            fila_cols = {c for k in ks_r[:50] for c in CA.fila(k)}
+            pide = [c for c in x["columnas"] if any(c in y for y in cols)]
+            la_ve = [c for c in x["columnas"] if any(c in y for y in fila_cols)]
+            ok = not la_ve
+            det = (f"la fuente tiene {pide}, la fila no la muestra: fuera por diseno" if pide else
+                   "la fuente no lo trae") if ok else f"la fila lo muestra: {la_ve}"
+        grupo = x["grupo"]
+        por[grupo, t, ok] += 1
+        if not ok or ver:
+            malas.append(f"{'ok ' if ok else 'MAL'} [{t}] {x['fuente']} {x['dice'][:60]!r}: {det}")
+    n_ok = sum(v for (g, t, o), v in por.items() if o)
+    print(f"las preguntas nuevas, fuera de los 54: {n_ok} de {sum(por.values())} lineas con la llamada perfecta")
+    for g in ("techo", "fuera"):
+        print(f"  {g}: {sum(v for (gg, t, o), v in por.items() if gg == g and o)} de "
+              f"{sum(v for (gg, t, o), v in por.items() if gg == g)}")
+        for t in sorted({t for gg, t, o in por if gg == g}):
+            print(f"     {t}: {por[g, t, True]} de {por[g, t, True] + por[g, t, False]}")
+    for m in malas:
+        print("   ", m)
+
+
+if __name__ == "__main__" and any(x in sys.argv for x in ("--fuente", "--oro", "--faq", "--regular", "--nuevas")):
     CA.cache_del_arnes()
+
+if __name__ == "__main__" and "--nuevas" in sys.argv:
+    arnes_nuevas("--ver" in sys.argv)
+    sys.exit(0)
 
 if __name__ == "__main__" and "--regular" in sys.argv:
     arnes_regular()
