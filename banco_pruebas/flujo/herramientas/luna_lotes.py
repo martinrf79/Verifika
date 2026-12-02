@@ -387,7 +387,7 @@ def perfecto():
         ok = d1 and d2
         bien += ok
         m1, m2, _ = corregir_nueva(x, mala)
-        mal_cazado += not m2
+        mal_cazado += not (m1 and m2)
         if not ok or m2:
             errores.append(f"   {x['fuente']} [{t}] perfecta {d1},{d2} mala dato2 {m2}: {det[:150]}")
     print(f"las nuevas, el corrector con la respuesta perfecta: {bien} de {n_auto}; con la respuesta mala, cazadas "
@@ -408,10 +408,10 @@ def perfecto():
             rv = next((M._rubro(y) for y in M._set(x["r"]) if M._rubro(y)), None)
             ops = x["a"] if isinstance(x["a"], list) else [x["a"]]
             sirven = [k for a in ops if isinstance(a, dict) for k in M.sirven(a, rv)]
-            ks = [_k(f["id"]) for f in tr["resultado"].get("filas", [])]
+            ks = [_k(f["id"]) for f in tr["resultado"].get("filas", []) + tr["resultado"].get("casi", [])]
             elige = next((k for k in ks if k in sirven), None) or (ks[0] if "cualquiera" in ops and ks else None)
             rub = "fuera" if not rv else rv
-            lineas.append({"rubro": rub, "cantidad": 1, "ids": [B.ident(elige)] if elige else [],
+            lineas.append({"rubro": rub, "cantidad": max(M._set(x["n"])), "ids": [B.ident(elige)] if elige else [],
                            "veredicto": "ofrece" if elige else ("pregunta" if "duda" in ops else
                                                                  "no_se_puede_confirmar" if crit == "rubro" else "no_hay")})
         traza += [{"herramienta": "consultar_faq", "args": {}, "resultado": {"temas": [{"tema": t.replace("tema:", "")}
