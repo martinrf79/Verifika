@@ -109,7 +109,9 @@ HERRAMIENTAS = [
 #   D2, los ids: la respuesta solo lleva ids que trajo alguna busqueda del turno.
 #   D3, lo pedido: Luna anota la lista de lo que pidio el cliente; cada producto tiene su linea, cada linea que ofrece o
 #       dice no hay tiene su busqueda, y cada pregunta su respuesta.
-#   D4, la cita, solo en la forma B: cada filtro lleva el pedazo literal del mensaje de donde sale, y tiene que estar.
+#   D4, la cita, la forma B: cada filtro llevaba el pedazo literal del mensaje. Se saco el 2-dic: en veinte turnos no
+#       rechazo nada, sumaba tokens y no cazaba un filtro mal justificado. Las corridas DB quedan grabadas.
+#   D5, el texto, 2-dic: el texto no trae montos ni modelos de la tienda que no salieron de una herramienta del turno.
 # Un rechazo se le devuelve a Luna con el motivo y cuenta como vuelta. Tres vueltas de busqueda como maximo; la cuarta
 # llamada es responder, forzada.
 
@@ -188,13 +190,8 @@ _FILTRO = {"type": "object", "additionalProperties": False, "properties": {
     "min": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]},
     "niega": {"type": "boolean", "description": "true excluye lo que cumple"}},
     "required": ["campo", "valor", "min", "max", "niega"]}
-_FILTRO_B = {**_FILTRO, "properties": {**_FILTRO["properties"], "cita": {
-    "type": "string", "description": "el pedazo literal del mensaje del cliente de donde sale este filtro, copiado tal cual"}},
-    "required": _FILTRO["required"] + ["cita"]}
-
-
-def herramientas_d(forma):
-    f = _FILTRO_B if forma == "B" else _FILTRO
+def herramientas_d(forma=None):
+    f = _FILTRO
     buscar = {"type": "function", "function": {
         "name": "buscar_catalogo", "strict": True,
         "description": "Busca productos de la tienda. Devuelve filas con id y datos.",
@@ -229,8 +226,9 @@ def herramientas_d(forma):
     return [buscar, compat, HERRAMIENTAS[1], HERRAMIENTAS[2], resp]
 
 
-def validar_busqueda(args, mensaje, forma):
-    """D1 y D4. Los rechazos, [(defensa, motivo)], y los filtros como los lee `buscador.buscar`."""
+def validar_busqueda(args, mensaje=None, forma=None):
+    """D1. Los rechazos, [(defensa, motivo)], y los filtros como los lee `buscador.buscar`. mensaje y forma quedan por
+    las llamadas viejas: D4, que leia el mensaje, se saco el 2-dic."""
     rech, filtros = [], {}
     rb = args.get("rubro") or ""
     cols = INDICE[rb]["c"] if rb in INDICE else {c: s for r in INDICE.values() for c, s in r["c"].items()}
@@ -242,12 +240,6 @@ def validar_busqueda(args, mensaje, forma):
         if c not in cols:
             rech.append(("D1", f"el rubro {rb or 'todos'} no trae la columna {c}; trae: {', '.join(cols)}"))
             continue
-        if forma == "B":
-            cita = B.n(x.get("cita"))
-            if len(cita) < 2 or cita not in B.n(mensaje):
-                rech.append(("D4", f"la cita {x.get('cita')!r} del filtro {c} no esta en el mensaje del cliente; "
-                                   "un filtro sin una cita literal no se usa"))
-                continue
         clave = c + ("_no" if x.get("niega") else "")
         if c in B.NUMEROS:
             if x.get("min") is None and x.get("max") is None:
@@ -305,6 +297,44 @@ def validar_respuesta(final, vistos, buscados):
             rech.append(("D3", f"el producto {nro}, {x.get('que')!r}, no tiene linea en la respuesta"))
         if x.get("tipo") == "pregunta" and nro not in set(final.get("preguntas") or []) | con_linea:
             rech.append(("D3", f"la pregunta {nro}, {x.get('que')!r}, no esta contestada"))
+    return rech
+
+
+def nombra_en_texto(palabras, k):
+    """El texto normalizado nombra el modelo k: las palabras del modelo seguidas, "king 95", o el modelo escrito pegado,
+    "wh1000xm5". Un modelo de una sola palabra sin cifras, como "Hero", tiene que ir detras de su marca. Mas estricto que `buscador.nombra`, que es para textos de busqueda."""
+    ws = B.n(k[2]).split()
+    if not ws:
+        return False
+    pegado = "".join(ws)
+    if len(pegado) > 3 and any(ch.isdigit() for ch in pegado) and pegado in palabras.split():
+        return True
+    frase = f" {palabras} "
+    if len(ws) == 1 and not any(ch.isdigit() for ch in ws[0]):
+        return f" {B.n(k[1])} {ws[0]} " in frase
+    # Las palabras del modelo seguidas, como frase: "model o" no se confunde con la "o" de una oracion.
+    return f" {' '.join(ws)} " in frase
+
+
+def validar_texto(texto, traza, mensaje):
+    """D5, 2-dic, FICHA 122 seccion 7: el texto que lee el cliente no trae montos que no salieron de una herramienta ni
+    nombra modelos de la tienda que ninguna herramienta trajo en el turno. Un monto inventado o un modelo sin mirar su
+    stock y su precio es alucinar. Lo que dijo el cliente se puede repetir."""
+    rech = []
+    malos = montos_inventados({"traza": traza, "control": False, "mensaje": mensaje, "final": {"texto": texto}})
+    if malos:
+        rech.append(("D5", f"el texto trae montos que no salieron de ninguna herramienta: {malos}. No escribas montos: "
+                           "si hay que cotizar, llama a hacer_cuentas y el sistema pone el presupuesto"))
+    vistos = {tuple(f["id"].split(" | ")) for t in traza for f in filas_de(t["resultado"])}
+    palabras_t, palabras_m = B.n(texto), B.n(mensaje)
+    # Un modelo visto cuyas palabras contienen las de otro, "G502 Hero" y "Hero", cubre al otro.
+    cubiertas = [set(B.n(j[2]).split()) for j in vistos]
+    sin_mirar = sorted(k[2] for k in B.TODAS if k not in vistos and nombra_en_texto(palabras_t, k)
+                       and not nombra_en_texto(palabras_m, k)
+                       and not any(set(B.n(k[2]).split()) <= c for c in cubiertas))
+    if sin_mirar:
+        rech.append(("D5", f"el texto nombra {sin_mirar}, que no trajo ninguna busqueda de este turno: buscalos antes "
+                           "de nombrarlos, o sacalos del texto"))
     return rech
 
 
@@ -424,8 +454,6 @@ def _a_lista(filtros):
 def arnes():
     """Sin modelo, FICHA 122: las defensas sobre las busquedas y respuestas grabadas de agente_1 y agente_2, tal cual,
     para contar falsas alarmas, y con fallas inyectadas, para contar cuantas caza cada una."""
-    import random
-    rnd = random.Random(122)
     reales, falsas, cazadas = 0, [], collections.Counter()
     inyectadas = collections.Counter()
     for et in ("1", "2"):
@@ -453,17 +481,6 @@ def arnes():
                 for nombre, extra in pruebas.items():
                     inyectadas[nombre] += 1
                     cazadas[nombre] += bool(validar_busqueda(dict(a, filtros=a["filtros"] + extra), msg, "A")[0])
-                # D4: la misma busqueda con un filtro de marca inventado, con una cita que no esta en el mensaje y con
-                # un pedazo real del mensaje que no tiene que ver: la segunda no la caza, es el limite de la defensa.
-                pal = msg.split()
-                trozo = " ".join(pal[(i := rnd.randrange(max(1, len(pal) - 3))):i + 3])
-                for nombre, cita in (("D4 cita inventada", "la marca que me recomendaste"),
-                                     ("D4 cita real que no sostiene el filtro", trozo)):
-                    inv = {"campo": "marca", "valor": sorted(cols.get("marca", {"Logitech"}))[0], "min": None,
-                           "max": None, "niega": False, "cita": cita}
-                    ok = [dict(x, cita=trozo) for x in a["filtros"]]
-                    inyectadas[nombre] += 1
-                    cazadas[nombre] += any(d == "D4" for d, _ in validar_busqueda(dict(a, filtros=ok + [inv]), msg, "B")[0])
             f = r["final"] or {}
             lineas = [dict(l, item=i + 1) for i, l in enumerate(f.get("lineas", []))]
             if not lineas:
@@ -484,6 +501,30 @@ def arnes():
             for nombre, fin in casos.items():
                 inyectadas[nombre] += 1
                 cazadas[nombre] += bool(validar_respuesta(fin, vistos, buscados))
+    # D5 sobre todas las respuestas grabadas con defensas o sin ellas: los rechazos sobre lo real, y fallas inyectadas.
+    import random
+    rnd, textos, d5 = random.Random(2), 0, []
+    for f in sorted(os.listdir(AQUI)):
+        if not (f.startswith("agente_") and f.endswith(".jsonl")) or f == "agente_C.jsonl":
+            continue
+        for clave, r in grabado(f[7:-6]).items():
+            t = (r["final"] or {}).get("texto") or ""
+            if not t:
+                continue
+            textos += 1
+            rech = validar_texto(t, r["traza"], r["mensaje"])
+            d5 += [(f[7:-6], clave, m) for _, m in rech]
+            if rech:
+                continue
+            vistos5 = {tuple(x["id"].split(" | ")) for tr in r["traza"] for x in filas_de(tr["resultado"])}
+            k = rnd.choice([k for k in B.TODAS if k not in vistos5])
+            for nombre, extra in (("D5 modelo de la tienda sin buscar", f" Tambien esta el {k[2]}."),
+                                  ("D5 monto inventado", " Te queda en $123.456 todo.")):
+                inyectadas[nombre] += 1
+                cazadas[nombre] += bool(validar_texto(t + extra, r["traza"], r["mensaje"]))
+    print(f"D5 sobre {textos} textos grabados: {len(d5)} rechazos")
+    for et, c, m in d5:
+        print(f"   {et} {c}: {m[:120]}")
     print(f"busquedas grabadas reales {reales}; respuestas grabadas reales {len(grabado('1')) + len(grabado('2'))}; "
           f"rechazos sobre lo real {len(falsas)}")
     for c, m in falsas:
@@ -514,7 +555,7 @@ SISTEMA_D += """- No escribas montos, sumas, totales ni costos de envio en el te
 
 
 def turno_d(cli, clave, forma, llamar=None, mensaje=None):
-    """El turno con el indice y las defensas, FICHA 122. forma A: D1 a D3; forma B: D1 a D4. llamar: la llamada al
+    """El turno con el indice y las defensas, FICHA 122: D1, D2, D3 y D5; forma queda por las corridas viejas. llamar: la llamada al
     modelo, para probar el turno con respuestas rotas sin gastar; por defecto `_llamar`."""
     texto = mensaje if mensaje is not None else _texto(clave)
     llamar = llamar or _llamar
@@ -549,13 +590,13 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None):
                 res = {"error": "los argumentos llegaron rotos, no son un JSON completo", "hace": "volve a llamar"}
                 args = {"crudo": (c.arguments or "")[:300]}
             elif c.name == "responder":
-                rech = validar_respuesta(args, vistos, buscados)
+                rech = validar_respuesta(args, vistos, buscados) + validar_texto(args.get("texto") or "", traza, texto)
                 # La llamada forzada con rechazos se acepta si solo falta algo, D3; si cita un id que no trajo ninguna
                 # herramienta, D2, no sale: el turno termina sin inventar.
-                if not rech or (forzada and not any(d == "D2" for d, _ in rech)):
+                if not rech or (forzada and not any(d in ("D2", "D5") for d, _ in rech)):
                     final = args
                 elif forzada:
-                    fallo = "la respuesta forzada cita ids que no trajo ninguna herramienta"
+                    fallo = "la respuesta forzada cita ids, montos o modelos que no trajo ninguna herramienta"
                     llamada += 1
                     break
                 res = {"ok": True} if not rech else {"rechazado": [m for _, m in rech],
@@ -637,6 +678,7 @@ def rota():
                                                                                       "tipo": "producto"}],
                           "preguntas": [], "temas": []})
     inventa = ("responder", dict(bien[1], lineas=[dict(linea, ids=["mouse | Logitech | M999"])]))
+    monto = ("responder", dict(bien[1], texto=f"Tengo el {k[2]}, te queda en $99.999 con envio."))
     cuentas = ("hacer_cuentas", {"renglones": [{"id": B.ident(k), "cantidad": 2, "destino": "Rosario"}]})
     casos = {
         "el modelo cae": (guion(TimeoutError("tardo")), "vacio"),
@@ -646,6 +688,8 @@ def rota():
         "JSON cortado y despues bien": (guion([busca], [("responder", '{"texto"')], [bien]), "bien"),
         "id inventado y despues corrige": (guion([busca], [inventa], [bien]), "bien"),
         "con cuentas: el presupuesto lo pone el codigo": (guion([busca], [cuentas], [bien]), "presupuesto"),
+        "monto inventado y despues corrige": (guion([busca], [monto], [bien]), "bien"),
+        "monto inventado hasta la forzada": (guion([busca], [busca], [busca], [monto], [monto]), "vacio"),
     }
     ok_n = 0
     for nombre, (llamar, espera) in casos.items():

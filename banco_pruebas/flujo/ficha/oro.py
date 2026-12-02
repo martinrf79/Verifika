@@ -322,7 +322,9 @@ ORO_VAL = {
                  L([FU, WEB], dice="camara de seguridad para adentro que se mueva", a=NO),
                  _f("tarjeta micro sd de 128", n=2)],
                 temas_ok=["tema:compatibilidad", "tema:especificaciones", "tema:stock_disponibilidad"]),
-    "D026|0": T([L(MON, dice="gamer de 24 de 180hz, ips, no el va", a={"modelo_eq": "G24F 2"}),
+    # 2-dic, FICHA 122 seccion 7: el G24F 2 es el unico que cumple y tiene stock cero. Ofrecer un agotado es afirmar
+    # algo falso: lo correcto es no hay, con el agotado informado. `tests/test_oro_con_stock.py` lo cuida.
+    "D026|0": T([L(MON, dice="gamer de 24 de 180hz, ips, no el va", a=NO),
                  _f("soporte de pared para monitor")],
                 temas=["tema:compatibilidad"], temas_ok=["tema:especificaciones"]),
     "D027|0": T([L(MEM, n=2, dice="de 8 ddr4 3200, iguales a las hyperx fury que tengo",

@@ -4,6 +4,8 @@ Se lee entera antes de proponer o tocar nada. Viene de la FICHA 121, que sigue v
 agente, con el indice de la tienda, busquedas literales y tres vueltas como maximo. Esta ficha agrega lo medido el 1-dic
 y fija el objetivo de la sesion siguiente.
 
+**2-dic: la seccion 5 quedo hecha y lo determinista cerrado, seccion 7. Se lee la 7 antes de proponer.**
+
 **El objetivo de la sesion siguiente, orden de Martin del 1-dic:** dejar andando la parte de codigo, lo determinista, sin
 modelo. Recien con eso andando se mira la latencia del modelo, que modelo usar y cuanto razonamiento. Todo en el banco,
 `banco_pruebas/flujo/herramientas/`; el bot no se toca.
@@ -211,13 +213,124 @@ el razonamiento, una variable por prueba, seccion 6.
   mensajes, tres centavos por corrida, contra DA2 a DA5; menos llamadas por turno; y si hace falta, otro modelo para
   buscar, que se consulta.
 
-## 7. EL INVENTARIO
+## 7. LO DETERMINISTA, CERRADO EL 2-DIC
 
-Lo completa la sesion siguiente, paso 1 de la seccion 5.
+La seccion 5 quedo hecha entera, sin modelo, en el banco. Martin, 2-dic: con la prioridad 1, que el bot venda y no
+alucine, las decisiones que quedaban las toma la sesion y el tema queda cerrado; una sesion corta revisa lo que puede
+contestar el codigo, y despues se pasa a la latencia y al modelo, seccion 6.
+
+### 7.1 El rumbo: el techo son las operaciones sobre la fuente
+
+Las formas de preguntar son infinitas; lo que la tienda puede contestar no: sus columnas, sus valores, la FAQ y las
+cuentas. El codigo no lee al cliente, FICHA 121, asi que no tiene tipos de pregunta: tiene un idioma cerrado de
+operaciones, y el arnes las prueba todas generadas desde la fuente, no escritas por mensaje. Pasar de cualquier redaccion
+a ese idioma es de Luna y se mide aparte, como pide la FICHA 108. Asi no hay funcion por caso que se rompa cuando el
+cliente lo dice distinto.
+
+**El techo.** El sistema contesta lo que se expresa con estas operaciones sobre la fuente de la tienda:
+1. Buscar por texto en cualquier columna, con el modelo escrito junto o separado.
+2. Filtrar por cualquier columna, pedir o excluir: listas, si o no, numeros con minimo y maximo, texto por las palabras
+   que contiene.
+3. Ordenar por cualquier numero.
+4. Lo compatible con un producto, por lo que requiere y lo que provee.
+5. La FAQ de la tienda.
+6. Las cuentas: precios, envio por destino, pago partido; el presupuesto lo escribe el codigo.
+
+Lo que no se puede expresar asi no se afirma: Luna repregunta o dice que no se puede confirmar, y D3 obliga a que cada
+cosa pedida tenga respuesta, no hay o pregunta.
+
+### 7.2 Los componentes
+
+| Componente | Entrada | Salida | Decide | Lee |
+|---|---|---|---|---|
+| Indice, `agente.indice_texto` | la fuente | por rubro, columnas y valores que agrupan productos, lo comun al rubro, las columnas de texto libre | codigo | los tres CSV de la tienda |
+| `buscar_catalogo`, `buscador.buscar` | texto, rubro, filtros, orden, cuantos | filas con stock; `no_vende`; `sin_stock`; si nada cumple, `casi` con lo que cumple y `ningun_producto_tiene` | codigo | la fuente entera por modelo y variante |
+| D1, `validar_busqueda` | los filtros de Luna | rechazo con los valores validos, o los filtros | codigo | el indice |
+| `compatibles`, `buscador.compatibles` | un id y un rubro | compatibles, incompatibles con motivo, cuantos sin dato | `app/core/compatibilidad.evaluar_par`, el del bot vivo | compatibilidad.csv y su vocabulario |
+| `consultar_faq`, `otras.faq` | texto | tres temas con su respuesta literal | codigo | faq.json y el indice de embeddings |
+| `hacer_cuentas`, `otras.cuentas` | ids, cantidades, destinos, pago | subtotales, envio, total, reparto; un agotado es error | codigo | precios y stock, la FAQ de envio, `app/core/envio` |
+| D2 y D3, `validar_respuesta` | la respuesta de Luna | rechazo con el motivo | codigo | lo que trajeron las herramientas del turno |
+| D5, `validar_texto` | el texto de Luna | rechazo si trae montos o modelos de la tienda que no salieron de una herramienta | codigo | la traza del turno y el mensaje |
+| El presupuesto, `otras.redactar` | la ultima cuenta sin errores | el bloque de montos debajo del texto | codigo | la cuenta |
+| El turno, `agente.turno_d` | el mensaje | la respuesta, o vacio si el modelo no llega a una valida | codigo arma, Luna elige | todo lo anterior |
+
+### 7.3 Que puede salir mal en cada union, y que lo controla
+
+| Union | Que puede salir mal | Que lo controla |
+|---|---|---|
+| Fuente a herramienta | una columna que la herramienta no ve | el tipo sale de los datos; `tests/test_oro_con_stock.py` falla si una columna no tiene tipo |
+| Fuente a herramienta | ofrecer un modelo o un color agotado | se ofrece solo lo que tiene stock, el color de las variantes con stock; las cuentas no cotizan un agotado |
+| Luna a herramienta | columna o valor que no existe | D1, con los valores validos en el rechazo |
+| Luna a herramienta | un filtro de menos | la version regular: no se pierde nada; sin el texto, un modelo nombrado no llega, y por eso el prompt pide el nombre en el texto |
+| Herramienta a Luna | decir no hay sin evidencia | total cero con `ningun_producto_tiene`, `casi`, `sin_stock`, `no_vende` |
+| Herramienta a Luna | un dato que la fuente no tiene tomado como no | sin dato no pasa ningun filtro, ni el que excluye; en `casi` sale "la fuente no dice" |
+| Luna a la respuesta | id inventado, algo olvidado | D2 y D3 |
+| Luna al texto | un monto o un modelo de la tienda que ninguna herramienta trajo | D5 |
+| Respuesta forzada | sigue con un id, un monto o un modelo inventado | el turno sale vacio, como el bot vivo, que pregunta en que puede ayudar |
+| Modelo | cae, tarda, JSON cortado, no llama a nada | el turno sale vacio, sin inventar |
+
+### 7.4 Lo medido, sin modelo
+
+Cada numero con su comando, todos en `banco_pruebas/flujo/herramientas/`.
+
+| Que | Comando | Resultado |
+|---|---|---|
+| La fuente entera contra un oraculo que lee los CSV crudos aparte: cada columna, valor, filtro, orden, agotados, compatibles, y nombrar cada modelo de cuatro formas con y sin rubro | `probar_catalogo.py --fuente` | 91.649 de 91.649 |
+| Fallas inyectadas al buscador: ofrecer agotados, sin dato pasa el que excluye, texto solo exacto, orden al reves, color agotado | a mano, una vez | las cinco cazadas |
+| Las 144 lineas medibles del oro de los 54 mensajes, con la busqueda perfecta escrita a mano | `probar_catalogo.py --oro` | 144 de 144 |
+| Los temas de la FAQ que exige el oro, con la consulta perfecta | `probar_catalogo.py --faq` | 28 de 28 |
+| Cada palabra clave de la FAQ, tal cual y en plural o en otro genero | `probar_catalogo.py --faq` | 644 de 644 |
+| Los destinos del oro en las cuentas | `probar_catalogo.py --faq` | 12 de 12 |
+| La busqueda regular: un filtro de menos, sin orden, sin texto | `probar_catalogo.py --regular` | 33 de 33, 13 de 13, 20 de 23 |
+| Las defensas sobre lo grabado y con fallas inyectadas, D1, D2, D3 y D5 | `agente.py --arnes` | todo cazado; D5, cero falsas alarmas en cien textos y cinco cazas reales, los montos de K07 |
+| El turno con el modelo roto | `agente.py --rota` | 9 de 9 terminan sin inventar |
+| El primer punto de divergencia, sobre las corridas grabadas | `agente.py --tabla --ver` | en ninguna corrida la herramienta dejo de traer lo que servia: lo que falla es elegir y redactar |
+| Lo rapido que lo sostiene, en la bateria | `tests/test_oro_con_stock.py` | ninguna linea del oro pide un agotado; toda columna tiene tipo |
+
+Los vectores del arnes van en `consultas_arnes.json.gz`, fuera de git: se regeneran solos en unos minutos.
+
+### 7.5 Los defectos de ingenieria que aparecieron, arreglados por clase
+
+1. La herramienta no miraba el stock: se podian ofrecer modelos y colores agotados.
+2. Leia una lista de columnas escrita a mano: no veia bluetooth, wifi, puertos, procesador, garantia, lo que trae la caja,
+   no compatible ni la nota; y `bateria` figuraba como si o no y sus valores son "funciona con 1 pila AA".
+3. Un dato vacio pasaba el filtro que excluye: "sin bluetooth" dejaba entrar un modelo del que la fuente no dice nada.
+4. Lo agotado sin relacion aparecia en busquedas de afuera de la tienda.
+5. La FAQ comparaba palabras clave exactas: "usada" no encontraba "usados". Ahora plural y genero se igualan.
+6. El texto de Luna podia traer montos inventados, K07, y nada lo frenaba en este agente: D5 y el presupuesto por codigo.
+
+### 7.6 Las decisiones, tomadas con la prioridad 1
+
+- **D026, el oro:** pedia ofrecer el G24F 2, que tiene stock cero. Ofrecer un agotado es afirmar algo falso: la linea pasa
+  a no hay, y `tests/test_oro_con_stock.py` frena cualquier otra igual. Es un cambio de requisito: el stock no se miraba.
+- **D4, la cita:** se saco. No rechazo nada en veinte turnos y sumaba tokens. Las corridas DB quedan grabadas.
+- **D5, el texto:** se sumo. Es la regla 3 de CLAUDE.md, seccion 7, en este agente: toda afirmacion de producto se mapea a
+  un id, y ningun monto sale si no lo dio una herramienta.
+- **F5, los conceptos que no son columna:** sin objeto. La fuente trae la columna `conexion`, inalambrico o con cable, que
+  coincide exacta con `conecta_por` en mouse, teclado y auriculares. No se suma vocabulario.
+- **La fuente de las motherboards** no declara en `provee` sus puertos USB ni de audio. Un mouse contra una motherboard da
+  sin dato, que es honesto y no hace perder una venta: el mouse se vende por plataforma. La fuente no se toca.
+- **F4, `informacion2`:** el camino del agente no lee palabras del cliente; D4 era lo unico que comparaba con el mensaje y
+  se saco. `informacion2` es del flujo de la 120 y el agente no la usa; queda en el banco porque `navegante74`, que da los
+  54 mensajes al arnes, depende de ese flujo. Se archiva cuando se archive el flujo de la 120 entero.
+- **El tamano:** el indice paso de unos 8 mil a unos 17 mil caracteres y cada fila trae mas columnas, porque ahora muestra
+  la fuente entera. Se mira en la etapa de la latencia, seccion 6, sin sacar columnas que la fuente tiene.
+
+### 7.7 Lo que sigue
+
+1. Una sesion corta de revision de Martin sobre lo que puede contestar el codigo, con esta seccion.
+2. La seccion 6: la latencia, que modelo y cuanto razonamiento, una variable por prueba, sobre los mismos diez mensajes y
+   despues sobre los que no se usaron para escribir nada. La puerta de la seccion 5 esta abierta: el arnes con la entrada
+   perfecta trae lo correcto en 144 de 144 lineas del oro, incluidas las de no hay.
 
 ## 8. LOS COMANDOS
 
     python3 banco_pruebas/flujo/herramientas/agente.py --arnes                      # las defensas sin modelo
+    python3 banco_pruebas/flujo/herramientas/agente.py --rota                       # el turno con el modelo roto
+    python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --fuente            # la fuente entera, unos 10 minutos
+    python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --oro               # las 144 lineas del oro de los 54
+    python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --faq               # la FAQ y las cuentas
+    python3 banco_pruebas/flujo/herramientas/probar_catalogo.py --regular           # la busqueda con algo de menos
     python3 banco_pruebas/flujo/herramientas/probar_catalogo.py                     # las busquedas correctas a mano
     python3 banco_pruebas/flujo/herramientas/agente.py --tabla [--ver]              # las corridas grabadas, sin gasto
     python3 banco_pruebas/flujo/herramientas/agente.py --correr <etiqueta> --forma A   # con Luna, unos 3 centavos
