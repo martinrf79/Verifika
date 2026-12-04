@@ -3,11 +3,12 @@
 Una sola página. No cuenta el estado ni las reglas: eso es el bloque 0 de
 `CLAUDE.md` y `PENDIENTE.md`. Esto dice DÓNDE ESTÁ CADA COSA.
 
-## Con qué arranca una sesión nueva — tres archivos y ninguno más
+## Con qué arranca una sesión nueva — cuatro archivos y ninguno más
 
 1. El bloque 0 de `CLAUDE.md`, que son las reglas.
 2. Esta página.
-3. `PENDIENTE.md`: dónde va el trabajo y la ficha abierta. Sólo ahí se nombra. El plan está en `CLAUDE.md`.
+3. `arquitectura/ESQUELETO.md`: el sistema entero, sus componentes y las uniones entre ellos.
+4. `PENDIENTE.md`: dónde va el trabajo y la ficha abierta. Sólo ahí se nombra. El plan está en `CLAUDE.md`.
 
 **Arranque corto:**
 
