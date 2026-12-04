@@ -44,5 +44,5 @@ def test_cada_archivo_nombrado_existe():
         revisadas += 1
         if not os.path.exists(p):
             faltan.append(r)
-    assert revisadas >= 15, f"solo {revisadas} rutas revisadas"
+    assert revisadas >= 10, f"solo {revisadas} rutas revisadas"
     assert faltan == [], f"el esqueleto nombra archivos que no existen: {faltan}"

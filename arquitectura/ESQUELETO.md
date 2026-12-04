@@ -4,30 +4,13 @@ Se lee entero en cada sesion, antes de proponer. Pedido de Martin, 4-dic: cada s
 demas, y quedaban cosas descolgadas que no eran errores de configuracion sino de union entre partes. Una propuesta dice
 que componente toca y que uniones de la seccion 5 cambia.
 
-Donde esta cada archivo lo dice `MAPA.md`; el estado de cada cosa abierta, `PENDIENTE.md`; las funciones de `app/` una
-por una, `arquitectura/DIAGRAMA_FLUJO.md`. Esto es la vista de componentes. Lo cuida `tests/test_esqueleto.py`: cada
-herramienta de Luna, cada campo de la memoria y cada archivo nombrado aca tienen que existir.
+Trabaja solo sobre el bot del banco, la Luna con herramientas de `banco_pruebas/flujo/herramientas/agente.py`.
+Martin, 4-dic: el bot de produccion queda fuera hasta el pase; cuando pase, este esqueleto se edita y dice que esta en
+produccion. Donde esta cada archivo lo dice `MAPA.md`; el estado de cada cosa abierta, `PENDIENTE.md`. Lo cuida
+`tests/test_esqueleto.py`: cada herramienta de Luna, cada campo de la memoria y cada archivo nombrado aca tienen que
+existir.
 
-## 1. EL RECORRIDO DE UN MENSAJE
-
-Hay dos caminos. El vivo contesta hoy en WhatsApp. El de Luna con herramientas vive en el banco y es el destino: pasa al
-vivo cuando sus piezas encajen, FICHA 124.
-
-El vivo:
-
-1. Canal: el webhook recibe el mensaje, `app/main.py`.
-2. Puerta: anti-jailbreak y reset, `app/core/orchestrator.py`.
-3. Memoria, carga: el historial y `memoria_agente` de Firestore, `app/core/flujo/turno.py`.
-4. Llamada 0: separa el mensaje en lineas y traduce cada una, `app/core/flujo/nuevo/llamada0.py`.
-5. Cinco nexos: producto, nombrado, condicion, tema y destino, con embeddings y Jev, `app/core/flujo/nuevo/`.
-6. El codigo arma la respuesta con filas reales.
-7. Segunda llamada: retoca el texto y manda los comandos pedido, cotizar y cobrar, `app/core/flujo/nuevo/segunda.py`.
-8. Comandos: el pedido, el presupuesto y el cobro los cumple el codigo, `app/core/flujo/agente.py`.
-9. Verificador: si el texto retocado afirma algo que no esta en la fuente, sale el texto del codigo,
-   `app/core/flujo/verificador.py`.
-10. Memoria, guardado: historial, pedido, lo dicho, lo visto, `app/core/flujo/turno.py`.
-
-El del banco, `banco_pruebas/flujo/herramientas/agente.py`, funcion `turno_d`:
+## 1. EL RECORRIDO DE UN MENSAJE, FUNCION `turno_d`
 
 1. Luna recibe el prompt con el indice de la tienda y el mensaje del cliente. Solo el mensaje: sin historial ni memoria.
 2. Hasta tres vueltas de busqueda; en cada una llama herramientas y el codigo valida cada llamada, D1.
@@ -47,12 +30,12 @@ Escrito a mano y no sacado de la fuente todavia: que columnas son numeros y su n
 
 ## 3. LA MEMORIA
 
-- El historial: los ultimos mensajes, con tope `HISTORY_LIMIT` de `app/config.py`.
-- `memoria_agente`, sus campos en `MEMORIA` de `app/core/flujo/agente.py`: estado, pedido, mostrado, pago, tope, lead,
-  fuente, dicho, nombre_para, vistos.
-- Lo que falta: el resumen cuando el historial pasa el tope; la ficha del pedido de la FICHA 111, que ningun dato se
-  pierda entre capas.
 - La Luna del banco no recibe memoria. Es la union mas grande que falta: toda medicion de Luna es de un turno suelto.
+- Lo que hay que pasarle es lo que hoy guarda una charla en `memoria_agente`, sus campos en `MEMORIA` de
+  `app/core/flujo/agente.py`: estado, pedido, mostrado, pago, tope, lead, fuente, dicho, nombre_para, vistos; y el
+  historial, con tope `HISTORY_LIMIT` de `app/config.py`.
+- El diseño de esa memoria: la ficha del pedido de la FICHA 111, que ningun dato se pierda entre capas; y el resumen
+  cuando el historial pasa el tope.
 
 ## 4. LUNA CON HERRAMIENTAS, COMPONENTE POR COMPONENTE
 
@@ -100,11 +83,10 @@ Lo que se rompe entre piezas. Antes de tocar un componente, mirar sus uniones.
 - FAQ con responder: las preguntas viajan como lineas de producto fuera; se pierden temas.
 - Cuentas con texto: todo numero o comparacion del texto tiene que salir de una herramienta; el tope todavia no.
 - Memoria con Luna: sin historial, un turno que dice el mismo, el otro o el de antes no se puede resolver.
-- Banco con vivo: lo que se arregla en la Luna del banco no cambia lo que contesta el bot hasta el pase.
 
 ## 6. LOS NIVELES DEL CONTRATO, FICHA 123, Y DONDE ESTA CADA UNO
 
-| Nivel | Operaciones | Hoy en el banco |
+| Nivel | Operaciones | Hoy |
 |---|---|---|
 | producto | buscar por rubro, filtros, orden y nombre | hecho y medido |
 | condicion | es, no es, entre; evaluar un producto | es, no es y entre por min y max; evaluar no existe |
