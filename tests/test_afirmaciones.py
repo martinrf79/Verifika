@@ -38,12 +38,12 @@ def _final(archivo, clave):
 
 
 def test_el_turno_con_el_modelo_roto_termina_siempre_sin_inventar(A, capsys):
-    """Los quince casos de `agente.py --rota`, entre ellos los de la FICHA 125: la linea faltante repetida sale por la
+    """Los dieciseis casos de `agente.py --rota`, entre ellos los de la FICHA 125: la linea faltante repetida sale por la
     forzada y no vacia, la negacion falsa repetida se retira por codigo, y el producto cambiado por otro vuelve a Luna."""
     A.rota()
     salida = capsys.readouterr().out
     malos = [l for l in salida.splitlines() if l.startswith("MAL")]
-    assert "15 de 15" in salida, malos
+    assert "16 de 16" in salida, malos
 
 
 def test_e1_caza_el_nombrado_cambiado_por_otro(A):
@@ -103,3 +103,33 @@ def test_e1_sin_falsas_alarmas_en_lo_grabado(A):
     assert n >= 800, n
     assert ("calibrar_R5.jsonl", "D004|0") in marcadas
     assert len(marcadas) <= 2, marcadas
+
+
+def _turno(archivo, clave):
+    for r in map(json.loads, open(os.path.join(H, archivo), encoding="utf-8")):
+        if r["clave"] == clave:
+            return r
+    raise KeyError(clave)
+
+
+@pytest.mark.parametrize("archivo,caza", [("calibrar_T1.jsonl", True), ("calibrar_T2.jsonl", True),
+                                          ("calibrar_T3.jsonl", False)])
+def test_n1_la_cuenta_lleva_las_cantidades_de_las_lineas(A, archivo, caza):
+    """K07: dos de cada uno a tres destinos. T1 cuenta tres teclados y T2 tres mouse; T3 cuenta dos de cada uno."""
+    r = _turno(archivo, "K07|0")
+    assert bool(A.validar_cantidades(r["final"], r["traza"])) == caza
+
+
+def test_n1_no_juzga_una_linea_con_varios_productos_en_la_cuenta(A):
+    """T2 P110: "los dos mas baratos" es una linea con dos ids y uno de cada uno en la cuenta."""
+    r = _turno("calibrar_T2.jsonl", "P110|0")
+    assert A.validar_cantidades(r["final"], r["traza"]) == []
+
+
+def test_p2_lo_ofrecido_se_ve_con_su_precio(A):
+    """T1 P133|5: las lineas ofrecian el mas barato y el mas caro y el texto no los nombraba: el codigo los escribe con su
+    precio. Lo que el texto ya nombra, como en T3, no se repite."""
+    t1 = A.mostrar_ofrecidos(_turno("calibrar_T1.jsonl", "P133|5")["final"])
+    assert "Intel Core i3-12100F: $" in t1 and "Intel Core i9-14900K: $" in t1
+    f3 = _turno("calibrar_T3.jsonl", "P133|5")["final"]
+    assert A.mostrar_ofrecidos(f3) == f3["texto"].strip()

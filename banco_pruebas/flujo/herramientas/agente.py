@@ -582,6 +582,34 @@ def validar_nombrados(final):
     return rech
 
 
+def ultima_cuenta(traza):
+    """La ultima cuenta sin errores que pidio el modelo: la que el codigo pone debajo del texto."""
+    return next((t for t in reversed(traza) if t["herramienta"] == "hacer_cuentas"
+                 and not t["resultado"].get("errores") and t["resultado"].get("renglones")), None)
+
+
+def validar_cantidades(final, traza):
+    """N1, 5-dic, FICHA 125: el presupuesto que el codigo pone debajo lleva, de cada linea, la cantidad que la linea dice.
+    Visto en T1 y T2 K07: el cliente pidio dos de cada uno, las lineas decian dos, y al repartir por destino las cuentas
+    sumaron tres teclados o tres mouse. Solo se juzga una linea cuyos ids estan en la cuenta."""
+    t = ultima_cuenta(traza)
+    if not t:
+        return []
+    suma = collections.Counter()
+    for x in t["args"].get("renglones") or []:
+        suma[x.get("id")] += int(x.get("cantidad") or 0)
+    rech = []
+    for l in final.get("lineas") or []:
+        ids, c = l.get("ids") or [], int(l.get("cantidad") or 0)
+        en_cuenta = [i for i in ids if suma[i]]
+        s_ = sum(suma[i] for i in en_cuenta)
+        # Una linea con varios ids en la cuenta, "los dos mas baratos", no dice cuantos de cada uno: no se juzga.
+        if c and len(en_cuenta) == 1 and s_ != c:
+            rech.append(("N1", f"la linea {l.get('pedido')!r} dice {c} y las cuentas suman {s_} de {ids}: volve a "
+                               f"llamar a hacer_cuentas con {c} en total, repartidos por destino como dijo el cliente"))
+    return rech
+
+
 SISTEMA_REVISION = """Revisas la respuesta de un vendedor antes de que la lea el cliente. Tu unico trabajo: encontrar
 cada frase donde el vendedor dice que la tienda NO tiene, NO vende, NO encontro o NO puede ofrecer un producto, una
 variante o una opcion que el cliente pidio, y traducir cada una a la busqueda que la comprobaria en el catalogo. No juzgas
@@ -915,6 +943,32 @@ SIN_RESPUESTA = {"texto": "", "lineas": [], "lista": [], "preguntas": []}
 TOPE_RECHAZOS = 2
 
 
+def _se_ve(k, leido):
+    """El texto nombra el producto k aunque sea corto: alguna palabra propia de su modelo, "IdeaPad" o "DX-110", sin
+    contar las que son datos de una ficha, como "16GB"."""
+    propias = [w for w in B.n(k[2]).split() if w in PALABRAS_MODELO.get(k[0], set())
+               or (len(w) >= 3 and any(ch.isdigit() for ch in w) and w not in _EN_FICHAS)]
+    return any(w in leido for w in propias) or not propias and nombra_en_texto(" ".join(leido), k)  # en orden
+
+
+def mostrar_ofrecidos(final):
+    """P2, 5-dic, FICHA 125: lo que una linea ofrece se ve. Visto en T1 P110 y T1 y T2 P133: las lineas ofrecian
+    productos y el texto decia "te paso el mas barato y el mas caro" sin nombrarlos ni dar precio; el cliente no veia
+    nada. Si ningun id de una linea que ofrece esta nombrado en lo que lee el cliente, el codigo escribe debajo los dos
+    primeros con su precio de la fuente."""
+    texto = str(final.get("texto") or "")
+    leido = B.n(texto).split()
+    debajo = []
+    for l in final.get("lineas") or []:
+        ids = [i for i in l.get("ids") or [] if tuple(i.split(" | ")) in B.FUENTE]
+        if l.get("veredicto") != "ofrece" or not ids or any(_se_ve(tuple(i.split(" | ")), leido) for i in ids):
+            continue
+        for i in ids[:2]:
+            k = tuple(i.split(" | "))
+            debajo.append(f"- {k[1]} {k[2]}: {O._pesos(B.FUENTE[k]['precio'])}")
+    return "\n\n".join(x for x in [texto.strip(), "\n".join(dict.fromkeys(debajo))] if x)
+
+
 def retirar(texto, revisadas):
     """En la respuesta forzada, una afirmacion que la fuente refuta no sale: se saca su frase citada y el codigo escribe
     debajo lo que encontro. Es el "si no tiene respaldo, se retira"
@@ -928,7 +982,7 @@ def retirar(texto, revisadas):
             texto = texto.replace(dice, "").replace("  ", " ").strip()
         nombres = [" ".join(i.split(" | ")[1:]) for i in x.get("filas", [])[:3]]
         debajo.append(f"- Sobre lo que pediste, en la tienda hay: {', '.join(nombres)}")
-    return "\n\n".join(t for t in [texto, "\n".join(debajo)] if t)
+    return "\n\n".join(t for t in [texto, "\n".join(dict.fromkeys(debajo))] if t)
 
 
 
@@ -942,7 +996,7 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
     r0 = len(B.REINTENTOS)
     entrada = armar_entrada(texto, memoria)
     traza, rechazos, vistos, buscados, e, s, t0 = [], [], set(), set(), 0, 0, time.time()
-    final, llamada, busquedas, t_modelo, fallo, rech_resp = None, 0, 0, 0.0, "", 0
+    final, llamada, busquedas, t_modelo, fallo, rech_resp, sin_cuenta = None, 0, 0, 0.0, "", 0, False
     while final is None and llamada < VUELTAS_BUSQUEDA + 3:
         forzada = busquedas >= VUELTAS_BUSQUEDA or rech_resp >= TOPE_RECHAZOS
         t1 = time.time()
@@ -970,7 +1024,7 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 args = {"crudo": (c.arguments or "")[:300]}
             elif c.name == "responder":
                 rech = validar_respuesta(args, vistos, buscados) + validar_texto(args.get("texto") or "", traza, texto) \
-                    + validar_nombrados(args)
+                    + validar_nombrados(args) + validar_cantidades(args, traza)
                 revisadas = []
                 if not any(d in ("D2", "D5") for d, _ in rech) and (forzada or not rech):
                     t_rev = time.time()
@@ -990,6 +1044,8 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 # herramienta, D2 o D5, no sale: el turno termina sin inventar.
                 if not rech or (forzada and not any(d in ("D2", "D5") for d, _ in rech)):
                     final = args
+                    # Una cuenta con otras cantidades que las lineas no sale: la plata va bien o no va.
+                    sin_cuenta = any(d == "N1" for d, _ in rech)
                     if any(d == "D6" for d, _ in rech):
                         final = dict(args, texto=retirar(args.get("texto") or "", revisadas))
                 elif forzada:
@@ -1036,8 +1092,7 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
         final = dict(SIN_RESPUESTA)
     else:
         # El presupuesto, por codigo, debajo del texto: la ultima cuenta sin errores que pidio el modelo. F8.
-        t_cuenta = next((t for t in reversed(traza) if t["herramienta"] == "hacer_cuentas"
-                         and not t["resultado"].get("errores") and t["resultado"].get("renglones")), None)
+        t_cuenta = None if sin_cuenta else ultima_cuenta(traza)
         # Los veredictos de evaluar, por codigo, debajo del texto; la misma comparacion pedida dos veces sale una.
         vistas = {}
         for t in traza:
@@ -1049,6 +1104,7 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
             final = dict(final, presupuesto=debajo[-1])
         if debajo:
             final = dict(final, texto="\n\n".join(x for x in [str(final.get("texto") or "").strip()] + debajo if x))
+        final = dict(final, texto=mostrar_ofrecidos(final))
     return {"clave": clave, "mensaje": texto, "control": False, "forma": forma, "final": final, "fallo": fallo,
             "traza": traza,
             "rechazos": rechazos, "vueltas": llamada, "seg": round(time.time() - t0, 2),
@@ -1093,6 +1149,7 @@ def rota():
     monto = ("responder", dict(bien[1], texto=f"Tengo el {k[2]}, te queda en $99.999 con envio."))
     cuentas = ("hacer_cuentas", {"renglones": [{"id": B.ident(k), "cantidad": 2, "destino": "Rosario"}]})
     con_tope = ("hacer_cuentas", dict(cuentas[1], tope=1000))
+    bien2 = ("responder", dict(bien[1], lineas=[dict(linea, cantidad=2)]))  # la cuenta pide dos: la linea dice dos
 
     def dict_evalua(ids):
         return ("evaluar", {"ids": ids, "campo": "precio", "comparacion": "<", "valor": 15000})
@@ -1115,13 +1172,15 @@ def rota():
         "cita un id inventado hasta la forzada": (guion([busca], [busca], [busca], [inventa], [inventa]), "vacio"),
         "JSON cortado y despues bien": (guion([busca], [("responder", '{"texto"')], [bien]), "bien"),
         "id inventado y despues corrige": (guion([busca], [inventa], [bien]), "bien"),
-        "con cuentas: el presupuesto lo pone el codigo": (guion([busca], [cuentas], [bien]), "presupuesto"),
+        "con cuentas: el presupuesto lo pone el codigo": (guion([busca], [cuentas], [bien2]), "presupuesto"),
         "monto inventado y despues corrige": (guion([busca], [monto], [bien]), "bien"),
         "monto inventado hasta la forzada": (guion([busca], [busca], [busca], [monto], [monto]), "vacio"),
         "evalua sin buscar y despues bien": (guion([evalua], [busca], [evalua], [bien]), "evaluado"),
         "evalua un id inventado y despues bien": (guion([busca], [dict_evalua(["mouse | Logitech | M999"])], [evalua],
                                                         [bien]), "evaluado"),
-        "cuentas con tope: el veredicto lo pone el codigo": (guion([busca], [con_tope], [bien]), "tope"),
+        "cuentas con tope: el veredicto lo pone el codigo": (guion([busca], [con_tope], [bien2]), "tope"),
+        "cuentas con otra cantidad que la linea: corrige, y la cuenta mala no sale": (
+            guion([busca], [cuentas], [bien], [bien], [bien]), "sin presupuesto"),
         "una linea faltante repetida: sale la forzada, no vacio": (guion([busca], [falta], [falta], [falta]), "bien"),
         "negacion falsa hasta la forzada: se retira por codigo": (guion([busca], [miente], [miente], [miente],
                                                                         negs=[negacion]), "retirada"),
@@ -1137,6 +1196,8 @@ def rota():
                                "presupuesto": "Presupuesto:" in f["texto"] and "Rosario" in f["texto"],
                                "evaluado": f"es menos de $15.000" in f["texto"] and not r["fallo"],
                                "tope": "Se pasa de tu tope de $1.000" in f["texto"],
+                               "sin presupuesto": f["texto"] and "Presupuesto:" not in f["texto"] and any(
+                                   x["defensa"] == "N1" for x in r["rechazos"]),
                                "retirada": niega not in f["texto"] and "en la tienda hay" in f["texto"],
                                "nombrado": [l["ids"] for l in f["lineas"]][:1] == [[B.ident(k)]] and any(
                                    x["defensa"] == "E1" for x in r["rechazos"])}[espera]

@@ -17,7 +17,7 @@ existir.
    `banco_pruebas/flujo/herramientas/lo_que_recibe.py`, y su candado es `tests/test_lo_que_recibe.py`.
 2. Hasta tres vueltas de busqueda; en cada una llama herramientas y el codigo valida cada llamada, D1.
 3. La cuarta llamada es responder, forzada, y tambien la que sigue a dos respuestas rechazadas. El codigo controla la
-   respuesta, D2, D3, D5, E1 y D6.
+   respuesta, D2, D3, D5, E1, N1 y D6, y escribe debajo lo exacto: el presupuesto, los veredictos y lo ofrecido, P2.
 4. Un rechazo vuelve a Luna con el motivo y gasta una vuelta. Si no llega a una respuesta valida, el turno sale vacio,
    nunca inventado.
 
@@ -96,6 +96,11 @@ que casar hace perder vueltas.
   negaciones de existencia: la busqueda cerrada no trae un producto que la respuesta no presente, en el texto o en los ids
   de sus lineas. Lo que no se puede comprobar por codigo, un rubro que la tienda no vende o un dato que la ficha no trae,
   no se juzga. Medido sobre 70 textos grabados, tres veces, en la FICHA 125 seccion 9.
+- N1, 5-dic: la cuenta que va debajo lleva, de cada linea con un solo id en la cuenta, la cantidad que la linea dice.
+  Si no, vuelve a Luna; en la forzada la cuenta no sale. Medido sobre 259 respuestas grabadas: marca las tres de K07 con
+  cantidades cambiadas y nada mas.
+- P2, 5-dic: lo que una linea ofrece se ve. Si el texto no nombra ninguno de sus ids, el codigo escribe debajo los dos
+  primeros con su precio de la fuente.
 - La salida: dos respuestas rechazadas como maximo; la tercera es forzada y sale salvo D2 o D5, que la vacian. En la
   forzada, lo que D6 refuta se retira por codigo, por su cita, y el codigo escribe debajo lo que encontro.
 
