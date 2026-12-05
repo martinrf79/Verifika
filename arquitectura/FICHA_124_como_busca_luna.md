@@ -69,6 +69,22 @@ repartio mal los destinos en esta corrida y bien en la otra, y el texto describe
    tenga que casar.
 6. **Diez mensajes al azar nuevos** cuando dos rondas no muestren clases nuevas.
 
+## 5 BIS. LA RONDA DE CONDICION, 4-DIC
+
+Diez mensajes con condiciones que no se usaron antes: D004, D001, D037, D035, K17, P107, P120, P116, P128 y e993ae644d.
+Unos tres centavos por corrida. Alcance: diez mensajes, tres corridas.
+
+**N0, la Luna actual:** siete de diez bien. Las exclusiones y los rangos con filtros cerrados, bien en todas. Fallas:
+D001 dice que la RX 7600 sola supera los 900 mil, y sale 572 mil; "2 de 8" se volvio un filtro inventado y se ofrecio un
+modulo de 16; P120 no filtro por origen y repregunto; D004 dice que viene con Windows y la fuente solo dice la plataforma.
+
+**N1 y N2, una variable: las comparaciones por herramienta.** `evaluar` compara un numero de productos vistos y
+`hacer_cuentas` recibe el tope; el veredicto lo escribe el codigo debajo del texto, la forma de herramientas y ganchos del
+esqueleto, seccion 4. `agente.py --rota`: 12 de 12. Resultado: ninguna comparacion falsa en las dos corridas; e993 llamo a
+evaluar las dos veces y D001 cerro con el tope por codigo en N1. Siguen: "2 de 8" en las dos, que es cantidad y no
+condicion; Windows en D004 en las tres; P120 bien en N2 y engañosa en N1, que es estabilidad; y Luna todavia repite la
+comparacion con palabras en su texto, correcta porque la trajo evaluar, sin gancho que la vea.
+
 ## 6. LAS FUENTES, VERIFICADAS EL 3-DIC
 
 - Anthropic, Building effective agents: un flujo fijo para tareas bien definidas antes que un agente que decide solo.

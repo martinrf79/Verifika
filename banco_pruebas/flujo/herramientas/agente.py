@@ -232,7 +232,62 @@ def herramientas_d(forma=None):
         "parameters": {"type": "object", "additionalProperties": False, "properties": {
             "id": {"type": "string", "description": "el id de una fila que trajo una busqueda"},
             "rubro": {"type": "string", "enum": RUBROS}}, "required": ["id", "rubro"]}}}
-    return [buscar, compat, HERRAMIENTAS[1], HERRAMIENTAS[2], resp]
+    # Las comparaciones por herramienta, 4-dic, FICHA 124 punto 2: en dos rondas seguidas Luna comparo numeros en el texto y
+    # se equivoco, P133|5 y D001. El campo es cerrado, la cuenta la hace el codigo y el veredicto lo escribe el codigo.
+    cuentas = json.loads(json.dumps(HERRAMIENTAS[2]))
+    cuentas["function"]["parameters"]["properties"]["tope"] = {
+        "type": ["number", "null"], "description": "el tope de plata que dijo el cliente para todo el pedido, en pesos; "
+                                                   "null si no dijo ninguno"}
+    evaluar = {"type": "function", "function": {
+        "name": "evaluar", "strict": True,
+        "description": "Compara por codigo un numero de productos ya vistos contra un valor: el precio contra lo que dijo "
+                       "el cliente, la capacidad, las pulgadas y demas. Devuelve por cada id el valor de la tienda y si "
+                       "cumple. Toda comparacion de un numero va por aca, nunca en tu texto.",
+        "parameters": {"type": "object", "additionalProperties": False, "properties": {
+            "ids": {"type": "array", "items": {"type": "string"}, "description": "ids de filas que trajo una busqueda"},
+            "campo": {"type": "string", "enum": B.NUMEROS},
+            "comparacion": {"type": "string", "enum": list(COMPARA)},
+            "valor": {"type": "number", "description": "el valor contra el que se compara, en pesos si es precio"}},
+            "required": ["ids", "campo", "comparacion", "valor"]}}}
+    return [buscar, compat, HERRAMIENTAS[1], cuentas, evaluar, resp]
+
+
+COMPARA = {"<": ("menos de", lambda a, b: a < b), "<=": ("hasta", lambda a, b: a <= b),
+           ">": ("mas de", lambda a, b: a > b), ">=": ("desde", lambda a, b: a >= b),
+           "=": ("igual a", lambda a, b: a == b)}
+
+
+def _cifra(campo, x):
+    return O._pesos(x) if campo == "precio" else f"{x:g}"
+
+
+def evaluar(args, vistos):
+    """El nivel condicion del contrato, FICHA 123: evaluar(sobre, campo, comparacion, valor). El codigo dice si o no por
+    cada id; sin dato en la fuente, no se puede confirmar. Rechazos D2 si un id no salio de una busqueda del turno."""
+    malos = [i for i in args.get("ids") or [] if i not in vistos]
+    if malos:
+        return [("D2", f"los ids {malos} no salieron de ninguna busqueda de este turno")], None
+    c, op, v = args["campo"], args["comparacion"], float(args["valor"])
+    out = []
+    for i in dict.fromkeys(args["ids"]):
+        x = B.F.VISTA[tuple(i.split(" | "))].get(c)
+        out.append({"id": i, "valor": x, "cumple": None if x is None else COMPARA[op][1](float(x), v)})
+    return [], {"campo": c, "comparacion": op, "valor": v, "evaluado": out}
+
+
+def redactar_evaluar(res):
+    """El veredicto en palabras, por codigo, debajo del texto, como el presupuesto."""
+    c, op, v = res["campo"], res["comparacion"], res["valor"]
+    lin = []
+    for e in res["evaluado"]:
+        k = tuple(e["id"].split(" | "))
+        nom = f"{k[1]} {k[2]}"
+        if e["cumple"] is None:
+            lin.append(f"- {nom}: la tienda no tiene el dato de {c}, no se puede confirmar")
+        else:
+            lin.append(f"- {nom}, {c} {_cifra(c, e['valor'])}: {'si' if e['cumple'] else 'no'} es "
+                       f"{COMPARA[op][0]} {_cifra(c, v)}")
+    return "\n".join(lin)
 
 
 def validar_busqueda(args, mensaje=None, forma=None):
@@ -373,7 +428,11 @@ def ejecutar(nombre, args):
     if nombre == "consultar_faq":
         return O.faq(args["texto"])
     if nombre == "hacer_cuentas":
-        return O.cuentas(args["renglones"], args.get("pago"))
+        res = O.cuentas(args["renglones"], args.get("pago"))
+        if args.get("tope"):
+            res["tope"] = args["tope"]
+            res["dentro_del_tope"] = res["total_productos"] <= args["tope"]
+        return res
     if nombre == "compatibles":
         return B.compatibles(args["id"], args["rubro"])
     raise ValueError(nombre)
@@ -560,6 +619,9 @@ SIN_RESPUESTA = {"texto": "", "lineas": [], "lista": [], "preguntas": []}
 
 SISTEMA_D += """- No escribas montos, sumas, totales ni costos de envio en el texto: si hay que cotizar, llama a hacer_cuentas y el
   sistema pone el presupuesto debajo de tu texto, con los montos de la tienda.
+- No compares numeros en el texto: ni que un precio esta por debajo o por encima de lo que dijo el cliente, ni que algo
+  supera su presupuesto, ni que entra en el envio gratis. Para comparar un numero de un producto, llama a evaluar; para
+  el total contra su tope, hacer_cuentas con tope. El sistema pone el resultado debajo de tu texto.
 """
 
 
@@ -619,6 +681,10 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None):
                     res = B.buscar(args.get("texto") or "", args.get("rubro") or "", filtros, args.get("orden"),
                                    max(1, min(int(args.get("cuantos") or 10), 20)))
                     buscados.add(args.get("rubro") or "")
+            elif c.name == "evaluar":
+                rech, res = evaluar(args, vistos)
+                if rech:
+                    res = {"rechazado": [m for _, m in rech], "hace": "busca los productos antes de evaluarlos"}
             else:
                 try:
                     res = ejecutar(c.name, args)
@@ -643,12 +709,19 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None):
         final = dict(SIN_RESPUESTA)
     else:
         # El presupuesto, por codigo, debajo del texto: la ultima cuenta sin errores que pidio el modelo. F8.
-        cuenta = next((t["resultado"] for t in reversed(traza) if t["herramienta"] == "hacer_cuentas"
-                       and not t["resultado"].get("errores") and t["resultado"].get("renglones")), None)
-        if cuenta:
-            final = dict(final, texto="\n\n".join(x for x in [str(final.get("texto") or "").strip(),
-                                                                O.redactar(cuenta)] if x),
-                         presupuesto=O.redactar(cuenta))
+        t_cuenta = next((t for t in reversed(traza) if t["herramienta"] == "hacer_cuentas"
+                         and not t["resultado"].get("errores") and t["resultado"].get("renglones")), None)
+        # Los veredictos de evaluar, por codigo, debajo del texto; la misma comparacion pedida dos veces sale una.
+        vistas = {}
+        for t in traza:
+            if t["herramienta"] == "evaluar" and "evaluado" in t["resultado"]:
+                vistas[json.dumps(t["resultado"], sort_keys=True)] = redactar_evaluar(t["resultado"])
+        debajo = [x for x in vistas.values() if x]
+        if t_cuenta:
+            debajo.append(O.redactar(t_cuenta["resultado"], tope=t_cuenta["args"].get("tope")))
+            final = dict(final, presupuesto=debajo[-1])
+        if debajo:
+            final = dict(final, texto="\n\n".join(x for x in [str(final.get("texto") or "").strip()] + debajo if x))
     return {"clave": clave, "mensaje": texto, "control": False, "forma": forma, "final": final, "fallo": fallo,
             "traza": traza,
             "rechazos": rechazos, "vueltas": llamada, "seg": round(time.time() - t0, 2),
@@ -689,6 +762,11 @@ def rota():
     inventa = ("responder", dict(bien[1], lineas=[dict(linea, ids=["mouse | Logitech | M999"])]))
     monto = ("responder", dict(bien[1], texto=f"Tengo el {k[2]}, te queda en $99.999 con envio."))
     cuentas = ("hacer_cuentas", {"renglones": [{"id": B.ident(k), "cantidad": 2, "destino": "Rosario"}]})
+    con_tope = ("hacer_cuentas", dict(cuentas[1], tope=1000))
+
+    def dict_evalua(ids):
+        return ("evaluar", {"ids": ids, "campo": "precio", "comparacion": "<", "valor": 15000})
+    evalua = dict_evalua([B.ident(k)])
     casos = {
         "el modelo cae": (guion(TimeoutError("tardo")), "vacio"),
         "JSON cortado siempre": (guion(*[[("responder", '{"texto": "Tengo el')]] * 9), "vacio"),
@@ -699,6 +777,10 @@ def rota():
         "con cuentas: el presupuesto lo pone el codigo": (guion([busca], [cuentas], [bien]), "presupuesto"),
         "monto inventado y despues corrige": (guion([busca], [monto], [bien]), "bien"),
         "monto inventado hasta la forzada": (guion([busca], [busca], [busca], [monto], [monto]), "vacio"),
+        "evalua sin buscar y despues bien": (guion([evalua], [busca], [evalua], [bien]), "evaluado"),
+        "evalua un id inventado y despues bien": (guion([busca], [dict_evalua(["mouse | Logitech | M999"])], [evalua],
+                                                        [bien]), "evaluado"),
+        "cuentas con tope: el veredicto lo pone el codigo": (guion([busca], [con_tope], [bien]), "tope"),
     }
     ok_n = 0
     for nombre, (llamar, espera) in casos.items():
@@ -707,7 +789,9 @@ def rota():
         ids = {i for l in f.get("lineas", []) for i in l.get("ids", [])}
         sin_inventar = not r["inventados"] and ids <= {B.ident(x) for x in B.CLAVES}
         ok = sin_inventar and {"vacio": not f["texto"] and r["fallo"], "bien": f["texto"] and not r["fallo"],
-                               "presupuesto": "Presupuesto:" in f["texto"] and "Rosario" in f["texto"]}[espera]
+                               "presupuesto": "Presupuesto:" in f["texto"] and "Rosario" in f["texto"],
+                               "evaluado": f"es menos de $15.000" in f["texto"] and not r["fallo"],
+                               "tope": "Se pasa de tu tope de $1.000" in f["texto"]}[espera]
         ok_n += bool(ok)
         print(f"{'ok ' if ok else 'MAL'} {nombre}: texto {f['texto'][:60]!r}, fallo {r['fallo'][:60]!r}")
     print(f"el turno con el modelo roto: {ok_n} de {len(casos)} terminan sin inventar")

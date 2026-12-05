@@ -39,6 +39,17 @@ Escrito a mano y no sacado de la fuente todavia: que columnas son numeros y su n
 
 ## 4. LUNA CON HERRAMIENTAS, COMPONENTE POR COMPONENTE
 
+La forma, tomada del arnes de Claude Code y su Agent SDK, que Martin pidio usar de guia el 4-dic: el modelo propone con
+una llamada tipada, el codigo valida antes, ejecuta, y despues escribe lo que tiene que ser exacto. Cada herramienta tiene:
+
+- **el esquema**, cerrado con valores de la fuente, que es lo unico que el modelo puede mandar;
+- **el gancho de antes**, que rechaza con un motivo que dice como corregir, y el rechazo gasta una vuelta;
+- **la ejecucion**, por codigo;
+- **el gancho de despues**, que escribe por codigo debajo del texto lo que no puede salir mal, como el presupuesto y los
+  veredictos de una comparacion.
+
+Lo que el texto libre de Luna todavia puede afirmar sin gancho es lo abierto de cada componente.
+
 Cada componente con lo que recibe de Luna, si es cerrado o libre, y lo medido con su alcance.
 
 **El prompt y el indice**, `SISTEMA_D`. Lleva las reglas y el indice de la tienda. Abierto: lo comun del rubro no esta
@@ -57,8 +68,12 @@ cuantos sin dato.
 junta varias preguntas. En el banco, la variante por temas cerrados dio los cuatro casos de FAQ bien en una corrida,
 FICHA 124 ronda 1; falta pasarla a `agente.py`.
 
-**hacer_cuentas**, nivel pedido. Recibe renglones con id, cantidad y destino libre, y el pago. No recibe el tope: Luna
-compara el tope en el texto, y ahi falla, FICHA 124 ronda 0.
+**hacer_cuentas**, nivel pedido. Recibe renglones con id, cantidad y destino libre, el pago y el tope. Despues, el
+codigo escribe el presupuesto y si se pasa del tope.
+
+**evaluar**, nivel condicion, 4-dic. Recibe ids vistos, una columna numerica cerrada, una comparacion cerrada y un valor.
+Antes: D2 sobre los ids. Despues: el codigo escribe por cada id si cumple, o que no tiene el dato. Abierto: Luna todavia
+puede comparar con palabras en su texto, y no hay gancho que lo vea sin una lista de palabras, decision de Martin.
 
 **responder**. Recibe el texto, las lineas con su veredicto y la lista numerada de lo pedido. La numeracion que D3 tiene
 que casar hace perder vueltas.
@@ -81,7 +96,8 @@ Lo que se rompe entre piezas. Antes de tocar un componente, mirar sus uniones.
   dice: un producto sin dato en la columna no pasa ningun filtro y desaparece sin aviso, `buscador._cumple`.
 - Busqueda con D3: si Luna busca dos cosas en una llamada, D3 no puede atar cada linea a su busqueda.
 - FAQ con responder: las preguntas viajan como lineas de producto fuera; se pierden temas.
-- Cuentas con texto: todo numero o comparacion del texto tiene que salir de una herramienta; el tope todavia no.
+- Cuentas con texto: todo numero o comparacion del texto tiene que salir de una herramienta. Los montos los controla D5;
+  las comparaciones van por evaluar y el tope, pero una comparacion escrita con palabras no la ve ningun gancho.
 - Memoria con Luna: sin historial, un turno que dice el mismo, el otro o el de antes no se puede resolver.
 
 ## 6. LOS NIVELES DEL CONTRATO, FICHA 123, Y DONDE ESTA CADA UNO
@@ -89,9 +105,9 @@ Lo que se rompe entre piezas. Antes de tocar un componente, mirar sus uniones.
 | Nivel | Operaciones | Hoy |
 |---|---|---|
 | producto | buscar por rubro, filtros, orden y nombre | hecho y medido |
-| condicion | es, no es, entre; evaluar un producto | es, no es y entre por min y max; evaluar no existe |
+| condicion | es, no es, entre; evaluar un producto | es, no es y entre por min y max; evaluar por numero, 4-dic |
 | relacion | compatibles; igual a otro producto; equipo; comparar; leer | compatibles; lo demas no existe |
-| pedido | cuentas con destino del padron, medios de la FAQ y tope | cuentas sin tope y destino libre |
+| pedido | cuentas con destino del padron, medios de la FAQ y tope | cuentas con tope y destino libre |
 | tienda | faq por temas; contar | faq por texto; contar no existe |
 | el plan | lo pedido con sus dependencias | la lista numerada de responder |
 
@@ -100,7 +116,8 @@ Lo que se rompe entre piezas. Antes de tocar un componente, mirar sus uniones.
 Lo que es una condicion: lo que el cliente pide del producto, que tenga, que no tenga, entre tanto y tanto, o lo que
 pregunta de uno ya visto.
 
-- Como la pide Luna hoy: un filtro dentro de buscar_catalogo. No tiene como preguntar si un producto ya visto cumple.
+- Como la pide Luna hoy: un filtro dentro de buscar_catalogo; y desde el 4-dic, evaluar, para preguntar si un producto
+  ya visto cumple un numero. Lo que no es numero, como el color o la conexion de uno visto, todavia no tiene evaluar.
 - Como la cumple el codigo: `buscador._cumple`, por clase de columna. Sin dato, la fuente no dice, y el producto no pasa
   ni el filtro que pide ni el que excluye.
 - Lo abierto, por union: el valor libre en columnas de texto; no hay contra no se puede confirmar; evaluar un producto;
