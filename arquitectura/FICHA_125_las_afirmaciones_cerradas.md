@@ -140,3 +140,33 @@ Propuesto a Martin el 5-dic, para pasar a `CLAUDE.md` con su ok. Ninguna sesion 
 - **no medido**.
 
 Medido sin mensajes nuevos es medido sobre los casos que lo motivaron, y se dice asi.
+
+## 9. LO HECHO EL 5-DIC, SEGUNDA SESION, CON SU ALCANCE
+
+El umbral lo dejo Martin a criterio de la sesion, porque repreguntar no es problema y lo primero es vender y no alucinar:
+el revisor tiene que cazar al menos 90 de cada 100 afirmaciones falsas, con no mas de 5 falsas alarmas cada 100
+revisiones. Una falsa alarma en el peor caso retira una frase cierta, que equivale a repreguntar.
+
+**R5 y R6, los diez de condicion con D6 final, leidos a mano contra la fuente:** 8 y 9 de 10 bien para el cliente, 7 de
+10 bien las dos veces. D6 cazo en vivo el "no son kits de 2 de 8" de R6 D001 y Luna corrigio. Dos clases nuevas, ya con
+su arreglo:
+
+- **El turno vacio por rechazos en bucle**, R6 D035: D3 rechazo cuatro veces la misma linea, y las respuestas rechazadas
+  no contaban para la forzada. Ahora dos rechazos como maximo, seccion 6.1, y en la forzada lo que D6 refuta se retira
+  por codigo. Medido sin modelo: `agente.py --rota`, 15 de 15.
+- **E1, el nombrado cambiado por otro**, R5 D004: pidio la IdeaPad 3 Ryzen 7, la tienda la tiene, y Luna ofrecio la LOQ
+  15 con la ficha de la LOQ. Verificador por codigo, sin modelo y sin lista escrita: las palabras de modelo salen de la
+  fuente. Medido sobre 854 respuestas grabadas del banco: marca solo R5 D004. No medido en turnos nuevos.
+
+**E2 con el revisor unico, `revisar.py V1`:** 70 textos grabados de R1 a R6 y S1, tres veces, 207 revisiones, 19
+centavos; lo extraido se vuelve a juzgar sin modelo con `revisar.py --ver`. Dos reglas cambiadas por lo medido: lo que la
+respuesta presenta, en el texto o en los ids de sus lineas, no refuta, aunque lo nombre en la frase misma; asi cayeron
+las falsas alarmas de "con cable y que no sean JBL" y "hay dos QHD, no 4K". Resultado, un revisor: 10 de 12 cazadas, 3
+falsas alarmas en 195. Dos revisores en paralelo, cuenta lo que marca cualquiera: 12 de 12, 6 en 195, todas el mismo
+caso discutible, un monitor de 49 pulgadas con HDMI 2.1 cuando el cliente pidio de 32 a 43. Quedan dos. Alcance: los
+textos que motivaron el arreglo.
+
+**F2 se probo y se saco.** Juzgar "no tengo el dato" por la presencia de la columna dio solo falsas alarmas: "2 HDMI" no
+dice si son 2.1, "lo que trae la caja" no dice si trae estuche, "si, cancelacion activa" no dice que tan efectiva es. Ni
+una cazada real en los 70 textos. Para volver a probarlo hace falta un verificador que compare el valor con lo que se
+pregunta, no la presencia.

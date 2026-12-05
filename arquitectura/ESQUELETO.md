@@ -16,7 +16,8 @@ existir.
    explicacion de la memoria; y la entrada con el bloque de memoria y el mensaje al final. Lo muestra entero
    `banco_pruebas/flujo/herramientas/lo_que_recibe.py`, y su candado es `tests/test_lo_que_recibe.py`.
 2. Hasta tres vueltas de busqueda; en cada una llama herramientas y el codigo valida cada llamada, D1.
-3. La cuarta llamada es responder, forzada. El codigo controla la respuesta, D2, D3 y D5.
+3. La cuarta llamada es responder, forzada, y tambien la que sigue a dos respuestas rechazadas. El codigo controla la
+   respuesta, D2, D3, D5, E1 y D6.
 4. Un rechazo vuelve a Luna con el motivo y gasta una vuelta. Si no llega a una respuesta valida, el turno sale vacio,
    nunca inventado.
 
@@ -87,12 +88,16 @@ que casar hace perder vueltas.
 - D2: la respuesta solo lleva ids que trajo una herramienta del turno.
 - D3: cada cosa pedida tiene su linea y cada linea su busqueda.
 - D5: el texto no trae montos ni modelos que no salieron de una herramienta.
-- D6, 5-dic, en el banco: las negaciones de existencia. Despues de D2 a D5, otra llamada al modelo, que no escribio el
-  texto, llama a **verificar_negaciones**: cita cada frase donde el texto dice que no hay algo y la traduce a una
-  busqueda con rubro, filtros y modelo cerrados. El codigo corre la busqueda; si trae un producto que el texto no
-  presenta, la negacion es falsa y vuelve a Luna con las filas. Lo que no se puede comprobar por codigo, un rubro que la
-  tienda no vende o un dato que la ficha no trae, no se juzga. Medido sobre cincuenta textos grabados, tres veces cada
-  uno: cazo 11 de 12 negaciones falsas y dio 4 falsas alarmas en unas 140 revisiones. Abierto: las falsas alarmas.
+- E1, 5-dic: una linea que ofrece y cuyo pedido nombra modelos de la tienda ofrece alguno de ellos. Las palabras de
+  modelo salen de la fuente, sin lista escrita. Sobre 854 respuestas grabadas marca solo la que cambio la IdeaPad 3 por
+  la LOQ 15.
+- D6, la revision de afirmaciones, FICHA 125: despues de D2 a D5, otra llamada al modelo, que no escribio el texto,
+  llama a **verificar_afirmaciones** con campos cerrados, y el codigo juzga cada frase. Hoy una clase, E2, las
+  negaciones de existencia: la busqueda cerrada no trae un producto que la respuesta no presente, en el texto o en los ids
+  de sus lineas. Lo que no se puede comprobar por codigo, un rubro que la tienda no vende o un dato que la ficha no trae,
+  no se juzga. Medido sobre 70 textos grabados, tres veces, en la FICHA 125 seccion 9.
+- La salida: dos respuestas rechazadas como maximo; la tercera es forzada y sale salvo D2 o D5, que la vacian. En la
+  forzada, lo que D6 refuta se retira por codigo, por su cita, y el codigo escribe debajo lo que encontro.
 
 Medido en conjunto: seis de diez turnos bien para el cliente en la ronda 0, FICHA 124.
 

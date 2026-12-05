@@ -582,9 +582,10 @@ def validar_nombrados(final):
     return rech
 
 
-SISTEMA_NEGACIONES = """Revisas la respuesta de un vendedor antes de que la lea el cliente. Tu unico trabajo: encontrar
+SISTEMA_REVISION = """Revisas la respuesta de un vendedor antes de que la lea el cliente. Tu unico trabajo: encontrar
 cada frase donde el vendedor dice que la tienda NO tiene, NO vende, NO encontro o NO puede ofrecer un producto, una
-variante o una opcion que el cliente pidio, y traducir cada una a la busqueda que la comprobaria en el catalogo.
+variante o una opcion que el cliente pidio, y traducir cada una a la busqueda que la comprobaria en el catalogo. No juzgas
+si son ciertas: eso lo hace el sistema.
 
 - Una negacion es de existencia cuando dice o da a entender que no hay un producto con una condicion: "no hay",
   "no tenemos", "no encontre", "solo hay X, no Y", "no puedo ofrecerte", "las que vi son todas X", "no puedo
@@ -601,18 +602,22 @@ variante o una opcion que el cliente pidio, y traducir cada una a la busqueda qu
 """ + SISTEMA_D.split("</tienda>")[0] + "</tienda>"
 
 
-ESFUERZO_NEGACIONES = "low"
+ESFUERZO_REVISION = "low"
+REVISORES = 2
 
 
-def herramienta_negaciones():
+def herramienta_revision():
+    """La herramienta del revisor, con campos cerrados: hoy la clase E2 de la FICHA 125. F2 se probo el 5-dic y se saco:
+    que la ficha traiga la columna no dice que conteste la frase, ver la ficha, seccion 9."""
     buscar = herramientas_d()[0]["function"]["parameters"]
     return [{"type": "function", "function": {
-        "name": "verificar_negaciones", "strict": True,
+        "name": "verificar_afirmaciones", "strict": True,
         "description": "Las negaciones de existencia del texto del vendedor, cada una con la frase citada y la busqueda "
                        "que la comprueba. Ejemplo, si el texto dice que no hay mouse inalambrico Redragon: "
-                       '{"negaciones": [{"dice": "no tenemos Redragon inalambrico", "texto": "", "rubro": "mouse", '
-                       '"filtros": [{"campo": "marca", "valor": "Redragon", "min": null, "max": null, "niega": false}, '
-                       '{"campo": "conexion", "valor": "inalambrico", "min": null, "max": null, "niega": false}]}]}.',
+                       '{"negaciones": [{"dice": "no tenemos Redragon inalambrico", "modelo": "", "texto": "", '
+                       '"rubro": "mouse", "filtros": [{"campo": "marca", "valor": "Redragon", "min": null, "max": null, '
+                       '"niega": false}, {"campo": "conexion", "valor": "inalambrico", "min": null, "max": null, '
+                       '"niega": false}]}]}.',
         "parameters": {"type": "object", "additionalProperties": False, "properties": {
             "negaciones": {"type": "array", "items": {
                 "type": "object", "additionalProperties": False, "properties": {
@@ -624,50 +629,66 @@ def herramienta_negaciones():
             "required": ["negaciones"]}}}]
 
 
-def validar_negaciones(cli, llamar, texto, mensaje):
-    """D6, 5-dic, FICHA 124: una negacion de existencia se comprueba en el catalogo antes de salir. Otra llamada al
-    modelo, que no escribio el texto, cita cada negacion y la traduce a una busqueda; el codigo corre la busqueda y, si
-    trae filas, la negacion es falsa y vuelve a Luna con las filas. Es la forma que Anthropic recomienda: una instancia
-    revisa lo que escribio otra, cada afirmacion con su respaldo o se retira, y lo exacto lo decide el codigo. Solo se
-    juzga lo que el codigo puede comprobar: una busqueda de un rubro de la tienda con filtros validos, o el rubro entero;
-    el texto solo, que siempre trae algo por significado, no prueba nada. Devuelve los rechazos, la traza de la revision
-    y los tokens."""
+def juzgar_negacion(ng, texto, ofrecidos=()):
+    """E2, la negacion de existencia: la busqueda cerrada no trae nada que la respuesta no presente, en el texto o en los
+    ids que ofrecen sus lineas."""
+    rb, modelo = ng.get("rubro") or "", (ng.get("modelo") or "").strip()
+    if rb and rb not in RUBROS:
+        return {"negacion": ng, "juicio": "fuera de la tienda: no se comprueba por codigo"}, None
+    malos, filtros = validar_busqueda(ng)
+    if malos:
+        return {"negacion": ng, "juicio": "algun valor no existe en la tienda: la negacion se sostiene"}, None
+    if not filtros and not modelo:
+        return {"negacion": ng, "juicio": "sin filtros ni modelo: no se comprueba por codigo"}, None
+    if not rb and not modelo and all(c.split("_no")[0] in B.NUMEROS for c in filtros):
+        return {"negacion": ng, "juicio": "toda la tienda solo por numeros: no se comprueba por codigo"}, None
+    res = B.buscar(modelo, rb, filtros, None, 20)
+    filas = [f["id"] for f in res.get("filas", [])]
+    if modelo:  # un modelo negado se refuta solo con una fila de ese modelo, no con otra del rubro
+        filas = [i for i in filas if nombra_en_texto(B.n(modelo), tuple(i.split(" | ")))]
+    # Si el texto presenta alguno de lo que trae la busqueda, no dice que no hay: "con cable y que no sean JBL" o "hay
+    # dos QHD, no 4K" presentan productos de esa busqueda. Medido el 5-dic, V1: eran la mayoria de las falsas alarmas.
+    # Un modelo que el texto nombra no refuta, aunque lo nombre en la frase misma: medido el 5-dic, V1, sacar la frase
+    # daba falsas alarmas en "el LG tiene dos HDMI, pero no se especifica la version" y en "el G203 no tiene 12 meses".
+    presenta = [i for i in filas if i in ofrecidos or nombra_en_texto(B.n(texto), tuple(i.split(" | ")))]
+    filas = [] if presenta else filas[:5]
+    rev = {"negacion": ng, "juicio": "falsa" if filas else "se sostiene", "filas": filas}
+    if not filas:
+        return rev, None
+    return rev, ("D6", f"el texto dice {ng.get('dice')!r}, pero la tienda tiene "
+                       f"{len(filas) if modelo else res.get('total', len(filas))} con eso, por ejemplo {filas}: "
+                       "buscalos y ofrecelos, o corregi el texto")
+
+
+def validar_afirmaciones(cli, llamar, texto, mensaje, ofrecidos=()):
+    """D6, la revision de afirmaciones, FICHA 125 seccion 5: una sola llamada al modelo, que no escribio el texto, extrae
+    las afirmaciones de las clases con verificador, cada una con campos cerrados, y el codigo juzga cada una: sostiene,
+    falsa con la evidencia, o no se comprueba. Todas las falsas vuelven juntas a Luna en un rechazo. Hoy: E2, las
+    negaciones de existencia. Es la forma que Anthropic recomienda: una instancia revisa lo que escribio otra, cada
+    afirmacion con su respaldo o se retira, y lo exacto lo decide el codigo. ofrecidos: los ids de las lineas de la
+    respuesta, que la presentan aunque el texto no los nombre. Devuelve los rechazos, la traza de la revision y los tokens."""
     entrada = [{"role": "user", "content": f"<mensaje_del_cliente>\n{mensaje}\n</mensaje_del_cliente>\n\n"
                                            f"<texto_del_vendedor>\n{texto}\n</texto_del_vendedor>"}]
-    # Medido el 5-dic sobre 30 textos, tres veces: bajo cazo 9 de 9 con una falsa alarma; medio, 8 de 9 con una.
-    r = llamar(cli, entrada, herramienta_negaciones(), SISTEMA_NEGACIONES, "required", esfuerzo=ESFUERZO_NEGACIONES)
-    uso = (getattr(r.usage, "input_tokens", 0) or 0, getattr(r.usage, "output_tokens", 0) or 0)
+    # Dos revisores en paralelo, y cuenta lo que marca cualquiera. Medido el 5-dic sobre lo grabado, revisar.py V1: uno
+    # solo cazo 10 de 12 negaciones falsas con 3 falsas alarmas en 195 revisiones; la union de dos, 12 de 12 con 6 en 195.
+    # FICHA 125, seccion 9.
+    import concurrent.futures as cf
+    with cf.ThreadPoolExecutor(REVISORES) as ex:
+        rs = list(ex.map(lambda _: llamar(cli, entrada, herramienta_revision(), SISTEMA_REVISION, "required",
+                                          esfuerzo=ESFUERZO_REVISION), range(REVISORES)))
+    uso = (sum(getattr(r.usage, "input_tokens", 0) or 0 for r in rs),
+           sum(getattr(r.usage, "output_tokens", 0) or 0 for r in rs))
     negs = []
-    for c in [x for x in r.output if x.type == "function_call" and x.name == "verificar_negaciones"]:
-        negs += (_args(c) or {}).get("negaciones") or []
-    rech, revisadas = [], []
+    for r in rs:
+        for c in [x for x in r.output if x.type == "function_call" and x.name == "verificar_afirmaciones"]:
+            negs += (_args(c) or {}).get("negaciones") or []
+    rech, revisadas, dichas = [], [], set()
     for ng in negs:
-        rb, modelo = ng.get("rubro") or "", (ng.get("modelo") or "").strip()
-        if rb and rb not in RUBROS:
-            revisadas.append({"negacion": ng, "juicio": "fuera de la tienda: no se comprueba por codigo"})
-            continue
-        malos, filtros = validar_busqueda(ng)
-        if malos:
-            revisadas.append({"negacion": ng, "juicio": "algun valor no existe en la tienda: la negacion se sostiene"})
-            continue
-        if not filtros and not modelo:
-            revisadas.append({"negacion": ng, "juicio": "sin filtros ni modelo: no se comprueba por codigo"})
-            continue
-        if not rb and not modelo and all(c.split("_no")[0] in B.NUMEROS for c in filtros):
-            revisadas.append({"negacion": ng, "juicio": "toda la tienda solo por numeros: no se comprueba por codigo"})
-            continue
-        res = B.buscar(modelo, rb, filtros, None, 20 if modelo else 5)
-        filas = [f["id"] for f in res.get("filas", [])]
-        if modelo:  # un modelo negado se refuta solo con una fila de ese modelo, no con otra del rubro
-            filas = [i for i in filas if nombra_en_texto(B.n(modelo), tuple(i.split(" | ")))]
-        # Una negacion se refuta con un producto que el texto no presenta: el que ya ofrece no la contradice. La frase
-        # negada no cuenta como presentarlo: "no tenemos el G203" nombra al G203 para negarlo, FICHA 125.
-        resto = B.n(texto.replace(ng.get("dice") or "\0", " "))
-        filas = [i for i in filas if not nombra_en_texto(resto, tuple(i.split(" | ")))]
-        revisadas.append({"negacion": ng, "juicio": "falsa" if filas else "se sostiene", "filas": filas})
-        if filas:
-            rech.append(("D6", f"el texto dice {ng.get('dice')!r}, pero la tienda tiene {len(filas) if modelo else res.get('total', len(filas))} "
-                               f"con eso, por ejemplo {filas}: buscalos y ofrecelos, o corregi el texto"))
+        rev, r6 = juzgar_negacion(ng, texto, set(ofrecidos))
+        revisadas.append(rev)
+        if r6 and (ng.get("dice") or "") not in dichas:  # la misma frase marcada por los dos vuelve una vez
+            dichas.add(ng.get("dice") or "")
+            rech.append(r6)
     return rech, revisadas, uso
 
 
@@ -895,9 +916,9 @@ TOPE_RECHAZOS = 2
 
 
 def retirar(texto, revisadas):
-    """En la respuesta forzada, una negacion que el catalogo refuta no sale: se saca su frase citada y el codigo escribe
-    debajo lo que encontro. Es el "si no tiene respaldo, se retira" de A6. Si la cita no esta literal en el texto, la frase
-    queda y el codigo igual escribe lo que hay."""
+    """En la respuesta forzada, una afirmacion que la fuente refuta no sale: se saca su frase citada y el codigo escribe
+    debajo lo que encontro. Es el "si no tiene respaldo, se retira"
+    de A6. Si la cita no esta literal en el texto, la frase queda y el codigo igual escribe lo que hay."""
     debajo = []
     for x in revisadas:
         if x.get("juicio") != "falsa":
@@ -954,14 +975,15 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 if not any(d in ("D2", "D5") for d, _ in rech) and (forzada or not rech):
                     t_rev = time.time()
                     try:
-                        r6, revisadas, uso = validar_negaciones(cli, llamar, args.get("texto") or "", texto)
+                        r6, revisadas, uso = validar_afirmaciones(cli, llamar, args.get("texto") or "", texto,
+                                                                   [i for l in args.get("lineas") or [] for i in l.get("ids") or []])
                         rech += r6
                         e, s = e + uso[0], s + uso[1]
                         traza.append({"vuelta": llamada, "seg": round(time.time() - t_rev, 2),
-                                      "herramienta": "revision_negaciones", "args": {},
+                                      "herramienta": "revision_afirmaciones", "args": {},
                                       "resultado": {"revisadas": revisadas}})
                     except Exception as ex:  # noqa: BLE001 — la revision cayo: el texto sale como antes, y queda anotado
-                        traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_negaciones", "args": {},
+                        traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_afirmaciones", "args": {},
                                       "resultado": {"error": f"{type(ex).__name__}: {str(ex)[:120]}"}})
                 # La llamada forzada con rechazos se acepta si solo falta algo, D3, o eligio otro producto, E1; una
                 # negacion falsa, D6, sale retirada por codigo. Si cita un id, un monto o un modelo que no trajo ninguna
@@ -1052,8 +1074,8 @@ def rota():
         it = iter(vueltas)
 
         def llamar(*_a, **_k):
-            if len(_a) > 2 and _a[2] and _a[2][0]["function"]["name"] == "verificar_negaciones":
-                return NS(output=[llamada("verificar_negaciones", {"negaciones": list(negs)}, 0)],
+            if len(_a) > 2 and _a[2] and _a[2][0]["function"]["name"] == "verificar_afirmaciones":
+                return NS(output=[llamada("verificar_afirmaciones", {"negaciones": list(negs)}, 0)],
                           usage=NS(input_tokens=0, output_tokens=0))
             v = next(it, None)
             if isinstance(v, Exception):
@@ -1078,9 +1100,9 @@ def rota():
     # La salida con tope, FICHA 125: una linea faltante repetida, una negacion falsa que Luna repite y otro producto que el
     # nombrado. Ninguna deja el turno vacio ni hace salir lo falso.
     falta = ("responder", dict(bien[1], lista=bien[1]["lista"] + [{"n": 2, "que": "un teclado", "tipo": "producto"}]))
-    niega = f"No tenemos el {k[2]}."
+    niega = "No tenemos ese modelo."
     negacion = {"dice": niega, "modelo": k[2], "texto": "", "rubro": "mouse", "filtros": []}
-    miente = ("responder", dict(bien[1], texto=f"Te ofrezco otro. {niega}"))
+    miente = ("responder", dict(bien[1], texto=f"Te ofrezco otro. {niega}", lineas=[], lista=[]))
     otro = next(j for j in B.CLAVES if j[0] == "mouse" and j != k and not set(B.n(j[2]).split()) & set(B.n(k[2]).split()))
     busca_otro = ("buscar_catalogo", dict(busca[1], texto=otro[2]))
     cambia = ("responder", dict(bien[1], texto=f"Tengo el {otro[2]}.", lineas=[dict(linea, pedido=f"el {k[2]}",

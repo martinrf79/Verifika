@@ -61,6 +61,35 @@ def test_e1_no_marca_lo_que_esta_bien(A, archivo, clave):
     assert A.validar_nombrados(_final(archivo, clave)) == []
 
 
+def _filtro(campo, valor=None, mn=None, mx=None, niega=False):
+    return {"campo": campo, "valor": valor, "min": mn, "max": mx, "niega": niega}
+
+
+def test_e2_caza_las_negaciones_falsas_grabadas(A):
+    """R1 D001, "modulos de 16 GB, no kits de 2x8", y R1 P120, "no puedo confirmarte un articulo que no sea fabricado
+    alli": la tienda tiene modulos de 8 GB y articulos fabricados fuera de China."""
+    kits = {"dice": "las opciones listadas son módulos individuales de 16 GB, no kits de 2x8", "modelo": "", "texto": "",
+            "rubro": "memoria ram", "filtros": [_filtro("capacidad_gb", mn=8, mx=8)]}
+    origen = {"dice": "No puedo confirmarte por ahora un artículo que no sea fabricado allí.", "modelo": "", "texto": "",
+              "rubro": "", "filtros": [_filtro("origen", "China", niega=True)]}
+    for ng in (kits, origen):
+        rev, rech = A.juzgar_negacion(ng, "Te ofrezco la Kingston Fury Beast DDR4 3200 16GB. " + ng["dice"])
+        assert rev["juicio"] == "falsa" and rech[0] == "D6", rev
+
+
+def test_e2_no_marca_lo_que_presenta_la_respuesta(A):
+    """Las falsas alarmas de V1: repetir la exclusion del cliente, R6 P107, y una frase que presenta productos de la misma
+    busqueda, R3 D037. Lo que la respuesta presenta, en el texto o en los ids de sus lineas, no refuta."""
+    jbl = {"dice": "con cable y que no sean JBL", "modelo": "", "texto": "", "rubro": "auriculares",
+           "filtros": [_filtro("conexion", "con cable"), _filtro("marca", "JBL", niega=True)]}
+    texto = "Dale: con cable y que no sean JBL. Te paso el Redragon Zeus X y el HyperX Cloud Stinger 2."
+    assert A.juzgar_negacion(jbl, texto)[1] is None
+    qhd = {"dice": "hay dos modelos de 32 pulgadas con resolución QHD (no 4K).", "modelo": "", "texto": "",
+           "rubro": "monitor", "filtros": [_filtro("pulgadas", mn=32, mx=32), _filtro("resolucion", "QHD 2560x1440")]}
+    ofrecidos = {"monitor | LG | 32GN600", "monitor | Samsung | Odyssey G5 32"}
+    assert A.juzgar_negacion(qhd, "Como opciones más cercanas, " + qhd["dice"], ofrecidos)[1] is None
+
+
 def test_e1_sin_falsas_alarmas_en_lo_grabado(A):
     """Sobre todas las respuestas grabadas del banco, E1 marca solo R5 D004. Alcance: lo grabado al 5-dic."""
     import glob
