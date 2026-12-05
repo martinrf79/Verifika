@@ -87,6 +87,12 @@ que casar hace perder vueltas.
 - D2: la respuesta solo lleva ids que trajo una herramienta del turno.
 - D3: cada cosa pedida tiene su linea y cada linea su busqueda.
 - D5: el texto no trae montos ni modelos que no salieron de una herramienta.
+- D6, 5-dic, en el banco: las negaciones de existencia. Despues de D2 a D5, otra llamada al modelo, que no escribio el
+  texto, llama a **verificar_negaciones**: cita cada frase donde el texto dice que no hay algo y la traduce a una
+  busqueda con rubro, filtros y modelo cerrados. El codigo corre la busqueda; si trae un producto que el texto no
+  presenta, la negacion es falsa y vuelve a Luna con las filas. Lo que no se puede comprobar por codigo, un rubro que la
+  tienda no vende o un dato que la ficha no trae, no se juzga. Medido sobre cincuenta textos grabados, tres veces cada
+  uno: cazo 11 de 12 negaciones falsas y dio 4 falsas alarmas en unas 140 revisiones. Abierto: las falsas alarmas.
 
 Medido en conjunto: seis de diez turnos bien para el cliente en la ronda 0, FICHA 124.
 

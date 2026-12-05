@@ -547,18 +547,105 @@ def validar_texto(texto, traza, mensaje):
     return rech
 
 
+SISTEMA_NEGACIONES = """Revisas la respuesta de un vendedor antes de que la lea el cliente. Tu unico trabajo: encontrar
+cada frase donde el vendedor dice que la tienda NO tiene, NO vende, NO encontro o NO puede ofrecer un producto, una
+variante o una opcion que el cliente pidio, y traducir cada una a la busqueda que la comprobaria en el catalogo.
+
+- Una negacion es de existencia cuando dice o da a entender que no hay un producto con una condicion: "no hay",
+  "no tenemos", "no encontre", "solo hay X, no Y", "no puedo ofrecerte", "las que vi son todas X", "no puedo
+  confirmarte un articulo que cumpla eso". Anotala aunque venga suavizada.
+- No es de existencia lo que habla de un dato de un producto ya nombrado: "no tengo el dato de los dpi del G203", "la
+  ficha no dice si trae parlantes", "no puedo garantizar el rendimiento". Tampoco lo que afirma algo: "los dos son QHD".
+- La busqueda lleva todas las condiciones que el vendedor dice que no se cumplen, como filtros con las columnas y los
+  valores de la tienda, y el rubro; vacio si la negacion es de toda la tienda. Si niega un modelo con nombre, el modelo
+  va en modelo, tal como lo escribio el cliente o el vendedor. Si el cliente pide varias unidades, "dos de 8 GB", la
+  busqueda es la de una unidad, capacidad 8.
+- Lo que la tienda no vende como rubro, una mochila o un estuche, va con rubro vacio, sin filtros y el texto.
+- Si el texto no niega nada, la lista va vacia.
+
+""" + SISTEMA_D.split("</tienda>")[0] + "</tienda>"
+
+
+ESFUERZO_NEGACIONES = "low"
+
+
+def herramienta_negaciones():
+    buscar = herramientas_d()[0]["function"]["parameters"]
+    return [{"type": "function", "function": {
+        "name": "verificar_negaciones", "strict": True,
+        "description": "Las negaciones de existencia del texto del vendedor, cada una con la frase citada y la busqueda "
+                       "que la comprueba. Ejemplo, si el texto dice que no hay mouse inalambrico Redragon: "
+                       '{"negaciones": [{"dice": "no tenemos Redragon inalambrico", "texto": "", "rubro": "mouse", '
+                       '"filtros": [{"campo": "marca", "valor": "Redragon", "min": null, "max": null, "niega": false}, '
+                       '{"campo": "conexion", "valor": "inalambrico", "min": null, "max": null, "niega": false}]}]}.',
+        "parameters": {"type": "object", "additionalProperties": False, "properties": {
+            "negaciones": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "properties": {
+                    "dice": {"type": "string", "description": "la frase del vendedor, citada"},
+                    "modelo": {"type": "string", "description": "el modelo negado con su nombre; vacio si no hay"},
+                    "texto": buscar["properties"]["texto"], "rubro": buscar["properties"]["rubro"],
+                    "filtros": buscar["properties"]["filtros"]},
+                "required": ["dice", "modelo", "texto", "rubro", "filtros"]}}},
+            "required": ["negaciones"]}}}]
+
+
+def validar_negaciones(cli, llamar, texto, mensaje):
+    """D6, 5-dic, FICHA 124: una negacion de existencia se comprueba en el catalogo antes de salir. Otra llamada al
+    modelo, que no escribio el texto, cita cada negacion y la traduce a una busqueda; el codigo corre la busqueda y, si
+    trae filas, la negacion es falsa y vuelve a Luna con las filas. Es la forma que Anthropic recomienda: una instancia
+    revisa lo que escribio otra, cada afirmacion con su respaldo o se retira, y lo exacto lo decide el codigo. Solo se
+    juzga lo que el codigo puede comprobar: una busqueda de un rubro de la tienda con filtros validos, o el rubro entero;
+    el texto solo, que siempre trae algo por significado, no prueba nada. Devuelve los rechazos, la traza de la revision
+    y los tokens."""
+    entrada = [{"role": "user", "content": f"<mensaje_del_cliente>\n{mensaje}\n</mensaje_del_cliente>\n\n"
+                                           f"<texto_del_vendedor>\n{texto}\n</texto_del_vendedor>"}]
+    # Medido el 5-dic sobre 30 textos, tres veces: bajo cazo 9 de 9 con una falsa alarma; medio, 8 de 9 con una.
+    r = llamar(cli, entrada, herramienta_negaciones(), SISTEMA_NEGACIONES, "required", esfuerzo=ESFUERZO_NEGACIONES)
+    uso = (getattr(r.usage, "input_tokens", 0) or 0, getattr(r.usage, "output_tokens", 0) or 0)
+    negs = []
+    for c in [x for x in r.output if x.type == "function_call" and x.name == "verificar_negaciones"]:
+        negs += (_args(c) or {}).get("negaciones") or []
+    rech, revisadas = [], []
+    for ng in negs:
+        rb, modelo = ng.get("rubro") or "", (ng.get("modelo") or "").strip()
+        if rb and rb not in RUBROS:
+            revisadas.append({"negacion": ng, "juicio": "fuera de la tienda: no se comprueba por codigo"})
+            continue
+        malos, filtros = validar_busqueda(ng)
+        if malos:
+            revisadas.append({"negacion": ng, "juicio": "algun valor no existe en la tienda: la negacion se sostiene"})
+            continue
+        if not filtros and not modelo:
+            revisadas.append({"negacion": ng, "juicio": "sin filtros ni modelo: no se comprueba por codigo"})
+            continue
+        if not rb and not modelo and all(c.split("_no")[0] in B.NUMEROS for c in filtros):
+            revisadas.append({"negacion": ng, "juicio": "toda la tienda solo por numeros: no se comprueba por codigo"})
+            continue
+        res = B.buscar(modelo, rb, filtros, None, 20 if modelo else 5)
+        filas = [f["id"] for f in res.get("filas", [])]
+        if modelo:  # un modelo negado se refuta solo con una fila de ese modelo, no con otra del rubro
+            filas = [i for i in filas if nombra_en_texto(B.n(modelo), tuple(i.split(" | ")))]
+        # Una negacion se refuta con un producto que el texto no presenta: el que ya ofrece no la contradice.
+        filas = [i for i in filas if not nombra_en_texto(B.n(texto), tuple(i.split(" | ")))]
+        revisadas.append({"negacion": ng, "juicio": "falsa" if filas else "se sostiene", "filas": filas})
+        if filas:
+            rech.append(("D6", f"el texto dice {ng.get('dice')!r}, pero la tienda tiene {len(filas) if modelo else res.get('total', len(filas))} "
+                               f"con eso, por ejemplo {filas}: buscalos y ofrecelos, o corregi el texto"))
+    return rech, revisadas, uso
+
+
 def _cliente():
     from openai import OpenAI
     return OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=180, max_retries=0)
 
 
-def _llamar(cli, entrada, herramientas, sistema=None, eleccion="required"):
+def _llamar(cli, entrada, herramientas, sistema=None, eleccion="required", esfuerzo="low"):
     """Por la interfaz responses: la de chat no deja usar herramientas con razonamiento en este modelo."""
     hs = [{"type": "function", **h["function"]} for h in herramientas]
     for intento in range(6):
         try:
             return cli.responses.create(model=MODELO, instructions=sistema or SISTEMA, input=entrada, tools=hs,
-                                        tool_choice=eleccion, reasoning={"effort": "low"})
+                                        tool_choice=eleccion, reasoning={"effort": esfuerzo})
         except Exception as ex:  # noqa: BLE001
             if intento == 5:
                 raise
@@ -805,6 +892,15 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 args = {"crudo": (c.arguments or "")[:300]}
             elif c.name == "responder":
                 rech = validar_respuesta(args, vistos, buscados) + validar_texto(args.get("texto") or "", traza, texto)
+                if not rech:
+                    try:
+                        rech, revisadas, uso = validar_negaciones(cli, llamar, args.get("texto") or "", texto)
+                        e, s = e + uso[0], s + uso[1]
+                        traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_negaciones",
+                                      "args": {}, "resultado": {"revisadas": revisadas}})
+                    except Exception as ex:  # noqa: BLE001 — la revision cayo: el texto sale como antes, y queda anotado
+                        traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_negaciones", "args": {},
+                                      "resultado": {"error": f"{type(ex).__name__}: {str(ex)[:120]}"}})
                 # La llamada forzada con rechazos se acepta si solo falta algo, D3; si cita un id que no trajo ninguna
                 # herramienta, D2, no sale: el turno termina sin inventar.
                 if not rech or (forzada and not any(d in ("D2", "D5") for d, _ in rech)):
@@ -890,6 +986,9 @@ def rota():
         it = iter(vueltas)
 
         def llamar(*_a, **_k):
+            if len(_a) > 2 and _a[2] and _a[2][0]["function"]["name"] == "verificar_negaciones":
+                return NS(output=[llamada("verificar_negaciones", {"negaciones": []}, 0)],
+                          usage=NS(input_tokens=0, output_tokens=0))
             v = next(it, None)
             if isinstance(v, Exception):
                 raise v
