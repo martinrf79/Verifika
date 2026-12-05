@@ -51,14 +51,14 @@ tienen gancho; lo que falta esta marcado.
 
 | Clase | Ejemplo | Respaldo | Prueba por codigo | Hoy |
 |---|---|---|---|---|
-| E1 existe y cumple | "el G305 es inalambrico" | una fila vista | el id salio de una herramienta, D2; **falta**: que la fila cumpla las condiciones que el texto le atribuye | D2 a medias |
-| E2 no existe | "no tenemos de 8 GB" | una busqueda vacia | la busqueda cerrada no trae nada que el texto no presente | D6, medido en textos |
+| E1 existe y cumple | "el G305 es inalambrico" | una fila vista | el id salio de una herramienta, D2; **falta**: que la fila cumpla las condiciones que el texto le atribuye | D2 a medias; el nombrado cambiado por otro, E1 por modelo, medido sobre 854 grabadas |
+| E2 no existe | "no tenemos de 8 GB" | una busqueda vacia | la busqueda cerrada no trae nada que el texto no presente | D6, medido: 12 de 12 cazadas, 6 falsas alarmas en 195 frases, textos de R1 a R6 |
 | F1 dato de la ficha | "tiene un slot libre", "dos HDMI" | el campo de la fila | el valor afirmado esta en ese campo de esa fila | **falta** |
 | F2 la ficha no dice | "no tengo el dato de los DPI" | el campo vacio | la fila vista no trae ese campo; si lo trae, es falsa. Es la falla de Sonnet en D004 | **falta** |
-| N1 monto o cuenta | "$36.000", "te queda en" | hacer_cuentas | D5: ningun monto que no salio de una herramienta | D5 |
+| N1 monto o cuenta | "$36.000", "te queda en" | hacer_cuentas | D5: ningun monto que no salio de una herramienta | D5; las cantidades de la cuenta, N1, medido sobre 259 grabadas |
 | N2 comparacion | "esta por debajo de 15 lucas", "se pasa del tope", "el mas barato" | evaluar o hacer_cuentas | **falta** en palabras: R3 y R4 D001 dicen "puede quedar fuera del presupuesto" sin cuenta | evaluar, a medias |
 | C1 compatibilidad | "va con tu Ryzen" | compatibles | el par salio de compatibles como compatible | **falta** |
-| T1 la tienda | "6 cuotas sin interes", "envian por Andreani" | la FAQ por temas | el tema se consulto en el turno y el dato esta en su respuesta literal | **falta** |
+| T1 la tienda | "6 cuotas sin interes", "envian por Andreani" | la FAQ por temas | el tema se consulto en el turno y el dato esta en su respuesta literal | **falta**; W1 a W3 P123: "Tarjeta naranja", contesta "Sí, aceptamos Visa, Mastercard y American Express" y la FAQ no nombra Naranja |
 | P1 pregunta o no se | "¿con cable o inalambrico?" | ninguno | libre: decir que no se sabe esta permitido, A6; F2 cuida que no se use de mas | libre |
 
 Nueve clases. Si la ronda encuentra una afirmacion que no entra en ninguna, se agrega la clase en esta tabla, con su
@@ -170,3 +170,22 @@ textos que motivaron el arreglo.
 dice si son 2.1, "lo que trae la caja" no dice si trae estuche, "si, cancelacion activa" no dice que tan efectiva es. Ni
 una cazada real en los 70 textos. Para volver a probarlo hace falta un verificador que compare el valor con lo que se
 pregunta, no la presencia.
+
+### Diez mensajes nuevos, tres corridas, W1 a W3
+
+Los diez mensajes mas largos de `luna_lotes.py` que no se usaron para escribir nada: K20|0, P067|0, P133|7, P131|9,
+P123|5, D012|0, D017|0, P136|6, P129|2 y D015|0. Leidos a mano contra la fuente. Ninguna corrida vacia, ningun producto ni
+precio inventado en las treinta respuestas.
+
+- Bien las tres veces, pass^3: P133|7, P131|9, P136|6 y D015|0, cuatro de diez. Por respuesta, 22 de 30.
+- P129|2, "cuanto sale", nombraba la memoria sin precio las tres veces: D5 le cierra los montos a Luna y P2 solo escribia
+  lo que el texto no nombraba. Arreglo de la clase: P2 escribe el precio de lo ofrecido, tambien con veredicto no se
+  puede confirmar, si ningun renglon del texto lo nombra con monto. Rejuzgado sobre lo grabado sin gastar, P129 pasa las
+  tres; con eso pass^3 es cinco de diez, y 23 de 30 por respuesta. Sobre T1 a W3 cambia 54 de 90 respuestas, ninguna con
+  presupuesto. Medido offline, no con el modelo.
+- Lo que sigue mal: P123|5 las tres, un medio de pago que la FAQ no nombra contestado con "Sí", clase T1 de la tabla 4.
+  P067|0 W1 cuenta cinco memorias donde eran cuatro y W2 reparte tres y dos donde eran dos y tres, la misma falla que
+  06d. K20|0 W2 no da la cuenta del 70/30. D012|0 W2 ofrece un brazo y en la frase siguiente dice que no lo encontro.
+  D017|0 W2 dice "tablet grande" sin dato de pulgadas en la fuente.
+- Gasto de las tres corridas, unos 20 centavos.
+

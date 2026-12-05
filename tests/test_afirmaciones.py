@@ -133,3 +133,13 @@ def test_p2_lo_ofrecido_se_ve_con_su_precio(A):
     assert "Intel Core i3-12100F: $" in t1 and "Intel Core i9-14900K: $" in t1
     f3 = _turno("calibrar_T3.jsonl", "P133|5")["final"]
     assert A.mostrar_ofrecidos(f3) == f3["texto"].strip()
+
+
+def test_p2_lo_ofrecido_sale_con_precio_aunque_el_texto_lo_nombre(A):
+    """W1 P129|2, "tenes memoria de 16gb, cuanto sale": el texto nombra la Kingston sin monto, porque D5 le cierra los
+    montos a Luna. El codigo escribe su precio. Si un renglon ya la nombra con monto, como en el presupuesto de W3 K20,
+    no se repite."""
+    t = A.mostrar_ofrecidos(_turno("calibrar_W1.jsonl", "P129|2")["final"])
+    assert "Kingston Fury Beast DDR4 3200 16GB: $41.000" in t
+    f = _turno("calibrar_W3.jsonl", "K20|0")["final"]
+    assert A.mostrar_ofrecidos(f) == f["texto"].strip()

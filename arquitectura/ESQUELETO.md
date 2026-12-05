@@ -99,8 +99,8 @@ que casar hace perder vueltas.
 - N1, 5-dic: la cuenta que va debajo lleva, de cada linea con un solo id en la cuenta, la cantidad que la linea dice.
   Si no, vuelve a Luna; en la forzada la cuenta no sale. Medido sobre 259 respuestas grabadas: marca las tres de K07 con
   cantidades cambiadas y nada mas.
-- P2, 5-dic: lo que una linea ofrece se ve. Si el texto no nombra ninguno de sus ids, el codigo escribe debajo los dos
-  primeros con su precio de la fuente.
+- P2, 5-dic: lo que una linea ofrece se ve con su precio. Si ningun renglon del texto nombra uno de sus ids con monto,
+  el codigo escribe debajo los que el texto nombra, o los dos primeros, con su precio de la fuente.
 - La salida: dos respuestas rechazadas como maximo; la tercera es forzada y sale salvo D2 o D5, que la vacian. En la
   forzada, lo que D6 refuta se retira por codigo, por su cita, y el codigo escribe debajo lo que encontro.
 

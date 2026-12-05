@@ -952,19 +952,22 @@ def _se_ve(k, leido):
 
 
 def mostrar_ofrecidos(final):
-    """P2, 5-dic, FICHA 125: lo que una linea ofrece se ve. Visto en T1 P110 y T1 y T2 P133: las lineas ofrecian
-    productos y el texto decia "te paso el mas barato y el mas caro" sin nombrarlos ni dar precio; el cliente no veia
-    nada. Si ningun id de una linea que ofrece esta nombrado en lo que lee el cliente, el codigo escribe debajo los dos
-    primeros con su precio de la fuente."""
+    """P2, 5-dic, FICHA 125: lo que una linea ofrece se ve, con su precio. Visto en T1 P110 y T1 y T2 P133: las lineas
+    ofrecian productos y el texto decia "te paso el mas barato y el mas caro" sin nombrarlos; y en W1 a W3 P129, "cuanto
+    sale" contestado nombrando la memoria sin precio, porque D5 le cierra los montos a Luna. Por cada linea que ofrece, o
+    que ofrece sin poder confirmar la condicion, si ningun renglon del texto nombra uno de sus ids con un monto, el codigo
+    escribe debajo los que el texto nombra, o si no nombra ninguno los dos primeros, con su precio de la fuente."""
     texto = str(final.get("texto") or "")
+    renglones = [B.n(r).split() for r in texto.splitlines() if "$" in r]
     leido = B.n(texto).split()
     debajo = []
     for l in final.get("lineas") or []:
-        ids = [i for i in l.get("ids") or [] if tuple(i.split(" | ")) in B.FUENTE]
-        if l.get("veredicto") != "ofrece" or not ids or any(_se_ve(tuple(i.split(" | ")), leido) for i in ids):
+        ids = [tuple(i.split(" | ")) for i in l.get("ids") or [] if tuple(i.split(" | ")) in B.FUENTE]
+        if l.get("veredicto") not in ("ofrece", "no_se_puede_confirmar") or not ids:
             continue
-        for i in ids[:2]:
-            k = tuple(i.split(" | "))
+        if any(_se_ve(k, r) for k in ids for r in renglones):
+            continue
+        for k in ([k for k in ids if _se_ve(k, leido)] or ids)[:2]:
             debajo.append(f"- {k[1]} {k[2]}: {O._pesos(B.FUENTE[k]['precio'])}")
     return "\n\n".join(x for x in [texto.strip(), "\n".join(dict.fromkeys(debajo))] if x)
 
