@@ -76,14 +76,25 @@ Unos tres centavos por corrida. Alcance: diez mensajes, tres corridas.
 
 **N0, la Luna actual:** siete de diez bien. Las exclusiones y los rangos con filtros cerrados, bien en todas. Fallas:
 D001 dice que la RX 7600 sola supera los 900 mil, y sale 572 mil; "2 de 8" se volvio un filtro inventado y se ofrecio un
-modulo de 16; P120 no filtro por origen y repregunto; D004 dice que viene con Windows y la fuente solo dice la plataforma.
+modulo de 16; P120 no filtro por origen y repregunto. D004 dice que viene con Windows, y esta bien: la nota de la notebook
+lo dice; se anoto como falla por error el 4-dic y se corrigio el 5-dic.
 
 **N1 y N2, una variable: las comparaciones por herramienta.** `evaluar` compara un numero de productos vistos y
 `hacer_cuentas` recibe el tope; el veredicto lo escribe el codigo debajo del texto, la forma de herramientas y ganchos del
 esqueleto, seccion 4. `agente.py --rota`: 12 de 12. Resultado: ninguna comparacion falsa en las dos corridas; e993 llamo a
 evaluar las dos veces y D001 cerro con el tope por codigo en N1. Siguen: "2 de 8" en las dos, que es cantidad y no
-condicion; Windows en D004 en las tres; P120 bien en N2 y engañosa en N1, que es estabilidad; y Luna todavia repite la
+condicion; P120 bien en N2 y engañosa en N1, que es estabilidad; y Luna todavia repite la
 comparacion con palabras en su texto, correcta porque la trajo evaluar, sin gancho que la vea.
+
+## 5 TER. LO QUE RECIBE LUNA, COMPLETO, 5-DIC
+
+Las causas de N1 y N2 estaban en lo que recibe Luna, no en su razonamiento: la columna extra de cuatro rubros traia
+pegado el valor del primer producto del rubro, "16GB, 8GB" en una memoria de 16; el origen se mostraba como texto libre
+sin sus valores; ninguna columna tenia significado ni unidad. Arreglado con las reglas de
+`arquitectura/REFERENCIAS_ANTHROPIC.md`: la fuente corregida en 393 filas, el significado de cada columna en
+`columnas.json`, el sistema en secciones con la tienda arriba, las herramientas descriptas con ejemplos, la FAQ por temas
+en `agente.py` y el bloque de memoria. Lo controla `lo_que_recibe.py`: 74 problemas antes, 0 despues, y caza cada falla
+inyectada. Alcance: controla que la informacion llegue; no mide todavia como contesta el modelo con ella.
 
 ## 6. LAS FUENTES, VERIFICADAS EL 3-DIC
 

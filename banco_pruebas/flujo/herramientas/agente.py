@@ -176,21 +176,116 @@ def indice_texto():
             else:
                 libres.append(c)
         if libres:
-            ps.append(f"texto libre, se filtra por palabras que contiene: {', '.join(libres)}")
+            ps.append(f"texto, se filtra por palabras que contiene: {', '.join(libres)}")
         comun = "; ".join(f"{c}: {x}" for c, x in B._COMUN[rb].items())
-        out.append(f"- {rb}, {r['n']} productos. " + "; ".join(ps) + (f". Igual en todo el rubro, {comun}" if comun else ""))
+        out.append(f"- {rb}, {r['n']} productos. " + "; ".join(ps)
+                   + (f". Igual en todos los productos del rubro, aunque no venga en cada fila: {comun}" if comun else ""))
     return "\n".join(out)
 
 
-SISTEMA_D = SISTEMA.replace("Rubros de la tienda:", "EL INDICE DE LA TIENDA, cada rubro con sus columnas y los valores que "
-                            "existen. Un filtro solo puede usar estas columnas y estos valores:\n" + indice_texto()
-                            + "\n\nRubros de la tienda:") + """
-Reglas de esta tienda para buscar:
+# ---------------------------------------------------------------- lo que recibe Luna, 5-dic, REFERENCIAS_ANTHROPIC
+#
+# Pedido de Martin, 5-dic: que la informacion que le llega al modelo sea completa y se vea desde el principio. Cada columna
+# con su significado y su unidad, de `columnas.json` de la tienda, A2 y A5; las secciones con etiquetas, la tienda arriba
+# y el mensaje al final, A8; la memoria de la charla en un bloque JSON con su explicacion, A7. Lo controla
+# `lo_que_recibe.py` y su candado, `tests/test_lo_que_recibe.py`.
+COLS = json.load(open(os.path.join(B.REPO, "data", "clientes", B.TIENDA, "columnas.json"), encoding="utf-8"))["columnas"]
+
+
+def _frases(c):
+    """Las frases que existen en una columna de texto largo, agrupadas por como empiezan: "Fabricado en China | Fabricado
+    en Malasia o Vietnam segun linea". Un grupo se muestra si tiene de dos a diez frases cortas y cubre buena parte de la
+    columna. Sale de la fuente, sin nada escrito por tienda."""
+    segs = collections.Counter()
+    for k in B.CLAVES:
+        v = B.FUENTE[k].get(c)
+        for s in {x.strip() for x in re.split(r"\.\s+|\.$", str(v or "")) if x.strip()}:
+            segs[s] += 1
+    grupos = collections.defaultdict(list)
+    for s in segs:
+        grupos[" ".join(s.split()[:2])].append(s)
+    total = sum(segs.values()) or 1
+    return [" | ".join(sorted(ss)) for ss in grupos.values()
+            if 2 <= len(ss) <= 10 and all(len(s) <= 60 for s in ss) and sum(segs[s] for s in ss) >= 0.2 * total]
+
+
+def glosario():
+    """Cada columna que el modelo puede ver, con su significado, su unidad y, en los textos largos, las frases que existen."""
+    vistas = {c for r in INDICE.values() for c in r["c"]} | {"precio", "peso", "dimensiones"}
+    out = []
+    for c in COLUMNAS:
+        if c not in vistas:
+            continue
+        x = COLS.get(c) or {}
+        linea = f"- {c}: {x.get('significado', 'sin significado en la fuente')}."
+        if x.get("unidad"):
+            linea += f" Unidad: {x['unidad']}."
+        fr = _frases(c) if c in B.TEXTOS else []
+        if fr:
+            linea += " Frases que existen: " + "; ".join(fr) + "."
+        out.append(linea)
+    return "\n".join(out)
+
+
+# Lo que Luna recibe de la charla, un bloque JSON al principio de cada turno. Los nombres son los de `MEMORIA` del bot,
+# `app/core/flujo/agente.py`, y el historial; quedan fuera estado, fuente, lead y nombre_para, que son del ejecutor
+# archivado y del cobro.
+MEMORIA_LUNA = {
+    "pedido": "lo que el cliente ya pidio en la charla: id, cantidad y destino de cada renglon",
+    "mostrado": "los ids que ya le ofreciste, en orden; el primero es el que se le ofrecio antes",
+    "pago": "como dijo que paga, si lo dijo",
+    "tope": "la plata maxima que dijo para todo el pedido, en pesos; 0 si no dijo",
+    "dicho": "los mensajes anteriores del cliente, en orden",
+    "vistos": "los ids de productos que el cliente ya vio en la charla",
+    "historial": "los ultimos turnos de la charla, cliente y vendedor, en orden",
+}
+
+
+def armar_entrada(texto, memoria):
+    """La entrada del primer pedido al modelo: la memoria de la charla y despues el mensaje, que va al final, A8."""
+    m = {c: (memoria or {}).get(c, [] if c not in ("pago", "tope") else ("" if c == "pago" else 0)) for c in MEMORIA_LUNA}
+    return [{"role": "user", "content": "<memoria>\n" + json.dumps(m, ensure_ascii=False, indent=1) + "\n</memoria>\n\n"
+             f"<mensaje_del_cliente>\n{texto}\n</mensaje_del_cliente>"}]
+
+
+SISTEMA_D = f"""<tienda>
+Lo que sabes de la tienda. Un filtro solo puede usar estas columnas y estos valores.
+
+<columnas>
+Que significa cada columna, en que unidad viene y que no dice.
+{glosario()}
+</columnas>
+
+<rubros>
+Cada rubro con sus columnas y los valores que existen. Lo que no esta en esta lista no se vende: rubro "fuera".
+{indice_texto()}
+</rubros>
+</tienda>
+
+<como_trabajar>
+{SISTEMA.split("Rubros de la tienda:")[0].strip()}
+
+Reglas para buscar:
 - Hace todas las busquedas que no dependen de nada juntas, en la primera vuelta. Lo que depende de otra cosa, "de la misma
   marca que el mouse", va en la vuelta siguiente, con lo que ya encontraste. Para un "si no hay X, Y", busca X e Y juntos.
 - Tenes tres vueltas de busqueda como maximo. Despues respondes con lo que tengas y preguntas lo que falte.
+- Si el cliente pide varias unidades de algo, como "dos de 8 GB", busca el producto de una unidad y pone la cantidad en
+  la linea y en las cuentas.
 - En responder, la lista del pedido: cada producto y cada pregunta del cliente, numerados desde 1, en el orden del
   mensaje. Cada linea dice a que numero responde.
+- No escribas montos, sumas, totales ni costos de envio en el texto: si hay que cotizar, llama a hacer_cuentas y el
+  sistema pone el presupuesto debajo de tu texto, con los montos de la tienda.
+- No compares numeros en el texto: ni que un precio esta por debajo o por encima de lo que dijo el cliente, ni que algo
+  supera su presupuesto, ni que entra en el envio gratis. Para comparar un numero de un producto, llama a evaluar; para
+  el total contra su tope, hacer_cuentas con tope. El sistema pone el resultado debajo de tu texto.
+</como_trabajar>
+
+<memoria_de_la_charla>
+Cada turno empieza con la memoria de la charla, en JSON, y despues el mensaje del cliente. Sus campos:
+""" + "\n".join(f"- {c}: {x}." for c, x in MEMORIA_LUNA.items()) + """
+Si el cliente dice "el mismo", "el otro" o "el de antes", buscalo en la memoria. Si la memoria esta vacia, es el primer
+mensaje de la charla.
+</memoria_de_la_charla>
 """
 
 _FILTRO = {"type": "object", "additionalProperties": False, "properties": {
@@ -203,7 +298,15 @@ def herramientas_d(forma=None):
     f = _FILTRO
     buscar = {"type": "function", "function": {
         "name": "buscar_catalogo", "strict": True,
-        "description": "Busca productos de la tienda. Devuelve filas con id y datos.",
+        "description": "Busca productos de la tienda con stock y devuelve sus filas: id, precio y cada columna con dato. "
+                       "Lo que la tienda trae como columna va en filtros, con la columna y el valor literal del indice; "
+                       "lo demas va en texto, que se busca por palabras y por significado. Un filtro con niega excluye; "
+                       "min y max piden un rango de una columna de numeros. Un producto sin dato en una columna no pasa "
+                       "un filtro sobre esa columna: la fuente no dice. No compara ni suma: para eso estan evaluar y "
+                       "hacer_cuentas. Ejemplo, un mouse inalambrico que no sea Logitech, el mas barato primero: "
+                       '{"texto": "", "rubro": "mouse", "filtros": [{"campo": "conexion", "valor": "inalambrico", '
+                       '"min": null, "max": null, "niega": false}, {"campo": "marca", "valor": "Logitech", "min": null, '
+                       '"max": null, "niega": true}], "orden": {"campo": "precio", "sentido": "asc"}, "cuantos": 10}.',
         "parameters": {"type": "object", "additionalProperties": False, "properties": {
             "texto": {"type": "string", "description": "lo que busca, en palabras; vacio si alcanza con filtros"},
             "rubro": {"type": "string", "enum": RUBROS + [""]},
@@ -227,8 +330,11 @@ def herramientas_d(forma=None):
     p["required"] += ["lista", "preguntas"]
     compat = {"type": "function", "function": {
         "name": "compatibles", "strict": True,
-        "description": "Lo de un rubro que va con un producto ya elegido o que el cliente tiene y la tienda vende, por "
-                       "lo que uno requiere y el otro provee: compatibles, incompatibles con el motivo, y cuantos sin dato.",
+        "description": "Lo de un rubro que va con un producto de la tienda ya visto en este turno, por lo que uno requiere "
+                       "y el otro provee. Devuelve los compatibles, los incompatibles con el motivo, y cuantos no tienen "
+                       "dato para decidirlo. No sirve para un equipo del cliente que la tienda no vende: de ese no se "
+                       "puede confirmar nada. Ejemplo, las memorias que van con una motherboard vista: "
+                       '{"id": "motherboard | Asus | Prime B550M-A", "rubro": "memoria ram"}.',
         "parameters": {"type": "object", "additionalProperties": False, "properties": {
             "id": {"type": "string", "description": "el id de una fila que trajo una busqueda"},
             "rubro": {"type": "string", "enum": RUBROS}}, "required": ["id", "rubro"]}}}
@@ -238,18 +344,57 @@ def herramientas_d(forma=None):
     cuentas["function"]["parameters"]["properties"]["tope"] = {
         "type": ["number", "null"], "description": "el tope de plata que dijo el cliente para todo el pedido, en pesos; "
                                                    "null si no dijo ninguno"}
+    cuentas["function"]["description"] = (
+        "Las cuentas del pedido con los precios de la tienda: subtotal de cada renglon, envio por destino con la regla de "
+        "envio gratis, total, reparto del pago por medio con el descuento de la FAQ, y si el total se pasa del tope. El "
+        "sistema escribe el presupuesto debajo de tu texto: vos no escribas ningun monto. Un producto agotado no se "
+        "cotiza. Sin destino no se cotiza el envio. Ejemplo, tres unidades a Rosario con un tope de 50 mil: "
+        '{"renglones": [{"id": "mouse | Logitech | M170", "cantidad": 3, "destino": "Rosario"}], "pago": [], '
+        '"tope": 50000}.')
     evaluar = {"type": "function", "function": {
         "name": "evaluar", "strict": True,
         "description": "Compara por codigo un numero de productos ya vistos contra un valor: el precio contra lo que dijo "
                        "el cliente, la capacidad, las pulgadas y demas. Devuelve por cada id el valor de la tienda y si "
-                       "cumple. Toda comparacion de un numero va por aca, nunca en tu texto.",
+                       "cumple; si la tienda no tiene el dato, lo dice. Toda comparacion de un numero va por aca, nunca "
+                       "en tu texto: el sistema escribe el resultado debajo. No suma productos: para un total, "
+                       "hacer_cuentas con tope. Ejemplo, si el M170 sale menos de 15 mil: "
+                       '{"ids": ["mouse | Logitech | M170"], "campo": "precio", "comparacion": "<", "valor": 15000}.',
         "parameters": {"type": "object", "additionalProperties": False, "properties": {
             "ids": {"type": "array", "items": {"type": "string"}, "description": "ids de filas que trajo una busqueda"},
             "campo": {"type": "string", "enum": B.NUMEROS},
             "comparacion": {"type": "string", "enum": list(COMPARA)},
             "valor": {"type": "number", "description": "el valor contra el que se compara, en pesos si es precio"}},
             "required": ["ids", "campo", "comparacion", "valor"]}}}
-    return [buscar, compat, HERRAMIENTAS[1], cuentas, evaluar, resp]
+    # La FAQ por temas de la tienda, FICHA 124 ronda 1: con texto libre, Luna juntaba varias preguntas en una consulta y
+    # volvian tres temas de una sola. Pasada del calibrador al agente el 5-dic.
+    faq = {"type": "function", "function": {
+        "name": "consultar_faq", "strict": True,
+        "description": "Las respuestas literales de la FAQ de la tienda, por tema: envio, pago, cuotas, factura, garantia, "
+                       "cambios, local, horario y demas. Pedi un tema por cada pregunta del cliente sobre la tienda; "
+                       "varias preguntas van juntas en la misma llamada. No contesta nada de un producto: eso esta en "
+                       "sus filas. Ejemplo, si envian a Cordoba y si hay cuotas: "
+                       '{"temas": ["envios", "cuotas"]}. Los temas, con sus palabras clave: '
+                       + "; ".join(f"{t} ({_claves_faq(t)})" for t in TEMAS_FAQ) + ".",
+        "parameters": {"type": "object", "additionalProperties": False, "properties": {
+            "temas": {"type": "array", "items": {"type": "string", "enum": TEMAS_FAQ}}}, "required": ["temas"]}}}
+    resp["function"]["description"] = (
+        "La respuesta final al cliente; termina el turno. El texto es lo que lee el cliente, sin montos ni comparaciones "
+        "de numeros. La lista numera todo lo que pidio, productos y preguntas, en el orden del mensaje; cada producto "
+        "tiene una linea con su numero en item, el rubro, los ids que ofreces y el veredicto: ofrece, no_hay, pregunta o "
+        "no_se_puede_confirmar. Solo podes citar ids que trajo una herramienta en este turno. Ejemplo, un mouse "
+        'ofrecido y una pregunta de envio contestada: {"texto": "...", "lista": [{"n": 1, "que": "mouse inalambrico", '
+        '"tipo": "producto"}, {"n": 2, "que": "envio a Rosario", "tipo": "pregunta"}], "lineas": [{"pedido": "mouse '
+        'inalambrico", "item": 1, "rubro": "mouse", "cantidad": 1, "ids": ["mouse | Logitech | M170"], "veredicto": '
+        '"ofrece"}], "preguntas": [2], "temas": ["envios"]}.')
+    return [buscar, compat, faq, cuentas, evaluar, resp]
+
+
+TEMAS_FAQ = sorted(O._POR_TEMA)
+
+
+def _claves_faq(t):
+    k = O._POR_TEMA[t].get("keywords") or []
+    return ", ".join(k if isinstance(k, list) else [str(k)])[:90]
 
 
 COMPARA = {"<": ("menos de", lambda a, b: a < b), "<=": ("hasta", lambda a, b: a <= b),
@@ -426,6 +571,9 @@ def ejecutar(nombre, args):
         return B.buscar(args.get("texto") or "", args.get("rubro") or "", args.get("filtros") or {},
                         args.get("orden") or None, min(int(args.get("cuantos") or 10), 20))
     if nombre == "consultar_faq":
+        if "temas" in args:
+            return {"temas": [{"tema": t, "respuesta": O._POR_TEMA[t]["respuesta"]}
+                              for t in dict.fromkeys(args.get("temas") or []) if t in O._POR_TEMA]}
         return O.faq(args["texto"])
     if nombre == "hacer_cuentas":
         res = O.cuentas(args["renglones"], args.get("pago"))
@@ -617,22 +765,17 @@ def _args(c):
 # `flujo/turno.procesar_turno` pregunta en que puede ayudar. FICHA 122 F9: el turno termina sin inventar.
 SIN_RESPUESTA = {"texto": "", "lineas": [], "lista": [], "preguntas": []}
 
-SISTEMA_D += """- No escribas montos, sumas, totales ni costos de envio en el texto: si hay que cotizar, llama a hacer_cuentas y el
-  sistema pone el presupuesto debajo de tu texto, con los montos de la tienda.
-- No compares numeros en el texto: ni que un precio esta por debajo o por encima de lo que dijo el cliente, ni que algo
-  supera su presupuesto, ni que entra en el envio gratis. Para comparar un numero de un producto, llama a evaluar; para
-  el total contra su tope, hacer_cuentas con tope. El sistema pone el resultado debajo de tu texto.
-"""
 
 
-def turno_d(cli, clave, forma, llamar=None, mensaje=None):
+def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
     """El turno con el indice y las defensas, FICHA 122: D1, D2, D3 y D5; forma queda por las corridas viejas. llamar: la llamada al
-    modelo, para probar el turno con respuestas rotas sin gastar; por defecto `_llamar`."""
+    modelo, para probar el turno con respuestas rotas sin gastar; por defecto `_llamar`. memoria: la de la charla, con los
+    campos de MEMORIA_LUNA; vacia en un mensaje suelto."""
     texto = mensaje if mensaje is not None else _texto(clave)
     llamar = llamar or _llamar
     hs = herramientas_d(forma)
     r0 = len(B.REINTENTOS)
-    entrada = [{"role": "user", "content": f"MENSAJE DEL CLIENTE:\n{texto}"}]
+    entrada = armar_entrada(texto, memoria)
     traza, rechazos, vistos, buscados, e, s, t0 = [], [], set(), set(), 0, 0, time.time()
     final, llamada, busquedas, t_modelo, fallo = None, 0, 0, 0.0, ""
     while final is None and llamada < VUELTAS_BUSQUEDA + 3:
@@ -653,7 +796,7 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None):
         # Los vectores de todas las busquedas de la vuelta, en un solo pedido.
         textos = [_args(c) or {} for c in llamadas]
         B.precargar([a.get("texto") for c, a in zip(llamadas, textos)
-                     if c.name in ("buscar_catalogo", "consultar_faq") and not a.get("orden")])
+                     if c.name == "buscar_catalogo" and a.get("texto") and not a.get("orden")])
         for c in llamadas:
             args = _args(c)
             rech = []

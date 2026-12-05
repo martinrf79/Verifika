@@ -12,7 +12,9 @@ existir.
 
 ## 1. EL RECORRIDO DE UN MENSAJE, FUNCION `turno_d`
 
-1. Luna recibe el prompt con el indice de la tienda y el mensaje del cliente. Solo el mensaje: sin historial ni memoria.
+1. Luna recibe el sistema con la tienda arriba, el glosario de columnas y el indice, despues las instrucciones y la
+   explicacion de la memoria; y la entrada con el bloque de memoria y el mensaje al final. Lo muestra entero
+   `banco_pruebas/flujo/herramientas/lo_que_recibe.py`, y su candado es `tests/test_lo_que_recibe.py`.
 2. Hasta tres vueltas de busqueda; en cada una llama herramientas y el codigo valida cada llamada, D1.
 3. La cuarta llamada es responder, forzada. El codigo controla la respuesta, D2, D3 y D5.
 4. Un rechazo vuelve a Luna con el motivo y gasta una vuelta. Si no llega a una respuesta valida, el turno sale vacio,
@@ -27,10 +29,12 @@ embeddings. No se toca sin permiso.
 De la fuente sale el indice que ve Luna: cada rubro con sus columnas y los valores que existen,
 `banco_pruebas/flujo/herramientas/buscador.py`. Las columnas son de cuatro clases: listas, si o no, texto y numeros.
 Escrito a mano y no sacado de la fuente todavia: que columnas son numeros y su nombre, `NUMEROS` y `_NUM_DE`.
+El significado y la unidad de cada columna estan en la fuente, `columnas.json`, desde el 5-dic.
 
 ## 3. LA MEMORIA
 
-- La Luna del banco no recibe memoria. Es la union mas grande que falta: toda medicion de Luna es de un turno suelto.
+- Desde el 5-dic la Luna del banco recibe un bloque de memoria, `MEMORIA_LUNA`, explicado en el sistema; en un mensaje
+  suelto va vacio. Falta llenarlo turno a turno en una charla: toda medicion de Luna sigue siendo de un turno suelto.
 - Lo que hay que pasarle es lo que hoy guarda una charla en `memoria_agente`, sus campos en `MEMORIA` de
   `app/core/flujo/agente.py`: estado, pedido, mostrado, pago, tope, lead, fuente, dicho, nombre_para, vistos; y el
   historial, con tope `HISTORY_LIMIT` de `app/config.py`.
@@ -52,8 +56,9 @@ Lo que el texto libre de Luna todavia puede afirmar sin gancho es lo abierto de 
 
 Cada componente con lo que recibe de Luna, si es cerrado o libre, y lo medido con su alcance.
 
-**El prompt y el indice**, `SISTEMA_D`. Lleva las reglas y el indice de la tienda. Abierto: lo comun del rubro no esta
-en cada fila, y algunas columnas van sin unidad ni significado, FICHA 124 seccion 5 punto 4.
+**El prompt y el indice**, `SISTEMA_D`. Secciones con etiquetas: la tienda, con el significado y la unidad de cada
+columna y las frases que existen en los textos largos; las instrucciones; la memoria. Abierto: lo comun del rubro va una
+vez en el indice y no en cada fila.
 
 **buscar_catalogo**, nivel producto y condicion.
 - Recibe: rubro cerrado; filtros, cada uno con columna cerrada, valor, min, max y niega; orden cerrado; texto libre.
@@ -64,9 +69,8 @@ en cada fila, y algunas columnas van sin unidad ni significado, FICHA 124 seccio
 **compatibles**, nivel relacion. Recibe un id visto y un rubro cerrado. Devuelve compatibles, incompatibles con motivo y
 cuantos sin dato.
 
-**consultar_faq**, nivel tienda. Hoy recibe texto libre y devuelve los tres temas mas parecidos: se rompe cuando Luna
-junta varias preguntas. En el banco, la variante por temas cerrados dio los cuatro casos de FAQ bien en una corrida,
-FICHA 124 ronda 1; falta pasarla a `agente.py`.
+**consultar_faq**, nivel tienda. Recibe temas cerrados de la FAQ de la tienda, desde el 5-dic, y devuelve la respuesta
+literal de cada uno. La variante por temas dio los cuatro casos de FAQ bien en la FICHA 124 ronda 1.
 
 **hacer_cuentas**, nivel pedido. Recibe renglones con id, cantidad y destino libre, el pago y el tope. Despues, el
 codigo escribe el presupuesto y si se pasa del tope.
@@ -108,7 +112,7 @@ Lo que se rompe entre piezas. Antes de tocar un componente, mirar sus uniones.
 | condicion | es, no es, entre; evaluar un producto | es, no es y entre por min y max; evaluar por numero, 4-dic |
 | relacion | compatibles; igual a otro producto; equipo; comparar; leer | compatibles; lo demas no existe |
 | pedido | cuentas con destino del padron, medios de la FAQ y tope | cuentas con tope y destino libre |
-| tienda | faq por temas; contar | faq por texto; contar no existe |
+| tienda | faq por temas; contar | faq por temas; contar no existe |
 | el plan | lo pedido con sus dependencias | la lista numerada de responder |
 
 ## 7. CONDICION, LA PIEZA DE ESTA SESION

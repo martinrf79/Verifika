@@ -8,14 +8,10 @@ Anthropic. Los controles viven en `banco_pruebas/flujo/herramientas/lo_que_recib
 import os
 import sys
 
-import pytest
-
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "banco_pruebas", "flujo", "herramientas"))
 
 
-@pytest.mark.xfail(strict=True, reason="PLAN: el paso 3 del 5-dic, el indice con significados, las herramientas "
-                                       "descriptas, la FAQ por temas y el bloque de memoria")
 def test_lo_que_recibe_el_modelo_esta_completo():
     import lo_que_recibe as R
     mal = R.controles()

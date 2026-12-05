@@ -18,7 +18,7 @@ for r in map(json.loads, open(f)):
             print(f"  v{t['vuelta']} buscar rubro={a.get('rubro')!r} texto={a.get('texto')!r} filtros={fs} orden={a.get('orden')} -> {len(res.get('filas', []))} {filas} {str(extra)[:200]}")
         elif t["herramienta"] == "consultar_faq":
             temas = [x.get("tema") for x in t["resultado"].get("temas", [])] if isinstance(t["resultado"], dict) else t["resultado"]
-            print(f"  v{t['vuelta']} faq {a.get('texto')!r} -> {temas or str(t['resultado'])[:200]}")
+            print(f"  v{t['vuelta']} faq {a.get('temas') or a.get('texto')!r} -> {temas or str(t['resultado'])[:200]}")
         else:
             print(f"  v{t['vuelta']} {t['herramienta']} {json.dumps(a, ensure_ascii=False)[:300]} -> {json.dumps(t['resultado'], ensure_ascii=False)[:300]}")
     for x in r.get("rechazos", []):
