@@ -547,6 +547,41 @@ def validar_texto(texto, traza, mensaje):
     return rech
 
 
+# E1, el producto nombrado, 5-dic, FICHA 125: el cliente nombra un modelo que la tienda tiene y la linea ofrece otro. Visto
+# en R5 D004: pidio la IdeaPad 3 Ryzen 7, la tienda la tiene, y Luna ofrecio la LOQ 15 Ryzen 7 con la ficha de la LOQ. Por
+# codigo, sin lista escrita: las palabras de modelo de cada rubro salen de la fuente; son las del nombre del modelo que no
+# son marca, que no aparecen en ningun dato de ninguna ficha, como "bluetooth" o "ryzen", y que nombran a pocos modelos del
+# rubro. Medido sobre 854 turnos grabados del banco: caza D004 y ninguna falsa alarma.
+_MARCAS = {B.n(k[1]) for k in B.CLAVES}
+_EN_FICHAS = {w for k in B.CLAVES for c, v in B.FUENTE[k].items() if c not in ("modelo", "nombre", "marca")
+              for w in B.n(str(v)).split()}
+PALABRAS_MODELO = {}
+for _rb in {k[0] for k in B.CLAVES}:
+    _ks = [k for k in B.CLAVES if k[0] == _rb]
+    _cuenta = collections.Counter(w for k in _ks for w in set(B.n(k[2]).split()))
+    PALABRAS_MODELO[_rb] = {w for w, x in _cuenta.items() if len(w) >= 3 and any(ch.isalpha() for ch in w)
+                            and w not in _MARCAS and w not in _EN_FICHAS and x <= len(_ks) * 0.15}
+
+
+def validar_nombrados(final):
+    """E1. Una linea que ofrece, cuyo pedido nombra modelos de la tienda, tiene que ofrecer alguno de ellos: si el cliente
+    nombro dos y Luna eligio uno, esta bien; si no ofrece ninguno y la tienda los tiene, vuelve a Luna con los ids."""
+    rech = []
+    for l in final.get("lineas") or []:
+        rb, ids = l.get("rubro"), l.get("ids") or []
+        if l.get("veredicto") != "ofrece" or not ids or rb not in PALABRAS_MODELO:
+            continue
+        ws = [w for w in dict.fromkeys(B.n(l.get("pedido") or "").split()) if w in PALABRAS_MODELO[rb]]
+        ofrecidas = set().union(*[set(B.n(i.split(" | ")[-1]).split()) for i in ids])
+        if not ws or any(w in ofrecidas for w in ws):
+            continue
+        tiene = [B.ident(k) for k in B.CLAVES if k[0] == rb and set(ws) <= set(B.n(k[2]).split())]
+        if tiene:
+            rech.append(("E1", f"la linea {l.get('pedido')!r} ofrece {ids}, pero el cliente nombro {ws} y la tienda "
+                               f"tiene {tiene[:3]}: buscalo y ofrece el que nombro, con sus datos"))
+    return rech
+
+
 SISTEMA_NEGACIONES = """Revisas la respuesta de un vendedor antes de que la lea el cliente. Tu unico trabajo: encontrar
 cada frase donde el vendedor dice que la tienda NO tiene, NO vende, NO encontro o NO puede ofrecer un producto, una
 variante o una opcion que el cliente pidio, y traducir cada una a la busqueda que la comprobaria en el catalogo.
@@ -625,8 +660,10 @@ def validar_negaciones(cli, llamar, texto, mensaje):
         filas = [f["id"] for f in res.get("filas", [])]
         if modelo:  # un modelo negado se refuta solo con una fila de ese modelo, no con otra del rubro
             filas = [i for i in filas if nombra_en_texto(B.n(modelo), tuple(i.split(" | ")))]
-        # Una negacion se refuta con un producto que el texto no presenta: el que ya ofrece no la contradice.
-        filas = [i for i in filas if not nombra_en_texto(B.n(texto), tuple(i.split(" | ")))]
+        # Una negacion se refuta con un producto que el texto no presenta: el que ya ofrece no la contradice. La frase
+        # negada no cuenta como presentarlo: "no tenemos el G203" nombra al G203 para negarlo, FICHA 125.
+        resto = B.n(texto.replace(ng.get("dice") or "\0", " "))
+        filas = [i for i in filas if not nombra_en_texto(resto, tuple(i.split(" | ")))]
         revisadas.append({"negacion": ng, "juicio": "falsa" if filas else "se sostiene", "filas": filas})
         if filas:
             rech.append(("D6", f"el texto dice {ng.get('dice')!r}, pero la tienda tiene {len(filas) if modelo else res.get('total', len(filas))} "
@@ -852,6 +889,26 @@ def _args(c):
 # `flujo/turno.procesar_turno` pregunta en que puede ayudar. FICHA 122 F9: el turno termina sin inventar.
 SIN_RESPUESTA = {"texto": "", "lineas": [], "lista": [], "preguntas": []}
 
+# La salida, FICHA 125 seccion 6.1: Luna tiene dos respuestas rechazadas como maximo; la siguiente es forzada. Visto en R6
+# D035: D3 rechazo cuatro veces la misma linea faltante, las busquedas no llegaban al tope y el turno salio vacio.
+TOPE_RECHAZOS = 2
+
+
+def retirar(texto, revisadas):
+    """En la respuesta forzada, una negacion que el catalogo refuta no sale: se saca su frase citada y el codigo escribe
+    debajo lo que encontro. Es el "si no tiene respaldo, se retira" de A6. Si la cita no esta literal en el texto, la frase
+    queda y el codigo igual escribe lo que hay."""
+    debajo = []
+    for x in revisadas:
+        if x.get("juicio") != "falsa":
+            continue
+        dice = (x["negacion"].get("dice") or "").strip()
+        if dice and dice in texto:
+            texto = texto.replace(dice, "").replace("  ", " ").strip()
+        nombres = [" ".join(i.split(" | ")[1:]) for i in x.get("filas", [])[:3]]
+        debajo.append(f"- Sobre lo que pediste, en la tienda hay: {', '.join(nombres)}")
+    return "\n\n".join(t for t in [texto, "\n".join(debajo)] if t)
+
 
 
 def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
@@ -864,9 +921,9 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
     r0 = len(B.REINTENTOS)
     entrada = armar_entrada(texto, memoria)
     traza, rechazos, vistos, buscados, e, s, t0 = [], [], set(), set(), 0, 0, time.time()
-    final, llamada, busquedas, t_modelo, fallo = None, 0, 0, 0.0, ""
+    final, llamada, busquedas, t_modelo, fallo, rech_resp = None, 0, 0, 0.0, "", 0
     while final is None and llamada < VUELTAS_BUSQUEDA + 3:
-        forzada = busquedas >= VUELTAS_BUSQUEDA
+        forzada = busquedas >= VUELTAS_BUSQUEDA or rech_resp >= TOPE_RECHAZOS
         t1 = time.time()
         try:
             r = llamar(cli, entrada, hs, SISTEMA_D,
@@ -891,24 +948,33 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 res = {"error": "los argumentos llegaron rotos, no son un JSON completo", "hace": "volve a llamar"}
                 args = {"crudo": (c.arguments or "")[:300]}
             elif c.name == "responder":
-                rech = validar_respuesta(args, vistos, buscados) + validar_texto(args.get("texto") or "", traza, texto)
-                if not rech:
+                rech = validar_respuesta(args, vistos, buscados) + validar_texto(args.get("texto") or "", traza, texto) \
+                    + validar_nombrados(args)
+                revisadas = []
+                if not any(d in ("D2", "D5") for d, _ in rech) and (forzada or not rech):
+                    t_rev = time.time()
                     try:
-                        rech, revisadas, uso = validar_negaciones(cli, llamar, args.get("texto") or "", texto)
+                        r6, revisadas, uso = validar_negaciones(cli, llamar, args.get("texto") or "", texto)
+                        rech += r6
                         e, s = e + uso[0], s + uso[1]
-                        traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_negaciones",
-                                      "args": {}, "resultado": {"revisadas": revisadas}})
+                        traza.append({"vuelta": llamada, "seg": round(time.time() - t_rev, 2),
+                                      "herramienta": "revision_negaciones", "args": {},
+                                      "resultado": {"revisadas": revisadas}})
                     except Exception as ex:  # noqa: BLE001 — la revision cayo: el texto sale como antes, y queda anotado
                         traza.append({"vuelta": llamada, "seg": 0, "herramienta": "revision_negaciones", "args": {},
                                       "resultado": {"error": f"{type(ex).__name__}: {str(ex)[:120]}"}})
-                # La llamada forzada con rechazos se acepta si solo falta algo, D3; si cita un id que no trajo ninguna
-                # herramienta, D2, no sale: el turno termina sin inventar.
+                # La llamada forzada con rechazos se acepta si solo falta algo, D3, o eligio otro producto, E1; una
+                # negacion falsa, D6, sale retirada por codigo. Si cita un id, un monto o un modelo que no trajo ninguna
+                # herramienta, D2 o D5, no sale: el turno termina sin inventar.
                 if not rech or (forzada and not any(d in ("D2", "D5") for d, _ in rech)):
                     final = args
+                    if any(d == "D6" for d, _ in rech):
+                        final = dict(args, texto=retirar(args.get("texto") or "", revisadas))
                 elif forzada:
                     fallo = "la respuesta forzada cita ids, montos o modelos que no trajo ninguna herramienta"
                     llamada += 1
                     break
+                rech_resp += bool(rech)
                 res = {"ok": True} if not rech else {"rechazado": [m for _, m in rech],
                                                      "hace": "corregi y volve a responder"}
             elif c.name == "buscar_catalogo":
@@ -982,12 +1048,12 @@ def rota():
         x.model_dump = lambda **_: {"type": "function_call", "name": nombre, "arguments": crudo, "call_id": f"c{i}"}
         return x
 
-    def guion(*vueltas):
+    def guion(*vueltas, negs=()):
         it = iter(vueltas)
 
         def llamar(*_a, **_k):
             if len(_a) > 2 and _a[2] and _a[2][0]["function"]["name"] == "verificar_negaciones":
-                return NS(output=[llamada("verificar_negaciones", {"negaciones": []}, 0)],
+                return NS(output=[llamada("verificar_negaciones", {"negaciones": list(negs)}, 0)],
                           usage=NS(input_tokens=0, output_tokens=0))
             v = next(it, None)
             if isinstance(v, Exception):
@@ -1009,6 +1075,17 @@ def rota():
     def dict_evalua(ids):
         return ("evaluar", {"ids": ids, "campo": "precio", "comparacion": "<", "valor": 15000})
     evalua = dict_evalua([B.ident(k)])
+    # La salida con tope, FICHA 125: una linea faltante repetida, una negacion falsa que Luna repite y otro producto que el
+    # nombrado. Ninguna deja el turno vacio ni hace salir lo falso.
+    falta = ("responder", dict(bien[1], lista=bien[1]["lista"] + [{"n": 2, "que": "un teclado", "tipo": "producto"}]))
+    niega = f"No tenemos el {k[2]}."
+    negacion = {"dice": niega, "modelo": k[2], "texto": "", "rubro": "mouse", "filtros": []}
+    miente = ("responder", dict(bien[1], texto=f"Te ofrezco otro. {niega}"))
+    otro = next(j for j in B.CLAVES if j[0] == "mouse" and j != k and not set(B.n(j[2]).split()) & set(B.n(k[2]).split()))
+    busca_otro = ("buscar_catalogo", dict(busca[1], texto=otro[2]))
+    cambia = ("responder", dict(bien[1], texto=f"Tengo el {otro[2]}.", lineas=[dict(linea, pedido=f"el {k[2]}",
+                                                                                     ids=[B.ident(otro)])]))
+    nombra = ("responder", dict(bien[1], lineas=[dict(linea, pedido=f"el {k[2]}")]))
     casos = {
         "el modelo cae": (guion(TimeoutError("tardo")), "vacio"),
         "JSON cortado siempre": (guion(*[[("responder", '{"texto": "Tengo el')]] * 9), "vacio"),
@@ -1023,6 +1100,10 @@ def rota():
         "evalua un id inventado y despues bien": (guion([busca], [dict_evalua(["mouse | Logitech | M999"])], [evalua],
                                                         [bien]), "evaluado"),
         "cuentas con tope: el veredicto lo pone el codigo": (guion([busca], [con_tope], [bien]), "tope"),
+        "una linea faltante repetida: sale la forzada, no vacio": (guion([busca], [falta], [falta], [falta]), "bien"),
+        "negacion falsa hasta la forzada: se retira por codigo": (guion([busca], [miente], [miente], [miente],
+                                                                        negs=[negacion]), "retirada"),
+        "ofrece otro que el nombrado y despues corrige": (guion([busca, busca_otro], [cambia], [nombra]), "nombrado"),
     }
     ok_n = 0
     for nombre, (llamar, espera) in casos.items():
@@ -1033,7 +1114,10 @@ def rota():
         ok = sin_inventar and {"vacio": not f["texto"] and r["fallo"], "bien": f["texto"] and not r["fallo"],
                                "presupuesto": "Presupuesto:" in f["texto"] and "Rosario" in f["texto"],
                                "evaluado": f"es menos de $15.000" in f["texto"] and not r["fallo"],
-                               "tope": "Se pasa de tu tope de $1.000" in f["texto"]}[espera]
+                               "tope": "Se pasa de tu tope de $1.000" in f["texto"],
+                               "retirada": niega not in f["texto"] and "en la tienda hay" in f["texto"],
+                               "nombrado": [l["ids"] for l in f["lineas"]][:1] == [[B.ident(k)]] and any(
+                                   x["defensa"] == "E1" for x in r["rechazos"])}[espera]
         ok_n += bool(ok)
         print(f"{'ok ' if ok else 'MAL'} {nombre}: texto {f['texto'][:60]!r}, fallo {r['fallo'][:60]!r}")
     print(f"el turno con el modelo roto: {ok_n} de {len(casos)} terminan sin inventar")

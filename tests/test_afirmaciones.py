@@ -1,0 +1,76 @@
+"""LAS AFIRMACIONES DE LUNA, CADA CLASE CON SU PRUEBA POR CODIGO — FICHA 125, 5-dic-2026.
+
+Sin modelo y sin red: el turno del banco, `agente.turno_d`, con un modelo de mentira, y los verificadores por clase sobre
+respuestas grabadas. Los vectores se reemplazan por ceros: las busquedas de estas pruebas encuentran por el nombre del
+modelo, no por significado.
+"""
+import json
+import os
+import sys
+
+import pytest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+H = os.path.join(RAIZ, "banco_pruebas", "flujo", "herramientas")
+sys.path.insert(0, H)
+
+
+@pytest.fixture(scope="module")
+def A():
+    import buscador as B
+    import agente
+    dim = len(B.V.indice(B.TIENDA)[1]) // len(B.V.indice(B.TIENDA)[0])
+    antes = B.precargar, B._vector, B.cache_del_arnes, dict(B._CACHE)
+    B.precargar = lambda textos: None
+    B._vector = lambda t: [0.0] * dim
+    B.cache_del_arnes = lambda: None
+    yield agente
+    B.precargar, B._vector, B.cache_del_arnes = antes[:3]
+    B._CACHE.clear()
+    B._CACHE.update(antes[3])
+
+
+def _final(archivo, clave):
+    for r in map(json.loads, open(os.path.join(H, archivo), encoding="utf-8")):
+        if r["clave"] == clave:
+            return r["final"]
+    raise KeyError(clave)
+
+
+def test_el_turno_con_el_modelo_roto_termina_siempre_sin_inventar(A, capsys):
+    """Los quince casos de `agente.py --rota`, entre ellos los de la FICHA 125: la linea faltante repetida sale por la
+    forzada y no vacia, la negacion falsa repetida se retira por codigo, y el producto cambiado por otro vuelve a Luna."""
+    A.rota()
+    salida = capsys.readouterr().out
+    malos = [l for l in salida.splitlines() if l.startswith("MAL")]
+    assert "15 de 15" in salida, malos
+
+
+def test_e1_caza_el_nombrado_cambiado_por_otro(A):
+    """R5 D004: el cliente nombro la IdeaPad 3 Ryzen 7, la tienda la tiene, y Luna ofrecio la LOQ 15."""
+    rech = A.validar_nombrados(_final("calibrar_R5.jsonl", "D004|0"))
+    assert [d for d, _ in rech] == ["E1"] and "IdeaPad 3 Ryzen 7" in rech[0][1]
+
+
+@pytest.mark.parametrize("archivo,clave", [
+    ("calibrar_R6.jsonl", "D004|0"),   # ofrece la IdeaPad 3 Ryzen 7 que nombro
+    ("calibrar_R5.jsonl", "P116|0"),   # nombro dos, el G305 y el G203, y Luna eligio uno
+    ("luna_54_L1.jsonl", "D024|0"),    # "Bluetooth" es un dato de la ficha, no un modelo
+])
+def test_e1_no_marca_lo_que_esta_bien(A, archivo, clave):
+    assert A.validar_nombrados(_final(archivo, clave)) == []
+
+
+def test_e1_sin_falsas_alarmas_en_lo_grabado(A):
+    """Sobre todas las respuestas grabadas del banco, E1 marca solo R5 D004. Alcance: lo grabado al 5-dic."""
+    import glob
+    marcadas, n = [], 0
+    for f in sorted(glob.glob(os.path.join(H, "*.jsonl"))):
+        for r in map(json.loads, open(f, encoding="utf-8")):
+            if isinstance(r.get("final"), dict):
+                n += 1
+                if A.validar_nombrados(r["final"]):
+                    marcadas.append((os.path.basename(f), r["clave"]))
+    assert n >= 800, n
+    assert ("calibrar_R5.jsonl", "D004|0") in marcadas
+    assert len(marcadas) <= 2, marcadas
