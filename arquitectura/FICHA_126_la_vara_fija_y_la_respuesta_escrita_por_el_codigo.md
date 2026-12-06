@@ -144,3 +144,21 @@ memorias y a que destino; 06d T2, los destinos. Lo cierra el pedido anotado en l
 
 **Lo que sigue, en orden:** los pasos 2 y 3 sobre esos treinta mensajes, medidos con una corrida de Luna por cambio contra
 lo leido a mano. Recien con los treinta bien, el paso 1 con mensajes nuevos.
+
+## 7. LO QUE DICE ANTHROPIC Y EL PLAN DE LA SESION QUE SIGUE, 6-DIC
+
+Martin pidio buscar en la documentacion de Anthropic por que no se llega a robusto, si con Sonnet tambien fallaba igual,
+FICHA 125 seccion 1. Lo leido: building-effective-agents, demystifying-evals-for-ai-agents, reduce-hallucinations y
+strict-tool-use, en anthropic.com y docs.claude.com.
+- Para una tarea definida, un flujo donde el codigo decide los pasos, no un agente: es predecible y se prueba paso a paso.
+- El esquema cerrado asegura la forma, no la verdad: cada afirmacion respaldada por una cita de la fuente, o se retira.
+- La vara: tareas fijas calificadas por codigo, casos donde algo tiene que pasar y donde no, y la medida es pass^3, las
+  tres corridas bien. Lo resuelto pasa a regresion.
+
+Lo que faltaba: medir siempre contra lo mismo, y que el modelo deje de escribir datos. El plan, en orden:
+1. La vara sobre los treinta grabados, W1 a W3 y T1 a T3: el oro de cada uno por casillero contra la fuente, el
+   puntaje por codigo sobre lo estructurado de Luna, pass^3, y la linea de base de lo grabado sin gastar. Las preguntas
+   del alcance entran a la vara como tareas.
+2. Los pasos 2 y 3 de esta ficha: Luna solo entiende en campos cerrados, el codigo escribe todo dato que lee el cliente.
+3. Fuera del alcance, repregunta o derivar, medido como tarea.
+4. Cada falla nueva por clase: entender, contrato o texto; entra a la vara, y un arreglo cuenta si mueve la clase entera.
