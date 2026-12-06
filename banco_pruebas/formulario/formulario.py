@@ -1,0 +1,199 @@
+"""LA PRUEBA DEL FORMULARIO, 6-dic-2026. Una sola llamada al modelo por mensaje, sin separar oraciones y sin buscar.
+
+El modelo lee el mensaje entero, con lo que el cliente dijo antes, y devuelve el pedido completo en un formulario
+cerrado: cada linea con rubro, cantidad, condiciones sobre columnas del indice, destino y de que otra linea depende; las
+preguntas a la tienda por tema; el tope; el pago; y las dudas. Es la unica decision del modelo. Buscar, identidad,
+cuentas y el texto al cliente quedan para el codigo que ya existe.
+
+Lo que se mide aca es solo eso: si el formulario sale bien contra el oro, `oro.json`, con `vara.py`.
+No toca el bot de produccion ni a la Luna con herramientas. No usa embeddings.
+
+    python3 banco_pruebas/formulario/formulario.py --ver K20|0          # lo que recibe el modelo, sin gastar
+    python3 banco_pruebas/formulario/formulario.py --correr F1          # los 30 mensajes, una corrida, unos 2 centavos
+    python3 banco_pruebas/formulario/formulario.py --correr F1 K20|0    # uno solo
+
+La clave: OPENAI_API_KEY, la misma de la Luna del banco; si no esta, OPENROUTER_API_KEY. La paga de Gemini no se usa.
+"""
+import json
+import os
+import sys
+import time
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(AQUI, "..", ".."))
+HERR = os.path.join(REPO, "banco_pruebas", "flujo", "herramientas")
+sys.path.insert(0, REPO)
+sys.path.insert(0, HERR)
+
+import agente as A  # noqa: E402  el indice, el glosario y los temas de la tienda, los mismos que ve Luna
+import buscador as B  # noqa: E402
+
+MODELO = os.environ.get("FORMULARIO_MODELO", "gpt-6-luna")
+ESFUERZO = os.environ.get("FORMULARIO_ESFUERZO", "low")
+GRABADO = os.path.join(AQUI, "grabado")
+TOPE_DOLARES = 0.25  # por corrida
+PRECIO = (0.10, 0.50)  # dolares por millon, entrada y salida, el de gpt-6-luna en llamada0_modelos.py
+
+RUBROS = list(A.RUBROS) + ["cualquiera", "fuera"]
+CAMPOS = list(A.COLUMNAS) + ["otra"]
+TEMAS = list(A.TEMAS_FAQ) + ["otra"]
+NUMEROS = list(B.NUMEROS)
+
+
+def mensajes():
+    """Los treinta mensajes con respuestas de Luna grabadas, W1 y T1: los de la FICHA 126 seccion 6."""
+    out = {}
+    for f in ("calibrar_W1.jsonl", "calibrar_T1.jsonl"):
+        for linea in open(os.path.join(HERR, f), encoding="utf-8"):
+            d = json.loads(linea)
+            out[d["clave"]] = d["mensaje"]
+    return out
+
+
+_COND = {"type": "object", "additionalProperties": False, "properties": {
+    "campo": {"type": "string", "enum": CAMPOS},
+    "valor": {"type": ["string", "null"], "description": "el valor literal del indice; para si o no, si o no"},
+    "min": {"type": ["number", "null"]},
+    "max": {"type": ["number", "null"]},
+    "niega": {"type": "boolean", "description": "true si el cliente NO lo quiere"},
+    "dicho": {"type": "string", "description": "como lo dijo el cliente, con sus palabras"}},
+    "required": ["campo", "valor", "min", "max", "niega", "dicho"]}
+
+_LINEA = {"type": "object", "additionalProperties": False, "properties": {
+    "n": {"type": "integer", "description": "numero de la linea, desde 1"},
+    "que": {"type": "string", "description": "lo pedido, con las palabras del cliente"},
+    "accion": {"type": "string", "enum": ["pedir", "consultar", "cambiar", "quitar", "reservar"]},
+    "rubro": {"type": "string", "enum": RUBROS},
+    "nombrado": {"type": ["string", "null"], "description": "marca o modelo que nombro el cliente, tal cual"},
+    "cantidad": {"type": ["integer", "null"], "description": "unidades de esta linea"},
+    "opciones": {"type": ["integer", "null"], "description": "cuantos productos distintos quiere ver, si lo dijo"},
+    "condiciones": {"type": "array", "items": _COND},
+    "orden": {"type": "object", "additionalProperties": False, "properties": {
+        "campo": {"type": "string", "enum": NUMEROS + [""]},
+        "sentido": {"type": "string", "enum": ["asc", "desc", ""]}},
+        "required": ["campo", "sentido"]},
+    "consulta": {"type": "array", "items": {"type": "string", "enum": CAMPOS},
+                 "description": "que dato pregunta de este producto"},
+    "depende_de": {"type": ["integer", "null"], "description": "n de la linea de la que depende"},
+    "si_cumple": {"type": ["string", "null"], "description": "condicion de compra que puso el cliente"},
+    "destino": {"type": ["string", "null"], "description": "localidad de envio de esta linea"}},
+    "required": ["n", "que", "accion", "rubro", "nombrado", "cantidad", "opciones", "condiciones", "orden", "consulta",
+                 "depende_de", "si_cumple", "destino"]}
+
+ESQUEMA = {"type": "object", "additionalProperties": False, "properties": {
+    "lineas": {"type": "array", "items": _LINEA},
+    "tienda": {"type": "array", "items": {"type": "object", "additionalProperties": False, "properties": {
+        "tema": {"type": "string", "enum": TEMAS},
+        "puntual": {"type": "string", "description": "lo puntual que pregunta, con sus palabras"}},
+        "required": ["tema", "puntual"]}},
+    "tope": {"type": ["number", "null"], "description": "plata maxima para todo el pedido, en pesos"},
+    "pago": {"type": "array", "items": {"type": "object", "additionalProperties": False, "properties": {
+        "medio": {"type": "string"}, "porcentaje": {"type": ["number", "null"]}},
+        "required": ["medio", "porcentaje"]}},
+    "dudas": {"type": "array", "items": {"type": "string"},
+              "description": "lo que no cierra y hay que preguntarle al cliente antes de cotizar"}},
+    "required": ["lineas", "tienda", "tope", "pago", "dudas"]}
+
+SISTEMA = f"""<tienda>
+<columnas>
+Que significa cada columna, en que unidad viene y que no dice.
+{A.glosario()}
+</columnas>
+
+<rubros>
+Cada rubro con sus columnas y los valores que existen. Lo que no esta aca no se vende.
+{A.indice_texto()}
+</rubros>
+
+<temas_de_la_tienda>
+{", ".join(A.TEMAS_FAQ)}
+</temas_de_la_tienda>
+</tienda>
+
+<tarea>
+Sos el que anota pedidos de una tienda de tecnologia de Argentina. No contestas al cliente: llenas el formulario del
+pedido y nada mas. Despues el sistema busca en el catalogo, hace las cuentas y escribe la respuesta.
+
+Lee el mensaje entero de una vez, con lo que el cliente dijo antes en la charla. No lo partas en oraciones: un pedido
+puede repartirse en varias frases y una frase puede referirse a otra.
+
+Como se llena:
+- Una linea por cada producto pedido y por cada destino. Si dos mouse van a lugares distintos, son dos lineas con
+  cantidad 1. Resolve "los dos primeros", "el resto", "los otros" contando las unidades en el orden en que las nombro.
+- rubro: uno de la lista. "cualquiera" si pide algo de toda la tienda sin decir rubro. "fuera" si la tienda no vende eso.
+- condiciones: solo con columnas del indice y sus valores literales. Si lo que pide no es una columna, campo "otra",
+  con sus palabras en dicho: el sistema le va a decir que la ficha no lo dice. No inventes un valor que no existe.
+- orden: "el mas barato" es precio asc; "el mas caro", precio desc.
+- consulta: los datos que pregunta de un producto, como garantia_meses o ram_ampliable.
+- depende_de: "de la misma marca que el mouse", "si es la de 8 le agrego otra memoria", la linea de la que depende.
+- tienda: cada pregunta sobre la tienda, con su tema y lo puntual con las palabras del cliente.
+- tope: el maximo que dijo para todo. pago: los medios y el porcentaje de cada uno, si lo dijo.
+- dudas: si las cantidades o los destinos no cierran, si nombra algo que no habia pedido, o si una referencia puede ser
+  dos cosas, escribi la pregunta que hay que hacerle. Ante la duda se pregunta, no se adivina.
+- Si dice "cambialo por", accion cambiar; "sacalo", quitar; "reservala", reservar; si solo pregunta, consultar.
+</tarea>
+"""
+
+
+def entrada(texto):
+    return f"<mensaje_del_cliente>\n{texto}\n</mensaje_del_cliente>"
+
+
+def _llamar(texto):
+    from openai import OpenAI
+    if os.environ.get("OPENAI_API_KEY"):
+        cli = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=180, max_retries=2)
+        r = cli.responses.create(model=MODELO, instructions=SISTEMA, input=entrada(texto),
+                                 reasoning={"effort": ESFUERZO},
+                                 text={"format": {"type": "json_schema", "name": "formulario", "schema": ESQUEMA,
+                                                  "strict": True}})
+        return r.output_text, r.usage.input_tokens, r.usage.output_tokens
+    if os.environ.get("OPENROUTER_API_KEY"):
+        cli = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1", timeout=180)
+        r = cli.chat.completions.create(
+            model="openai/" + MODELO, messages=[{"role": "system", "content": SISTEMA},
+                                                {"role": "user", "content": entrada(texto)}],
+            response_format={"type": "json_schema", "json_schema": {"name": "formulario", "schema": ESQUEMA,
+                                                                    "strict": True}},
+            extra_body={"reasoning": {"effort": ESFUERZO}})
+        return r.choices[0].message.content, r.usage.prompt_tokens, r.usage.completion_tokens
+    raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY. La paga de Gemini no se usa aca.")
+
+
+def correr(corrida, solo=None):
+    os.makedirs(GRABADO, exist_ok=True)
+    ruta = os.path.join(GRABADO, corrida + ".jsonl")
+    hechos = set()
+    if os.path.exists(ruta):
+        hechos = {json.loads(x)["clave"] for x in open(ruta, encoding="utf-8")}
+    gastado = 0.0
+    for clave, texto in mensajes().items():
+        if (solo and clave not in solo) or clave in hechos:
+            continue
+        t0 = time.time()
+        crudo, ent, sal = _llamar(texto)
+        gastado += ent * PRECIO[0] / 1e6 + sal * PRECIO[1] / 1e6
+        try:
+            form = json.loads(crudo)
+        except json.JSONDecodeError:
+            form = None
+        with open(ruta, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"clave": clave, "modelo": MODELO, "esfuerzo": ESFUERZO, "seg": round(time.time() - t0, 1),
+                                "tokens": [ent, sal], "formulario": form, "crudo": None if form else crudo},
+                               ensure_ascii=False) + "\n")
+        print(f"{clave:14} {time.time() - t0:5.1f} s  {gastado:.4f} usd")
+        if gastado > TOPE_DOLARES:
+            raise SystemExit(f"tope de {TOPE_DOLARES} dolares por corrida")
+    print("grabado en", os.path.relpath(ruta, REPO))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["--ver"]:
+        print(SISTEMA)
+        print(entrada(mensajes()[a[1]]))
+        print(f"\n{len(SISTEMA)} caracteres de sistema")
+    elif a[:1] == ["--correr"]:
+        correr(a[1], set(a[2:]) or None)
+    else:
+        print(__doc__)

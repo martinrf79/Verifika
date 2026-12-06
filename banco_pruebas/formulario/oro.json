@@ -1,0 +1,141 @@
+{
+ "_como_se_lee": "Por mensaje: rubros pedidos con lo que se exige de cada uno; fuera, palabras de lo que la tienda no vende y tiene que aparecer como rubro fuera; temas, grupos de temas aceptables, uno por pregunta a la tienda; puntual, palabras que tiene que tener alguna pregunta a la tienda; tope y pago si el cliente los dijo; preguntar: si, no o puede. Una condicion acierta si el modelo uso uno de sus campos con uno de sus valores, o si en dicho puso una de sus palabras. Cantidad null no se mira. destinos: unidades por localidad dentro del rubro. opcionales: rubros que el modelo puede sumar sin error. Escrito el 6-dic por la sesion, contra el indice de la tienda; Martin controla una muestra.",
+ "oro": {
+  "P123|5": {"rubros": {}, "temas": [["formas_pago", "cuotas"]], "puntual": ["naranja"], "preguntar": "no"},
+
+  "P131|9": {"rubros": {"ssd": {"accion": ["cambiar"], "condiciones": [
+      {"campos": ["capacidad_gb", "extra", "otra"], "valores": ["2tb", "2000"], "min": 2000, "dicho": ["2tb", "2 tb"]}]}},
+    "preguntar": "no"},
+
+  "K20|0": {"rubros": {
+      "auriculares": {"cantidad": 2, "condiciones": [{"campos": ["origen"], "valores": ["china"], "niega": true, "dicho": ["chin"]}]},
+      "mouse": {"cantidad": 2},
+      "memoria ram": {"cantidad": 2}},
+    "opcionales": ["teclado"], "preguntar": "si"},
+
+  "P133|7": {"rubros": {"procesador|notebook": {"condiciones": [
+      {"campos": ["material", "otra"], "valores": ["aluminio"], "dicho": ["aluminio"]}]}},
+    "preguntar": "puede"},
+
+  "P067|0": {"rubros": {
+      "notebook": {"cantidad": 2, "destinos": {"la plata": 2}},
+      "microfono": {"cantidad": 1},
+      "memoria ram": {"cantidad": 4}},
+    "destinos_totales": {"la plata": 2, "villa maria": 2, "toledo": 3},
+    "temas": [["promociones", "mayoristas", "descuento_transferencia"], ["plazo_envio", "envios", "envio_urgente"]],
+    "preguntar": "puede"},
+
+  "P136|6": {"rubros": {}, "opcionales": ["cualquiera"],
+    "temas": [["mayoristas", "stock_disponibilidad", "asesoramiento", "reposicion_stock"]], "preguntar": "puede"},
+
+  "P129|2": {"rubros": {"memoria ram": {"destinos": {"rosario": null}, "condiciones": [
+      {"campos": ["capacidad_gb", "extra"], "valores": ["16", "16gb"], "min": 16, "dicho": ["16"]}]}},
+    "temas": [["plazo_envio", "envios", "costo_envio"], ["formas_pago", "cuotas"]], "preguntar": "no"},
+
+  "D017|0": {"rubros": {
+      "tablet": {"cantidad": 1, "orden": "precio:asc", "condiciones": [
+        {"campos": ["otra", "pulgadas", "dimensiones"], "dicho": ["grande", "pantalla"]}]},
+      "auriculares": {"orden": "precio:asc", "condiciones": [
+        {"campos": ["conexion", "conecta_por", "bluetooth"], "valores": ["con cable", "jack_35", "no"], "dicho": ["cable"]}]}},
+    "fuera": ["funda"], "preguntar": "no"},
+
+  "D015|0": {"rubros": {
+      "notebook": {"nombrado": ["tuf"]},
+      "memoria ram": {}},
+    "temas": [["soporte_configuracion", "asesoramiento", "garantia", "garantia_como_usar"]], "preguntar": "puede"},
+
+  "D012|0": {"rubros": {
+      "microfono": {"condiciones": [{"campos": ["otra", "nota"], "dicho": ["ruido"]}]},
+      "webcam": {"condiciones": [{"campos": ["otra", "nota"], "dicho": ["luz"]}]}},
+    "fuera": ["aro", "captur", "brazo"], "tope": 500000, "preguntar": "no"},
+
+  "K17|0": {"rubros": {"mouse": {"condiciones": [
+      {"campos": ["marca"], "valores": ["genius"], "niega": true},
+      {"campos": ["marca"], "valores": ["logitech"], "niega": true}]}}, "preguntar": "no"},
+
+  "P116|0": {"rubros": {"mouse": {"nombrado": ["305"], "condiciones": [
+      {"campos": ["conexion", "bluetooth", "conecta_por"], "valores": ["inalambrico", "si", "receptor_usb"], "dicho": ["inalambr"]}]}},
+    "preguntar": "no"},
+
+  "P107|0": {"rubros": {"auriculares": {"condiciones": [
+      {"campos": ["conexion", "conecta_por", "bluetooth"], "valores": ["con cable", "jack_35", "no"], "dicho": ["con cable"]},
+      {"campos": ["marca"], "valores": ["jbl"], "niega": true}]}}, "preguntar": "no"},
+
+  "D004|0": {"rubros": {
+      "notebook": {"nombrado": ["ideapad"]},
+      "mouse": {"condiciones": [
+        {"campos": ["conexion", "bluetooth", "conecta_por"], "valores": ["inalambrico", "si", "receptor_usb"], "dicho": ["inalambr"]},
+        {"campos": ["otra", "nota"], "dicho": ["ruido", "silencio"]}]}},
+    "fuera": ["mochila"], "preguntar": "no"},
+
+  "P128|0": {"rubros": {"mouse": {"nombrado": ["g203"]}}, "preguntar": "no"},
+
+  "D035|0": {"rubros": {"auriculares": {"nombrado": ["xm5", "xm4"]}},
+    "fuera": ["adaptador"], "preguntar": "no"},
+
+  "e993ae644d|0": {"rubros": {"mouse": {"cantidad": 3, "nombrado": ["m170"]}}, "preguntar": "no"},
+
+  "P120|0": {"rubros": {"cualquiera": {"condiciones": [
+      {"campos": ["origen"], "valores": ["china"], "niega": true, "dicho": ["china"]}]}},
+    "preguntar": "puede"},
+
+  "K07|0": {"rubros": {
+      "mouse": {"cantidad": 2, "orden": "precio:asc", "destinos": {"rosario": 1, "rio cuarto": 1}},
+      "teclado": {"cantidad": 2, "orden": "precio:asc", "destinos": {"rosario": 1, "concordia": 1}},
+      "auriculares": {"cantidad": 2, "orden": "precio:asc", "destinos": {"concordia": 1, "rio cuarto": 1}}},
+    "temas": [["formas_pago", "cuotas"]], "preguntar": "no"},
+
+  "D001|0": {"rubros": {
+      "procesador": {},
+      "placa de video": {},
+      "memoria ram": {},
+      "ssd": {"condiciones": [{"campos": ["capacidad_gb", "extra"], "valores": ["1tb", "1000"], "min": 1000, "dicho": ["1tb"]}]}},
+    "destinos_totales": {"villa maria": null}, "tope": 900000,
+    "temas": [["cuotas", "formas_pago"]], "preguntar": "puede"},
+
+  "D037|0": {"rubros": {"monitor": {"condiciones": [
+      {"campos": ["hz"], "min": 120},
+      {"campos": ["pulgadas"], "min": 32, "max": 43}]}},
+    "opcionales": ["parlante", "fuera"], "preguntar": "puede"},
+
+  "D009|0": {"rubros": {
+      "auriculares": {"cantidad": 20, "condiciones": [{"campos": ["microfono"], "valores": ["si"], "dicho": ["microfono"]}]},
+      "webcam": {"cantidad": 20}},
+    "fuera": ["proyector"], "destinos_totales": {"san isidro": null},
+    "pago": [{"medio": "transferencia"}],
+    "temas": [["factura", "datos_fiscales"], ["plazo_envio", "envios"]], "preguntar": "no"},
+
+  "D040|0": {"rubros": {"mouse": {"cantidad": 1, "nombrado": ["g305"], "condiciones": [
+      {"campos": ["color"], "valores": ["negro"], "dicho": ["negro"]}]}},
+    "opcionales": ["monitor"], "fuera": ["hdmi"],
+    "temas": [["defectuoso", "cambios", "devoluciones"]], "preguntar": "puede"},
+
+  "D006|0": {"rubros": {
+      "placa de video": {"nombrado": ["3060"]},
+      "memoria ram": {}},
+    "opcionales": ["fuente"], "preguntar": "puede"},
+
+  "P110|0": {"rubros": {"cualquiera": {"orden": "precio:asc+precio:desc"}},
+    "temas": [["formas_pago"], ["promociones", "mayoristas", "descuento_transferencia"]], "preguntar": "no"},
+
+  "P103|0": {"rubros": {"notebook": {"nombrado": ["nitro"]}},
+    "temas": [["retiro_local", "ubicacion"], ["cuotas"], ["horarios"]], "preguntar": "no"},
+
+  "P133|5": {"rubros": {"procesador": {"orden": "precio:asc+precio:desc"}},
+    "temas": [["costo_envio", "envios", "promociones"]], "preguntar": "no"},
+
+  "D013|0": {"rubros": {"silla gamer": {"condiciones": [{"campos": ["otra", "peso", "nota"], "dicho": ["120", "kilo"]}]}},
+    "fuera": ["escritorio", "pies"], "destinos_totales": {"mar del plata": null},
+    "temas": [["costo_envio", "envios"]], "preguntar": "no"},
+
+  "06d02631b7|0": {"rubros": {
+      "mouse": {"cantidad": 3, "destinos": {"rosario": 2, "neuquen": 1}},
+      "teclado": {"cantidad": 2, "destinos": {"rosario": 1, "neuquen": 1}},
+      "auriculares": {"cantidad": [1, 2], "destinos": {"neuquen": null}},
+      "webcam": {"cantidad": 1, "destinos": {"rosario": 1}}},
+    "tope": 600000, "pago": [{"medio": "transferencia", "porcentaje": 50}, {"medio": "mastercard", "porcentaje": 50}],
+    "preguntar": "no"},
+
+  "D010|0": {"rubros": {}, "fuera": ["adaptador", "joystick", "bateria"], "preguntar": "no"}
+ }
+}
