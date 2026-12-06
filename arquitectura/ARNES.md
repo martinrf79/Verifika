@@ -66,14 +66,33 @@ su texto aparece un número, una marca, un modelo o un medio de pago que no est�
 pregunta pendiente con sus opciones. En el turno siguiente, la respuesta del cliente se lee primero como respuesta a esa
 pregunta.
 
+## 1 BIS. LAS UNIONES: QUÉ ENTREGA CADA PASO, QUÉ SE CONTROLA Y QUÉ PASA SI FALLA
+
+Cada unión tiene un contrato cerrado, un control por código y una salida si falla. Ningún paso recibe texto libre del
+anterior. Cada unión se graba con el `trace_id`, así se ve en cuál se rompió un mensaje.
+
+| Unión | Entrega | Control | Si falla |
+| --- | --- | --- | --- |
+| U0 memoria a contexto | el pedido con ids certificados, lo ofrecido numerado, la pregunta pendiente con sus opciones | cada id existe en la fuente | se arma sin ese dato y se anota |
+| U1 contexto a lectura | el índice; hasta veinte candidatos con id, nombre, rubro y parecido; la memoria | cada candidato existe y tiene stock | sin candidatos, la lectura usa solo el índice |
+| U2 lectura a consenso | el esquema cerrado; cada cosa con su pedazo del mensaje | JSON válido, valores del índice, cada pedazo está en el mensaje, ids de candidatos o de memoria | se pide otra vez una sola; si sigue mal, esa lectura se descarta |
+| U3 consenso a cruce | una lectura unida y la lista de casillas en duda | hay al menos dos lecturas válidas; las unidades se alinean por orden y rubro | con menos de dos lecturas, todo el mensaje es una duda |
+| U4 cruce a decisión | la tabla: cada cosa con un solo estado, ids certificados, el reparto resuelto, lo que quedó sin cubrir | cada unidad tiene estado, el reparto suma, la cobertura da completa | lo que no cierra pasa a duda, nunca a dato |
+| U5 decisión a respuesta | los bloques con sus datos y una sola pregunta | todo lo que coincide tiene bloque; a lo sumo una pregunta | sale la respuesta solo con los bloques |
+| U6 respuesta a cliente | el texto final | cada número, marca, modelo y medio del texto está en los bloques | sale el texto armado por el código |
+| U7 respuesta a memoria | el estado nuevo de la charla | el pedido solo lleva ids certificados; la pregunta pendiente guarda sus opciones | se guarda el estado anterior y se anota |
+
+La regla de todas las uniones: lo que no pasa el control se vuelve duda o se cae al texto del código. Nunca se vuelve
+un dato para el cliente.
+
 ## 2. CÓMO SE MIDE
 
 - **Casos generados desde la fuente 1, con oro exacto.** El código elige un pedido al azar: rubros, cantidades,
   destinos, condiciones, algo que no se vende, una contradicción. Otro modelo lo escribe como un cliente desordenado, con
   jerga y errores. El oro es el pedido que eligió el código: nadie lo escribe a mano. Trescientos casos de un turno, y
   después charlas de varios turnos.
-- **Por paso.** La lectura contra el oro generado. El cruce, la decisión y la respuesta son código y se prueban con tests
-  comunes.
+- **Por paso y por unión.** La lectura contra el oro generado. El cruce, la decisión y la respuesta son código y se
+  prueban con tests comunes. Cada falla se anota en la unión donde apareció, de U0 a U7.
 - **Los mensajes reales**, como los 30 de W y T y lo que venga de WhatsApp, se revisan a mano con los cuatro
   casilleros. El oro generado no decide sobre ellos.
 
