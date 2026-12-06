@@ -59,7 +59,7 @@ de la FICHA 83 quedó archivado: se vuelve a él con git revert.
 **El pase se hizo el 17-nov.** Desde entonces, en el banco, el rumbo pasó a Luna con herramientas: el contrato
 cerrado entre Luna y el código, FICHA 123, `arquitectura/FICHA_123_el_contrato_cerrado.md`, al que se llega observando
 cómo pide el modelo, FICHA 124, `arquitectura/FICHA_124_como_busca_luna.md`. Las dos se leen antes de proponer, junto
-con el esqueleto, `arquitectura/ESQUELETO.md`. Las fichas 100 a 122 quedan como historia: cada una dice de dónde viene,
+con el esqueleto, `arquitectura/ESQUELETO.md`. Desde el 6-dic el plan es la FICHA 126, `arquitectura/FICHA_126_la_vara_fija_y_la_respuesta_escrita_por_el_codigo.md`: la vara fija y automatica primero, y despues la respuesta escrita por el codigo sobre lo que entrega Luna. Las fichas 100 a 122, y la 125, quedan como historia: cada una dice de dónde viene,
 y `git log` cuenta el orden. Nada se informa como robusto sin decir con qué entradas se probó y con cuáles no. Se sigue
 el orden de `PENDIENTE.md`, y el bot sigue con la FICHA 102. Cada arreglo queda en producción.
 
