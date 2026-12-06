@@ -92,6 +92,7 @@ en las mismas charlas. Un archivo por paso; todo se califica sin gasto desde `gr
 | Qué querés medir | Archivo |
 | --- | --- |
 | Producción: charlas reales, invariantes, `agente_turno` | `banco_pruebas/produccion.py` |
+| El diseño del arnés: las dos fuentes de verdad, qué es correcto, los siete pasos de un mensaje y el orden de construcción | `arquitectura/ARNES.md` |
 | La prueba del formulario, 6-dic, aparte de todo: una sola llamada llena el pedido entero, con su oro, su vara y la línea de base de Luna; se lee su README | `banco_pruebas/formulario/` |
 | Las 26 charlas por el flujo nuevo con las piezas grabadas, sin modelo: la vara del bot | `banco_pruebas/flujo/segunda.py`, `tests/test_flujo_nuevo.py` |
 | El candado: las charlas reales grabadas con SQL, sin modelo, los turnos que andaban no cambian | `banco_pruebas/examen_real/candado.py`, `tests/test_candado_examen.py` |

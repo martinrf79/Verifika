@@ -30,6 +30,12 @@ anterior, con las historias de cada regla, está en `archivo/documentacion/CLAUD
 **El objetivo:** que el bot venda y no alucine. En orden: que responda bien, con la plata bien; que sea
 conciso, sin repetir; que la memoria de la charla no se pierda.
 
+**Qué es correcto, Martín, 6-dic:** hay dos fuentes de verdad, la tienda y lo que dijo el cliente. Una respuesta es
+correcta cuando contesta todo lo que coincide entre las dos, y sobre lo que no coincide lo dice, ofrece lo más cercano
+o pregunta una sola vez. Se revisa con cuatro casilleros: bien, repregunta justificada, repregunta innecesaria y mal;
+mal se separa en entendió mal, olvidó o inventó. El diseño del arnés que lo cumple, para Verifika y para otros
+proyectos, está en `arquitectura/ARNES.md`, propuesto el 6-dic: reemplaza al plan de abajo cuando Martín dé el ok.
+
 ### El flujo de un mensaje, desde el 17-nov
 
 Por orden de Martín, el turno lo contesta el flujo nuevo de dos llamadas, `app/core/flujo/nuevo/`, FICHA 101. El agente

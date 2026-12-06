@@ -1,5 +1,7 @@
 # LA PRUEBA DEL FORMULARIO — 6-dic-2026
 
+Es la primera versión del paso 2, la lectura, del diseño de `arquitectura/ARNES.md`.
+
 Una prueba de método, aparte de todo lo demás. No es la FICHA 126 ni la Luna con herramientas, y no toca el bot de
 producción. Si no gana, se borra esta carpeta y el test `tests/test_formulario_vara.py`, y no queda nada colgado.
 
