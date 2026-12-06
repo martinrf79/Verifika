@@ -23,7 +23,10 @@ estado, el código ejecuta. Es la arquitectura del formulario que Martín pidió
 | `oro.json` | lo correcto de cada uno de los 30, casillero por casillero, escrito contra el índice de la tienda |
 | `vara.py` | califica por código: bien, repregunta o mal, y cuántos salen bien en todas las corridas |
 | `linea_base.py` | lo que ya grabó la Luna con herramientas en W1 a W3 y T1 a T3, pasado al mismo formulario, sin gastar |
-| `grabado/` | las corridas: `L1` a `L3` es la línea de base, `F1` en adelante las del formulario |
+| `generador.py` | paso 1 del arnés: arma pedidos al azar desde la fuente con su oro exacto, y un modelo los escribe como cliente |
+| `casos/G1.json` | 300 casos generados, con semilla fija; el oro es el pedido que eligió el código |
+| `lectura.py` | paso 2, la lectura 2: grupos en orden, el envío como reglas por referencia, y el código reparte y anota lo que no cierra |
+| `grabado/` | las corridas: `L1` a `L3` es la línea de base, `F1` en adelante las del formulario, `G1L1` en adelante la lectura 2 sobre los casos |
 
 Los 30 mensajes son los de la FICHA 126 sección 6: W1, diez, y T1, veinte.
 
@@ -38,6 +41,21 @@ embeddings. Cada corrida cuesta unos dos centavos y corta sola a los 25.
     python3 banco_pruebas/formulario/vara.py L1 L2 L3
     python3 banco_pruebas/formulario/vara.py F1 F2 F3
     python3 banco_pruebas/formulario/vara.py F1 --ver
+
+## La corrida que sigue, con la clave de Luna, unos 1,30 dólares en total
+
+    python3 banco_pruebas/formulario/generador.py --escribir G1
+    python3 banco_pruebas/formulario/formulario.py --correr G1L1 --casos G1 --v2
+    python3 banco_pruebas/formulario/formulario.py --correr G1L2 --casos G1 --v2
+    python3 banco_pruebas/formulario/formulario.py --correr G1L3 --casos G1 --v2
+    python3 banco_pruebas/formulario/formulario.py --correr R1 --v2
+    python3 banco_pruebas/formulario/formulario.py --correr R2 --v2
+    python3 banco_pruebas/formulario/formulario.py --correr R3 --v2
+    python3 banco_pruebas/formulario/vara.py G1L1 G1L2 G1L3 --casos G1
+    python3 banco_pruebas/formulario/vara.py G1L1 G1L2 G1L3 --casos G1 --clases
+
+Los 30 reales, `R1` a `R3`, no los decide la vara: se revisan a mano contra la fuente con los cuatro casilleros de
+`arquitectura/ARNES.md`.
 
 ## La línea de base, medida el 6-dic sin gastar
 

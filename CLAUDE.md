@@ -34,7 +34,8 @@ conciso, sin repetir; que la memoria de la charla no se pierda.
 correcta cuando contesta todo lo que coincide entre las dos, y sobre lo que no coincide lo dice, ofrece lo más cercano
 o pregunta una sola vez. Se revisa con cuatro casilleros: bien, repregunta justificada, repregunta innecesaria y mal;
 mal se separa en entendió mal, olvidó o inventó. El diseño del arnés que lo cumple, para Verifika y para otros
-proyectos, está en `arquitectura/ARNES.md`, propuesto el 6-dic: reemplaza al plan de abajo cuando Martín dé el ok.
+proyectos, está en `arquitectura/ARNES.md`. Martín le dio el ok el 6-dic: es el plan, y lo de abajo queda como historia hasta que el
+arnés pase a producción.
 
 ### El flujo de un mensaje, desde el 17-nov
 

@@ -11,6 +11,8 @@ No toca el bot de produccion ni a la Luna con herramientas. No usa embeddings.
     python3 banco_pruebas/formulario/formulario.py --ver K20|0          # lo que recibe el modelo, sin gastar
     python3 banco_pruebas/formulario/formulario.py --correr F1          # los 30 mensajes, una corrida, unos 2 centavos
     python3 banco_pruebas/formulario/formulario.py --correr F1 K20|0    # uno solo
+    python3 banco_pruebas/formulario/formulario.py --correr G1F1 --casos G1   # sobre los casos del generador
+    python3 banco_pruebas/formulario/formulario.py --correr G1L1 --casos G1 --v2   # con la lectura 2, lectura.py
 
 La clave: OPENAI_API_KEY, la misma de la Luna del banco; si no esta, OPENROUTER_API_KEY. La paga de Gemini no se usa.
 """
@@ -31,7 +33,7 @@ import buscador as B  # noqa: E402
 MODELO = os.environ.get("FORMULARIO_MODELO", "gpt-6-luna")
 ESFUERZO = os.environ.get("FORMULARIO_ESFUERZO", "low")
 GRABADO = os.path.join(AQUI, "grabado")
-TOPE_DOLARES = 0.25  # por corrida
+TOPE_DOLARES = 0.60  # por corrida: 300 casos del generador cuestan unos 35 centavos
 PRECIO = (0.10, 0.50)  # dolares por millon, entrada y salida, el de gpt-6-luna en llamada0_modelos.py
 
 RUBROS = list(A.RUBROS) + ["cualquiera", "fuera"]
@@ -139,47 +141,60 @@ def entrada(texto):
     return f"<mensaje_del_cliente>\n{texto}\n</mensaje_del_cliente>"
 
 
-def _llamar(texto):
+def _llamar(texto, sistema=None, esquema=None):
+    sistema = sistema or SISTEMA
+    esquema = esquema or ESQUEMA
     from openai import OpenAI
     if os.environ.get("OPENAI_API_KEY"):
         cli = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=180, max_retries=2)
-        r = cli.responses.create(model=MODELO, instructions=SISTEMA, input=entrada(texto),
+        r = cli.responses.create(model=MODELO, instructions=sistema, input=entrada(texto),
                                  reasoning={"effort": ESFUERZO},
-                                 text={"format": {"type": "json_schema", "name": "formulario", "schema": ESQUEMA,
+                                 text={"format": {"type": "json_schema", "name": "formulario", "schema": esquema,
                                                   "strict": True}})
         return r.output_text, r.usage.input_tokens, r.usage.output_tokens
     if os.environ.get("OPENROUTER_API_KEY"):
         cli = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1", timeout=180)
         r = cli.chat.completions.create(
-            model="openai/" + MODELO, messages=[{"role": "system", "content": SISTEMA},
+            model="openai/" + MODELO, messages=[{"role": "system", "content": sistema},
                                                 {"role": "user", "content": entrada(texto)}],
-            response_format={"type": "json_schema", "json_schema": {"name": "formulario", "schema": ESQUEMA,
+            response_format={"type": "json_schema", "json_schema": {"name": "formulario", "schema": esquema,
                                                                     "strict": True}},
             extra_body={"reasoning": {"effort": ESFUERZO}})
         return r.choices[0].message.content, r.usage.prompt_tokens, r.usage.completion_tokens
     raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY. La paga de Gemini no se usa aca.")
 
 
-def correr(corrida, solo=None):
+def correr(corrida, solo=None, casos=None, v2=False):
     os.makedirs(GRABADO, exist_ok=True)
     ruta = os.path.join(GRABADO, corrida + ".jsonl")
+    if casos:
+        import generador
+        textos = {k: m for k, (m, _) in generador.cargar(casos).items()}
+    else:
+        textos = mensajes()
     hechos = set()
     if os.path.exists(ruta):
         hechos = {json.loads(x)["clave"] for x in open(ruta, encoding="utf-8")}
     gastado = 0.0
-    for clave, texto in mensajes().items():
+    for clave, texto in textos.items():
         if (solo and clave not in solo) or clave in hechos:
             continue
         t0 = time.time()
-        crudo, ent, sal = _llamar(texto)
+        if v2:
+            import lectura
+            crudo, ent, sal = _llamar(texto, lectura.SISTEMA, lectura.ESQUEMA)
+        else:
+            crudo, ent, sal = _llamar(texto)
         gastado += ent * PRECIO[0] / 1e6 + sal * PRECIO[1] / 1e6
         try:
-            form = json.loads(crudo)
+            leido = json.loads(crudo)
         except json.JSONDecodeError:
-            form = None
+            leido = None
+        form = lectura.resolver(leido, texto) if v2 else leido
         with open(ruta, "a", encoding="utf-8") as f:
             f.write(json.dumps({"clave": clave, "modelo": MODELO, "esfuerzo": ESFUERZO, "seg": round(time.time() - t0, 1),
-                                "tokens": [ent, sal], "formulario": form, "crudo": None if form else crudo},
+                                "tokens": [ent, sal], "formulario": form, "lectura": leido if v2 else None,
+                                "crudo": None if leido else crudo},
                                ensure_ascii=False) + "\n")
         print(f"{clave:14} {time.time() - t0:5.1f} s  {gastado:.4f} usd")
         if gastado > TOPE_DOLARES:
@@ -194,6 +209,9 @@ if __name__ == "__main__":
         print(entrada(mensajes()[a[1]]))
         print(f"\n{len(SISTEMA)} caracteres de sistema")
     elif a[:1] == ["--correr"]:
-        correr(a[1], set(a[2:]) or None)
+        casos = a[a.index("--casos") + 1] if "--casos" in a else None
+        resto = [x for x in a[2:] if x not in ("--casos", casos)]
+        resto = [x for x in resto if x != "--v2"]
+        correr(a[1], set(resto) or None, casos, "--v2" in a)
     else:
         print(__doc__)

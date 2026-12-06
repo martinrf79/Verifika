@@ -6,6 +6,8 @@ todas, que es la medida que pide Anthropic en demystifying evals: acertar siempr
     python3 banco_pruebas/formulario/vara.py F1 F2 F3      # las corridas grabadas en grabado/
     python3 banco_pruebas/formulario/vara.py F1 --ver      # cada casillero que fallo, por mensaje
     python3 banco_pruebas/formulario/vara.py --oro         # el formulario perfecto armado desde el oro: tiene que dar 30 de 30
+    python3 banco_pruebas/formulario/vara.py G1F1 --casos G1          # sobre los casos del generador
+    python3 banco_pruebas/formulario/vara.py G1F1 --casos G1 --clases # cuantas veces falla cada clase de casillero
 
 Veredictos: bien, todo casillero acierta y pregunta si hacia falta. repregunta, algo no acierta pero el modelo dejo una
 duda: el sistema pregunta antes de cotizar y no inventa. mal, algo no acierta y no pregunta: eso le llega mal al cliente.
@@ -177,7 +179,10 @@ def desde_oro(oro):
             "dudas": ["pregunta"] if oro.get("preguntar") == "si" else []}
 
 
-def informe(corridas, ver=False):
+def informe(corridas, ver=False, oros=None):
+    global ORO
+    if oros is not None:
+        ORO = oros
     tablas = {c: cargar(c) if c != "--oro" else {k: desde_oro(g) for k, g in ORO.items()} for c in corridas}
     siempre = 0
     nunca_mal = 0
@@ -211,9 +216,35 @@ def informe(corridas, ver=False):
     return tablas
 
 
+def resumen_fallas(corridas, oros=None):
+    """Cuantas veces falla cada clase de casillero, sumadas todas las corridas: dice donde trabajar."""
+    import collections
+    import re
+    oros = oros if oros is not None else ORO
+    cuenta = collections.Counter()
+    for c in corridas:
+        forms = cargar(c)
+        for clave, oro in oros.items():
+            if clave in forms:
+                for nombre, ok in calificar(oro, forms[clave])[1]:
+                    if not ok:
+                        cuenta[re.sub(r"^[^:]*: ", "", re.sub(r"[0-9\[\]'].*", "", nombre)).strip()] += 1
+    for clase, n in cuenta.most_common():
+        print(f"{n:4}  {clase}")
+
+
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if x != "--ver"]
+    a = [x for x in sys.argv[1:] if x not in ("--ver", "--clases")]
+    oros = None
+    if "--casos" in a:
+        i = a.index("--casos")
+        sys.path.insert(0, AQUI)
+        import generador
+        oros = {k: o for k, (_, o) in generador.cargar(a[i + 1]).items()}
+        a = a[:i] + a[i + 2:]
     if not a:
         print(__doc__)
+    elif "--clases" in sys.argv:
+        resumen_fallas(a, oros)
     else:
-        informe(a, ver="--ver" in sys.argv)
+        informe(a, ver="--ver" in sys.argv, oros=oros)
