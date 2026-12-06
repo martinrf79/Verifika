@@ -121,3 +121,26 @@ Cada paso se cierra con su numero antes de pasar al siguiente. Nada se informa c
 
 El paso 1 casi no gasta: el oro se escribe a mano y la base sale de lo grabado, mas una corrida de Luna sobre los setenta. W1 a W3 costaron unos 20 centavos por treinta respuestas: una corrida de
 setenta, unos 50 centavos. Los pasos 2 a 4, unas cuatro corridas, unos dos dolares, con la clave del banco.
+
+## 6. EL ORDEN CAMBIADO POR MARTIN, 6-DIC, SEGUNDA SESION
+
+Martin: antes de mensajes nuevos se resuelve lo que ya esta grabado; una respuesta esta bien o mal contra la fuente, y la
+fuente no se toca. Por eso el paso 1 de cien mensajes pasa despues, y primero se cierran los treinta mensajes con
+respuestas de Luna grabadas: los diez de W1 a W3 y los veinte de T1 a T3.
+
+**Lo hecho, sin gastar, leyendo cada llamada grabada contra la fuente.** Cada falla se clasifico: codigo, texto o entender.
+Las de codigo, arregladas por clase y medidas sobre todas las llamadas grabadas del banco:
+- El orden por una columna que el rubro no trae vaciaba la busqueda: D017 en W1, W2 y DA1, tablets por pulgadas, total 9
+  y cero filas. Ahora D1 lo devuelve con el motivo y el buscador deja al final, sin borrarlos, los que no traen el dato.
+- Un filtro de texto o de lista sin valor se rechazaba como no_hay, P120 T2 y D037 R5 y R6: ahora se ignora, como el de
+  numero.
+- C1, la cuenta mal pedida corria igual: un id mal escrito, K20 W2, que dejo al cliente sin el 70/30; ids de turnos
+  anteriores, P131 W2; un pago al 10 por ciento, D009 T2, que dejo a un colegio sin cotizacion; cantidad cero que se
+  contaba como uno, K07 F1 y T1. Sobre 84 cuentas grabadas marca esas cinco y ninguna correcta.
+
+**Lo que queda, por clase.** Texto: P123 tres veces, "Si" a Naranja; D017 W2, "tablet grande" sin dato; D012 W2, el brazo
+ofrecido y negado. Lo cierran los pasos 2 y 3, el codigo escribe lo que lee el cliente. Entender: P067 W1 y W2, cuantas
+memorias y a que destino; 06d T2, los destinos. Lo cierra el pedido anotado en la vara.
+
+**Lo que sigue, en orden:** los pasos 2 y 3 sobre esos treinta mensajes, medidos con una corrida de Luna por cambio contra
+lo leido a mano. Recien con los treinta bien, el paso 1 con mensajes nuevos.

@@ -420,6 +420,38 @@ def evaluar(args, vistos):
     return [], {"campo": c, "comparacion": op, "valor": v, "evaluado": out}
 
 
+def _parecido(i, vistos):
+    """El id visto del mismo rubro que mas palabras comparte con uno mal escrito: el que Luna quiso decir."""
+    p = set(B.n(i).replace("|", " ").split())
+    rub = B.n(i.split(" | ")[0])
+    cand = [(len(p & set(B.n(v).replace("|", " ").split())), v) for v in vistos if B.n(v.split(" | ")[0]) == rub]
+    return max(cand)[1] if cand and max(cand)[0] > 1 else None
+
+
+def validar_cuentas(args, vistos):
+    """C1, 6-dic, el gancho de antes de hacer_cuentas. Visto en lo grabado: W2 K20 y W2 P131 pasaron ids mal escritos o
+    de turnos anteriores, y T2 D009 un pago que sumaba 10; la cuenta corria igual con errores, salia sin esos renglones o
+    no salia, y el cliente se quedaba sin presupuesto sin que Luna lo supiera a tiempo. Ahora no se ejecuta: vuelve con
+    el motivo, como D2 en evaluar."""
+    rech = []
+    for x in args.get("renglones") or []:
+        i = x.get("id") or ""
+        if i not in vistos:
+            p = _parecido(i, vistos)
+            rech.append(("C1", f"el id {i!r} no salio de ninguna busqueda de este turno: "
+                         + (f"¿es {p!r}? usa el id tal cual vino en la fila" if p else
+                            "busca el producto con buscar_catalogo y usa el id tal cual vino en la fila")))
+        if int(x.get("cantidad") or 0) < 1:
+            rech.append(("C1", f"el renglon {i!r} va sin cantidad: pone cuantas unidades pidio el cliente"))
+    pago = [p for p in args.get("pago") or [] if p]
+    if pago:
+        suma = sum(float(p.get("porcentaje") or 0) for p in pago)
+        if abs(suma - 100) > 0.5:
+            rech.append(("C1", f"los porcentajes del pago suman {suma:g}, no 100: si el cliente dijo una proporcion, "
+                               "pasala a porcentajes que sumen 100; si no dijo como reparte, manda el pago vacio"))
+    return rech
+
+
 def redactar_evaluar(res):
     """El veredicto en palabras, por codigo, debajo del texto, como el presupuesto."""
     c, op, v = res["campo"], res["comparacion"], res["valor"]
@@ -441,8 +473,17 @@ def validar_busqueda(args, mensaje=None, forma=None):
     rech, filtros = [], {}
     rb = args.get("rubro") or ""
     cols = INDICE[rb]["c"] if rb in INDICE else TODA
+    # El orden por una columna que el rubro no trae dejaba cero filas sin aviso: W1, W2 y DA1 D017, las tablets por
+    # pulgadas. Ahora vuelve con el motivo, como un filtro, 6-dic.
+    oc = (args.get("orden") or {}).get("campo")
+    if oc and oc not in cols:
+        rech.append(("D1", f"el rubro {rb or 'todos'} no trae la columna {oc}, asi que no se puede ordenar por ella: "
+                           f"lo que el cliente pidio con eso la tienda no lo informa, es no_se_puede_confirmar. "
+                           f"Ordena por otra columna o sin orden"))
     for x in args.get("filtros") or []:
         c = x.get("campo")
+        if c in COLUMNAS and c not in B.NUMEROS and x.get("valor") in (None, ""):
+            continue  # un filtro de texto o de lista sin valor no dice nada, como uno de numero vacio: se ignora
         if c not in COLUMNAS:
             rech.append(("D1", f"la columna {c} no existe; las del rubro: {', '.join(cols)}"))
             continue
@@ -1071,6 +1112,9 @@ def turno_d(cli, clave, forma, llamar=None, mensaje=None, memoria=None):
                 rech, res = evaluar(args, vistos)
                 if rech:
                     res = {"rechazado": [m for _, m in rech], "hace": "busca los productos antes de evaluarlos"}
+            elif c.name == "hacer_cuentas" and validar_cuentas(args, vistos):
+                rech = validar_cuentas(args, vistos)
+                res = {"rechazado": [m for _, m in rech], "hace": "corregi y volve a llamar a hacer_cuentas"}
             else:
                 try:
                     res = ejecutar(c.name, args)
@@ -1153,6 +1197,9 @@ def rota():
     cuentas = ("hacer_cuentas", {"renglones": [{"id": B.ident(k), "cantidad": 2, "destino": "Rosario"}]})
     con_tope = ("hacer_cuentas", dict(cuentas[1], tope=1000))
     bien2 = ("responder", dict(bien[1], lineas=[dict(linea, cantidad=2)]))  # la cuenta pide dos: la linea dice dos
+    mal_id = ("hacer_cuentas", {"renglones": [{"id": B.ident(k) + " Negro", "cantidad": 2, "destino": "Rosario"}]})
+    pago10 = ("hacer_cuentas", dict(cuentas[1], pago=[{"medio": "transferencia", "porcentaje": 10}]))
+    sin_col = ("buscar_catalogo", dict(busca[1], orden={"campo": "pulgadas", "sentido": "desc"}))
 
     def dict_evalua(ids):
         return ("evaluar", {"ids": ids, "campo": "precio", "comparacion": "<", "valor": 15000})
@@ -1182,6 +1229,10 @@ def rota():
         "evalua un id inventado y despues bien": (guion([busca], [dict_evalua(["mouse | Logitech | M999"])], [evalua],
                                                         [bien]), "evaluado"),
         "cuentas con tope: el veredicto lo pone el codigo": (guion([busca], [con_tope], [bien2]), "tope"),
+        "cuentas con un id mal escrito: C1 la frena y corrige": (guion([busca], [mal_id], [cuentas], [bien2]), "presupuesto"),
+        "cuentas con el pago que no suma 100: C1 la frena y corrige": (guion([busca], [pago10], [cuentas], [bien2]),
+                                                                        "presupuesto"),
+        "ordena por una columna que el rubro no trae: D1 y despues bien": (guion([sin_col], [busca], [bien]), "bien"),
         "cuentas con otra cantidad que la linea: corrige, y la cuenta mala no sale": (
             guion([busca], [cuentas], [bien], [bien], [bien]), "sin presupuesto"),
         "una linea faltante repetida: sale la forzada, no vacio": (guion([busca], [falta], [falta], [falta]), "bien"),

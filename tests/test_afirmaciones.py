@@ -38,12 +38,12 @@ def _final(archivo, clave):
 
 
 def test_el_turno_con_el_modelo_roto_termina_siempre_sin_inventar(A, capsys):
-    """Los dieciseis casos de `agente.py --rota`, entre ellos los de la FICHA 125: la linea faltante repetida sale por la
+    """Los diecinueve casos de `agente.py --rota`; desde el 6-dic, tres de C1 y del orden sin columna. Entre ellos los de la FICHA 125: la linea faltante repetida sale por la
     forzada y no vacia, la negacion falsa repetida se retira por codigo, y el producto cambiado por otro vuelve a Luna."""
     A.rota()
     salida = capsys.readouterr().out
     malos = [l for l in salida.splitlines() if l.startswith("MAL")]
-    assert "16 de 16" in salida, malos
+    assert "19 de 19" in salida, malos
 
 
 def test_e1_caza_el_nombrado_cambiado_por_otro(A):
@@ -143,3 +143,28 @@ def test_p2_lo_ofrecido_sale_con_precio_aunque_el_texto_lo_nombre(A):
     assert "Kingston Fury Beast DDR4 3200 16GB: $41.000" in t
     f = _turno("calibrar_W3.jsonl", "K20|0")["final"]
     assert A.mostrar_ofrecidos(f) == f["texto"].strip()
+
+
+@pytest.mark.parametrize("archivo,clave,que", [
+    ("calibrar_W2.jsonl", "K20|0", "Fury Beast DDR4 3200 8GB"),  # el id mal escrito: le sugiere el visto
+    ("calibrar_W2.jsonl", "P131|9", "busca el producto"),        # ids de turnos anteriores, que no vio
+    ("calibrar_T2.jsonl", "D009|0", "suman 10"),                  # el pago de un solo medio al 10 por ciento
+    ("calibrar_T1.jsonl", "K07|0", "sin cantidad"),               # cantidad cero, que las cuentas tomaban como uno
+])
+def test_c1_frena_la_cuenta_mal_pedida_antes_de_correrla(A, archivo, clave, que):
+    """C1, 6-dic: sobre las 84 cuentas grabadas, marca estas cuatro del turno con herramientas y ninguna correcta. Antes
+    corrian igual con errores y el cliente se quedaba sin presupuesto o con otra cantidad."""
+    r = next(x for x in map(json.loads, open(os.path.join(H, archivo))) if x["clave"] == clave)
+    vistos, marcas = set(), []
+    for t in r["traza"]:
+        if t["herramienta"] == "hacer_cuentas":
+            marcas += [m for _, m in A.validar_cuentas(t["args"], vistos)]
+        vistos |= {f["id"] for f in A.filas_de(t["resultado"] if isinstance(t["resultado"], dict) else {})}
+    assert any(que in m for m in marcas), marcas
+
+
+def test_d1_frena_el_orden_por_una_columna_que_el_rubro_no_trae(A):
+    """W1 y W2 D017: las tablets ordenadas por pulgadas, que la fuente no trae, daban cero filas sin aviso."""
+    rech, _ = A.validar_busqueda({"rubro": "tablet", "filtros": [], "orden": {"campo": "pulgadas", "sentido": "desc"}})
+    assert rech and "no_se_puede_confirmar" in rech[0][1]
+    assert A.B.buscar("", "tablet", {}, {"campo": "pulgadas", "sentido": "desc"})["filas"]

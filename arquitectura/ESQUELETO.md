@@ -73,8 +73,8 @@ cuantos sin dato.
 **consultar_faq**, nivel tienda. Recibe temas cerrados de la FAQ de la tienda, desde el 5-dic, y devuelve la respuesta
 literal de cada uno. La variante por temas dio los cuatro casos de FAQ bien en la FICHA 124 ronda 1.
 
-**hacer_cuentas**, nivel pedido. Recibe renglones con id, cantidad y destino libre, el pago y el tope. Despues, el
-codigo escribe el presupuesto y si se pasa del tope.
+**hacer_cuentas**, nivel pedido. Recibe renglones con id, cantidad y destino libre, el pago y el tope. Antes, C1. Despues,
+el codigo escribe el presupuesto y si se pasa del tope.
 
 **evaluar**, nivel condicion, 4-dic. Recibe ids vistos, una columna numerica cerrada, una comparacion cerrada y un valor.
 Antes: D2 sobre los ids. Despues: el codigo escribe por cada id si cumple, o que no tiene el dato. Abierto: Luna todavia
@@ -84,7 +84,11 @@ puede comparar con palabras en su texto, y no hay gancho que lo vea sin una list
 que casar hace perder vueltas.
 
 **Las defensas**, todas por codigo:
-- D1: cada filtro contra el indice del rubro.
+- D1: cada filtro y el orden contra el indice del rubro; un filtro sin valor se ignora. Desde el 6-dic el orden por una
+  columna que el rubro no trae vuelve con el motivo, y al ordenar los productos sin el dato van al final, no se borran.
+- C1, 6-dic: la cuenta no corre con un id que no vio el turno, un renglon sin cantidad o un pago que no suma 100; vuelve a
+  Luna con el motivo y, si es un id mal escrito, con el visto que se le parece. Sobre las 84 cuentas grabadas marca cinco,
+  todas errores reales: K20 W2, P131 W2, D009 T2 y K07 en F1 y T1, la de cantidad cero que se contaba como uno.
 - D2: la respuesta solo lleva ids que trajo una herramienta del turno.
 - D3: cada cosa pedida tiene su linea y cada linea su busqueda.
 - D5: el texto no trae montos ni modelos que no salieron de una herramienta.

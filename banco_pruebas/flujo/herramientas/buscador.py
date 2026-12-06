@@ -372,13 +372,16 @@ def fila(k):
 def _ordenar(ks, texto, orden):
     if orden:
         campo, desc = orden["campo"], orden.get("sentido") == "desc"
-        ks = [k for k in ks if FUENTE[k][campo] is not None]
+        # Los que no traen el dato van al final, no se borran: un producto sin dato no es un producto que no hay,
+        # ESQUELETO seccion 5. Antes se borraban, y un rubro sin la columna daba cero filas, W1 y W2 D017.
+        sin = [k for k in ks if FUENTE[k].get(campo) is None]
+        ks = [k for k in ks if FUENTE[k].get(campo) is not None]
 
         def val(k):
             # Por color: de menor a mayor cuenta el color mas chico, de mayor a menor el mas grande.
             pc = FUENTE[k].get(campo + "_por_color")
             return (max if desc else min)(pc.values()) if pc else FUENTE[k][campo]
-        return sorted(ks, key=lambda k: (-val(k) if desc else val(k), k))
+        return sorted(ks, key=lambda k: (-val(k) if desc else val(k), k)) + sorted(sin, key=lambda k: (FUENTE[k]["precio"], k))
     if texto.strip():
         rp, re_ = _rangos(por_palabras(texto, ks)), _rangos(por_embeddings(texto, ks))
         rrf = {k: 1 / (RRF + re_[k]) + (1 / (RRF + rp[k]) if k in rp else 0) for k in ks}
