@@ -65,6 +65,11 @@ def _reparto(lineas):
     return tuple(sorted(por.items()))
 
 
+def _tiene_columna(rubro, campo):
+    import buscador as B
+    return any(B.tiene_dato(B.FUENTE[k], campo) for k in B.TODAS if B.n(k[0]) == B.n(rubro))
+
+
 def _mayoria(valores):
     for v in valores:
         if sum(1 for w in valores if w == v) >= 2:
@@ -108,6 +113,18 @@ def unir_casilla(forms):
                                           and (c.get("min") is not None or c.get("max") is not None)):
                         todas[k] = c
         conds = [todas[k] for k, n in cuenta.items() if n >= 2]
+        # la misma frase del cliente anotada en columnas distintas, "de 16" en capacidad_gb y en ram_gb, no se pierde:
+        # si dos lecturas la anotaron, sigue la columna que tiene el rubro
+        por_dicho = {}
+        for ls in presentes:
+            for c in {id(c): c for x in ls for c in (x.get("condiciones") or [])
+                      if c.get("campo") != "otra" and cuenta.get(_cond_clave(c), 0) < 2}.values():
+                por_dicho.setdefault(V.n(c.get("dicho"))[:10], []).append(c)
+        for vs in por_dicho.values():
+            if len(vs) >= 2 and not any(_cond_clave(v) in {_cond_clave(x) for x in conds} for v in vs):
+                del_rubro = [v for v in vs if _tiene_columna(r, v.get("campo"))]
+                if del_rubro:
+                    conds.append(del_rubro[0])
         otras = {}  # lo que no es columna son palabras del cliente: se junta de todas las lecturas, sin repetir
         for ls in presentes:
             for x in ls:
@@ -149,8 +166,10 @@ def unir_casilla(forms):
         vals = [c.get(campo) for c in clientes if c.get(campo)]
         if len(vals) >= 2:
             cliente[campo] = vals[0]
+    destinos = [f.get("destino") for f in validos if f.get("destino")]
+    destino = destinos[0] if len({V.n(d) for d in destinos}) == 1 and len(destinos) >= 2 else None
     return {"lineas": lineas, "tienda": tienda, "tope": tope, "pago": pago_f, "dudas": dudas, "resumen": resumen,
-            "cliente": cliente}, not dudas
+            "cliente": cliente, "destino": destino}, not dudas
 
 
 def unir(forms):

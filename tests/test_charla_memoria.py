@@ -126,10 +126,13 @@ def test_lo_que_elige_el_codigo_se_propone_y_entra_cuando_el_cliente_dice_que_si
     assert [(p["id"], p["cantidad"]) for p in mem] == [("memoria ram | Kingston | Fury Beast DDR4 3200 16GB", 2)]
 
 
-def test_lo_que_el_codigo_eligio_por_un_criterio_del_cliente_entra_al_pedido():
+def test_lo_que_el_codigo_elige_por_un_criterio_se_propone_con_su_cuenta():
+    """V1 y M3, 7-dic: "cual es el mas caro y el mas barato" entraba al pedido. Lo que elige el codigo, aunque sea con el
+    criterio del cliente, se propone; la cuenta igual sale, con el envio exacto de la provincia."""
     form = {"lineas": [{**_linea("pedir", "mouse", 2, ("precio", "asc")), "destino": "Rosario"}]}
     res = R.armar(form)
-    assert [p["id"] for p in res["estado"]["pedido"]] == ["mouse | Genius | DX-110"]
+    assert res["estado"]["pedido"] == [] and res["estado"]["propuesta"][0]["id"] == "mouse | Genius | DX-110"
+    assert "Rosario: productos $17.000, envío $6.000" in res["texto"] and "Total con envío: $23.000" in res["texto"]
 
 
 def test_primero_quien_es_despues_si_cumple():
@@ -160,6 +163,66 @@ def test_el_valor_cerrado_solo_puede_ser_uno_de_la_tienda():
     """La traduccion la hace el modelo y el esquema la ata: en uso solo entran los valores que la tienda tiene."""
     rama = next(b for b in L.COND["anyOf"] if b["properties"]["campo"]["enum"] == ["uso"])
     assert "Gaming" in rama["properties"]["valor"]["enum"] and "juegos" not in rama["properties"]["valor"]["enum"]
+
+
+def _v1(charla, hasta):
+    """Una charla de V1, las 58, J y K del 7-dic, jugada con el codigo de hoy sobre lo que leyo el modelo."""
+    filas = [json.loads(x) for x in open(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", "V1.jsonl"),
+                                         encoding="utf-8")]
+    estado, res = R.estado_vacio(), None
+    for d in filas:
+        if d["charla"] == charla and d["turno"] <= hasta:
+            res = R.armar(d["formulario"] or {"lineas": []}, estado)
+            estado = res["estado"]
+    return res
+
+
+def test_v1_c28_primero_quien_es_aunque_no_cumpla_el_color():
+    res = _v1("C28", 1)  # "si no hay G502 Hero en negro, pasame el G305": antes salia el G502 X
+    assert "G502 Hero" in res["texto"] and "G502 X" not in res["texto"]
+
+
+def test_v1_una_marca_nombrada_es_un_filtro_no_una_identidad():
+    for charla in ("C33", "C52"):
+        assert "tengo más de uno" not in _v1(charla, 1)["texto"], charla
+
+
+def test_v1_c31_sacar_saca_lo_nombrado_no_el_rubro():
+    ids = [p["id"] for p in _v1("C31", 1)["estado"]["pedido"]]
+    assert ids == ["mouse | Logitech | G305 Lightspeed"]
+
+
+def test_v1_c47_la_localidad_dicha_antes_cotiza_el_envio_exacto():
+    t = _v1("C47", 2)["texto"]
+    assert "envío $9.000" in t and "Total con envío: $46.500" in t
+
+
+def test_v1_c55_el_otro_es_el_otro_de_lo_mostrado():
+    assert [p["id"] for p in _v1("C55", 3)["estado"]["pedido"]] == ["mouse | Logitech | G203 Lightsync"]
+
+
+def test_v1_k01_los_mas_caros_de_la_tienda_no_salen_de_lo_recien_mostrado():
+    t = _v1("K01", 1)["texto"]
+    caro = max(R.B.CLAVES, key=lambda k: R.B.FUENTE[k]["precio"])
+    assert caro[2] in t
+
+
+def test_v1_k07_el_pago_dicho_despues_reparte_lo_cotizado():
+    t = _v1("K07", 2)["texto"]
+    assert "Pago: transferencia" in t and "Total con envío" in t
+
+
+def test_el_destino_dicho_sin_productos_va_al_pedido():
+    lec = {"grupos": [], "total_anunciado": None, "envios": [{"pedazo": "el envio va a Rosario", "destino": "Rosario",
+                                                              "como": "todo", "g": None, "cuantos": None, "lugares": []}],
+           "tienda": [], "tope": None, "pago": [], "dudas": [], "resumen": True, "cliente": {}}
+    form = L.resolver(lec, "el envio va a Rosario, cuanto me queda?")
+    assert form["destino"] == "Rosario" and form["dudas"] == []
+    estado = R.estado_vacio()
+    estado["pedido"] = [{"id": "mouse | Logitech | M170", "rubro": "mouse", "cantidad": 1, "destino": "",
+                         "reservado": False}]
+    res = R.armar(form, estado)
+    assert res["estado"]["pedido"][0]["destino"] == "Rosario" and "envío $6.000" in res["texto"]
 
 
 def test_el_esquema_de_la_lectura_es_estricto():

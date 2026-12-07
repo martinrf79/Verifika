@@ -104,7 +104,12 @@ Como se anota:
   tenes", "dame 6 categorias", "en que tenes mas variedad". Un grupo con el rubro si lo dijo, o "cualquiera" si es
   toda la tienda; si pide cuantas, en cantidad. El sistema le muestra el catalogo.
 - de_lo_ofrecido: true si elige entre lo que ya le mostramos, "de las que mencionaste la mas economica", "de esas
-  dame la mas cara", con el rubro de lo mostrado y el orden que pide. Si no, false.
+  dame la mas cara", "el otro", "el primero", "ese del principio", con el rubro de lo mostrado y el orden que pide; en
+  nombrado, el modelo tal como figura en lo ofrecido. "y el mas barato?" sin decir de esos es de todo el rubro o la
+  tienda: false.
+- Las condiciones vigentes de la memoria siguen valiendo en el mismo rubro: "y alguno mecanico?" despues de "que no sea
+  Redragon" lleva las dos. Si dice que ya no importa una, no la anotes.
+- Un nombre que es solo una marca, "algo Logitech", va como condicion marca, no en nombrado.
 - Si le preguntamos si le sumamos algo y dice que si, "dale", "sumalo", es un grupo pedir con de_lo_ofrecido true.
 - resumen: true si pide ver lo que lleva: "cuanto llevo", "total actualizado", "que te pedi", "te pedi algo mas".
 - cliente: el nombre, la direccion y la localidad que dio, tal como los escribio. Un nombre y una direccion no son
@@ -251,6 +256,8 @@ def resolver(lec, mensaje=""):
             elegidas = [u for u in unidades if u["destino"] is None][-(cuantos or 1):]
         else:  # el_resto y todo
             elegidas = libres
+        if not unidades:
+            continue  # "el envio va a Rosario" sin productos en el mensaje: es el destino del pedido ya anotado
         if not elegidas and not ya_van(r) and not (como == "grupo_entero" and not any(u["g"] == r.get("g") for u in unidades)):
             dudas.append(f"no queda nada para mandar a {r['destino']}")
         for u in elegidas:
@@ -273,7 +280,9 @@ def resolver(lec, mensaje=""):
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": c, "opciones": None, "destino": dest})
     return {"lineas": lineas, "tienda": lec.get("tienda") or [], "tope": lec.get("tope"), "pago": lec.get("pago") or [],
             "dudas": dudas, "pedazos_que_no_estan": falsos, "condiciones_sin_respaldo": descartadas,
-            "resumen": bool(lec.get("resumen")), "cliente": lec.get("cliente") or {}}
+            "resumen": bool(lec.get("resumen")), "cliente": lec.get("cliente") or {},
+            # el destino dicho sin productos en este mensaje va al pedido de la memoria
+            "destino": next((r["destino"] for r in reglas if F_n(r.get("destino"))), None) if not unidades else None}
 
 
 # ---- la cobertura: lo que el codigo puede ver que quedo sin anotar -------------------------------------------------
