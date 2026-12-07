@@ -202,7 +202,29 @@ def correr(corrida, solo=None, casos=None, v2=False):
     print("grabado en", os.path.relpath(ruta, REPO))
 
 
+def re_resolver(corrida, casos=None):
+    """Vuelve a pasar por el resolver lo que el modelo ya leyo, sin llamarlo: sirve cuando cambia el codigo."""
+    import lectura
+    if casos:
+        import generador
+        textos = {k: m for k, (m, _) in generador.cargar(casos).items()}
+    else:
+        textos = mensajes()
+    ruta = os.path.join(GRABADO, corrida + ".jsonl")
+    filas = [json.loads(x) for x in open(ruta, encoding="utf-8")]
+    for d in filas:
+        if d.get("lectura") is not None and d["clave"] in textos:
+            d["formulario"] = lectura.resolver(d["lectura"], textos[d["clave"]])
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in filas)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--re-resolver"]:
+        a = sys.argv[2:]
+        casos = a[a.index("--casos") + 1] if "--casos" in a else None
+        re_resolver(a[0], casos)
+        raise SystemExit
     a = sys.argv[1:]
     if a[:1] == ["--ver"]:
         print(SISTEMA)

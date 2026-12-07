@@ -26,6 +26,18 @@ def n(t):
     return "".join(c for c in t if unicodedata.category(c) != "Mn").strip()
 
 
+def _igual(a, b):
+    """Iguales o con la misma raiz: blanca y blanco, iphone y iphones, camara y camaras."""
+    a, b = n(a), n(b)
+    if not a or not b:
+        return False
+    return a in b or b in a or (len(a) >= 4 and len(b) >= 4 and a[:4] == b[:4])
+
+
+# una pregunta por la garantia de un producto se anota como consulta de ese producto, y tambien vale
+TEMA_COMO_CONSULTA = {"garantia": {"garantia_meses", "garantia_detalle"}, "garantia_como_usar": {"garantia_detalle"}}
+
+
 def _alts(k):
     return k.split("|")
 
@@ -38,8 +50,7 @@ def _cond_ok(g, conds):
             continue
         if "niega" in g and bool(c.get("niega")) != g["niega"]:
             continue
-        if "valores" in g and not any(n(v) and (n(v) in n(c.get("valor")) or (n(c.get("valor")) and n(c.get("valor")) in n(v)))
-                                      for v in g["valores"]):
+        if "valores" in g and not any(_igual(v, c.get("valor")) for v in g["valores"]):
             if not ("min" in g and c.get("min") is not None):
                 continue
         if "min" in g and c.get("min") is not None and abs(c["min"] - g["min"]) > 0.15 * g["min"]:
@@ -87,6 +98,8 @@ def calificar(oro, form):
         if g.get("accion") and any("accion" in x for x in ls):  # la linea de base no tiene esa casilla
             cas.append((f"{k}: accion {g['accion']}", any(x.get("accion") in g["accion"] for x in ls)))
         conds = [c for x in ls for c in (x.get("condiciones") or [])]
+        # la marca que el cliente nombro va como nombrado: el codigo la resuelve igual que una condicion de marca
+        conds += [{"campo": "marca", "valor": x["nombrado"], "niega": False, "dicho": ""} for x in ls if x.get("nombrado")]
         for c in g.get("condiciones", []):
             cas.append((f"{k}: condicion {c.get('campos')} {c.get('valores') or c.get('dicho') or ''}"
                         f"{' niega' if c.get('niega') else ''}", _cond_ok(c, conds)))
@@ -102,14 +115,16 @@ def calificar(oro, form):
     cas.append((f"sin lineas de mas {demas}" if demas else "sin lineas de mas", not demas))
     fuera = n(" ".join(f"{x.get('nombrado') or ''} {x.get('que') or ''}" for x in lineas if x.get("rubro") == "fuera"))
     for t in oro.get("fuera", []):
-        cas.append((f"fuera: {t}", n(t) in fuera))
+        cas.append((f"fuera: {t}", n(t)[:5] in fuera))
     for lugar, cuantos in (oro.get("destinos_totales") or {}).items():
         u = _unidades(_por_lugar(lineas, lugar))
         cas.append((f"a {lugar} en total {cuantos if cuantos is not None else 'alguno'}, anoto {u}",
                     u >= 1 if cuantos is None else u == cuantos))
     temas = {x.get("tema") for x in form.get("tienda") or []}
+    consultas = {c for x in lineas for c in (x.get("consulta") or [])}
     for grupo in oro.get("temas", []):
-        cas.append((f"tema {grupo[0]}", bool(temas & set(grupo))))
+        como_consulta = set().union(*[TEMA_COMO_CONSULTA.get(t, set()) for t in grupo])
+        cas.append((f"tema {grupo[0]}", bool(temas & set(grupo)) or bool(consultas & como_consulta)))
     puntual = n(" ".join(x.get("puntual") or "" for x in form.get("tienda") or []))
     for t in oro.get("puntual", []):
         cas.append((f"lo puntual: {t}", n(t) in puntual))

@@ -128,7 +128,8 @@ def armar_uno(rnd, n):
                 if c and all(c["campos"] != x["campos"] for x in linea["condiciones"]):
                     linea["condiciones"].append(c)
             g["condiciones"] = [{k: v for k, v in c.items() if k != "dicho"} for c in linea["condiciones"]]
-        if not linea["nombrado"] and rnd.random() < 0.3:
+        con_precio = any(c["campos"] == ["precio"] for c in linea["condiciones"])
+        if not linea["nombrado"] and not con_precio and rnd.random() < 0.3:  # el mas caro con tope queda ambiguo
             linea["orden"] = rnd.choice(["precio:asc", "precio:desc"])
             g["orden"] = linea["orden"]
         plan["lineas"].append(linea)
@@ -266,9 +267,15 @@ def armar(nombre, cuantos, semilla=7):
     print(f"{cuantos} casos en casos/{nombre}.json")
 
 
+def mal_armado(caso):
+    """Casos de G1 armados antes del 7-dic con el mas caro y un tope de precio en la misma linea: al escribirlos quedan
+    ambiguos, "que el mas caro no pase de X". No se miden; el generador ya no los arma."""
+    return any(ln["orden"] and any(c["campos"] == ["precio"] for c in ln["condiciones"]) for ln in caso["plan"]["lineas"])
+
+
 def cargar(nombre):
     """Los casos que se pueden medir: con mensaje escrito por el modelo y sin perdidas; si no hay, los planos."""
-    casos = json.load(open(os.path.join(CASOS, nombre + ".json"), encoding="utf-8"))
+    casos = [c for c in json.load(open(os.path.join(CASOS, nombre + ".json"), encoding="utf-8")) if not mal_armado(c)]
     escritos = [c for c in casos if c.get("mensaje") and not c.get("perdio")]
     if escritos:
         return {c["clave"]: (c["mensaje"], c["oro"]) for c in escritos}

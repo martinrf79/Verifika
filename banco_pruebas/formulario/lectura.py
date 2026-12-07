@@ -30,13 +30,17 @@ _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
 _REGLA = {"type": "object", "additionalProperties": False, "properties": {
     "pedazo": {"type": "string", "description": "el pedazo literal del mensaje que dice este envio"},
     "destino": {"type": "string", "description": "la localidad, tal como la dijo"},
-    "como": {"type": "string", "enum": ["del_grupo", "grupo_entero", "los_primeros", "los_ultimos", "el_resto", "todo"],
+    "como": {"type": "string", "enum": ["del_grupo", "grupo_entero", "los_primeros", "los_ultimos", "el_resto", "todo",
+                                         "uno_a_cada"],
              "description": "del_grupo: cuantos unidades de un grupo; grupo_entero: todo un grupo; los_primeros y "
                             "los_ultimos: cuantos unidades contando todo el pedido en el orden en que lo nombro; "
-                            "el_resto: lo que quede sin destino; todo: el pedido entero"},
+                            "el_resto: lo que quede sin destino; todo: el pedido entero; uno_a_cada: una unidad del "
+                            "grupo a cada lugar de la lista lugares"},
+    "lugares": {"type": "array", "items": {"type": "string"},
+                "description": "solo para uno_a_cada: los lugares, con sus nombres, en el orden en que los dijo"},
     "g": {"type": ["integer", "null"], "description": "el grupo, para del_grupo y grupo_entero"},
     "cuantos": {"type": ["integer", "null"], "description": "cuantas unidades, para del_grupo, los_primeros y los_ultimos"}},
-    "required": ["pedazo", "destino", "como", "g", "cuantos"]}
+    "required": ["pedazo", "destino", "como", "g", "cuantos", "lugares"]}
 
 ESQUEMA = {"type": "object", "additionalProperties": False, "properties": {
     "grupos": {"type": "array", "items": _GRUPO},
@@ -65,7 +69,8 @@ Como se anota:
 - envios: NO cuentes ni repartas vos. Anota cada frase de envio como la dijo, en el orden en que la dijo:
   "un mouse y un teclado a Rosario" son dos reglas del_grupo con cuantos 1; "los dos primeros a La Plata" es
   los_primeros con cuantos 2; "el resto a Toledo" es el_resto; "todo a Cordoba" es todo; "las memorias a Salta" es
-  grupo_entero. El sistema hace las cuentas.
+  grupo_entero; "uno para cada lugar" es uno_a_cada, con los lugares escritos con su nombre en lugares, nunca
+  "cada lugar". El sistema hace las cuentas.
 - total_anunciado: si dijo "te pido 7 cosas", 7, aunque despues nombre otra cantidad.
 - tienda: cada pregunta sobre la tienda, con su tema y lo puntual con sus palabras.
 - tope: el maximo que dijo para todo. pago: los medios y el porcentaje de cada uno.
@@ -99,12 +104,26 @@ def resolver(lec, mensaje=""):
     if lec.get("total_anunciado") and lec["total_anunciado"] != total:
         dudas.append(f"dijo {lec['total_anunciado']} cosas y nombro {total}")
     reglas = lec.get("envios") or []
+    def ya_van(r):
+        """La regla repite un destino que esas unidades ya tienen: "todo a Salta, la memoria tambien a Salta"."""
+        alcance = [u for u in unidades if r.get("g") is None or u["g"] == r.get("g")]
+        return bool(alcance) and all(F_n(u["destino"]) == F_n(r["destino"]) for u in alcance if u["destino"])\
+            and any(u["destino"] for u in alcance)
+
     for r in [x for x in reglas if x["como"] != "el_resto"] + [x for x in reglas if x["como"] == "el_resto"]:
         libres = [u for u in unidades if u["destino"] is None]
         como, cuantos = r["como"], r.get("cuantos")
+        if como == "uno_a_cada":
+            lugares = [x for x in (r.get("lugares") or []) if F_n(x)]
+            mias = [u for u in libres if u["g"] == r.get("g")]
+            if not lugares or len(mias) < len(lugares):
+                dudas.append(f"no cierra uno para cada lugar en el grupo {r.get('g')}")
+            for u, lg in zip(mias, lugares):
+                u["destino"] = lg
+            continue
         if como == "del_grupo":
             elegidas = [u for u in libres if u["g"] == r.get("g")][:cuantos or 1]
-            if len(elegidas) < (cuantos or 1):
+            if len(elegidas) < (cuantos or 1) and not ya_van(r):
                 dudas.append(f"no alcanzan las unidades del grupo {r.get('g')} para {r['destino']}")
         elif como == "grupo_entero":
             elegidas = [u for u in libres if u["g"] == r.get("g")]
@@ -114,7 +133,7 @@ def resolver(lec, mensaje=""):
             elegidas = [u for u in unidades if u["destino"] is None][-(cuantos or 1):]
         else:  # el_resto y todo
             elegidas = libres
-        if not elegidas:
+        if not elegidas and not ya_van(r) and not (como == "grupo_entero" and not any(u["g"] == r.get("g") for u in unidades)):
             dudas.append(f"no queda nada para mandar a {r['destino']}")
         for u in elegidas:
             u["destino"] = r["destino"]
@@ -136,3 +155,74 @@ def resolver(lec, mensaje=""):
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": c, "opciones": None, "destino": dest})
     return {"lineas": lineas, "tienda": lec.get("tienda") or [], "tope": lec.get("tope"), "pago": lec.get("pago") or [],
             "dudas": dudas, "pedazos_que_no_estan": falsos}
+
+
+# ---- la cobertura: lo que el codigo puede ver que quedo sin anotar -------------------------------------------------
+import re as _re
+
+_PREGUNTA = _re.compile(r"[^.?!\n]*\?")
+_NUMERO = _re.compile(r"(\d[\d.,]*)\s*(millones|millon|palos|lucas|luquitas|mil|k|%|por ciento)?", _re.IGNORECASE)
+
+
+def _valor(cifra, unidad):
+    t = cifra.replace(".", "").replace(",", ".")
+    try:
+        v = float(t)
+    except ValueError:
+        return None
+    u = (unidad or "").lower()
+    if u in ("lucas", "luquitas", "mil", "k"):
+        v *= 1000
+    elif u in ("millones", "millon", "palos"):
+        v *= 1_000_000
+    return v
+
+
+def cobertura(lec, mensaje):
+    """Las preguntas y los numeros del mensaje que no quedaron en ninguna casilla. Una pregunta queda cubierta si alguna
+    pregunta a la tienda o alguna consulta de producto la toma; un numero, si es una cantidad, un porcentaje, un monto
+    de una condicion, el tope, el total anunciado, o parte de lo nombrado o de un pedazo."""
+    if not lec:
+        return []
+    if "AHORA ESCRIBE:" in (mensaje or ""):  # lo de antes ya se anoto en su turno
+        mensaje = mensaje.split("AHORA ESCRIBE:")[-1]
+    faltan = []
+    grupos = lec.get("grupos") or []
+    hay_consulta = any(g.get("consulta") for g in grupos)
+    puntuales = [F_n(t.get("puntual")) for t in lec.get("tienda") or []]
+    preguntas = [p.strip() for p in _PREGUNTA.findall(mensaje or "") if len(F_n(p)) > 3]
+    n_tienda = len(lec.get("tienda") or []) + (1 if hay_consulta else 0)
+    pedazos = [F_n(g.get("pedazo"))[:15] for g in grupos if F_n(g.get("pedazo"))]
+    sin = [p for p in preguntas if not any(pu and (pu[:15] in F_n(p) or F_n(p)[-20:] in pu) for pu in puntuales)
+           and not any(pz in F_n(p) for pz in pedazos)]  # "tienen 3 monitores?" es un pedido, ya anotado
+    if len(preguntas) > n_tienda and sin:
+        faltan += [f"pregunta: {p}" for p in sin[: len(preguntas) - n_tienda]]
+    # solo lo nombrado: un pedazo trae el monto entero y lo taparia aunque no este en ninguna casilla
+    textos = " ".join(F_n(f"{g.get('nombrado') or ''} " + " ".join(f"{c.get('valor') or ''} {c.get('dicho') or ''}"
+                                                                  for c in g.get("condiciones") or []))
+                      for g in grupos)
+    usados = {g.get("cantidad") for g in grupos} | {lec.get("total_anunciado"), lec.get("tope")}
+    usados |= {p.get("porcentaje") for p in lec.get("pago") or []}
+    usados |= {r.get("cuantos") for r in lec.get("envios") or []}
+    usados |= {c.get(k) for g in grupos for c in g.get("condiciones") or [] for k in ("min", "max")}
+    usados = {float(u) for u in usados if isinstance(u, (int, float))}
+    for m in _NUMERO.finditer(mensaje or ""):
+        v = _valor(m.group(1), m.group(2))
+        if v is None:
+            continue
+        crudo = F_n(m.group(1)).rstrip(".,")
+        v = _valor(crudo, m.group(2))
+        if v is None or any(abs(v - u) <= max(1, 0.01 * u) for u in usados):
+            continue
+        if crudo in textos.replace(" ", "") or crudo in textos:  # parte de un modelo: G502, Z906, 850W, 32GB
+            continue
+        faltan.append(f"numero: {m.group(0).strip()}")
+    return faltan
+
+
+def revisar(texto, faltan):
+    """Lo que se le agrega al mensaje en la segunda lectura, solo cuando la cobertura marco algo."""
+    lista = "\n".join(f"- {f}" for f in faltan)
+    return (f"{texto}\n</mensaje_del_cliente>\n<revisar>\nEn una lectura anterior de este mismo mensaje quedaron sin "
+            f"anotar estas partes. Anota el mensaje entero de nuevo y ubicalas donde corresponda: una pregunta va a "
+            f"tienda o a consulta, un monto va a condiciones o a tope.\n{lista}\n</revisar>\n<mensaje_del_cliente>")
