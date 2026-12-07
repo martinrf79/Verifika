@@ -74,7 +74,7 @@ _LINEA = {"type": "object", "additionalProperties": False, "properties": {
     "condiciones": {"type": "array", "items": _COND},
     "orden": {"type": "object", "additionalProperties": False, "properties": {
         "campo": {"type": "string", "enum": NUMEROS + [""]},
-        "sentido": {"type": "string", "enum": ["asc", "desc", ""]}},
+        "sentido": {"type": "string", "enum": ["asc", "desc", "medio", ""]}},
         "required": ["campo", "sentido"]},
     "consulta": {"type": "array", "items": {"type": "string", "enum": CAMPOS},
                  "description": "que dato pregunta de este producto"},

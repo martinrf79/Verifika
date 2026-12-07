@@ -6,6 +6,7 @@ nuevo para el turno siguiente. Se graba cada turno entero, para revisar a mano s
 
     python3 banco_pruebas/formulario/charlas.py --correr M1     # con la clave de Luna, unos 20 centavos
     python3 banco_pruebas/formulario/charlas.py --ver M1        # las charlas, turno por turno
+    python3 banco_pruebas/formulario/charlas.py --rearmar M1    # lo que leyo el modelo, con el codigo de hoy, gratis
 """
 import json
 import os
@@ -51,11 +52,27 @@ def ver(nombre):
               f"Pedido: {[p['id'] + ' x' + str(p['cantidad']) for p in d['estado']['pedido']]}")
 
 
+def rearmar(nombre):
+    """Las respuestas de una corrida grabada armadas de nuevo con el codigo de hoy, sobre lo que el modelo ya leyo, con
+    la memoria turno a turno. Sin modelo: sirve para ver que movio un cambio de codigo antes de gastar."""
+    charla, estado = None, None
+    for x in open(os.path.join(AQUI, "grabado", nombre + ".jsonl"), encoding="utf-8"):
+        d = json.loads(x)
+        if d["charla"] != charla:
+            charla, estado = d["charla"], R.estado_vacio()
+        res = R.armar(d["formulario"] or {"lineas": [], "dudas": ["las lecturas no coinciden"]}, estado)
+        estado = res["estado"]
+        print(f"\n{d['charla']} turno {d['turno']}\nCliente: {d['cliente']}\nBot: {res['texto']}\n"
+              f"Pedido: {[p['id'] + ' x' + str(p['cantidad']) for p in estado['pedido']]}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--correr"]:
         correr(a[1])
     elif a[:1] == ["--ver"]:
         ver(a[1])
+    elif a[:1] == ["--rearmar"]:
+        rearmar(a[1])
     else:
         print(__doc__)

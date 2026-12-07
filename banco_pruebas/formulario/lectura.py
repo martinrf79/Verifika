@@ -15,17 +15,19 @@ _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
     "g": {"type": "integer", "description": "numero del grupo, desde 1, en el orden en que el cliente lo nombro"},
     "pedazo": {"type": "string", "description": "el pedazo literal del mensaje de donde sale este grupo"},
     "que": {"type": "string", "description": "lo pedido, con las palabras del cliente"},
-    "accion": {"type": "string", "enum": ["pedir", "consultar", "cambiar", "quitar", "reservar"]},
+    "accion": {"type": "string", "enum": ["pedir", "consultar", "cambiar", "quitar", "reservar", "listar"]},
     "rubro": {"type": "string", "enum": F.RUBROS},
     "nombrado": {"type": ["string", "null"]},
+    "de_lo_ofrecido": {"type": "boolean",
+                       "description": "true si elige entre lo que ya le mostramos: de las que mencionaste, de esas"},
     "cantidad": {"type": "integer", "description": "unidades de este grupo; 1 si no dijo"},
     "condiciones": {"type": "array", "items": F._COND},
     "orden": F._LINEA["properties"]["orden"],
     "consulta": F._LINEA["properties"]["consulta"],
     "depende_de": {"type": ["integer", "null"], "description": "g del grupo del que depende"},
     "si_cumple": {"type": ["string", "null"]}},
-    "required": ["g", "pedazo", "que", "accion", "rubro", "nombrado", "cantidad", "condiciones", "orden", "consulta",
-                 "depende_de", "si_cumple"]}
+    "required": ["g", "pedazo", "que", "accion", "rubro", "nombrado", "de_lo_ofrecido", "cantidad", "condiciones",
+                 "orden", "consulta", "depende_de", "si_cumple"]}
 
 _REGLA = {"type": "object", "additionalProperties": False, "properties": {
     "pedazo": {"type": "string", "description": "el pedazo literal del mensaje que dice este envio"},
@@ -50,8 +52,14 @@ ESQUEMA = {"type": "object", "additionalProperties": False, "properties": {
     "tienda": F.ESQUEMA["properties"]["tienda"],
     "tope": F.ESQUEMA["properties"]["tope"],
     "pago": F.ESQUEMA["properties"]["pago"],
-    "dudas": F.ESQUEMA["properties"]["dudas"]},
-    "required": ["grupos", "total_anunciado", "envios", "tienda", "tope", "pago", "dudas"]}
+    "dudas": F.ESQUEMA["properties"]["dudas"],
+    "resumen": {"type": "boolean", "description": "true si pide ver su pedido o el total: cuanto llevo, total"},
+    "cliente": {"type": "object", "additionalProperties": False, "properties": {
+        "nombre": {"type": ["string", "null"]}, "direccion": {"type": ["string", "null"]},
+        "localidad": {"type": ["string", "null"]}},
+        "required": ["nombre", "direccion", "localidad"],
+        "description": "los datos que dio el cliente de si mismo, tal como los escribio; null lo que no dijo"}},
+    "required": ["grupos", "total_anunciado", "envios", "tienda", "tope", "pago", "dudas", "resumen", "cliente"]}
 
 TAREA = """<tarea>
 Sos el que anota pedidos de una tienda de tecnologia de Argentina. No contestas al cliente: anotas lo que pidio y nada
@@ -65,7 +73,15 @@ Como se anota:
 - rubro: uno de la lista. "cualquiera" si pide algo de toda la tienda sin decir rubro. "fuera" si la tienda no vende eso.
 - condiciones: solo con columnas del indice y sus valores literales. Lo que no es columna va con campo "otra" y sus
   palabras en dicho. No inventes valores. "que no sea X" es niega true.
-- orden: "el mas barato" es precio asc; "el mas caro", precio desc.
+- orden: "el mas barato" es precio asc; "el mas caro", precio desc; "uno intermedio", "precio medio", precio medio.
+- accion listar: pregunta que hay, no por un producto: "que tenes", "que otra cosa tenes", "cuantos tipos de memorias
+  tenes", "dame 6 categorias", "en que tenes mas variedad". Un grupo con el rubro si lo dijo, o "cualquiera" si es
+  toda la tienda; si pide cuantas, en cantidad. El sistema le muestra el catalogo.
+- de_lo_ofrecido: true si elige entre lo que ya le mostramos, "de las que mencionaste la mas economica", "de esas
+  dame la mas cara", con el rubro de lo mostrado y el orden que pide. Si no, false.
+- resumen: true si pide ver lo que lleva: "cuanto llevo", "total actualizado", "que te pedi", "te pedi algo mas".
+- cliente: el nombre, la direccion y la localidad que dio, tal como los escribio. Un nombre y una direccion no son
+  productos: no van en grupos.
 - envios: NO cuentes ni repartas vos. Anota cada frase de envio como la dijo, en el orden en que la dijo:
   "un mouse y un teclado a Rosario" son dos reglas del_grupo con cuantos 1; "los dos primeros a La Plata" es
   los_primeros con cuantos 2; "el resto a Toledo" es el_resto; "todo a Cordoba" es todo; "las memorias a Salta" es
@@ -200,7 +216,7 @@ def resolver(lec, mensaje=""):
     lineas = []
     for x in grupos:
         base = {k: x.get(k) for k in ("que", "accion", "rubro", "nombrado", "condiciones", "orden", "consulta",
-                                       "depende_de", "si_cumple")}
+                                       "depende_de", "si_cumple", "de_lo_ofrecido")}
         us = [u for u in unidades if u["g"] == x["g"]]
         if not us:
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": x.get("cantidad"), "opciones": None,
@@ -212,7 +228,8 @@ def resolver(lec, mensaje=""):
         for dest, c in por.items():
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": c, "opciones": None, "destino": dest})
     return {"lineas": lineas, "tienda": lec.get("tienda") or [], "tope": lec.get("tope"), "pago": lec.get("pago") or [],
-            "dudas": dudas, "pedazos_que_no_estan": falsos, "condiciones_sin_respaldo": descartadas}
+            "dudas": dudas, "pedazos_que_no_estan": falsos, "condiciones_sin_respaldo": descartadas,
+            "resumen": bool(lec.get("resumen")), "cliente": lec.get("cliente") or {}}
 
 
 # ---- la cobertura: lo que el codigo puede ver que quedo sin anotar -------------------------------------------------
@@ -246,10 +263,10 @@ def cobertura(lec, mensaje):
         mensaje = mensaje.split("AHORA ESCRIBE:")[-1]
     faltan = []
     grupos = lec.get("grupos") or []
-    hay_consulta = any(g.get("consulta") for g in grupos)
+    hay_consulta = any(g.get("consulta") or g.get("accion") == "listar" for g in grupos)
     puntuales = [F_n(t.get("puntual")) for t in lec.get("tienda") or []]
     preguntas = [p.strip() for p in _PREGUNTA.findall(mensaje or "") if len(F_n(p)) > 3]
-    n_tienda = len(lec.get("tienda") or []) + (1 if hay_consulta else 0)
+    n_tienda = len(lec.get("tienda") or []) + (1 if hay_consulta else 0) + (1 if lec.get("resumen") else 0)
     pedazos = [F_n(g.get("pedazo"))[:15] for g in grupos if F_n(g.get("pedazo"))]
     sin = [p for p in preguntas if not any(pu and (pu[:15] in F_n(p) or F_n(p)[-20:] in pu) for pu in puntuales)
            and not any(pz in F_n(p) for pz in pedazos)]  # "tienen 3 monitores?" es un pedido, ya anotado
@@ -259,6 +276,7 @@ def cobertura(lec, mensaje):
     textos = " ".join(F_n(f"{g.get('nombrado') or ''} " + " ".join(f"{c.get('valor') or ''} {c.get('dicho') or ''}"
                                                                   for c in g.get("condiciones") or []))
                       for g in grupos)
+    textos += " " + F_n(" ".join(str(v or "") for v in (lec.get("cliente") or {}).values()))  # la direccion trae numero
     usados = {g.get("cantidad") for g in grupos} | {lec.get("total_anunciado"), lec.get("tope")}
     usados |= {p.get("porcentaje") for p in lec.get("pago") or []}
     usados |= {r.get("cuantos") for r in lec.get("envios") or []}

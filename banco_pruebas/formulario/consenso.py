@@ -141,7 +141,16 @@ def unir_casilla(forms):
     con_duda = [f for f in validos if f.get("dudas")]
     if len(con_duda) >= 2:
         dudas += list(con_duda[0]["dudas"])
-    return {"lineas": lineas, "tienda": tienda, "tope": tope, "pago": pago_f, "dudas": dudas}, not dudas
+    # el resumen y los datos del cliente no cuestan plata: siguen si los vieron dos lecturas, sin preguntar
+    resumen = sum(1 for f in validos if f.get("resumen")) >= 2
+    clientes = [f.get("cliente") or {} for f in validos]
+    cliente = {}
+    for campo in ("nombre", "direccion", "localidad"):
+        vals = [c.get(campo) for c in clientes if c.get(campo)]
+        if len(vals) >= 2:
+            cliente[campo] = vals[0]
+    return {"lineas": lineas, "tienda": tienda, "tope": tope, "pago": pago_f, "dudas": dudas, "resumen": resumen,
+            "cliente": cliente}, not dudas
 
 
 def unir(forms):

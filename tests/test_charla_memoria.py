@@ -1,0 +1,128 @@
+"""Las siete clases de falla de la revision a mano de M1, `banco_pruebas/formulario/REVISION_M1.md`, 7-dic. Cada test
+juega los turnos grabados de M1 con el codigo de hoy, sin modelo y sin red. Donde la falla venia de la lectura, el test
+le pone al formulario grabado la casilla nueva, como la anotaria la lectura: lo que se prueba es lo que el codigo hace
+con ella. Si la lectura la anota de verdad lo dice la corrida con el modelo, no este test."""
+import json
+import os
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "banco_pruebas", "formulario"))
+
+import lectura as L  # noqa: E402
+import respuesta as R  # noqa: E402
+
+M1 = [json.loads(x) for x in open(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", "M1.jsonl"),
+                                  encoding="utf-8")]
+
+
+def _jugar(charla, hasta, cambios=None):
+    """Los turnos de una charla de M1 hasta el turno dado, con la memoria de turno a turno. cambios: {turno: casillas}."""
+    estado, res = R.estado_vacio(), None
+    for d in M1:
+        if d["charla"] != charla or d["turno"] > hasta:
+            continue
+        form = {**(d["formulario"] or {"lineas": []}), **((cambios or {}).get(d["turno"]) or {})}
+        res = R.armar(form, estado)
+        estado = res["estado"]
+    return res
+
+
+def _linea(accion, rubro, cantidad=1, orden=("", ""), de_lo_ofrecido=False):
+    return {"que": "", "accion": accion, "rubro": rubro, "nombrado": None, "condiciones": [], "cantidad": cantidad,
+            "orden": {"campo": orden[0], "sentido": orden[1]}, "consulta": [], "destino": None,
+            "de_lo_ofrecido": de_lo_ofrecido}
+
+
+def test_clase1_el_catalogo_sin_rubro_lista_los_rubros_con_sus_modelos():
+    res = _jugar("P133|7", 5, {5: {"lineas": [_linea("listar", "cualquiera", 6)]}})
+    rubros = {k[0] for k in R.B.CLAVES}
+    nombrados = [r for r in rubros if f"{r} " in res["texto"]]
+    assert len(nombrados) == 6, res["texto"]
+    assert "Notebook: HP" not in res["texto"]
+
+
+def test_clase1_el_catalogo_de_un_rubro_dice_cuantos_hay_y_cuales():
+    res = _jugar("P136|6", 6, {6: {"lineas": [_linea("listar", "memoria ram")]}})
+    total = len(R.B.filtrar("memoria ram", {}))
+    assert f"De memoria ram tengo {total} modelos" in res["texto"]
+    assert len(res["estado"]["ultimos"]) == 4
+
+
+def test_clase1_toda_la_tienda_sin_filtro_es_catalogo_aunque_la_lectura_no_lo_anote():
+    res = _jugar("P123|5", 1)  # "que dispositivo para juegos tenes": consultar, cualquiera, uso Gaming
+    assert res["texto"].startswith("Tenemos") and "para juegos" in res["texto"]
+    assert res["estado"]["pedido"] == []
+
+
+def test_clase2_el_resumen_muestra_el_pedido_entero_con_su_cuenta():
+    res = _jugar("P131|9", 8, {8: {"lineas": [], "resumen": True}})
+    pedido = res["estado"]["pedido"]
+    assert len(pedido) == 4
+    total = sum(R.B.FUENTE[R._clave(p["id"])]["precio"] * p["cantidad"] for p in pedido)
+    assert R._pesos(total) in res["texto"] and "Tu pedido hasta acá" in res["texto"]
+
+
+def test_clase3_ninguna_respuesta_sale_vacia():
+    charla, estado, vacias = None, None, []
+    for d in M1:
+        if d["charla"] != charla:
+            charla, estado = d["charla"], R.estado_vacio()
+        res = R.armar(d["formulario"] or {"lineas": []}, estado)
+        estado = res["estado"]
+        if not res["texto"].strip():
+            vacias.append(f"{d['charla']} {d['turno']}")
+    assert vacias == [], f"vacias en {len(vacias)} de {len(M1)} turnos"
+
+
+def test_clase4_de_las_que_mencionaste_la_mas_economica_sale_de_lo_mostrado():
+    res = _jugar("P123|5", 4)  # la lectura grabada anoto cualquiera, precio asc, sin decir de lo ofrecido
+    ids = [p["id"] for p in res["estado"]["pedido"]]
+    assert ids == ["placa de video | MSI | Gaming X RX 7600"], ids
+
+
+def test_clase4_uno_intermedio_es_el_del_medio_del_rubro_mostrado():
+    res = _jugar("P133|7", 7, {7: {"lineas": [_linea("consultar", "cualquiera", 1, ("precio", "medio"), True)]}})
+    ks = sorted(R.B.filtrar("procesador", {}), key=lambda k: (R.B.FUENTE[k]["precio"], k))
+    medio = ks[len(ks) // 2]
+    assert f"{medio[1]} {medio[2]}" in res["texto"].split("También")[0], res["texto"]
+
+
+def test_clase5_el_mismo_producto_no_se_suma_dos_veces():
+    res = _jugar("P131|9", 4)  # turno 3 anoto el K380 y el 4 dice "el k380 negro sumalo"
+    ids = [p["id"] for p in res["estado"]["pedido"]]
+    assert ids.count("teclado | Logitech | K380") == 1, ids
+
+
+def test_clase6_nombre_y_localidad_quedan_anotados_y_la_localidad_es_el_destino():
+    cli = {"nombre": "Juan gonzalez", "direccion": "calle avellaneda 300", "localidad": "cordoba capital"}
+    res = _jugar("P123|5", 5, {5: {"cliente": cli}})
+    assert res["estado"]["cliente"]["nombre"] == "Juan gonzalez"
+    assert all(p["destino"] == "cordoba capital" for p in res["estado"]["pedido"])
+    assert "Juan gonzalez" in res["texto"] and "cordoba capital" in res["texto"]
+    assert "Datos del cliente: nombre Juan gonzalez" in R.estado_para_lectura(res["estado"])
+
+
+def test_clase7_el_valor_se_busca_por_la_palabra_que_tiene_la_tienda():
+    assert R._valor_de_la_tienda("material", "partes de aluminio") == "aluminio"
+    res = _jugar("P133|7", 8)
+    assert "no tengo con material" not in res["texto"] and "Aluminio" in res["texto"]
+
+
+def test_clase7_la_capacidad_no_cuenta_como_palabra_del_modelo():
+    res = _jugar("P131|9", 10)
+    ids = [p["id"] for p in res["estado"]["pedido"]]
+    assert "ssd | Samsung | 980 2TB" in ids and "ssd | Samsung | 980 1TB" not in ids
+    assert res["pregunta"] is None
+
+
+def test_el_esquema_de_la_lectura_es_estricto():
+    """La salida estricta pide que cada objeto declare como requeridas todas sus propiedades."""
+    def ver(s, donde="raiz"):
+        if s.get("type") == "object" or "properties" in s:
+            assert set(s["required"]) == set(s["properties"]), donde
+            for k, v in s["properties"].items():
+                ver(v, f"{donde}.{k}")
+        if "items" in s:
+            ver(s["items"], donde + "[]")
+    ver(L.ESQUEMA)

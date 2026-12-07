@@ -42,7 +42,16 @@ def _pesos(x):
 
 
 def estado_vacio():
-    return {"pedido": [], "ofrecidos": [], "pendiente": None, "tope": None, "pago": []}
+    """ultimos: lo que se le mostro en el ultimo turno con productos, para "de las que mencionaste". cliente: nombre,
+    direccion y localidad, si los dio."""
+    return {"pedido": [], "ofrecidos": [], "ultimos": [], "pendiente": None, "tope": None, "pago": [], "cliente": {}}
+
+
+def _completar(estado):
+    """Un estado grabado antes del 7-dic no trae ultimos ni cliente."""
+    for k, v in estado_vacio().items():
+        estado.setdefault(k, v)
+    return estado
 
 
 # ---------------------------------------------------------------- de la condicion anotada al filtro de la tienda
@@ -86,7 +95,7 @@ def filtros_de(conds, rubro=None):
             filtros[campo] = B.n(c.get("valor") or "si").startswith("si") and not niega
         else:
             clave = campo + ("_no" if niega else "")
-            valor = c.get("valor")
+            valor = _valor_de_la_tienda(campo, c.get("valor"))
             if not valor:
                 continue
             if campo in B.LISTAS and any(s in B.n(valor) for s in (" y ", ",", "/", "|")):
@@ -103,11 +112,109 @@ def filtros_de(conds, rubro=None):
     return filtros, unicos
 
 
+_VALORES = {c: [B.n(v) for v in vs] for c, vs in B.vocabulario()["valores"].items()}
+_VACIAS = {"partes", "parte", "para", "con", "color", "tipo", "material", "hecho", "hecha", "de", "que"}
+
+
+def _valor_de_la_tienda(campo, valor):
+    """El valor como esta en la tienda. "partes de aluminio" no es ningun valor de material, pero aluminio si: se busca
+    por la palabra que la tienda tiene. Si ninguna palabra esta, queda como lo dijo, y la busqueda dice que no hay."""
+    if not valor or campo not in _VALORES:
+        return valor
+    vals = _VALORES[campo]
+    if any(B.n(valor) == v or B._contiene(v, valor) for v in vals):
+        return valor
+    palabras = [w for w in B.n(valor).split() if len(w) > 2 and w not in _VACIAS]
+    dentro = [w for w in palabras if any(B._contiene(v, w) for v in vals)]
+    return dentro[0] if dentro else valor
+
+
 # ---------------------------------------------------------------- una linea contra la tienda
 
 def _orden(linea):
     o = linea.get("orden") or {}
     return {"campo": o["campo"], "sentido": o.get("sentido") or "asc"} if o.get("campo") else None
+
+
+def _clave(id_):
+    return tuple(id_.split(" | "))
+
+
+def _es_listar(linea, filtros):
+    """Una pregunta por el catalogo: "que tenes", "cuantos tipos de memorias", "dame seis categorias". La anota la
+    lectura como listar; y toda la tienda sin nombre, sin orden y sin un filtro que no sea el uso, tambien lo es."""
+    if linea.get("accion") == "listar":
+        return True
+    return (linea.get("rubro") == "cualquiera" and not linea.get("nombrado") and not _orden(linea)
+            and not linea.get("de_lo_ofrecido") and linea.get("accion") in ("consultar", None) and not filtros)
+
+
+def catalogo(linea, filtros):
+    """Lo que hay, por codigo: sin rubro, los rubros con cuantos modelos tiene cada uno; con rubro, cuantos modelos,
+    entre que precios, de que marcas, y los primeros por precio. El uso filtra aca: "para juegos"."""
+    usos = [B.n(c.get("valor")).split()[0] for c in linea.get("condiciones") or []
+            if c.get("campo") == "uso" and B.n(c.get("valor"))]
+    rubro = linea.get("rubro")
+    ks = B.filtrar("" if rubro in ("cualquiera", None) else rubro, filtros)
+    if usos:
+        ks = [k for k in ks if any(B._contiene(B.FUENTE[k].get("uso") or "", u) for u in usos)]
+    cuantos = linea.get("cantidad") if (linea.get("cantidad") or 1) > 1 else None
+    dichos = [c.get("dicho") for c in linea.get("condiciones") or [] if c.get("campo") == "uso" and c.get("dicho")]
+    para = (" " + dichos[0] if B.n(dichos[0]).startswith("para") else " para " + dichos[0]) if usos and dichos else ""
+    if not ks:
+        return {"tipo": "catalogo", "texto": f"No tengo modelos con eso{para}.", "ids": []}, None
+    if rubro in ("cualquiera", None):
+        por = {}
+        for k in ks:
+            por[k[0]] = por.get(k[0], 0) + 1
+        orden = sorted(por.items(), key=lambda x: -x[1])[:cuantos or len(por)]
+        t = (f"Tenemos {len(por)} rubros{para}" if not cuantos else f"Estos son {len(orden)} rubros{para}")
+        t += ", con cuántos modelos hay de cada uno: " + "; ".join(f"{r} {c}" for r, c in orden) + "."
+        return {"tipo": "catalogo", "texto": t, "ids": []}, "¿De qué rubro te muestro modelos?"
+    ks = sorted(ks, key=lambda k: (B.FUENTE[k]["precio"], k))
+    marcas = list(dict.fromkeys(k[1] for k in ks))
+    precios = [B.FUENTE[k]["precio"] for k in ks]
+    n_ver = min(len(ks), cuantos or 4)
+    t = (f"De {rubro} tengo {len(ks)} modelo{'s' if len(ks) > 1 else ''}{para}, de {_pesos(min(precios))} a "
+         f"{_pesos(max(precios))}, de {len(marcas)} marca{'s' if len(marcas) > 1 else ''}: {', '.join(marcas)}. ")
+    t += ("Los más económicos: " if n_ver < len(ks) else "Son: ") + "; ".join(
+        f"{k[1]} {k[2]} a {_pesos(B.FUENTE[k]['precio'])}" for k in ks[:n_ver]) + "."
+    pregunta = "¿Buscás alguna marca, precio o característica?" if n_ver < len(ks) else None
+    return {"tipo": "catalogo", "texto": t, "ids": [B.ident(k) for k in ks[:n_ver]]}, pregunta
+
+
+def de_lo_ofrecido(linea, estado, filtros):
+    """"De las que mencionaste, la mas economica": se elige entre lo que se le mostro en el ultimo turno, no en toda la
+    tienda. Devuelve la linea a buscar y, si se pudo elegir, el resultado; None si no hay nada ofrecido."""
+    cands = [i for i in (estado.get("ultimos") or estado.get("ofrecidos") or []) if _clave(i) in B.FUENTE]
+    rubro = linea.get("rubro")
+    if rubro not in ("cualquiera", None):
+        cands = [i for i in cands if B.n(_clave(i)[0]) == B.n(rubro)]
+    cands = [i for i in cands if all(B.cumple(B.FUENTE[_clave(i)], c, x) is not False for c, x in B.normalizar(filtros))]
+    if linea.get("nombrado"):
+        cands = [i for i in cands if B.nombra(linea["nombrado"], _clave(i))] or cands
+    if not cands:
+        return linea, None
+    o = _orden(linea)
+    rubros = {_clave(i)[0] for i in cands}
+    if o and o["sentido"] == "medio" and len(rubros) == 1:
+        # "uno intermedio" despues de ver el mas barato y el mas caro: el del medio de ese rubro entero
+        return {**linea, "rubro": rubros.pop()}, None
+    out = {"linea": linea, "filtros": filtros, "aparte": [], "elegidos": [], "opciones": [], "veredicto": None,
+           "no_hay": [], "casi": []}
+    if o:
+        def val(i):
+            v = B.FUENTE[_clave(i)].get(o["campo"])
+            return v if v is not None else float("inf")
+        cands = sorted(cands, key=val)
+        elegido = {"asc": cands[0], "desc": cands[-1]}.get(o["sentido"], cands[len(cands) // 2])
+        out["elegidos"] = [elegido]
+    elif len(cands) == 1:
+        out["elegidos"] = cands
+    else:
+        out["veredicto"] = "ambiguous"
+        out["opciones"] = cands[:OPCIONES]
+    return linea, out
 
 
 def identidad(nombrado, rubro, filtros):
@@ -139,7 +246,9 @@ def identidad(nombrado, rubro, filtros):
                 nombran = []
     modelos = list(dict.fromkeys(nombran))
     dichas = set(B.n(nombrado).split())
-    exactos = [k for k in modelos if set(B.n(k[2]).split()) <= dichas | {w for w in dichas for _ in [0]}]
+    # la capacidad no cuenta como palabra del modelo: "980 1TB" cambiado a 2TB es el 980 2TB, no el 980 PRO 2TB;
+    # la capacidad ya la decidio el filtro
+    exactos = [k for k in modelos if {w for w in B.n(k[2]).split() if not _CAPACIDAD.match(w)} <= dichas]
     if len(modelos) > 1 and len(exactos) == 1:  # "Samsung 980" es el 980, no el 980 PRO
         modelos = exactos
     if len(modelos) == 1:
@@ -149,11 +258,27 @@ def identidad(nombrado, rubro, filtros):
     return "not_found", []
 
 
+_CAPACIDAD = __import__("re").compile(r"^\d+(gb|tb)$")
+
+
 def resolver_linea(linea):
     rubro = linea.get("rubro")
     filtros, aparte = filtros_de(linea.get("condiciones"), rubro)
     out = {"linea": linea, "filtros": filtros, "aparte": aparte, "elegidos": [], "opciones": [], "veredicto": None,
            "no_hay": [], "casi": []}
+    o = _orden(linea)
+    if o and o["sentido"] == "medio" and not linea.get("nombrado"):
+        # "uno intermedio": el del medio, por ese campo, entre todo lo que cumple
+        r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, {"campo": o["campo"], "sentido": "asc"},
+                     cuantos=1000)
+        filas = r["filas"]
+        if filas:
+            m = len(filas) // 2
+            out["elegidos"] = [filas[m]["id"]]
+            out["opciones"] = [f["id"] for f in (filas[m - 1:m] + filas[m + 1:m + 2])]
+        else:
+            out["no_hay"] = r.get("ningun_producto_tiene") or []
+        return out
     cuantos_distintos = linea.get("cantidad") if rubro == "cualquiera" and _orden(linea) else 1
     if linea.get("nombrado"):
         # lo nombrado mas los valores que dijo: "el Samsung 980 de 2tb" es el 980 2TB
@@ -208,24 +333,42 @@ def _alternativa(texto):
 
 def armar(form, estado=None):
     """Del formulario a los bloques, la pregunta, el texto y el estado nuevo. Ningun dato sale del modelo."""
-    estado = json.loads(json.dumps(estado or estado_vacio()))
+    estado = _completar(json.loads(json.dumps(estado or estado_vacio())))
     bloques, renglones, preguntas = [], [], []
     vistas = {}
     mostrados = set()
+    vistos_turno = []  # lo que se le muestra en este turno: sera "lo ofrecido" del siguiente
+    toco_pedido = False
+    localidad = (estado.get("cliente") or {}).get("localidad") or ""
 
     def _a_cuentas(r, linea):
-        """Lo que se pide entra a la cuenta, por destino; lo que solo se consulta, no."""
+        """Lo que se pide entra a la cuenta, por destino; lo que solo se consulta, no. Un producto que ya esta en el
+        pedido no se suma dos veces: se actualiza su cantidad."""
+        nonlocal toco_pedido
         if linea.get("accion") not in ("pedir", "cambiar", "reservar", None) and not linea.get("destino"):
             return  # una consulta sin destino no se cotiza; "precio de dos mouse a Rosario" si
         cant = linea.get("cantidad") or 1
+        pide = linea.get("accion") in ("pedir", "cambiar", "reservar", None)
         for i in (r["elegidos"][:1] if linea.get("rubro") != "cualquiera" else r["elegidos"]):
+            rub = _clave(i)[0]
+            destino = linea.get("destino") or localidad
             renglones.append({"id": i, "cantidad": cant if linea.get("rubro") != "cualquiera" else 1,
-                              "destino": linea.get("destino") or ""})
+                              "destino": destino})
+            if not pide:
+                continue
+            toco_pedido = True
             if linea.get("accion") == "cambiar":
-                estado["pedido"] = [p for p in estado["pedido"] if p["rubro"] != linea.get("rubro")]
-            estado["pedido"].append({"id": i, "rubro": linea.get("rubro"), "cantidad": cant,
-                                     "destino": linea.get("destino") or "",
+                estado["pedido"] = [p for p in estado["pedido"] if B.n(p["rubro"]) != B.n(rub)
+                                    and B.n(p["rubro"]) != B.n(linea.get("rubro"))]
+            ya = next((p for p in estado["pedido"] if p["id"] == i and (p.get("destino") or "") in ("", destino)), None)
+            if ya:
+                ya["cantidad"] = cant
+                ya["destino"] = destino or ya.get("destino") or ""
+                ya["reservado"] = ya.get("reservado") or linea.get("accion") == "reservar"
+                continue
+            estado["pedido"].append({"id": i, "rubro": rub, "cantidad": cant, "destino": destino,
                                      "reservado": linea.get("accion") == "reservar"})
+
     nombradas = {(x.get("rubro"), x.get("destino")) for x in form.get("lineas") or [] if x.get("nombrado")}
     for linea in form.get("lineas") or []:
         rubro = linea.get("rubro")
@@ -242,9 +385,25 @@ def armar(form, estado=None):
         if linea.get("accion") == "quitar":
             antes = len(estado["pedido"])
             estado["pedido"] = [p for p in estado["pedido"] if p["rubro"] != rubro]
+            toco_pedido = toco_pedido or len(estado["pedido"]) < antes
             bloques.append({"tipo": "quitado", "texto": f"Saqué {rubro} del pedido." if len(estado["pedido"]) < antes
                             else f"No tenías {rubro} en el pedido."})
             continue
+        filtros0, _ = filtros_de(linea.get("condiciones"), rubro)
+        if _es_listar(linea, filtros0):
+            b, preg = catalogo(linea, filtros0)
+            bloques.append(b)
+            vistos_turno += b["ids"]
+            estado["ofrecidos"] += [i for i in b["ids"] if i not in estado["ofrecidos"]]
+            if preg:
+                preguntas.append(preg)
+            continue
+        r = None
+        referencia = linea.get("de_lo_ofrecido") or (
+            rubro == "cualquiera" and not linea.get("nombrado") and _orden(linea) and not filtros0)
+        if referencia and (estado.get("ultimos") or estado.get("ofrecidos")):
+            linea, r = de_lo_ofrecido(linea, estado, filtros0)
+            rubro = linea.get("rubro")
         clave = json.dumps([rubro, linea.get("nombrado"), linea.get("condiciones"), linea.get("orden"),
                             linea.get("accion"), linea.get("consulta")], sort_keys=True, ensure_ascii=False)
         if clave in vistas:  # la misma cosa a otro destino: un solo bloque, la cuenta va por destino
@@ -252,7 +411,7 @@ def armar(form, estado=None):
             vistas[clave + "#cant"] += linea.get("cantidad") or 1
             _a_cuentas(r, linea)
             continue
-        r = resolver_linea(linea)
+        r = r or resolver_linea(linea)
         vistas[clave] = r
         vistas[clave + "#cant"] = linea.get("cantidad") or 1
         partes = []
@@ -299,8 +458,25 @@ def armar(form, estado=None):
             titulo = "Para vos" if rubro == "cualquiera" else rubro.capitalize()
             bloques.append({"tipo": "producto", "rubro": rubro, "texto": f"{titulo}: " + " ".join(partes),
                             "elegidos": r["elegidos"]})
+        vistos_turno += [i for i in r["elegidos"] + r["opciones"] if i not in vistos_turno]
         estado["ofrecidos"] += [i for i in r["elegidos"] + r["opciones"] if i not in estado["ofrecidos"]]
         _a_cuentas(r, linea)
+    if vistos_turno:
+        estado["ultimos"] = vistos_turno
+    # los datos del cliente: el nombre y a donde va; la localidad es el destino de lo que no tenia
+    nuevo = {k: v for k, v in (form.get("cliente") or {}).items() if v}
+    if nuevo:
+        estado["cliente"] = {**(estado.get("cliente") or {}), **nuevo}
+        cli = estado["cliente"]
+        if nuevo.get("localidad"):
+            for p in estado["pedido"]:
+                if not p.get("destino"):
+                    p["destino"] = nuevo["localidad"]
+                    toco_pedido = True
+        datos = [f"a nombre de {cli['nombre']}" if cli.get("nombre") else "",
+                 f"envío a {', '.join(x for x in (cli.get('direccion'), cli.get('localidad')) if x)}"
+                 if cli.get("direccion") or cli.get("localidad") else ""]
+        bloques.append({"tipo": "cliente", "texto": "Anotado: " + ", ".join(d for d in datos if d) + "."})
     if form.get("tope"):
         estado["tope"] = form["tope"]
     pagos = [p for p in form.get("pago") or [] if any(m in B.n(p.get("medio")) for m in _MEDIOS)]
@@ -316,23 +492,16 @@ def armar(form, estado=None):
             t += f" {', '.join(no_acepta)} no figura entre nuestros medios de pago."
             form = {**form, "tienda": [*(form.get("tienda") or []), {"tema": "formas_pago", "puntual": ""}]}
         bloques.append({"tipo": "pago", "texto": t})
-    # las cuentas, con la misma funcion del banco
-    hay_pedido = any(x.get("destino") for x in renglones) or estado.get("tope") or estado.get("pago") \
-        or any((x.get("cantidad") or 1) > 1 for x in renglones)
-    if renglones and hay_pedido:
-        pago = [{"medio": p["medio"], "porcentaje": p["porcentaje"]} for p in estado["pago"] if p.get("porcentaje")]
-        c = O.cuentas(renglones, pago or None)
-        lineas_c = [f"{d or 'sin destino'}: productos {_pesos(s)}, envío "
-                    f"{_pesos(c['envio_por_destino'][d]) if isinstance(c['envio_por_destino'][d], int) else c['envio_por_destino'][d]}"
-                    for d, s in c["subtotal_por_destino"].items()]
-        t = "Cuentas: " + "; ".join(lineas_c) + f". Total de productos: {_pesos(c['total_productos'])}."
-        if estado.get("tope"):
-            t += (" Entra en tu tope." if c["total_productos"] <= estado["tope"]
-                  else f" Se pasa de tu tope de {_pesos(estado['tope'])}.")
-        if c.get("pago"):
-            t += " Pago: " + "; ".join(f"{p.get('medio')} {_pesos(p.get('monto') or 0)}" for p in c["pago"]
-                                       if isinstance(p, dict)) + "."
-        bloques.append({"tipo": "cuentas", "texto": t, "cuentas": c})
+    # las cuentas, con la misma funcion del banco: si el pedido cambio, sobre el pedido entero de la memoria
+    del_pedido = [{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""} for p in estado["pedido"]]
+    if form.get("resumen"):
+        bloques.append(resumen(estado))
+    elif toco_pedido or renglones:
+        cuenta = del_pedido if toco_pedido else renglones
+        hay_pedido = any(x.get("destino") for x in cuenta) or estado.get("tope") or estado.get("pago") \
+            or any((x.get("cantidad") or 1) > 1 for x in cuenta) or (toco_pedido and len(cuenta) > 1)
+        if cuenta and hay_pedido:
+            bloques.append(_bloque_cuentas(cuenta, estado))
     for t in form.get("tienda") or []:
         f = O._POR_TEMA.get(t.get("tema"))
         if f and t["tema"] not in {b.get("tema") for b in bloques}:
@@ -340,9 +509,54 @@ def armar(form, estado=None):
     preguntas += [_pregunta(d, form) for d in form.get("dudas") or []]
     preguntas = [p for p in dict.fromkeys(preguntas) if p]
     pregunta = " ".join(preguntas[:2]) if preguntas else None
+    if not bloques and not pregunta:
+        # nunca una respuesta vacia: "cual es tu nombre", un saludo, algo que no es pedido
+        bloques.append({"tipo": "atencion", "texto": "Soy el asistente de ventas de la tienda. Contame qué producto "
+                        "buscás y te paso precio y stock." if not estado["pedido"] else
+                        "¿Querés sumar algo más al pedido o lo cerramos?"})
     estado["pendiente"] = pregunta
     texto = "\n\n".join(b["texto"] for b in bloques) + (f"\n\n{pregunta}" if pregunta else "")
     return {"bloques": bloques, "pregunta": pregunta, "texto": texto.strip(), "estado": estado}
+
+
+def _bloque_cuentas(renglones, estado):
+    pago = [{"medio": p["medio"], "porcentaje": p["porcentaje"]} for p in estado["pago"] if p.get("porcentaje")]
+    c = O.cuentas(renglones, pago or None)
+    lineas_c = []
+    if list(c["subtotal_por_destino"]) == [""] and not estado.get("tope") and not c.get("pago"):
+        return {"tipo": "cuentas", "cuentas": c, "texto": f"Total del pedido: {_pesos(c['total_productos'])}. El envío "
+                "te lo cotizo cuando me digas la localidad."}
+    for d, s in c["subtotal_por_destino"].items():
+        e = c["envio_por_destino"][d]
+        if not d:
+            lineas_c.append(f"productos {_pesos(s)}, el envío te lo cotizo cuando me digas la localidad")
+        else:
+            lineas_c.append(f"{d}: productos {_pesos(s)}, envío "
+                            f"{('gratis' if e == 0 else _pesos(e)) if isinstance(e, int) else e}")
+    t = "Cuentas: " + "; ".join(lineas_c) + f". Total de productos: {_pesos(c['total_productos'])}."
+    if estado.get("tope"):
+        t += (" Entra en tu tope." if c["total_productos"] <= estado["tope"]
+              else f" Se pasa de tu tope de {_pesos(estado['tope'])}.")
+    if c.get("pago"):
+        t += " Pago: " + "; ".join(f"{p.get('medio')} {_pesos(p.get('monto') or 0)}" for p in c["pago"]
+                                   if isinstance(p, dict)) + "."
+    return {"tipo": "cuentas", "texto": t, "cuentas": c}
+
+
+def resumen(estado):
+    """"Cuanto llevo", "total actualizado", "te pedi algo mas": el pedido de la memoria, renglon por renglon, con la
+    cuenta. Sin pedido, se dice."""
+    if not estado["pedido"]:
+        return {"tipo": "resumen", "texto": "Todavía no anotaste nada en el pedido."}
+    items = []
+    for p in estado["pedido"]:
+        f = _fila(p["id"])
+        items.append(f"{p['cantidad']} {f['marca']} {f['modelo']}, {_pesos(f['precio'] * p['cantidad'])}"
+                     f"{' para ' + p['destino'] if p.get('destino') else ''}{', reservado' if p.get('reservado') else ''}")
+    c = _bloque_cuentas([{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""}
+                         for p in estado["pedido"]], estado)
+    return {"tipo": "resumen", "texto": "Tu pedido hasta acá: " + "; ".join(items) + ".\n\n" + c["texto"],
+            "cuentas": c["cuentas"]}
 
 
 def faq_texto(f):
@@ -383,10 +597,15 @@ def estado_para_lectura(estado):
     """Lo que la lectura del turno siguiente recibe de la memoria: el estado, no el texto de la charla."""
     if not estado or not (estado["pedido"] or estado["ofrecidos"] or estado["pendiente"]):
         return ""
+    estado = _completar(dict(estado))
     ped = "; ".join(f"{p['cantidad']} {p['id']}{' a ' + p['destino'] if p['destino'] else ''}" for p in estado["pedido"])
     ofr = "; ".join(f"{i + 1}) {x}" for i, x in enumerate(estado["ofrecidos"][-8:]))
+    ult = "; ".join(estado["ultimos"]) or "nada"
+    cli = ", ".join(f"{k} {v}" for k, v in (estado["cliente"] or {}).items() if v) or "no dio"
     return (f"<estado_de_la_charla>\nPedido anotado: {ped or 'nada'}\nOfrecido, con numero: {ofr or 'nada'}\n"
+            f"Lo ultimo que le mostramos: {ult}\n"
             f"Pregunta que le hicimos y espera respuesta: {estado['pendiente'] or 'ninguna'}\n"
+            f"Datos del cliente: {cli}\n"
             f"Tope: {estado['tope'] or 'no dijo'}\n</estado_de_la_charla>\n")
 
 
