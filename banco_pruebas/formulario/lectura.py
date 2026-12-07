@@ -10,6 +10,28 @@ La salida de `resolver` tiene la forma del formulario de la version 1, asi la va
     python3 banco_pruebas/formulario/formulario.py --correr G1L1 --casos G1 --v2
 """
 import formulario as F
+import buscador as _B
+
+# LA TRADUCCION, 7-dic: en las columnas de valores cerrados el modelo solo puede escribir un valor que la tienda tiene.
+# "para juegos", "para viciar" o "para jugar al fifa" se anotan Gaming: traduce el modelo, que entiende las mil formas de
+# decirlo, y el esquema garantiza que lo que escribe existe. Lo que no tiene valor en la tienda va como otra, con las
+# palabras del cliente. Las columnas de texto largo, como origen o nota, se filtran por palabras y quedan libres; la
+# marca tambien, porque una marca que la tienda no tiene se contesta "no tengo esa marca".
+_LIBRES = {"marca", "extra", "nota", "dimensiones", "origen", "contenido_caja", "garantia_detalle", "puertos", "bateria"}
+CERRADAS = {c: vs for c, vs in _B.vocabulario()["valores"].items() if c not in _LIBRES and c in F.CAMPOS}
+
+
+def _cond(campos, valores=None):
+    props = dict(F._COND["properties"])
+    props["campo"] = {"type": "string", "enum": campos}
+    if valores is not None:
+        props["valor"] = {"type": ["string", "null"], "enum": valores + [None],
+                          "description": "el valor de la tienda que corresponde a lo que dijo, o null"}
+    return {**F._COND, "properties": props}
+
+
+COND = {"anyOf": [_cond([c], vs) for c, vs in CERRADAS.items()]
+        + [_cond([c for c in F.CAMPOS if c not in CERRADAS])]}
 
 _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
     "g": {"type": "integer", "description": "numero del grupo, desde 1, en el orden en que el cliente lo nombro"},
@@ -21,7 +43,7 @@ _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
     "de_lo_ofrecido": {"type": "boolean",
                        "description": "true si elige entre lo que ya le mostramos: de las que mencionaste, de esas"},
     "cantidad": {"type": "integer", "description": "unidades de este grupo; 1 si no dijo"},
-    "condiciones": {"type": "array", "items": F._COND},
+    "condiciones": {"type": "array", "items": COND},
     "orden": F._LINEA["properties"]["orden"],
     "consulta": F._LINEA["properties"]["consulta"],
     "depende_de": {"type": ["integer", "null"], "description": "g del grupo del que depende"},
@@ -71,14 +93,19 @@ Como se anota:
 - grupos: cada cosa que pide, en el orden en que la nombro por primera vez, con su cantidad. "dos mouse" es un grupo de
   cantidad 2. Si pide lo mismo con condiciones distintas, son dos grupos. pedazo: copia literal del mensaje.
 - rubro: uno de la lista. "cualquiera" si pide algo de toda la tienda sin decir rubro. "fuera" si la tienda no vende eso.
-- condiciones: solo con columnas del indice y sus valores literales. Lo que no es columna va con campo "otra" y sus
-  palabras en dicho. No inventes valores. "que no sea X" es niega true.
+- condiciones: traduci lo que dice el cliente a la columna y al valor de la tienda: "para juegos", "para viciar" o
+  "para el fifa" es uso Gaming; "sin cables" es conexion inalambrico o bluetooth; "blanquito" es color Blanco. En dicho
+  van sus palabras. Si lo que pide no tiene columna o ningun valor de la tienda le corresponde, campo "otra" con sus
+  palabras. No inventes valores. "que no sea X" es niega true.
+- Si el mensaje completa una pregunta suya anterior, como "de las memorias ram" despues de preguntar el origen, anota
+  el grupo con el dato que habia preguntado en consulta.
 - orden: "el mas barato" es precio asc; "el mas caro", precio desc; "uno intermedio", "precio medio", precio medio.
 - accion listar: pregunta que hay, no por un producto: "que tenes", "que otra cosa tenes", "cuantos tipos de memorias
   tenes", "dame 6 categorias", "en que tenes mas variedad". Un grupo con el rubro si lo dijo, o "cualquiera" si es
   toda la tienda; si pide cuantas, en cantidad. El sistema le muestra el catalogo.
 - de_lo_ofrecido: true si elige entre lo que ya le mostramos, "de las que mencionaste la mas economica", "de esas
   dame la mas cara", con el rubro de lo mostrado y el orden que pide. Si no, false.
+- Si le preguntamos si le sumamos algo y dice que si, "dale", "sumalo", es un grupo pedir con de_lo_ofrecido true.
 - resumen: true si pide ver lo que lleva: "cuanto llevo", "total actualizado", "que te pedi", "te pedi algo mas".
 - cliente: el nombre, la direccion y la localidad que dio, tal como los escribio. Un nombre y una direccion no son
   productos: no van en grupos.
@@ -133,15 +160,27 @@ def actual(mensaje):
     return (mensaje or "").split("AHORA ESCRIBE:")[-1]
 
 
-_VALOR_DICHO = {"uso", "marca", "color", "material", "origen"}
+# la marca y el origen tienen que estar dichos: no se traducen. En las columnas cerradas, uso, color o material, el valor
+# es la traduccion del modelo y el respaldo es que sus palabras, el dicho, esten en el mensaje.
+_VALOR_DICHO = {"marca", "origen"}
 
 
-def respaldada(c, msg):
+_CONECTORES = {"con", "sin", "para", "que", "por", "los", "las", "una", "uno", "unos", "unas", "del", "mas", "muy"}
+
+
+def respaldada(c, msg, ajenas=frozenset()):
     """Una condicion tiene respaldo si lo que el cliente dijo esta en el mensaje: la mitad de las palabras de su dicho,
-    o la raiz del valor. Lo que es otra son las palabras del cliente y queda siempre. Sin mensaje no se controla."""
+    o la raiz del valor. Lo que es otra son las palabras del cliente y queda siempre. Sin mensaje no se controla.
+    ajenas: las palabras del rubro y de las otras condiciones del grupo. Una traduccion, un valor que el cliente no dijo
+    tal cual, se respalda solo con palabras propias: "mouse inalambrico chiquito" no respalda uso Gaming, porque mouse
+    es el rubro e inalambrico es otra condicion; "para viciar" si."""
     if not msg or c.get("campo") == "otra":
         return True
     valor = F_n(c.get("valor"))
+    if c.get("campo") in CERRADAS and valor and valor[:4] not in msg:
+        propias = [w for w in F_n(c.get("dicho")).split() if len(w) >= 3 and w not in _CONECTORES]
+        if not propias or any(w in ajenas for w in propias):
+            return False
     if c.get("campo") in _VALOR_DICHO and valor:
         # en estas columnas el valor es una palabra que el cliente tiene que haber dicho, o su raiz
         sin = {"gaming": ("jueg", "jug", "gam"), "oficina": ("ofic", "trabaj"), "streaming": ("stream",)}
@@ -163,7 +202,12 @@ def resolver(lec, mensaje=""):
     grupos = sorted(lec.get("grupos") or [], key=lambda x: x.get("g") or 0)
     descartadas = []
     for x in grupos:
-        buenas = [c for c in x.get("condiciones") or [] if respaldada(c, msg_actual)]
+        conds = x.get("condiciones") or []
+
+        def ajenas(c):
+            otras = " ".join(F_n(o.get("dicho")) for o in conds if o is not c)
+            return frozenset(w for w in (F_n(x.get("rubro")) + " " + otras).split() if len(w) >= 3)
+        buenas = [c for c in conds if respaldada(c, msg_actual, ajenas(c))]
         descartadas += [f"{x.get('rubro')}: {c.get('campo')} {c.get('valor') or ''}".strip()
                         for c in x.get("condiciones") or [] if c not in buenas]
         x["condiciones"] = buenas

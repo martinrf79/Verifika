@@ -58,7 +58,7 @@ def test_clase1_toda_la_tienda_sin_filtro_es_catalogo_aunque_la_lectura_no_lo_an
 def test_clase2_el_resumen_muestra_el_pedido_entero_con_su_cuenta():
     res = _jugar("P131|9", 8, {8: {"lineas": [], "resumen": True}})
     pedido = res["estado"]["pedido"]
-    assert len(pedido) == 4
+    assert len(pedido) == 3  # la memoria del turno 7 la eligio el codigo: se propuso, no entro sola
     total = sum(R.B.FUENTE[R._clave(p["id"])]["precio"] * p["cantidad"] for p in pedido)
     assert R._pesos(total) in res["texto"] and "Tu pedido hasta acá" in res["texto"]
 
@@ -116,6 +116,52 @@ def test_clase7_la_capacidad_no_cuenta_como_palabra_del_modelo():
     assert res["pregunta"] is None
 
 
+def test_lo_que_elige_el_codigo_se_propone_y_entra_cuando_el_cliente_dice_que_si():
+    res = _jugar("P131|9", 7)  # "y una memoria ram de 16 negro, 2 unidades": el cliente no eligio cual
+    assert "¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?" in res["texto"]
+    assert all("memoria" not in p["rubro"] for p in res["estado"]["pedido"])
+    si = {"lineas": [_linea("pedir", "memoria ram", 1, de_lo_ofrecido=True)]}
+    res2 = R.armar(si, res["estado"])
+    mem = [p for p in res2["estado"]["pedido"] if p["rubro"] == "memoria ram"]
+    assert [(p["id"], p["cantidad"]) for p in mem] == [("memoria ram | Kingston | Fury Beast DDR4 3200 16GB", 2)]
+
+
+def test_lo_que_el_codigo_eligio_por_un_criterio_del_cliente_entra_al_pedido():
+    form = {"lineas": [{**_linea("pedir", "mouse", 2, ("precio", "asc")), "destino": "Rosario"}]}
+    res = R.armar(form)
+    assert [p["id"] for p in res["estado"]["pedido"]] == ["mouse | Genius | DX-110"]
+
+
+def test_primero_quien_es_despues_si_cumple():
+    form = {"lineas": [{**_linea("consultar", "procesador"), "nombrado": "Ryzen 5 7600",
+                        "condiciones": [{"campo": "material", "valor": "aluminio", "min": None, "max": None,
+                                         "niega": False, "dicho": "partes de aluminio"}]}]}
+    res = R.armar(form)
+    assert "no lo tengo" not in res["texto"] and "Ryzen 5 7600" in res["texto"]
+    assert "Lo que pediste de material" in res["texto"]
+
+
+def test_con_orden_es_busqueda_aunque_la_lectura_diga_listar():
+    form = {"lineas": [_linea("listar", "procesador", 1, ("precio", "desc")),
+                       _linea("listar", "procesador", 1, ("precio", "asc"))]}
+    res = R.armar(form)
+    caro = max(R.B.filtrar("procesador", {}), key=lambda k: R.B.FUENTE[k]["precio"])
+    barato = min(R.B.filtrar("procesador", {}), key=lambda k: R.B.FUENTE[k]["precio"])
+    assert caro[2] in res["texto"] and barato[2] in res["texto"] and "tengo 19 modelos" not in res["texto"]
+
+
+def test_un_uso_que_la_tienda_no_tiene_no_dice_que_no_hay_nada():
+    res = R.armar({"lineas": [{**_linea("listar", "cualquiera"), "condiciones": [
+        {"campo": "uso", "valor": "juegos", "min": None, "max": None, "niega": False, "dicho": "para juegos"}]}]})
+    assert "No tengo" not in res["texto"] and res["texto"].startswith("Tenemos")
+
+
+def test_el_valor_cerrado_solo_puede_ser_uno_de_la_tienda():
+    """La traduccion la hace el modelo y el esquema la ata: en uso solo entran los valores que la tienda tiene."""
+    rama = next(b for b in L.COND["anyOf"] if b["properties"]["campo"]["enum"] == ["uso"])
+    assert "Gaming" in rama["properties"]["valor"]["enum"] and "juegos" not in rama["properties"]["valor"]["enum"]
+
+
 def test_el_esquema_de_la_lectura_es_estricto():
     """La salida estricta pide que cada objeto declare como requeridas todas sus propiedades."""
     def ver(s, donde="raiz"):
@@ -125,4 +171,6 @@ def test_el_esquema_de_la_lectura_es_estricto():
                 ver(v, f"{donde}.{k}")
         if "items" in s:
             ver(s["items"], donde + "[]")
+        for i, b in enumerate(s.get("anyOf") or []):
+            ver(b, f"{donde}|{i}")
     ver(L.ESQUEMA)
