@@ -145,7 +145,8 @@
    ]
   },
   "mensaje_plano": "te pido 4 cosas. 1 fuente que no sea Asus que no pase de 136000 pesos el mas barato, 1 a catamarca. 2 notebook de marca Asus que no pase de 1428000 pesos, 1 a cosquin y 1 a concordia. 70 por ciento con mastercard y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, te pido 4 cosas: dos notebooks Asus que no pasen de $1.428.000, una para Cosquín y otra para Concordia, y una fuente que no sea Asus, la más barata que tengan y que no pase de $136.000, para Catamarca. Pago el 70% con Mastercard y el 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G002",
@@ -296,7 +297,8 @@
    ]
   },
   "mensaje_plano": "1 webcam de marca Genius, 1 a salta. 1 gabinete con luces el mas barato, 1 a salta. 3 cooler que no pase de 97000 pesos, 1 a salta y 2 a junin. 50 por ciento con mastercard y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria 1 webcam Genius y un gabinete con luces, el mas barato, los dos a Salta. Tambien 3 coolers que no pasen de 97 lucas, uno a Salta y dos a Junín. Pago 50% con Mastercard y 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G003",
@@ -354,7 +356,8 @@
    "tope": 800000
   },
   "mensaje_plano": "3 silla gamer que no pase de 400000 pesos, 2 a rawson y 1 a rio gallegos. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 sillas gamer que no pasen de 400 lucas, dos a Rawson y una a Río Gallegos. Igual no quiero gastar más de 800 lucas.",
+  "perdio": []
  },
  {
   "clave": "G004",
@@ -531,7 +534,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "2 placa de video que no sea Zotac de 16 gb o mas, 2 a bahia blanca. 2 monitor de marca Dell, 2 a bahia blanca. 1 notebook, 1 a bahia blanca. 1 webcam que no pase de 114000 pesos, 1 a bahia blanca. tambien quiero un heladera. como se puede pagar. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 placas de video que no sean Zotac, de 16 GB o más, y 2 monitores Dell, todo eso a Bahía Blanca. También una notebook y una webcam que no pase de 114000 pesos, a Bahía Blanca también. Y aparte quiero una heladera. No quiero gastar más de 1200000, ¿cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G005",
@@ -665,7 +669,8 @@
    ]
   },
   "mensaje_plano": "3 fuente que no pase de 136000 pesos, 2 a catamarca y 1 a trelew. 1 router que no sea Mercusys el mas barato, 1 a catamarca. tambien quiero un escritorio. si hay cuotas sin interes. que garantia tiene. 30 por ciento con mercado pago y 70 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola! Quería 3 fuentes de hasta 136 lucas, dos para Catamarca y una para Trelew. También un router, que no sea Mercusys, el más barato que tengan, para Catamarca, y un escritorio. ¿Hay cuotas sin interés? ¿Qué garantía tienen? Pago el 30% con Mercado Pago y el 70% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G006",
@@ -744,7 +749,8 @@
    }
   },
   "mensaje_plano": "1 mouse Logitech G502 X, 1 a ushuaia. 2 tablet que no sea Lenovo, 2 a ushuaia",
-  "mensaje": null
+  "mensaje": "Hola, queria un Logitech G502 X y dos tablets que no sean Lenovo, todo para Ushuaia.",
+  "perdio": []
  },
  {
   "clave": "G007",
@@ -849,7 +855,8 @@
    }
   },
   "mensaje_plano": "1 almacenamiento externo, 1 a villa maria. 1 router color blanco que no pase de 98000 pesos, 1 a corrientes. 1 monitor, 1 a obera",
-  "mensaje": null
+  "mensaje": "Hola, queria un router blanco que no pase de 98000 pesos para Corrientes, un monitor para Oberá y un almacenamiento externo para Villa María.",
+  "perdio": []
  },
  {
   "clave": "G008",
@@ -892,7 +899,8 @@
    ]
   },
   "mensaje_plano": "3 tablet, 3 a tandil. tambien quiero un televisor",
-  "mensaje": null
+  "mensaje": "Che, también quería 3 tablets para Tandil y un televisor.",
+  "perdio": []
  },
  {
   "clave": "G009",
@@ -1010,7 +1018,8 @@
    }
   },
   "mensaje_plano": "3 almacenamiento externo Toshiba Canvio Advance 1TB, 3 a cordoba. 3 procesador de marca Intel, 3 a cordoba. 3 teclado que no sea Genius el mas barato, 3 a cordoba",
-  "mensaje": null
+  "mensaje": "Buenas, quería 3 teclados que no sean Genius, los más baratos, 3 procesadores Intel y 3 discos externos Toshiba Canvio Advance de 1TB, todo a Córdoba.",
+  "perdio": []
  },
  {
   "clave": "G010",
@@ -1086,7 +1095,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo de 2000 gb o mas que no pase de 113000 pesos, 1 a la rioja. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería un almacenamiento externo de 2000 GB o más, que no pase de 113 lucas, para La Rioja. Ah, y quería saber si hay precio por cantidad.",
+  "perdio": []
  },
  {
   "clave": "G011",
@@ -1208,7 +1218,8 @@
    "tope": 300000
   },
   "mensaje_plano": "2 parlante Logitech Z906 5.1, 1 a villa mercedes y 1 a general roca. 1 router de marca Mercusys, 1 a general roca. 2 fuente Asus ROG Strix 850W Gold, 2 a general roca. tambien quiero un consolas. si hay precio por cantidad. cuanto tarda en llegar. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 parlantes Logitech Z906 5.1, uno para Villa Mercedes y otro para General Roca; el router Mercusys y las 2 fuentes Asus ROG Strix 850W Gold tambien para General Roca. Tambien quiero una consola. Hay precio por cantidad? y cuanto tarda en llegar? No quiero gastar mas de 300000.",
+  "perdio": []
  },
  {
   "clave": "G012",
@@ -1299,7 +1310,8 @@
    }
   },
   "mensaje_plano": "2 tablet, 1 a tandil y 1 a villa general belgrano. 1 router que no pase de 98000 pesos, 1 a tandil. 1 impresora el mas barato, 1 a parana",
-  "mensaje": null
+  "mensaje": "Hola, quería una impresora, la más barata, para Paraná, y dos tablets: una para Tandil y otra para Villa General Belgrano. También un router que no pase de 98 lucas para Tandil.",
+  "perdio": []
  },
  {
   "clave": "G013",
@@ -1358,7 +1370,8 @@
    ]
   },
   "mensaje_plano": "1 teclado el mas barato, 1 a neuquen. tambien quiero un smartphones. en que horario atienden. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria el teclado mas barato, uno para Neuquén. Tambien quiero un smartphone. En que horario atienden? Y que garantia tiene?",
+  "perdio": []
  },
  {
   "clave": "G014",
@@ -1411,7 +1424,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 mouse que no sea Logitech. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, queria un mouse que no sea Logitech, y no gastar mas de 500000.",
+  "perdio": []
  },
  {
   "clave": "G015",
@@ -1459,7 +1473,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 cargador el mas barato, 1 a olavarria. en que horario atienden. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, no quiero gastar más de 2 millones, quería un cargador, el más barato, para Olavarría. ¿En qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G016",
@@ -1530,7 +1545,8 @@
    ]
   },
   "mensaje_plano": "3 motherboard MSI B550 Tomahawk. 1 cargador. 1 microfono FIFINE AmpliGame A6T. tambien quiero un drone. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Quería 3 motherboards MSI B550 Tomahawk, un cargador y también un drone. Ah, y un micrófono FIFINE AmpliGame A6T. Cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G017",
@@ -1635,7 +1651,8 @@
    ]
   },
   "mensaje_plano": "2 tablet color gris el mas barato. 1 fuente de marca Corsair el mas caro. tambien quiero un camara de fotos. cuanto tarda en llegar. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, quería una cámara de fotos también, dos tablets grises, las más baratas, y una fuente Corsair, la más cara. ¿Cuánto tarda en llegar? ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G018",
@@ -1745,7 +1762,8 @@
    ]
   },
   "mensaje_plano": "2 teclado inalambrico el mas barato, 2 a san luis. 2 parlante, 2 a san luis. 1 webcam Razer Kiyo X, 1 a san luis. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Buenas, queria 2 teclados inalambricos, los mas baratos, y 2 parlantes, todo para San Luis. Tambien una webcam Razer Kiyo X para San Luis. Se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G019",
@@ -1827,7 +1845,8 @@
    ]
   },
   "mensaje_plano": "1 microfono que no pase de 172000 pesos, 1 a almafuerte. si hacen factura A. 30 por ciento con mastercard y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería un micrófono que no pase de 172000 pesos, para Almafuerte. Se puede pagar 30% con Mastercard y 70% por transferencia? Y hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G020",
@@ -1894,7 +1913,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 router de marca TP-Link el mas barato. 2 teclado Genius KB-110X",
-  "mensaje": null
+  "mensaje": "Hola, queria el router TP-Link mas barato y dos teclados Genius KB-110X, gracias.",
+  "perdio": []
  },
  {
   "clave": "G021",
@@ -2030,7 +2050,8 @@
    ]
   },
   "mensaje_plano": "te pido 6 cosas. 3 tablet de marca Xiaomi, 1 a general roca y 2 a pergamino. 3 notebook color plata que no pase de 1428000 pesos, 1 a pergamino y 2 a villa carlos paz. 1 motherboard, 1 a villa carlos paz. tambien quiero un ps4",
-  "mensaje": null
+  "mensaje": "Hola, te pido 6 cosas: 3 tablets Xiaomi, una para General Roca y dos para Pergamino; 3 notebooks color plata que no pasen de 1.428.000 pesos, una a Pergamino y dos a Villa Carlos Paz. También un motherboard para Villa Carlos Paz y un PS4.",
+  "perdio": []
  },
  {
   "clave": "G022",
@@ -2144,7 +2165,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer que no pase de 400000 pesos, 1 a obera. 2 webcam AverMedia PW313, 2 a obera. 1 memoria ram de 16 gb o mas, 1 a obera. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, ando buscando una silla gamer de hasta 400 lucas, dos webcam AverMedia PW313 y una memoria RAM de 16 GB o más, todo para Oberá. Y si hay cuotas sin interés, me sirve también.",
+  "perdio": []
  },
  {
   "clave": "G023",
@@ -2285,7 +2307,8 @@
    ]
   },
   "mensaje_plano": "1 teclado color blanco que no sea Redragon el mas barato, 1 a general pico. 3 impresora HP Smart Tank 720, 2 a general pico y 1 a rio cuarto. 1 cargador color negro, 1 a rio cuarto. tambien quiero un smartwatches",
-  "mensaje": null
+  "mensaje": "Hola, también quería un smartwatch. Un cargador negro para Río Cuarto, y las 3 impresoras HP Smart Tank 720: 2 para General Pico y 1 para Río Cuarto. Ah, y un teclado blanco, el más barato que no sea Redragon, para General Pico.",
+  "perdio": []
  },
  {
   "clave": "G024",
@@ -2390,7 +2413,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "1 notebook que no pase de 1428000 pesos el mas caro. 1 impresora que no pase de 328000 pesos color blanco. tambien quiero un televisores. cuanto sale el envio. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Hola, quería una notebook, la más cara que no pase de 1.428.000 pesos, y una impresora blanca de hasta 328.000. También quiero un televisor. No quiero gastar más de 1.200.000 en total, ¿cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G025",
@@ -2481,7 +2505,8 @@
    ]
   },
   "mensaje_plano": "1 fuente el mas caro, 1 a rawson. 2 parlante JBL Go 3, 2 a rawson. 3 mouse HyperX Pulsefire Core, 3 a rawson. si hay cuotas sin interes. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, quería la fuente más cara, dos JBL Go 3 y tres HyperX Pulsefire Core, todo para Rawson. ¿Hay cuotas sin interés? ¿Y qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G026",
@@ -2572,7 +2597,8 @@
    ]
   },
   "mensaje_plano": "1 cooler de marca DeepCool, 1 a general roca. 1 auriculares, 1 a necochea. tambien quiero un smartphone. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, queria un smartphone tambien, un cooler DeepCool para General Roca y unos auriculares para Necochea. Se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G027",
@@ -2623,7 +2649,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 silla gamer color negro y azul el mas caro",
-  "mensaje": null
+  "mensaje": "Hola, queria una silla gamer negra y azul, la mas cara.",
+  "perdio": []
  },
  {
   "clave": "G028",
@@ -2697,7 +2724,8 @@
    }
   },
   "mensaje_plano": "2 cooler, 1 a la plata y 1 a godoy cruz. 1 gabinete que no pase de 172000 pesos, 1 a godoy cruz",
-  "mensaje": null
+  "mensaje": "Buenas, necesito dos coolers, uno para La Plata y el otro para Godoy Cruz, y un gabinete que no pase de 172000 pesos para Godoy Cruz, gracias.",
+  "perdio": []
  },
  {
   "clave": "G029",
@@ -2772,7 +2800,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo que no sea Seagate, 1 a villa mercedes. tambien quiero un lavarropas. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, queria un almacenamiento externo que no sea Seagate, para Villa Mercedes, y tambien un lavarropas. En que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G030",
@@ -2836,7 +2865,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "te pido 5 cosas. 2 almacenamiento externo que no pase de 113000 pesos el mas caro. 2 fuente. tambien quiero un consolas. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, te pido 5 cosas: dos de almacenamiento externo, que el más caro no pase de 113 lucas, dos fuentes y también una consola. No quiero gastar más de 2 millones.",
+  "perdio": []
  },
  {
   "clave": "G031",
@@ -2891,7 +2921,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer que no pase de 400000 pesos. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Buenas, quería una silla gamer que no pase de 400 lucas, y si se puede devolver si no me gusta.",
+  "perdio": []
  },
  {
   "clave": "G032",
@@ -2984,7 +3015,8 @@
    ]
   },
   "mensaje_plano": "2 cooler Noctua NH-U12S Redux, 2 a villa mercedes. 1 cargador que no sea Xiaomi, 1 a villa mercedes. si hacen factura A. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria pedir 2 cooler Noctua NH-U12S Redux y un cargador que no sea Xiaomi, todo para Villa Mercedes. Hacen factura A? Y cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G033",
@@ -3078,7 +3110,8 @@
    "tope": 800000
   },
   "mensaje_plano": "1 impresora con pantalla tactil con cable el mas caro, 1 a san salvador de jujuy. si hacen factura A. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, queria la impresora con pantalla tactil, con cable, la mas cara, para San Salvador de Jujuy. No quiero gastar mas de 800 lucas, y queria saber si hacen factura A.",
+  "perdio": []
  },
  {
   "clave": "G034",
@@ -3184,7 +3217,8 @@
    ]
   },
   "mensaje_plano": "1 cargador que no sea UGREEN. 1 impresora Canon Pixma G2160. 2 procesador de 12 nucleos o mas. tambien quiero un escritorio. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, quería un escritorio también, un cargador que no sea UGREEN y dos procesadores de 12 núcleos o más. Ah, y una impresora Canon Pixma G2160. ¿Cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G035",
@@ -3286,7 +3320,8 @@
    ]
   },
   "mensaje_plano": "2 auriculares color blanco que no sea JBL el mas caro. tambien quiero un ps5. que garantia tiene. 50 por ciento con transferencia y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 auriculares blancos, que no sean JBL, los más caros, y también un PS5. Qué garantía tiene? Pago el 50% por transferencia y el otro 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G036",
@@ -3342,7 +3377,8 @@
    ]
   },
   "mensaje_plano": "2 silla gamer color negro el mas caro. tambien quiero un smartwatch",
-  "mensaje": null
+  "mensaje": "Hola, quiero 2 sillas gamer negras, las más caras, y también un smartwatch.",
+  "perdio": []
  },
  {
   "clave": "G037",
@@ -3458,7 +3494,8 @@
    ]
   },
   "mensaje_plano": "2 parlante Logitech Z207 Bluetooth, 2 a carlos paz. 1 memoria ram que no sea Kingston de 16 gb o mas, 1 a carlos paz. 2 teclado Genius Slimstar 130, 2 a carlos paz. tambien quiero un iphones",
-  "mensaje": null
+  "mensaje": "Buenas, también quiero un iPhone. Y serían dos parlantes Logitech Z207 Bluetooth, dos teclados Genius Slimstar 130 y una memoria RAM que no sea Kingston, de 16 GB o más; todo a Carlos Paz.",
+  "perdio": []
  },
  {
   "clave": "G038",
@@ -3531,7 +3568,8 @@
    "tope": 500000
   },
   "mensaje_plano": "te pido 2 cosas. 2 microfono Shure MV7, 2 a eldorado. 1 parlante, 1 a eldorado. si hay cuotas sin interes. cuanto tarda en llegar. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Buenas, te pido 2 cosas: 2 micrófonos Shure MV7 y un parlante, todo para Eldorado. No quiero gastar más de 500000, hay cuotas sin interés? Y cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G039",
@@ -3595,7 +3633,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "2 silla gamer. 1 motherboard de marca Gigabyte. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Hola, queria pedir 2 sillas gamer y una motherboard Gigabyte, no quiero gastar mas de 1200000.",
+  "perdio": []
  },
  {
   "clave": "G040",
@@ -3725,7 +3764,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 silla gamer color negro y rojo el mas caro, 1 a posadas. 1 webcam Genius FaceCam 2000X, 1 a posadas. 1 cooler que no sea DeepCool que no pase de 97000 pesos, 1 a posadas. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, no quiero gastar más de 500 lucas en total. Me llevo una webcam Genius FaceCam 2000X y un cooler que no sea DeepCool, de hasta 97 lucas, los dos a Posadas. También una silla gamer negra y roja, la más cara, a Posadas.",
+  "perdio": []
  },
  {
   "clave": "G041",
@@ -3773,7 +3813,8 @@
    ]
   },
   "mensaje_plano": "1 monitor MSI G274F. si hacen factura A. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, queria un monitor MSI G274F, hacen factura A? Y hay cuotas sin interes?",
+  "perdio": []
  },
  {
   "clave": "G042",
@@ -3862,7 +3903,8 @@
    ]
   },
   "mensaje_plano": "te pido 3 cosas. 1 tablet Samsung Galaxy Tab S9 FE, 1 a dean funes. 1 microfono Razer Seiren Mini, 1 a rio grande. en que horario atienden. 50 por ciento con visa y 50 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, te pido 3 cosas: una tablet Samsung Galaxy Tab S9 FE para Dean Funes y un micrófono Razer Seiren Mini para Río Grande. Pago 50% con Visa y 50% por transferencia. ¿En qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G043",
@@ -3933,7 +3975,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "2 procesador que no pase de 328000 pesos. 3 cargador Anker 511 Nano 3. 2 parlante",
-  "mensaje": null
+  "mensaje": "Buenas, quería 3 cargadores Anker 511 Nano 3 y 2 parlantes. También 2 procesadores, que no pasen de 328 lucas.",
+  "perdio": []
  },
  {
   "clave": "G044",
@@ -4018,7 +4061,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo, 1 a san miguel de tucuman. 1 mouse con luces, 1 a la falda. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, quería un mouse con luces para La Falda y un almacenamiento externo para San Miguel de Tucumán, y si tienen cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G045",
@@ -4078,7 +4122,8 @@
    }
   },
   "mensaje_plano": "1 fuente de marca EVGA, 1 a pergamino",
-  "mensaje": null
+  "mensaje": "Hola, queria una fuente EVGA para Pergamino, gracias.",
+  "perdio": []
  },
  {
   "clave": "G046",
@@ -4176,7 +4221,8 @@
    ]
   },
   "mensaje_plano": "3 tablet que no pase de 294000 pesos, 1 a san juan y 1 a corrientes y 1 a godoy cruz. tambien quiero un smart tv. si se puede devolver si no le gusta. en que horario atienden. 70 por ciento con mercado pago y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 tablets que no pasen de 294.000 pesos: una para San Juan, otra para Corrientes y la otra para Godoy Cruz. Tambien un smart TV. Se puede devolver si no le gusta? Y en que horario atienden? Pago el 70% con Mercado Pago y el 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G047",
@@ -4295,7 +4341,8 @@
    ]
   },
   "mensaje_plano": "te pido 8 cosas. 2 auriculares color negro. 3 webcam que no pase de 114000 pesos que no sea AverMedia. 2 motherboard Gigabyte B760M DS3H. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, te pido 8 cosas: dos auris negros, tres webcams que no pasen de 114.000 pesos y que no sean AverMedia, y dos mother Gigabyte B760M DS3H. Ah, y si no le gusta, ¿se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G048",
@@ -4427,7 +4474,8 @@
    ]
   },
   "mensaje_plano": "2 mouse con cable, 2 a villa dolores. 1 cargador de marca Anker color blanco el mas barato, 1 a villa dolores. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 mouse con cable y un cargador Anker blanco, el mas barato. Todo a Villa Dolores. Como se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G049",
@@ -4624,7 +4672,8 @@
    ]
   },
   "mensaje_plano": "1 memoria ram el mas caro, 1 a godoy cruz. 1 cargador que no sea Xiaomi, 1 a godoy cruz. 1 mouse inalambrico el mas caro, 1 a godoy cruz. 3 tablet color gris el mas barato, 3 a godoy cruz. tambien quiero un ps4. si se puede devolver si no le gusta. que garantia tiene. 70 por ciento con mercado pago y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería una memoria RAM, la más cara, un cargador que no sea Xiaomi y un mouse inalámbrico, el más caro, todo a Godoy Cruz. También 3 tablets grises, las más baratas, a Godoy Cruz, y un PS4. Se puede devolver si no le gusta? Qué garantía tiene? Pagaría 70% con Mercado Pago y 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G050",
@@ -4683,7 +4732,8 @@
    ]
   },
   "mensaje_plano": "3 monitor, 1 a rafaela y 2 a neuquen. tambien quiero un nintendo switch. en que horario atienden. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 monitores, uno a Rafaela y los otros dos a Neuquén. Tambien un Nintendo Switch. En que horario atienden y si se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G051",
@@ -4756,7 +4806,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 tablet de marca Xiaomi el mas caro, 1 a catamarca. si se puede devolver si no le gusta. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, quería una tablet Xiaomi, la más cara que tengan, pero no quiero gastar más de 500 lucas. Es una para Catamarca. Y si no le gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G052",
@@ -4837,7 +4888,8 @@
    "tope": 300000
   },
   "mensaje_plano": "1 cooler el mas caro, 1 a san miguel de tucuman. 2 cargador que no pase de 56000 pesos, 1 a olavarria y 1 a general pico. tambien quiero un aire acondicionado. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, queria un cooler, el mas caro, para San Miguel de Tucumán, y dos cargadores que no pasen de 56 lucas, uno para Olavarría y el otro para General Pico. Tambien quiero un aire acondicionado, pero no quiero gastar mas de 300 lucas.",
+  "perdio": []
  },
  {
   "clave": "G053",
@@ -4917,7 +4969,8 @@
    ]
   },
   "mensaje_plano": "2 cooler que no sea Lian Li. si se puede retirar en persona. no quiero gastar mas de 800000. 30 por ciento con transferencia y 70 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería dos coolers que no sean Lian Li, si se puede retirar en persona mejor. No quiero gastar más de 800.000 y pagaría el 30% por transferencia y el 70% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G054",
@@ -4980,7 +5033,8 @@
    ]
   },
   "mensaje_plano": "1 notebook color gris, 1 a tucuman. tambien quiero un camaras de fotos",
-  "mensaje": null
+  "mensaje": "Che, también quería una cámara de fotos y una notebook gris para Tucumán.",
+  "perdio": []
  },
  {
   "clave": "G055",
@@ -5082,7 +5136,8 @@
    }
   },
   "mensaje_plano": "1 microfono que no sea Rode el mas barato, 1 a villa maria. 3 auriculares Sony WH-CH520, 1 a santa rosa y 2 a villa maria. 3 teclado el mas caro, 1 a villa maria y 2 a santa rosa",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 auriculares Sony WH-CH520, dos para Villa María y uno para Santa Rosa. También 3 teclados, los más caros, dos a Santa Rosa y uno a Villa María, y un micrófono que no sea Rode, el más barato, para Villa María.",
+  "perdio": []
  },
  {
   "clave": "G056",
@@ -5160,7 +5215,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 ssd Samsung 990 PRO 500GB. 2 cargador. 1 gabinete de marca Cooler Master. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Buenas, queria un gabinete Cooler Master, 2 cargadores y un SSD Samsung 990 PRO 500GB, no quiero gastar mas de 2000000.",
+  "perdio": []
  },
  {
   "clave": "G057",
@@ -5268,7 +5324,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 silla gamer Redragon Fishbones. 1 webcam Logitech C922 Pro. 3 cargador que no sea Baseus. 1 notebook de 120 hz o mas el mas caro",
-  "mensaje": null
+  "mensaje": "Hola, queria la notebook de 120 Hz o más, la más cara, una silla gamer Redragon Fishbones, tres cargadores que no sean Baseus y una webcam Logitech C922 Pro.",
+  "perdio": []
  },
  {
   "clave": "G058",
@@ -5402,7 +5459,8 @@
    ]
   },
   "mensaje_plano": "1 router color negro, 1 a bariloche. 2 procesador que no sea Intel, 1 a san rafael y 1 a bariloche. 1 monitor AOC 24B2XH, 1 a san rafael. como se puede pagar. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería un monitor AOC 24B2XH para San Rafael, un router negro para Bariloche y dos procesadores que no sean Intel, uno para cada lugar. ¿Cómo se puede pagar? Y si no me gusta, ¿se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G059",
@@ -5509,7 +5567,8 @@
    ]
   },
   "mensaje_plano": "3 gabinete que no pase de 172000 pesos, 2 a cordoba y 1 a viedma. 3 cooler Noctua NH-D15, 2 a viedma y 1 a dean funes. si hacen factura A. 70 por ciento con transferencia y 30 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 gabinetes que no pasen de 172.000 pesos, dos para Córdoba y uno para Viedma. También 3 coolers Noctua NH-D15, dos para Viedma y uno para Dean Funes. Hacen factura A? Pagaría 70% por transferencia y 30% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G060",
@@ -5573,7 +5632,8 @@
    ]
   },
   "mensaje_plano": "2 placa de video que no pase de 1221000 pesos el mas caro, 1 a gualeguaychu y 1 a tucuman. tambien quiero un escritorio",
-  "mensaje": null
+  "mensaje": "Quería 2 placas de video, que la más cara no pase de 1.221.000 pesos, una para Gualeguaychú y la otra para Tucumán. Ah, y también un escritorio.",
+  "perdio": []
  },
  {
   "clave": "G061",
@@ -5630,7 +5690,8 @@
    }
   },
   "mensaje_plano": "1 gabinete, 1 a junin. 1 memoria ram ADATA XPG Spectrix DDR4 3600 16GB, 1 a junin",
-  "mensaje": null
+  "mensaje": "Hola, te pido una memoria RAM ADATA XPG Spectrix DDR4 3600 16GB y un gabinete, los dos a Junín.",
+  "perdio": []
  },
  {
   "clave": "G062",
@@ -5706,7 +5767,8 @@
    ]
   },
   "mensaje_plano": "2 cooler que no pase de 97000 pesos, 1 a dean funes y 1 a la plata. tambien quiero un microondas. en que horario atienden. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 coolers que no pasen de 97.000 pesos, uno para Dean Funes y el otro para La Plata. También quiero un microondas. ¿En qué horario atienden y cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G063",
@@ -5799,7 +5861,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "3 ssd que no pase de 79000 pesos. 3 teclado Razer BlackWidow V4. 2 parlante que no sea Logitech",
-  "mensaje": null
+  "mensaje": "Buenas, queria 3 teclados Razer BlackWidow V4 y 2 parlantes que no sean Logitech, ah y 3 SSD que no pasen de 79 lucas.",
+  "perdio": []
  },
  {
   "clave": "G064",
@@ -5879,7 +5942,8 @@
    }
   },
   "mensaje_plano": "2 parlante, 1 a alta gracia y 1 a resistencia. 1 router Mercusys MR70X, 1 a jujuy. 1 webcam Genius FaceCam 2000X, 1 a alta gracia",
-  "mensaje": null
+  "mensaje": "Buenas, necesito una webcam Genius FaceCam 2000X para Alta Gracia y dos parlantes, uno para Resistencia y el otro también para Alta Gracia. Ah, y un router Mercusys MR70X para Jujuy.",
+  "perdio": []
  },
  {
   "clave": "G065",
@@ -6080,7 +6144,8 @@
    ]
   },
   "mensaje_plano": "2 mouse que no pase de 76000 pesos, 1 a jujuy y 1 a trelew. 1 router color blanco el mas caro, 1 a la plata. 2 motherboard que no pase de 306000 pesos el mas caro, 2 a jujuy. 3 parlante con cable con bluetooth el mas barato, 1 a jujuy y 2 a trelew. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 mouse de hasta 76 lucas, uno para Jujuy y el otro para Trelew. Un router blanco, el mas caro, para La Plata. Tambien 2 motherboard, el mas caro que no pase de 306 lucas, los dos para Jujuy. Y 3 parlantes con cable y Bluetooth, los mas baratos: uno para Jujuy y dos para Trelew. Hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G066",
@@ -6264,7 +6329,8 @@
    ]
   },
   "mensaje_plano": "3 procesador Intel Core i5-12400F, 1 a neuquen y 1 a san francisco y 1 a santa fe. 3 mouse inalambrico, 1 a neuquen y 2 a santa fe. 2 memoria ram de marca Patriot color negro, 1 a san francisco y 1 a santa fe. 1 microfono FIFINE T669, 1 a san francisco. tambien quiero un celulares. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 procesadores Intel Core i5-12400F, uno para Neuquén, uno para San Francisco y otro para Santa Fe. También 3 mouse inalámbricos, uno para Neuquén y dos para Santa Fe, y 2 memorias RAM Patriot negras, una para San Francisco y otra para Santa Fe. Ah, y un micrófono FIFINE T669 para San Francisco, también quiero un celular. Cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G067",
@@ -6317,7 +6383,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video, 1 a general roca. si hay cuotas sin interes. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, queria una placa de video para General Roca, tienen cuotas sin interes? y cuanto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G068",
@@ -6373,7 +6440,8 @@
    ]
   },
   "mensaje_plano": "3 procesador, 2 a la rioja y 1 a cordoba. tambien quiero un drones. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 procesadores, dos para La Rioja y uno para Córdoba, y también un drone. ¿Hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G069",
@@ -6492,7 +6560,8 @@
    ]
   },
   "mensaje_plano": "1 procesador de 12 nucleos o mas, 1 a godoy cruz. 3 memoria ram TeamGroup T-Force Delta RGB DDR5 32GB, 1 a almafuerte y 2 a godoy cruz. 1 gabinete de marca Antec, 1 a almafuerte. tambien quiero un smartphone",
-  "mensaje": null
+  "mensaje": "Buenas, queria un smartphone tambien, y un gabinete Antec para Almafuerte. Sumame un procesador de 12 nucleos o mas para Godoy Cruz, y 3 memorias TeamGroup T-Force Delta RGB DDR5 de 32GB: una para Almafuerte y dos para Godoy Cruz.",
+  "perdio": []
  },
  {
   "clave": "G070",
@@ -6587,7 +6656,8 @@
    ]
   },
   "mensaje_plano": "1 router color blanco. 1 silla gamer color negro y azul. tambien quiero un xbox. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, quería una silla gamer negra y azul, y también un Xbox. Ah, y un router blanco. Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G071",
@@ -6688,7 +6758,8 @@
    "tope": 500000
   },
   "mensaje_plano": "2 monitor que no pase de 291000 pesos, 1 a corrientes y 1 a carlos paz. 2 fuente de marca Cooler Master, 2 a corrientes. tambien quiero un smartwatches. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 monitores que no pasen de 291.000 pesos, uno para Corrientes y otro para Carlos Paz, y también un smartwatch. Ah, y 2 fuentes Cooler Master, las dos a Corrientes. No quiero gastar más de 500.000.",
+  "perdio": []
  },
  {
   "clave": "G072",
@@ -6730,7 +6801,8 @@
    "tope": 300000
   },
   "mensaje_plano": "1 teclado el mas caro. como se puede pagar. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, quería el teclado más caro, pero no quiero gastar más de 300 lucas, ¿cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G073",
@@ -6866,7 +6938,8 @@
    ]
   },
   "mensaje_plano": "2 ssd de 1000 gb o mas, 2 a catamarca. 1 teclado que no pase de 111000 pesos inalambrico, 1 a villa carlos paz. tambien quiero un escritorio. 50 por ciento con transferencia y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 SSD de 1000 GB o mas, los dos a Catamarca, y un teclado inalambrico que no pase de 111.000 pesos para Villa Carlos Paz. Tambien quiero un escritorio, y pago 50 por ciento con transferencia y 50 por ciento con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G074",
@@ -6931,7 +7004,8 @@
    ]
   },
   "mensaje_plano": "1 procesador de 12 nucleos o mas. 70 por ciento con mastercard y 30 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria un procesador de 12 nucleos o mas, pago el 70 por ciento con Mastercard y el 30 con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G075",
@@ -6990,7 +7064,8 @@
    ]
   },
   "mensaje_plano": "1 auriculares. 2 almacenamiento externo Seagate One Touch 2TB. si se puede devolver si no le gusta. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería un par de auriculares y 2 almacenamientos externos Seagate One Touch de 2TB. Se puede devolver si no me gusta? y hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G076",
@@ -7054,7 +7129,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 placa de video el mas barato. 3 procesador. 2 webcam. como se puede pagar. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, queria una placa de video, la mas barata, 3 procesadores y 2 webcam. Como se puede pagar? No quiero gastar mas de 2000000.",
+  "perdio": []
  },
  {
   "clave": "G077",
@@ -7143,7 +7219,8 @@
    ]
   },
   "mensaje_plano": "1 fuente que no pase de 136000 pesos de marca Thermaltake, 1 a santa fe. cuanto sale el envio. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, queria una fuente Thermaltake que no pase de 136000 pesos, para Santa Fe. Cuanto sale el envio y como se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G078",
@@ -7300,7 +7377,8 @@
    ]
   },
   "mensaje_plano": "2 ssd de marca Western Digital, 2 a villa carlos paz. 1 fuente que no pase de 136000 pesos, 1 a rio grande. 1 microfono, 1 a cordoba. 1 silla gamer que no pase de 400000 pesos el mas caro, 1 a cordoba. que garantia tiene. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 SSD Western Digital para Villa Carlos Paz, una fuente que no pase de 136.000 pesos para Río Grande, un micrófono y una silla gamer para Córdoba. La silla, que el modelo más caro no pase de 400.000 pesos. Qué garantía tienen? Y hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G079",
@@ -7382,7 +7460,8 @@
    ]
   },
   "mensaje_plano": "te pido 1 cosas. 2 gabinete color blanco, 1 a posadas y 1 a rio tercero. no quiero gastar mas de 2000000. 70 por ciento con visa y 30 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Te pido 1 cosa, dos gabinetes blancos, uno a Posadas y el otro a Río Tercero. No quiero gastar más de 2 millones, pagaría 70% con Visa y 30% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G080",
@@ -7437,7 +7516,8 @@
    ]
   },
   "mensaje_plano": "1 ssd el mas barato, 1 a la rioja. si se puede devolver si no le gusta. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, quería un SSD, el más barato. Va a La Rioja. Si no me gusta, ¿se puede devolver? Y cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G081",
@@ -7479,7 +7559,8 @@
    ]
   },
   "mensaje_plano": "1 notebook Lenovo Legion 5 Core i7 16GB 1TB SSD. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería una notebook Lenovo Legion 5 Core i7, 16GB y 1TB SSD. Hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G082",
@@ -7555,7 +7636,8 @@
    ]
   },
   "mensaje_plano": "1 tablet de marca Xiaomi el mas barato, 1 a corrientes. tambien quiero un microondas. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria una tablet Xiaomi, la mas barata, y tambien un microondas. La tablet es para Corrientes. Cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G083",
@@ -7683,7 +7765,8 @@
    }
   },
   "mensaje_plano": "1 auriculares HyperX Cloud II, 1 a cipolletti. 1 microfono que no pase de 172000 pesos, 1 a cipolletti. 3 router TP-Link Archer AX55, 3 a cipolletti. 1 teclado color negro, 1 a cipolletti",
-  "mensaje": null
+  "mensaje": "Buenas, quería un auris HyperX Cloud II, un microfono de hasta 172 lucas, 3 router TP-Link Archer AX55 y un teclado negro, todo a Cipolletti.",
+  "perdio": []
  },
  {
   "clave": "G084",
@@ -7838,7 +7921,8 @@
    ]
   },
   "mensaje_plano": "3 mouse HyperX Pulsefire Haste 2, 3 a bahia blanca. 1 fuente, 1 a bahia blanca. 3 placa de video que no sea ASRock, 3 a bahia blanca. 1 cooler que no pase de 97000 pesos, 1 a bahia blanca. si hay precio por cantidad. 70 por ciento con transferencia y 30 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería pedir 3 mouse HyperX Pulsefire Haste 2, una fuente, 3 placas de video que no sean ASRock y un cooler que no pase de 97 lucas, todo a Bahía Blanca. Si hay precio por cantidad, mejor. Pago el 70 por ciento con transferencia y el 30 por ciento con Visa.",
+  "perdio": []
  },
  {
   "clave": "G085",
@@ -7967,7 +8051,8 @@
    ]
   },
   "mensaje_plano": "1 procesador que no sea AMD el mas barato, 1 a la falda. 1 monitor, 1 a la falda. 1 cooler el mas caro, 1 a la falda. como se puede pagar. si se puede devolver si no le gusta. 30 por ciento con mastercard y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria un procesador que no sea AMD, el mas barato, un monitor y el cooler mas caro, todo a La Falda. Se puede pagar 30% con Mastercard y 70% por transferencia? Y si no le gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G086",
@@ -8044,7 +8129,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 gabinete que no pase de 172000 pesos, 1 a jesus maria. tambien quiero un heladeras. como se puede pagar. si hacen factura A. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, quería un gabinete que no pase de 172 lucas, para Jesús María, y también una heladera. No quiero gastar más de 2 millones en total. ¿Cómo se puede pagar? ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G087",
@@ -8140,7 +8226,8 @@
    }
   },
   "mensaje_plano": "3 auriculares, 3 a pergamino. 1 router que no sea Tenda el mas caro, 1 a pergamino. 1 mouse Genius DX-110, 1 a pergamino",
-  "mensaje": null
+  "mensaje": "Hola, serian 3 auris, un router que no sea Tenda y el mas caro, y un mouse Genius DX-110, todo para Pergamino.",
+  "perdio": []
  },
  {
   "clave": "G088",
@@ -8294,7 +8381,8 @@
    ]
   },
   "mensaje_plano": "3 notebook de marca Lenovo color gris el mas barato, 3 a dean funes. 1 ssd que no sea Kingston, 1 a dean funes. 1 auriculares Redragon Pandora, 1 a dean funes. 30 por ciento con mercado pago y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Buenas, quería 3 notebooks Lenovo grises, las más baratas, 3 a Dean Funes. También un SSD que no sea Kingston y unos auris Redragon Pandora, todo a Dean Funes. Pago el 30 por ciento con Mercado Pago y el 70 por ciento por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G089",
@@ -8388,7 +8476,8 @@
    "tope": 300000
   },
   "mensaje_plano": "1 ssd Samsung 990 PRO 2TB, 1 a despenaderos. 2 router de marca Tenda, 2 a despenaderos. si se puede retirar en persona. cuanto tarda en llegar. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Buenas, quería un SSD Samsung 990 PRO de 2TB y dos routers Tenda, todo para Despeñaderos. No quiero gastar más de 300 lucas, se puede retirar en persona? Y cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G090",
@@ -8433,7 +8522,8 @@
    }
   },
   "mensaje_plano": "te pido 3 cosas. 2 motherboard Gigabyte B550M DS3H, 1 a san miguel de tucuman y 1 a resistencia",
-  "mensaje": null
+  "mensaje": "Te pido 3 cosas, dos mother Gigabyte B550M DS3H, una a San Miguel de Tucumán y la otra a Resistencia.",
+  "perdio": []
  },
  {
   "clave": "G091",
@@ -8515,7 +8605,8 @@
    ]
   },
   "mensaje_plano": "2 router, 1 a mar del plata y 1 a formosa. tambien quiero un nintendo. como se puede pagar. cuanto tarda en llegar. 50 por ciento con transferencia y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 routers, uno para Mar del Plata y el otro para Formosa, y tambien un Nintendo. Se puede pagar 50 por ciento con transferencia y 50 por ciento con Mercado Pago? Cuanto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G092",
@@ -8600,7 +8691,8 @@
    ]
   },
   "mensaje_plano": "te pido 4 cosas. 1 memoria ram de marca ADATA, 1 a despenaderos. 2 auriculares el mas barato, 2 a despenaderos. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, te pido 4 cosas: una memoria RAM ADATA para Despeñaderos y dos auris, los más baratos, también para Despeñaderos. Se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G093",
@@ -8790,7 +8882,8 @@
    ]
   },
   "mensaje_plano": "2 placa de video, 1 a san juan y 1 a rosario. 2 tablet que no sea Lenovo el mas caro, 1 a san juan y 1 a rosario. 2 ssd de marca Western Digital, 2 a la falda. 1 memoria ram color negro el mas barato, 1 a rosario. tambien quiero un ps5. que garantia tiene. 70 por ciento con mercado pago y 30 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 placas de video, una para San Juan y otra para Rosario; también 2 tablets que no sean Lenovo, las más caras, una para cada lugar. 2 SSD Western Digital para La Falda, una memoria RAM negra, la más barata, para Rosario y también quiero un PS5. Qué garantía tiene? Pago 70% con Mercado Pago y 30% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G094",
@@ -8847,7 +8940,8 @@
    }
   },
   "mensaje_plano": "te pido 5 cosas. 3 motherboard Gigabyte B760M DS3H, 3 a formosa. 1 webcam, 1 a formosa",
-  "mensaje": null
+  "mensaje": "Buenas, te pido 5 cosas: 3 motherboards Gigabyte B760M DS3H y una webcam, todo a Formosa.",
+  "perdio": []
  },
  {
   "clave": "G095",
@@ -8986,7 +9080,8 @@
    "tope": 800000
   },
   "mensaje_plano": "2 fuente que no pase de 136000 pesos el mas caro, 2 a despenaderos. 2 parlante color azul, 2 a san francisco. 2 microfono que no sea Rode el mas caro, 1 a despenaderos y 1 a san francisco. tambien quiero un smartphones. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 fuentes, que la mas cara no pase de 136.000 pesos, las dos para Despeñaderos. Tambien 2 parlantes azules para San Francisco y 2 microfonos que no sean Rode, el mas caro, uno para Despeñaderos y el otro para San Francisco. Y tambien quiero un smartphone, no quiero gastar mas de 800.000 en total.",
+  "perdio": []
  },
  {
   "clave": "G096",
@@ -9113,7 +9208,8 @@
    "tope": 800000
   },
   "mensaje_plano": "te pido 6 cosas. 2 monitor de 165 hz o mas, 2 a villa maria. 2 silla gamer que no sea ProSeat el mas caro, 2 a villa maria. 1 tablet que no pase de 294000 pesos el mas barato, 1 a villa maria. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, te pido 6 cosas: dos monitores de 165 Hz o más y dos sillas gamer que no sean ProSeat, las más caras, todo para Villa María. También una tablet, la más barata, que no pase de 294.000 pesos. No quiero gastar más de 800.000 en total.",
+  "perdio": []
  },
  {
   "clave": "G097",
@@ -9242,7 +9338,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "2 gabinete, 2 a rio gallegos. 1 cooler de marca Noctua que no pase de 97000 pesos el mas barato, 1 a rio gallegos. 1 teclado que no sea Razer, 1 a rio gallegos. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 gabinetes, un cooler Noctua, el mas barato que no pase de 97 lucas, y un teclado que no sea Razer. Todo a Rio Gallegos, y no quiero gastar mas de 2 millones en total.",
+  "perdio": []
  },
  {
   "clave": "G098",
@@ -9320,7 +9417,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "2 router de marca Tenda el mas barato. 1 fuente Gigabyte UD750GM. 2 ssd",
-  "mensaje": null
+  "mensaje": "Hola, queria una fuente Gigabyte UD750GM, dos SSD y 2 routers Tenda, los mas baratos.",
+  "perdio": []
  },
  {
   "clave": "G099",
@@ -9376,7 +9474,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 memoria ram TeamGroup T-Force Delta RGB DDR5 32GB, 1 a parana. si hay cuotas sin interes. que garantia tiene. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Buenas, quería una memoria RAM TeamGroup T-Force Delta RGB DDR5 de 32GB para Paraná. Hay cuotas sin interés? Qué garantía tiene? No quiero gastar más de 2.000.000, gracias.",
+  "perdio": []
  },
  {
   "clave": "G100",
@@ -9430,7 +9529,8 @@
    ]
   },
   "mensaje_plano": "2 memoria ram G.Skill Trident Z5 DDR5 6000 16GB, 2 a carlos paz. tambien quiero un heladera. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 memorias RAM G.Skill Trident Z5 DDR5 6000 de 16 GB, las dos a Carlos Paz. Tambien quiero una heladera, y cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G101",
@@ -9523,7 +9623,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "3 microfono que no pase de 172000 pesos que no sea Razer. 2 procesador AMD Ryzen 7 7800X3D. 1 cargador Anker 735 GaN 65W",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 procesadores AMD Ryzen 7 7800X3D y 3 micrófonos que no sean Razer, de hasta 172 lucas cada uno. Ah, y un cargador Anker 735 GaN 65W.",
+  "perdio": []
  },
  {
   "clave": "G102",
@@ -9590,7 +9691,8 @@
    ]
   },
   "mensaje_plano": "2 motherboard que no pase de 306000 pesos, 1 a rio cuarto y 1 a san juan. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, quería dos motherboards, que no pasen de 306 mil pesos; una para Río Cuarto y la otra para San Juan. ¿Cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G103",
@@ -9652,7 +9754,8 @@
    "tope": 800000
   },
   "mensaje_plano": "1 motherboard de marca Gigabyte. si hacen factura A. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, me interesa una mother Gigabyte, quería saber si hacen factura A. No quiero gastar más de 800 lucas, igual.",
+  "perdio": []
  },
  {
   "clave": "G104",
@@ -9761,7 +9864,8 @@
    ]
   },
   "mensaje_plano": "2 notebook de 120 hz o mas, 1 a la plata y 1 a puerto madryn. 1 teclado que no pase de 111000 pesos, 1 a la plata. tambien quiero un drone. si hay cuotas sin interes. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 notebooks de 120 Hz o mas, una para La Plata y otra para Puerto Madryn. Tambien un teclado que no pase de 111.000 pesos, para La Plata, y un drone. Hay cuotas sin interes? Y cuanto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G105",
@@ -9844,7 +9948,8 @@
    ]
   },
   "mensaje_plano": "2 webcam que no sea Genius, 1 a alta gracia y 1 a rafaela. 30 por ciento con mastercard y 70 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, quería dos webcams que no sean Genius, una para Alta Gracia y la otra para Rafaela. Pago 30% con Mastercard y 70% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G106",
@@ -9957,7 +10062,8 @@
    ]
   },
   "mensaje_plano": "1 teclado color negro que no sea Redragon, 1 a jesus maria. 1 fuente el mas caro, 1 a jesus maria. 50 por ciento con transferencia y 50 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, queria un teclado negro que no sea Redragon y la fuente mas cara, los dos a Jesús María. Pago 50 por ciento con transferencia y 50 por ciento con Visa.",
+  "perdio": []
  },
  {
   "clave": "G107",
@@ -10062,7 +10168,8 @@
    }
   },
   "mensaje_plano": "2 monitor, 2 a rafaela. 3 fuente que no pase de 136000 pesos, 2 a rafaela y 1 a jesus maria. 1 notebook, 1 a rafaela. 1 auriculares, 1 a jesus maria",
-  "mensaje": null
+  "mensaje": "Hola, te queria pedir una notebook para Rafaela y unos auriculares para Jesús María. Tambien 2 monitores para Rafaela, y 3 fuentes que no pasen de 136 lucas, 2 para Rafaela y 1 para Jesús María.",
+  "perdio": []
  },
  {
   "clave": "G108",
@@ -10167,7 +10274,8 @@
    ]
   },
   "mensaje_plano": "1 memoria ram. 1 microfono que no pase de 172000 pesos. 2 router Tenda AC10. si se puede devolver si no le gusta. si hay precio por cantidad. 70 por ciento con visa y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria una memoria RAM y un microfono que no pase de 172 lucas, tambien 2 routers Tenda AC10. Se puede devolver si no me gusta? hay precio por cantidad? pagaria 70% con Visa y 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G109",
@@ -10272,7 +10380,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 teclado Keychron K2. 2 memoria ram TeamGroup T-Force Delta RGB DDR5 32GB. 1 silla gamer DT3 Elise. 3 microfono que no sea Shure. como se puede pagar. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, queria 1 teclado Keychron K2, 2 memorias TeamGroup T-Force Delta RGB DDR5 de 32GB y 1 silla gamer DT3 Elise. Tambien 3 microfonos que no sean Shure. No quiero gastar mas de 500000, como se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G110",
@@ -10413,7 +10522,8 @@
    ]
   },
   "mensaje_plano": "3 cooler que no pase de 97000 pesos. 1 silla gamer color negro y azul el mas barato. 1 parlante color negro. tambien quiero un smartwatch. si se puede retirar en persona. 50 por ciento con transferencia y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 coolers que no pasen de 97 lucas, un parlante negro y también un smartwatch. La silla gamer, negra y azul, la más barata que tengan. Si se puede retirar en persona, y pagar 50% por transferencia y 50% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G111",
@@ -10609,7 +10719,8 @@
    ]
   },
   "mensaje_plano": "3 procesador de 12 nucleos o mas, 3 a dean funes. 1 cargador Anker PowerPort III 20W, 1 a dean funes. 3 motherboard que no pase de 306000 pesos que no sea Asus el mas caro, 3 a dean funes. 1 ssd que no pase de 79000 pesos, 1 a dean funes. tambien quiero un drones. que garantia tiene. como se puede pagar. 50 por ciento con mastercard y 50 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 procesadores de 12 núcleos o más, 1 cargador Anker PowerPort III 20W, 3 motherboards que no pasen de 306 lucas, que no sea Asus el más caro, y 1 SSD de hasta 79 lucas, todo a Dean Funes. También quiero un drone. ¿Qué garantía tienen y cómo se puede pagar? Pagaría 50% con Mastercard y 50% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G112",
@@ -10698,7 +10809,8 @@
    ]
   },
   "mensaje_plano": "3 gabinete Thermaltake Versa H18, 2 a cordoba y 1 a general pico. 2 monitor de marca AOC, 1 a cordoba y 1 a general pico. tambien quiero un celulares",
-  "mensaje": null
+  "mensaje": "Hola, quiero 3 gabinetes Thermaltake Versa H18, dos a Córdoba y uno a General Pico. También 2 monitores AOC, uno para cada lugar, y un celular.",
+  "perdio": []
  },
  {
   "clave": "G113",
@@ -10791,7 +10903,8 @@
    ]
   },
   "mensaje_plano": "3 almacenamiento externo Seagate One Touch 1TB. 1 webcam que no pase de 114000 pesos que no sea Razer. si se puede devolver si no le gusta. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 Seagate One Touch de 1TB y una webcam que no pase de 114.000 pesos, que no sea Razer. Si no le gusta, se puede devolver? Y en que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G114",
@@ -10859,7 +10972,8 @@
    ]
   },
   "mensaje_plano": "2 webcam que no pase de 114000 pesos, 2 a puerto madryn. cuanto sale el envio. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Buenas, quería 2 webcams de hasta 114000 pesos cada una para Puerto Madryn. ¿Cuánto sale el envío y hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G115",
@@ -10915,7 +11029,8 @@
    }
   },
   "mensaje_plano": "1 webcam que no pase de 114000 pesos el mas barato, 1 a san salvador de jujuy",
-  "mensaje": null
+  "mensaje": "Hola, una webcam para San Salvador de Jujuy, la más barata que no pase de 114.000 pesos.",
+  "perdio": []
  },
  {
   "clave": "G116",
@@ -11032,7 +11147,8 @@
    ]
   },
   "mensaje_plano": "2 cooler de marca Thermalright, 2 a marcos juarez. 1 impresora, 1 a marcos juarez. 3 router, 1 a neuquen y 1 a viedma y 1 a marcos juarez. 50 por ciento con mastercard y 50 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, serían dos cooler Thermalright y una impresora para Marcos Juárez, y tres routers: uno para Neuquén, uno para Viedma y otro para Marcos Juárez. Pago 50 por ciento con Mastercard y 50 por ciento por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G117",
@@ -11119,7 +11235,8 @@
    ]
   },
   "mensaje_plano": "1 auriculares Redragon Pandora. 2 notebook. 1 memoria ram de marca Kingston el mas barato. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería un Redragon Pandora, dos notebooks y una memoria RAM Kingston, la más barata. Ah, y si no le gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G118",
@@ -11272,7 +11389,8 @@
    ]
   },
   "mensaje_plano": "1 webcam que no pase de 114000 pesos el mas caro. 1 almacenamiento externo de marca Kingston. 1 microfono color blanco que no pase de 172000 pesos. si hay cuotas sin interes. no quiero gastar mas de 800000. 70 por ciento con visa y 30 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, quería una webcam de hasta 114 lucas y un micrófono blanco que no pase de 172 mil, además de un almacenamiento externo Kingston. No quiero gastar más de 800 mil; pagaría el 70% con Visa y el 30% con Mastercard. ¿Tienen cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G119",
@@ -11332,7 +11450,8 @@
    ]
   },
   "mensaje_plano": "2 ssd Western Digital Black SN770 2TB, 2 a olavarria. 70 por ciento con mercado pago y 30 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, queria pedir 2 SSD Western Digital Black SN770 de 2TB, los dos para Olavarría. Pago 70% con Mercado Pago y 30% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G120",
@@ -11435,7 +11554,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "2 procesador de 12 nucleos o mas, 1 a marcos juarez y 1 a san luis. 1 gabinete color blanco, 1 a tandil. que garantia tiene. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, no quiero gastar más de 2.000.000. Busco un gabinete blanco para Tandil y dos procesadores de 12 núcleos o más, uno para Marcos Juárez y el otro para San Luis. ¿Qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G121",
@@ -11495,7 +11615,8 @@
    }
   },
   "mensaje_plano": "3 placa de video de 16 gb o mas el mas caro, 1 a general pico y 2 a carlos paz",
-  "mensaje": null
+  "mensaje": "Hola, necesito 3 placas de video de 16 GB o más, la más cara. Una para General Pico y las otras dos para Carlos Paz.",
+  "perdio": []
  },
  {
   "clave": "G122",
@@ -11576,7 +11697,8 @@
    ]
   },
   "mensaje_plano": "1 cooler que no pase de 97000 pesos. 2 mouse el mas caro. 1 monitor ViewSonic VX2718. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 mouse, el más caro, y un monitor ViewSonic VX2718. También un cooler que no pase de 97 lucas. Cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G123",
@@ -11646,7 +11768,8 @@
    ]
   },
   "mensaje_plano": "3 fuente que no pase de 136000 pesos. 1 impresora. tambien quiero un play 4. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Buenas, queria 3 fuentes que no pasen de 136000 pesos cada una y tambien una impresora y un Play 4. Si se puede retirar en persona mejor",
+  "perdio": []
  },
  {
   "clave": "G124",
@@ -11687,7 +11810,8 @@
    ]
   },
   "mensaje_plano": "2 ssd Kingston Fury Renegade 1TB. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria dos SSD Kingston Fury Renegade de 1TB, que garantia tienen?",
+  "perdio": []
  },
  {
   "clave": "G125",
@@ -11725,7 +11849,8 @@
    }
   },
   "mensaje_plano": "1 procesador, 1 a jesus maria",
-  "mensaje": null
+  "mensaje": "Hola, quiero un procesador, es para Jesús María.",
+  "perdio": []
  },
  {
   "clave": "G126",
@@ -11801,7 +11926,8 @@
    ]
   },
   "mensaje_plano": "3 placa de video Sapphire Pulse RX 7700 XT, 3 a pergamino. 3 impresora HP Smart Tank 580, 1 a villa dolores y 2 a pergamino. tambien quiero un aire acondicionado. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 placas de video Sapphire Pulse RX 7700 XT para Pergamino, y 3 impresoras HP Smart Tank 580: una para Villa Dolores y las otras dos a Pergamino. Tambien quiero un aire acondicionado. Cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G127",
@@ -11904,7 +12030,8 @@
    "tope": 500000
   },
   "mensaje_plano": "2 procesador que no pase de 328000 pesos, 2 a cipolletti. 2 notebook, 1 a jesus maria y 1 a rio gallegos. 2 tablet el mas caro, 1 a jesus maria y 1 a cipolletti. si se puede devolver si no le gusta. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 notebooks, una para Jesús María y la otra para Río Gallegos, y 2 procesadores que no pasen de 328.000 pesos cada uno, los dos a Cipolletti. También 2 tablets, las más caras, una para Jesús María y otra para Cipolletti. No quiero gastar más de 500.000 en total y, si no me gusta, ¿se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G128",
@@ -12103,7 +12230,8 @@
    ]
   },
   "mensaje_plano": "3 cargador color blanco que no pase de 56000 pesos, 2 a general roca y 1 a marcos juarez. 2 mouse, 1 a general roca y 1 a rio cuarto. 1 parlante color azul, 1 a general roca. 1 silla gamer que no sea ProSeat, 1 a marcos juarez. tambien quiero un heladera. si se puede retirar en persona. 50 por ciento con mercado pago y 50 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 cargadores blancos que no pasen de 56.000 pesos, dos para General Roca y uno para Marcos Juárez. También 2 mouse, uno a General Roca y otro a Río Cuarto, y un parlante azul para General Roca. Una silla gamer que no sea ProSeat para Marcos Juárez, y también una heladera. Si se puede retirar en persona, mejor. Pago 50% con Mercado Pago y 50% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G129",
@@ -12190,7 +12318,8 @@
    "tope": 300000
   },
   "mensaje_plano": "3 memoria ram, 3 a la rioja. 2 placa de video de marca Asus el mas caro, 2 a la rioja. si hacen factura A. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 memorias RAM y 2 placas de video Asus, las más caras, todo para La Rioja. ¿Hacen factura A? No quiero gastar más de 300 lucas.",
+  "perdio": []
  },
  {
   "clave": "G130",
@@ -12286,7 +12415,8 @@
    ]
   },
   "mensaje_plano": "1 mouse color negro con bluetooth. como se puede pagar. 50 por ciento con visa y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, quería un mouse negro con Bluetooth, y quería saber cómo se puede pagar: 50% con Visa y 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G131",
@@ -12384,7 +12514,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo que no pase de 113000 pesos color negro. 1 procesador. tambien quiero un smartwatch. 50 por ciento con visa y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, tambien quiero un smartwatch y un procesador, y un almacenamiento externo negro que no pase de 113 lucas. Pago 50% con Visa y 50% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G132",
@@ -12431,7 +12562,8 @@
    "tope": 800000
   },
   "mensaje_plano": "1 almacenamiento externo Western Digital My Passport 2TB. tambien quiero un escritorios. en que horario atienden. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, quería un Western Digital My Passport de 2TB y también un escritorio. No quiero gastar más de 800 lucas, ¿en qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G133",
@@ -12564,7 +12696,8 @@
    ]
   },
   "mensaje_plano": "3 notebook color plata, 2 a mendoza y 1 a la falda. 2 motherboard de marca Asus, 2 a mendoza. 1 auriculares Razer BlackShark V2, 1 a mendoza. cuanto tarda en llegar. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 notebooks color plata, dos para Mendoza y una para La Falda. También 2 motherboards Asus y unos auris Razer BlackShark V2, todo para Mendoza. Cuánto tarda en llegar? Y hay cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G134",
@@ -12623,7 +12756,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 mouse con cable el mas barato",
-  "mensaje": null
+  "mensaje": "Hola, quería un mouse con cable, el más barato que tengan.",
+  "perdio": []
  },
  {
   "clave": "G135",
@@ -12734,7 +12868,8 @@
    ]
   },
   "mensaje_plano": "te pido 7 cosas. 3 mouse que no pase de 76000 pesos, 3 a carlos paz. 2 microfono, 2 a carlos paz. 3 almacenamiento externo de 2000 gb o mas, 3 a carlos paz. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, te pido 7 cosas: 3 almacenamientos externos de 2000 GB o más, 2 micrófonos y 3 mouse que no pasen de 76 lucas. Todo para Carlos Paz. ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G136",
@@ -12865,7 +13000,8 @@
    ]
   },
   "mensaje_plano": "2 auriculares que no pase de 160000 pesos el mas caro, 2 a santiago del estero. 2 notebook de 120 hz o mas, 2 a santiago del estero. 2 silla gamer el mas caro, 2 a santiago del estero. si se puede retirar en persona. 50 por ciento con visa y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 auris, que el más caro no pase de 160 lucas, 2 notebooks de 120 Hz o más y 2 sillas gamer, las más caras. Todo para Santiago del Estero. Si se puede retirar en persona, y pagar 50% con Visa y 50% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G137",
@@ -13027,7 +13163,8 @@
    ]
   },
   "mensaje_plano": "3 mouse de marca HyperX con bluetooth. 3 memoria ram de 16 gb o mas. 2 webcam de marca Logitech. 3 gabinete Corsair 5000D Airflow. 30 por ciento con mercado pago y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 mouse HyperX con bluetooth, 3 memorias RAM de 16 GB o más, 2 webcams Logitech y 3 gabinetes Corsair 5000D Airflow. Pago el 30% con Mercado Pago y el 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G138",
@@ -13066,7 +13203,8 @@
    }
   },
   "mensaje_plano": "1 tablet el mas barato, 1 a villa maria",
-  "mensaje": null
+  "mensaje": "Hola, quiero una tablet, la mas barata, y otra para Villa María.",
+  "perdio": []
  },
  {
   "clave": "G139",
@@ -13196,7 +13334,8 @@
    }
   },
   "mensaje_plano": "1 microfono que no sea FIFINE, 1 a santiago del estero. 1 motherboard de marca MSI, 1 a santiago del estero. 3 memoria ram que no pase de 78000 pesos, 3 a santiago del estero",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 memorias RAM de hasta 78.000 pesos, una motherboard MSI y un micrófono que no sea FIFINE, todo a Santiago del Estero.",
+  "perdio": []
  },
  {
   "clave": "G140",
@@ -13241,7 +13380,8 @@
    ]
   },
   "mensaje_plano": "1 webcam el mas caro. en que horario atienden. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería una webcam, la más cara que tengan. ¿En qué horario atienden? Y quería saber si hay precio por cantidad.",
+  "perdio": []
  },
  {
   "clave": "G141",
@@ -13409,7 +13549,8 @@
    ]
   },
   "mensaje_plano": "2 almacenamiento externo el mas barato, 2 a santa rosa. 2 cooler que no sea Thermalright el mas barato, 2 a santa rosa. 3 ssd de 1000 gb o mas el mas barato, 3 a santa rosa. 1 placa de video que no sea Zotac, 1 a santa rosa. 70 por ciento con visa y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 SSD de 1000 GB o mas, los mas baratos, 2 almacenamiento externo y 2 cooler, tambien lo mas barato pero que no sean Thermalright, y una placa de video que no sea Zotac. Todo para Santa Rosa: los 3 SSD, los 2 de almacenamiento externo, los 2 cooler y la placa. Pago 70% con Visa y 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G142",
@@ -13459,7 +13600,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer Redragon King of War, 1 a villa maria. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, quería una silla gamer Redragon King of War para Villa María, cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G143",
@@ -13608,7 +13750,8 @@
    ]
   },
   "mensaje_plano": "2 auriculares con cable el mas caro, 2 a santa rosa. 2 monitor que no pase de 291000 pesos de marca MSI, 2 a santa rosa. 2 memoria ram, 2 a santa rosa. tambien quiero un iphones. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 memorias RAM y 2 monitores MSI que no pasen de 291 lucas, más 2 auriculares con cable, los más caros. Esos serían para Santa Rosa. También quiero un iPhone. ¿Cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G144",
@@ -13680,7 +13823,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video Gigabyte Gaming OC RTX 4070 Ti Super. 1 notebook Acer Swift Go 14 Core i7 16GB 1TB SSD. 1 impresora. tambien quiero un escritorios. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, queria una impresora y tambien un escritorio, y una placa Gigabyte Gaming OC RTX 4070 Ti Super. Ah, y una notebook Acer Swift Go 14 Core i7 16GB 1TB SSD. hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G145",
@@ -13760,7 +13904,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer que no sea Noblechairs. si hay precio por cantidad. 50 por ciento con transferencia y 50 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, queria una silla gamer que no sea Noblechairs, hay precio por cantidad? y pagaria 50% con transferencia y 50% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G146",
@@ -13806,7 +13951,8 @@
    ]
   },
   "mensaje_plano": "1 gabinete, 1 a posadas. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria un gabinete para Posadas, que garantia tiene?",
+  "perdio": []
  },
  {
   "clave": "G147",
@@ -13985,7 +14131,8 @@
    ]
   },
   "mensaje_plano": "1 webcam de marca Genius, 1 a san francisco. 2 memoria ram de marca ADATA el mas barato, 2 a san francisco. 3 notebook, 3 a san francisco. 1 auriculares con bluetooth el mas caro, 1 a san francisco. cuanto sale el envio. 50 por ciento con transferencia y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria una webcam Genius y dos memorias RAM ADATA, las mas baratas, tambien 3 notebooks y unos auriculares con Bluetooth, los mas caros. Todo a San Francisco. Cuanto sale el envio? Pago 50% con transferencia y 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G148",
@@ -14149,7 +14296,8 @@
    ]
   },
   "mensaje_plano": "2 monitor que no pase de 291000 pesos, 2 a rio grande. 1 auriculares de marca Sennheiser el mas barato, 1 a rio grande. 1 gabinete que no sea Antec, 1 a rio grande. tambien quiero un escritorios. si se puede devolver si no le gusta. 30 por ciento con transferencia y 70 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 monitores que no pasen de 291 lucas, los dos a Río Grande, y un auricular Sennheiser, el mas barato, tambien a Río Grande. Un gabinete que no sea Antec, a Río Grande, y tambien un escritorio. Se puede devolver si no le gusta? Pago 30% con transferencia y 70% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G149",
@@ -14213,7 +14361,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 cooler de marca DeepCool. 1 memoria ram el mas barato",
-  "mensaje": null
+  "mensaje": "Hola, quería un cooler DeepCool y una memoria RAM, la más barata que tengan.",
+  "perdio": []
  },
  {
   "clave": "G150",
@@ -14298,7 +14447,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo color negro que no sea Samsung el mas barato. cuanto tarda en llegar. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, queria el almacenamiento externo negro mas barato, pero que no sea Samsung. Cuanto tarda en llegar? Y tienen cuotas sin interes?",
+  "perdio": []
  },
  {
   "clave": "G151",
@@ -14372,7 +14522,8 @@
    }
   },
   "mensaje_plano": "1 webcam que no sea Genius que no pase de 114000 pesos, 1 a marcos juarez",
-  "mensaje": null
+  "mensaje": "Quería una webcam que no sea Genius, que no pase de 114 mil pesos, una para Marcos Juárez.",
+  "perdio": []
  },
  {
   "clave": "G152",
@@ -14496,7 +14647,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "2 placa de video Sapphire Pulse RX 7700 XT, 2 a san rafael. 1 ssd de marca Crucial el mas caro, 1 a san rafael. 3 gabinete, 3 a san rafael. 2 almacenamiento externo SanDisk Ultra Dual Drive 1TB, 2 a san rafael. si se puede retirar en persona. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 placas Sapphire Pulse RX 7700 XT, 1 SSD Crucial, el mas caro, 3 gabinetes y 2 SanDisk Ultra Dual Drive de 1 TB, todo a San Rafael. No quiero gastar mas de 1200000, y si se puede retirar en persona.",
+  "perdio": []
  },
  {
   "clave": "G153",
@@ -14565,7 +14717,8 @@
    ]
   },
   "mensaje_plano": "3 microfono color negro, 1 a catamarca y 1 a tucuman y 1 a puerto madryn. tambien quiero un microondas",
-  "mensaje": null
+  "mensaje": "Hola, quería también un microondas y 3 micrófonos negros, uno para Catamarca, otro para Tucumán y el otro para Puerto Madryn.",
+  "perdio": []
  },
  {
   "clave": "G154",
@@ -14674,7 +14827,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "2 ssd de marca Seagate, 1 a rio gallegos y 1 a catamarca. 3 webcam que no pase de 114000 pesos el mas caro, 1 a catamarca y 2 a san luis. si hay precio por cantidad. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Buenas, quería 3 webcams, que la más cara no pase de 114.000 pesos, una para Catamarca y dos para San Luis. También 2 SSD Seagate, uno para Río Gallegos y otro para Catamarca. Si hay precio por cantidad, buenísimo, igual no quiero gastar más de 2.000.000.",
+  "perdio": []
  },
  {
   "clave": "G155",
@@ -14857,7 +15011,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video Sapphire Nitro+ RX 7800 XT, 1 a corrientes. 2 tablet de marca Lenovo el mas barato, 2 a corrientes. 2 auriculares color blanco el mas caro, 2 a corrientes. 1 monitor que no pase de 291000 pesos de marca Dell el mas barato, 1 a corrientes. en que horario atienden. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería una Sapphire Nitro+ RX 7800 XT y dos tablets Lenovo, las más baratas; también dos auriculares blancos, los más caros, y un monitor Dell que no pase de 291.000 pesos, el más barato. Todo para Corrientes. ¿En qué horario atienden? Y si no me gusta, ¿se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G156",
@@ -14897,7 +15052,8 @@
    "tope": 300000
   },
   "mensaje_plano": "1 router, 1 a santiago del estero. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, estoy buscando un router para Santiago del Estero, no quiero gastar más de 300 lucas.",
+  "perdio": []
  },
  {
   "clave": "G157",
@@ -14973,7 +15129,8 @@
    ]
   },
   "mensaje_plano": "3 monitor de marca MSI el mas caro. 1 router Tenda AC8. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 monitores MSI, el mas caro, y un router Tenda AC8. Si no me gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G158",
@@ -15097,7 +15254,8 @@
    ]
   },
   "mensaje_plano": "3 memoria ram ADATA XPG Spectrix DDR4 3600 32GB, 3 a san rafael. 3 monitor de 165 hz o mas de al menos 29 pulgadas, 3 a san rafael. 2 silla gamer, 2 a san rafael. 1 almacenamiento externo el mas barato, 1 a san rafael. tambien quiero un televisor",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 memorias RAM ADATA XPG Spectrix DDR4 3600 de 32GB, 3 monitores de 165 Hz o más y de al menos 29 pulgadas, 2 sillas gamer y 1 almacenamiento externo, el más barato. Todo eso a San Rafael. Y tambien quiero un televisor.",
+  "perdio": []
  },
  {
   "clave": "G159",
@@ -15253,7 +15411,8 @@
    ]
   },
   "mensaje_plano": "2 microfono que no pase de 172000 pesos, 2 a san juan. 2 mouse que no sea Glorious, 2 a san juan. 3 notebook de 120 hz o mas con thunderbolt, 3 a san juan. como se puede pagar. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 notebooks de 120 Hz o más con Thunderbolt, 2 mouse que no sean Glorious y 2 micrófonos que no pasen de 172.000 pesos, todo para San Juan. ¿Cómo se puede pagar y qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G160",
@@ -15305,7 +15464,8 @@
    ]
   },
   "mensaje_plano": "2 silla gamer que no pase de 400000 pesos el mas caro. tambien quiero un heladera",
-  "mensaje": null
+  "mensaje": "Hola, también quiero una heladera y dos sillas gamer, que la más cara no pase de 400 lucas.",
+  "perdio": []
  },
  {
   "clave": "G161",
@@ -15403,7 +15563,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 motherboard que no pase de 306000 pesos, 1 a rio grande. 1 notebook Acer Aspire 5 Core i5 16GB 512GB SSD, 1 a rio grande. 3 procesador Intel Core i9-14900K, 3 a rio grande. tambien quiero un nintendo. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, queria un Nintendo tambien, y no quiero gastar mas de 500 lucas. Necesito una motherboard que no pase de 306.000 pesos y una notebook Acer Aspire 5 Core i5, 16 GB y 512 GB SSD. Ah, y 3 procesadores Intel Core i9-14900K. Todo para Rio Grande.",
+  "perdio": []
  },
  {
   "clave": "G162",
@@ -15478,7 +15639,8 @@
    }
   },
   "mensaje_plano": "1 teclado que aguante el agua color blanco, 1 a pergamino",
-  "mensaje": null
+  "mensaje": "Hola, quería un teclado blanco que aguante el agua, uno para Pergamino.",
+  "perdio": []
  },
  {
   "clave": "G163",
@@ -15630,7 +15792,8 @@
    ]
   },
   "mensaje_plano": "1 cargador Samsung 25W Super Fast, 1 a concordia. 3 mouse color blanco, 1 a villa maria y 2 a concordia. 2 almacenamiento externo de marca Toshiba el mas barato, 2 a el calafate. tambien quiero un iphone. si se puede retirar en persona. 70 por ciento con mercado pago y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria un iPhone tambien, y consultar si se puede retirar en persona. Serian 3 mouse blancos, uno para Villa María y dos para Concordia; un cargador Samsung 25W Super Fast para Concordia, y 2 almacenamientos externos Toshiba, el mas barato, los dos para El Calafate. Pago 70% con Mercado Pago y 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G164",
@@ -15706,7 +15869,8 @@
    ]
   },
   "mensaje_plano": "2 cargador Baseus GaN5 Pro 100W, 2 a corrientes. 2 teclado, 2 a corrientes. tambien quiero un televisor. si se puede devolver si no le gusta. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 cargadores Baseus GaN5 Pro 100W y 2 teclados, todo para Corrientes. También quiero un televisor. Se puede devolver si no le gusta? Y en qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G165",
@@ -15801,7 +15965,8 @@
    ]
   },
   "mensaje_plano": "2 impresora Brother DCP-T520W, 1 a despenaderos y 1 a junin. 1 motherboard de marca Gigabyte, 1 a junin. tambien quiero un iphone. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 impresoras Brother DCP-T520W, una para Despeñaderos y la otra para Junín. Tambien una motherboard Gigabyte para Junín y quiero un iPhone. Cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G166",
@@ -15910,7 +16075,8 @@
    ]
   },
   "mensaje_plano": "1 microfono Shure MV7, 1 a godoy cruz. 1 silla gamer de marca Redragon, 1 a rio tercero. 1 mouse Logitech M170, 1 a rawson. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería un micrófono Shure MV7 para Godoy Cruz, una silla gamer Redragon para Río Tercero y un mouse Logitech M170 para Rawson. Y si no le gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G167",
@@ -16026,7 +16192,8 @@
    ]
   },
   "mensaje_plano": "1 impresora con pantalla tactil con cable el mas barato, 1 a bahia blanca. 1 mouse Razer Cobra, 1 a bahia blanca. tambien quiero un consola. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria una impresora con pantalla tactil, con cable, la mas barata, y un mouse Razer Cobra, los dos a Bahia Blanca. Tambien quiero una consola, y cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G168",
@@ -16168,7 +16335,8 @@
    ]
   },
   "mensaje_plano": "1 motherboard Asus Prime B650-Plus, 1 a la plata. 2 tablet el mas barato, 2 a la plata. 1 silla gamer que no pase de 400000 pesos, 1 a la plata. 2 placa de video que no pase de 1221000 pesos el mas caro, 2 a la plata. tambien quiero un televisores. en que horario atienden. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, quería una motherboard Asus Prime B650-Plus y dos tablets, las más baratas, todo para La Plata. También una silla gamer que no pase de 400.000 pesos y dos placas de video, que la más cara no pase de 1.221.000. Ah, y también quiero un televisor. Me dicen en qué horario atienden y si hay cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G169",
@@ -16219,7 +16387,8 @@
    ]
   },
   "mensaje_plano": "1 notebook Dell Inspiron 15 3520 Core i5 16GB 512GB SSD, 1 a bell ville. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, queria una Dell Inspiron 15 3520 Core i5, 16 GB y 512 GB SSD para Bell Ville. Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G170",
@@ -16351,7 +16520,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 webcam Logitech C920 HD Pro, 1 a san rafael. 2 auriculares que no sea JBL, 2 a san rafael. 2 silla gamer que no pase de 400000 pesos, 2 a obera. 2 teclado el mas barato, 1 a obera y 1 a san rafael. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, quería una webcam Logitech C920 HD Pro para San Rafael, dos auris que no sean JBL, también a San Rafael, y dos sillas gamer de hasta 400 lucas para Oberá. Sumame dos teclados, los más baratos: uno para Oberá y el otro para San Rafael. En total no quiero gastar más de 2 millones.",
+  "perdio": []
  },
  {
   "clave": "G171",
@@ -16394,7 +16564,8 @@
    "tope": 800000
   },
   "mensaje_plano": "2 teclado, 1 a santa fe y 1 a despenaderos. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Quiero 2 teclados, uno para Santa Fe y el otro para Despeñaderos, y no quiero gastar más de 800 lucas.",
+  "perdio": []
  },
  {
   "clave": "G172",
@@ -16444,7 +16615,8 @@
    ]
   },
   "mensaje_plano": "1 procesador Intel Core i5-13400F, 1 a junin. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, quería pedir un Intel Core i5-13400F para Junín. ¿En qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G173",
@@ -16499,7 +16671,8 @@
    "tope": 800000
   },
   "mensaje_plano": "1 cargador que no pase de 56000 pesos. cuanto sale el envio. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, queria un cargador que no pase de 56 lucas. Cuanto sale el envio? No quiero gastar mas de 800 lucas.",
+  "perdio": []
  },
  {
   "clave": "G174",
@@ -16627,7 +16800,8 @@
    ]
   },
   "mensaje_plano": "1 fuente que no pase de 136000 pesos el mas caro, 1 a bariloche. 2 microfono, 2 a bariloche. 1 monitor de marca Philips, 1 a bariloche. 70 por ciento con visa y 30 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 micrófonos y un monitor Philips, todo para Bariloche. También una fuente, pero que no pase de 136.000 pesos la más cara. Pago 70% con Visa y 30% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G175",
@@ -16674,7 +16848,8 @@
    ]
   },
   "mensaje_plano": "te pido 1 cosas. 2 silla gamer Cougar Fusion. tambien quiero un lavarropas. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, te pido 1 cosa: dos sillas gamer Cougar Fusion y también un lavarropas. Che, ¿cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G176",
@@ -16747,7 +16922,8 @@
    ]
   },
   "mensaje_plano": "te pido 2 cosas. 3 monitor de marca Dell que no pase de 291000 pesos. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, te pido 2 cosas: 3 monitores Dell que no pasen de 291.000 pesos y en que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G177",
@@ -16893,7 +17069,8 @@
    }
   },
   "mensaje_plano": "1 microfono Shure MV7, 1 a comodoro rivadavia. 1 tablet con lector de huella el mas barato, 1 a san luis. 3 teclado color negro con cable el mas caro, 1 a san luis y 1 a general pico y 1 a comodoro rivadavia",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 teclados negros con cable, los mas caros, uno para San Luis, uno para General Pico y uno para Comodoro Rivadavia. Tambien un microfono Shure MV7 para Comodoro Rivadavia y una tablet con lector de huella, la mas barata, para San Luis.",
+  "perdio": []
  },
  {
   "clave": "G178",
@@ -16956,7 +17133,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo, 1 a mar del plata. tambien quiero un aire acondicionado. no quiero gastar mas de 300000. 30 por ciento con visa y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, quería un almacenamiento externo para mandar a Mar del Plata y también un aire acondicionado. No quiero gastar más de 300000, pagaría 30 por ciento con Visa y 70 por ciento con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G179",
@@ -16989,7 +17167,8 @@
    "preguntar": "si"
   },
   "mensaje_plano": "te pido 1 cosas. 2 auriculares HyperX Cloud Stinger 2",
-  "mensaje": null
+  "mensaje": "Hola, te pido 1 cosa, dos auris HyperX Cloud Stinger 2.",
+  "perdio": []
  },
  {
   "clave": "G180",
@@ -17095,7 +17274,8 @@
    ]
   },
   "mensaje_plano": "1 fuente que no pase de 136000 pesos, 1 a jesus maria. 2 mouse inalambrico, 2 a jesus maria. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, quería una fuente que no pase de 136.000 pesos y dos mouse inalámbricos, todo para Jesús María. ¿Qué garantía tiene?",
+  "perdio": []
  },
  {
   "clave": "G181",
@@ -17154,7 +17334,8 @@
    "preguntar": "si"
   },
   "mensaje_plano": "te pido 2 cosas. 3 auriculares con cable el mas caro",
-  "mensaje": null
+  "mensaje": "Te pido 2 cosas, 3 auriculares con cable, los más caros.",
+  "perdio": []
  },
  {
   "clave": "G182",
@@ -17231,7 +17412,8 @@
    ]
   },
   "mensaje_plano": "2 procesador que no sea AMD. 1 gabinete. tambien quiero un iphones. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Buenas, quería un gabinete y 2 procesadores que no sean AMD, y también un iPhone. Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G183",
@@ -17372,7 +17554,8 @@
    }
   },
   "mensaje_plano": "2 notebook Acer Swift Go 14 Ryzen 7 16GB 512GB SSD, 2 a cipolletti. 1 cooler DeepCool AG400, 1 a mendoza. 2 auriculares con cable, 2 a mendoza. 3 parlante color rojo, 3 a cipolletti",
-  "mensaje": null
+  "mensaje": "Hola, quería pedir 2 Acer Swift Go 14 Ryzen 7 de 16 GB y 512 GB SSD para Cipolletti, un cooler DeepCool AG400 para Mendoza, 2 auris con cable también a Mendoza y 3 parlantes rojos para Cipolletti, gracias.",
+  "perdio": []
  },
  {
   "clave": "G184",
@@ -17433,7 +17616,8 @@
    ]
   },
   "mensaje_plano": "2 fuente. 3 teclado Keychron K2. 3 mouse el mas barato. tambien quiero un smartwatches",
-  "mensaje": null
+  "mensaje": "Hola, también quería un smartwatch, 3 mouse de los más baratos, 2 fuentes y 3 teclados Keychron K2.",
+  "perdio": []
  },
  {
   "clave": "G185",
@@ -17474,7 +17658,8 @@
    }
   },
   "mensaje_plano": "te pido 3 cosas. 2 impresora Epson EcoTank L3560, 2 a rawson",
-  "mensaje": null
+  "mensaje": "Hola, te pido 3 cosas, serían 2 impresoras Epson EcoTank L3560, las dos a Rawson.",
+  "perdio": []
  },
  {
   "clave": "G186",
@@ -17580,7 +17765,8 @@
    ]
   },
   "mensaje_plano": "2 procesador AMD Ryzen 5 5600X, 2 a la rioja. 1 webcam Logitech C270 HD, 1 a junin. 1 impresora con bluetooth, 1 a la rioja. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, te pido 2 procesadores AMD Ryzen 5 5600X, los dos a La Rioja; una webcam Logitech C270 HD para Junín y una impresora con Bluetooth también para La Rioja. Cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G187",
@@ -17647,7 +17833,8 @@
    ]
   },
   "mensaje_plano": "1 cooler el mas caro. 1 microfono HyperX SoloCast. 1 parlante Logitech Z906 5.1. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, queria el microfono HyperX SoloCast y el parlante Logitech Z906 5.1, y un cooler, el mas caro. Si se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G188",
@@ -17692,7 +17879,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "2 parlante el mas barato. 1 cooler Thermalright Frozen Notte 360",
-  "mensaje": null
+  "mensaje": "Queria un cooler Thermalright Frozen Notte 360 y dos parlantes, los mas baratos que tengan.",
+  "perdio": []
  },
  {
   "clave": "G189",
@@ -17851,7 +18039,8 @@
    ]
   },
   "mensaje_plano": "te pido 8 cosas. 2 webcam AverMedia PW313. 2 teclado que no pase de 111000 pesos. 1 router color negro de marca Tenda. 2 ssd de 1000 gb o mas que no pase de 79000 pesos. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Buenas, te pido 8 cosas: dos webcam AverMedia PW313, dos teclados de hasta 111 lucas, un router Tenda negro y dos SSD de 1000 GB o más, que no pasen de 79 lucas. ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G190",
@@ -17902,7 +18091,8 @@
    ]
   },
   "mensaje_plano": "2 webcam. 1 teclado el mas barato. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 webcams y un teclado, el más barato, y si se puede devolver si no me gusta.",
+  "perdio": []
  },
  {
   "clave": "G191",
@@ -17959,7 +18149,8 @@
    }
   },
   "mensaje_plano": "1 notebook, 1 a rosario. 1 webcam AverMedia PW313, 1 a rosario",
-  "mensaje": null
+  "mensaje": "Hola, queria una notebook y una webcam AverMedia PW313, las dos a Rosario.",
+  "perdio": []
  },
  {
   "clave": "G192",
@@ -18059,7 +18250,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "2 mouse inalambrico color blanco. 1 parlante. 3 motherboard Gigabyte B760M DS3H",
-  "mensaje": null
+  "mensaje": "Hola, queria pedir un parlante y dos mouse inalambricos blancos, ah y 3 motherboards Gigabyte B760M DS3H.",
+  "perdio": []
  },
  {
   "clave": "G193",
@@ -18123,7 +18315,8 @@
    ]
   },
   "mensaje_plano": "1 cargador, 1 a carlos paz. tambien quiero un aire acondicionado. no quiero gastar mas de 500000. 30 por ciento con mercado pago y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería un cargador para Carlos Paz y también un aire acondicionado. No quiero gastar más de 500 lucas, pago 30% con Mercado Pago y 70% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G194",
@@ -18223,7 +18416,8 @@
    ]
   },
   "mensaje_plano": "1 memoria ram el mas caro. 1 almacenamiento externo de 2000 gb o mas. 1 cooler que no pase de 97000 pesos el mas barato. tambien quiero un celular. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, queria una memoria RAM, la mas cara, y un almacenamiento externo de 2000 GB o mas. Tambien un cooler, el mas barato que no pase de 97 lucas, y un celular. Ah, si se puede devolver si no le gusta.",
+  "perdio": []
  },
  {
   "clave": "G195",
@@ -18333,7 +18527,8 @@
    ]
   },
   "mensaje_plano": "3 fuente que no sea Cooler Master el mas caro, 1 a catamarca y 2 a general roca. 1 impresora HP Smart Tank 580, 1 a catamarca. si se puede retirar en persona. 70 por ciento con mercado pago y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 fuentes que no sean Cooler Master, las mas caras, 1 para Catamarca y 2 para General Roca. Y una impresora HP Smart Tank 580 para Catamarca. Se puede retirar en persona? Pago 70% con Mercado Pago y 30% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G196",
@@ -18477,7 +18672,8 @@
    ]
   },
   "mensaje_plano": "1 microfono HyperX QuadCast S, 1 a cipolletti. 1 router que no pase de 98000 pesos, 1 a cipolletti. 2 parlante con cable, 2 a cipolletti. 1 silla gamer Redragon Coeus, 1 a cipolletti. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, quería un router que no pase de 98 lucas, dos parlantes con cable y una silla gamer Redragon Coeus, y también un micrófono HyperX QuadCast S. Todo a Cipolletti. Cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G197",
@@ -18540,7 +18736,8 @@
    ]
   },
   "mensaje_plano": "te pido 2 cosas. 1 router. 2 memoria ram Patriot Viper DDR4 3200 8GB. tambien quiero un xbox. que garantia tiene. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Buenas, te pido 2 cosas: un router, 2 memorias RAM Patriot Viper DDR4 3200 de 8GB y también quiero un Xbox. Qué garantía tiene? Hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G198",
@@ -18617,7 +18814,8 @@
    ]
   },
   "mensaje_plano": "te pido 5 cosas. 1 notebook. 2 parlante que aguante el agua. 3 procesador. tambien quiero un smartwatches",
-  "mensaje": null
+  "mensaje": "Buenas, te pido 5 cosas: un smartwatch, tres procesadores, dos parlantes que aguanten el agua y una notebook.",
+  "perdio": []
  },
  {
   "clave": "G199",
@@ -18683,7 +18881,8 @@
    ]
   },
   "mensaje_plano": "3 placa de video que no pase de 1221000 pesos el mas caro, 1 a comodoro rivadavia y 1 a bell ville y 1 a puerto madryn. tambien quiero un nintendo switch",
-  "mensaje": null
+  "mensaje": "Hola, tambien queria un Nintendo Switch. Y 3 placas de video, que la mas cara no pase de 1.221.000 pesos: una para Comodoro Rivadavia, otra para Bell Ville y la otra para Puerto Madryn.",
+  "perdio": []
  },
  {
   "clave": "G200",
@@ -18765,7 +18964,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 silla gamer que no pase de 400000 pesos. 1 tablet. 2 parlante JBL Flip 6. 3 gabinete",
-  "mensaje": null
+  "mensaje": "Hola, queria una silla gamer que no pase de 400000 pesos, una tablet, dos parlantes JBL Flip 6 y tres gabinetes.",
+  "perdio": []
  },
  {
   "clave": "G201",
@@ -18848,7 +19048,8 @@
    ]
   },
   "mensaje_plano": "1 notebook, 1 a eldorado. 1 impresora Brother HL-1212W, 1 a viedma. tambien quiero un play station. 70 por ciento con transferencia y 30 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, también quiero un PlayStation. Sería una notebook para Eldorado y una impresora Brother HL-1212W para Viedma. Pago el 70 por ciento con transferencia y el 30 por ciento con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G202",
@@ -18961,7 +19162,8 @@
    ]
   },
   "mensaje_plano": "1 microfono el mas caro. 1 tablet de 128 gb o mas el mas barato. 1 auriculares. 3 motherboard de marca MSI el mas caro. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 motherboards MSI, las mas caras, unos auris y un microfono, el mas caro. Tambien una tablet de 128 GB o mas, la mas barata, y si se puede devolver si no le gusta.",
+  "perdio": []
  },
  {
   "clave": "G203",
@@ -19006,7 +19208,8 @@
    ]
   },
   "mensaje_plano": "1 mouse el mas barato. si hay precio por cantidad. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria el mouse mas barato que tengan, si hay precio por cantidad y que garantia tiene?",
+  "perdio": []
  },
  {
   "clave": "G204",
@@ -19092,7 +19295,8 @@
    ]
   },
   "mensaje_plano": "1 impresora Epson EcoTank L4260. 1 motherboard el mas caro. 1 mouse de marca Glorious. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, queria una motherboard, la mas cara, y un mouse Glorious. Tambien una impresora Epson EcoTank L4260. En que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G205",
@@ -19211,7 +19415,8 @@
    ]
   },
   "mensaje_plano": "2 motherboard de marca Gigabyte el mas caro, 1 a rafaela y 1 a dean funes. 3 mouse que no pase de 76000 pesos el mas caro, 2 a rafaela y 1 a rio tercero. tambien quiero un nintendo switch. que garantia tiene. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 motherboards Gigabyte, las más caras, una para Rafaela y otra para Dean Funes. También 3 mouse, el más caro que no pase de 76.000 pesos: 2 para Rafaela y 1 para Río Tercero. Y también quiero un Nintendo Switch. ¿Qué garantía tiene y hay cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G206",
@@ -19297,7 +19502,8 @@
    ]
   },
   "mensaje_plano": "3 mouse inalambrico, 1 a santa rosa y 1 a godoy cruz y 1 a san francisco. cuanto sale el envio. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 mouse inalambricos, uno para Santa Rosa, otro para Godoy Cruz y otro para San Francisco. Cuanto sale el envio? Y se puede devolver si no le gusta?",
+  "perdio": []
  },
  {
   "clave": "G207",
@@ -19422,7 +19628,8 @@
    ]
   },
   "mensaje_plano": "2 gabinete color blanco. 3 almacenamiento externo. 2 teclado que no pase de 111000 pesos el mas barato. 3 silla gamer color negro. tambien quiero un nintendo",
-  "mensaje": null
+  "mensaje": "Hola, también quiero un Nintendo, 3 sillas gamer negras y 2 gabinetes blancos. Y 3 de almacenamiento externo, además 2 teclados que no pasen de 111 lucas, los más baratos.",
+  "perdio": []
  },
  {
   "clave": "G208",
@@ -19493,7 +19700,8 @@
    }
   },
   "mensaje_plano": "3 almacenamiento externo de 2000 gb o mas color negro, 3 a gualeguaychu",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 unidades de almacenamiento externo de 2000 GB o mas, en negro, las 3 para Gualeguaychú.",
+  "perdio": []
  },
  {
   "clave": "G209",
@@ -19556,7 +19764,8 @@
    ]
   },
   "mensaje_plano": "2 procesador. en que horario atienden. si se puede devolver si no le gusta. 30 por ciento con mercado pago y 70 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 procesadores. Se puede pagar 30% con Mercado Pago y 70% con Visa? Y si no me gustan, los puedo devolver? En que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G210",
@@ -19665,7 +19874,8 @@
    }
   },
   "mensaje_plano": "2 memoria ram color blanco, 2 a rio tercero. 1 impresora Epson EcoTank L4260, 1 a rio tercero. 1 gabinete que no pase de 172000 pesos, 1 a rio tercero",
-  "mensaje": null
+  "mensaje": "Hola, queria un gabinete que no pase de 172.000 pesos, 2 memorias RAM blancas y una impresora Epson EcoTank L4260, todo para Río Tercero.",
+  "perdio": []
  },
  {
   "clave": "G211",
@@ -19728,7 +19938,8 @@
    ]
   },
   "mensaje_plano": "1 cargador que no pase de 56000 pesos, 1 a san juan. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, queria un cargador de hasta 56 lucas para San Juan, y si no le gusta que se pueda devolver.",
+  "perdio": []
  },
  {
   "clave": "G212",
@@ -19878,7 +20089,8 @@
    ]
   },
   "mensaje_plano": "3 almacenamiento externo que no pase de 113000 pesos, 3 a villa general belgrano. 1 auriculares que no sea Sennheiser color negro, 1 a villa general belgrano. 2 procesador de 12 nucleos o mas, 2 a villa general belgrano. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 de almacenamiento externo que no pasen de 113.000 pesos, 1 auricular negro que no sea Sennheiser y 2 procesadores de 12 núcleos o más. Todo para Villa General Belgrano. Y si hay precio por cantidad, mejor.",
+  "perdio": []
  },
  {
   "clave": "G213",
@@ -20001,7 +20213,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer que no pase de 400000 pesos color negro, 1 a rio cuarto. 2 motherboard MSI MAG B650 Tomahawk WiFi, 1 a venado tuerto y 1 a despenaderos. si hay precio por cantidad. no quiero gastar mas de 1200000. 50 por ciento con mercado pago y 50 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería una silla gamer negra de hasta 400 lucas para Río Cuarto y dos motherboards MSI MAG B650 Tomahawk WiFi, una para Venado Tuerto y la otra para Despeñaderos. Si hay precio por cantidad, mejor; no quiero gastar más de 1.200.000. Pago 50% con Mercado Pago y 50% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G214",
@@ -20042,7 +20255,8 @@
    }
   },
   "mensaje_plano": "1 fuente Gigabyte P650B, 1 a marcos juarez",
-  "mensaje": null
+  "mensaje": "Hola, necesito una fuente Gigabyte P650B, una para Marcos Juárez.",
+  "perdio": []
  },
  {
   "clave": "G215",
@@ -20117,7 +20331,8 @@
    ]
   },
   "mensaje_plano": "1 fuente que no pase de 136000 pesos el mas barato, 1 a junin. no quiero gastar mas de 500000. 70 por ciento con transferencia y 30 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, busco una fuente, la más barata que no pase de 136 lucas, para Junín. No quiero gastar más de 500 lucas y pagaría 70% por transferencia y 30% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G216",
@@ -20239,7 +20454,8 @@
    ]
   },
   "mensaje_plano": "1 teclado Redragon Vara K551, 1 a godoy cruz. 1 gabinete con luces, 1 a godoy cruz. 2 cooler que no pase de 97000 pesos, 2 a godoy cruz. tambien quiero un escritorio. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, quería un escritorio también, un teclado Redragon Vara K551 y un gabinete con luces, todo para Godoy Cruz. Y dos coolers que no pasen de 97 lucas, también para Godoy Cruz. Cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G217",
@@ -20402,7 +20618,8 @@
    }
   },
   "mensaje_plano": "1 placa de video que no pase de 1221000 pesos, 1 a santiago del estero. 1 silla gamer, 1 a santiago del estero. 2 ssd de marca Seagate, 2 a santiago del estero. 1 almacenamiento externo de marca SanDisk color plata, 1 a santiago del estero",
-  "mensaje": null
+  "mensaje": "Buenas, quería una silla gamer y una placa de video que no pase de 1.221.000 pesos, y también dos SSD Seagate. Ah, y un almacenamiento externo SanDisk color plata. Todo para Santiago del Estero.",
+  "perdio": []
  },
  {
   "clave": "G218",
@@ -20564,7 +20781,8 @@
    "tope": 800000
   },
   "mensaje_plano": "2 tablet que no pase de 294000 pesos de 128 gb o mas, 2 a obera. 1 almacenamiento externo color plata, 1 a obera. 2 ssd que no pase de 79000 pesos, 2 a obera. 3 motherboard el mas barato, 3 a obera. si hay cuotas sin interes. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 tablets de 128 GB o más, que no pasen de 294 lucas cada una, y 2 SSD de hasta 79 lucas cada uno; también 1 almacenamiento externo color plata y 3 motherboards, las más baratas. Todo para Oberá. Si hay cuotas sin interés, y no quiero gastar más de 800 lucas en total.",
+  "perdio": []
  },
  {
   "clave": "G219",
@@ -20665,7 +20883,8 @@
    "tope": 300000
   },
   "mensaje_plano": "2 mouse color negro, 2 a villa mercedes. 3 impresora de marca Canon el mas barato, 2 a villa dolores y 1 a villa mercedes. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, queria dos mouse negros para Villa Mercedes y tres impresoras Canon, la mas barata: dos para Villa Dolores y una para Villa Mercedes. No quiero gastar mas de 300000.",
+  "perdio": []
  },
  {
   "clave": "G220",
@@ -20791,7 +21010,8 @@
    ]
   },
   "mensaje_plano": "3 cargador el mas barato, 1 a jujuy y 2 a formosa. 2 monitor de marca Gigabyte, 2 a jujuy. 1 motherboard de marca Asus, 1 a formosa. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 cargadores, los mas baratos, uno para Jujuy y dos para Formosa. Tambien 2 monitores Gigabyte para Jujuy y una motherboard Asus para Formosa. Cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G221",
@@ -20928,7 +21148,8 @@
    ]
   },
   "mensaje_plano": "2 router, 2 a rawson. 2 impresora que no pase de 328000 pesos, 1 a el calafate y 1 a rawson. 2 microfono color blanco, 1 a el calafate y 1 a rawson. 1 gabinete el mas caro, 1 a el calafate. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 routers para Rawson, 2 micrófonos blancos, uno para El Calafate y otro para Rawson, y 2 impresoras que no pasen de 328.000 pesos, una para cada lugar. También un gabinete, el más caro, para El Calafate. Si hay precio por cantidad, mejor.",
+  "perdio": []
  },
  {
   "clave": "G222",
@@ -21039,7 +21260,8 @@
    ]
   },
   "mensaje_plano": "2 mouse. 1 procesador que no sea Intel que no pase de 328000 pesos el mas barato. 2 teclado HyperX Alloy Core RGB. tambien quiero un xbox. si hay cuotas sin interes. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 mouse y 2 teclados HyperX Alloy Core RGB. Tambien un Xbox, y un procesador que no sea Intel, el mas barato que no pase de 328 lucas. Tienen cuotas sin interes? Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G223",
@@ -21095,7 +21317,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 webcam el mas caro, 1 a olavarria. cuanto tarda en llegar. si se puede devolver si no le gusta. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Quería una webcam, la más cara, para Olavarría. No quiero gastar más de 500.000, cuánto tarda en llegar? Y si no me gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G224",
@@ -21218,7 +21441,8 @@
    ]
   },
   "mensaje_plano": "3 memoria ram, 3 a villa general belgrano. 3 cooler Cooler Master Hyper 212 Halo, 2 a resistencia y 1 a villa general belgrano. 3 impresora el mas caro, 2 a resistencia y 1 a villa general belgrano. 2 microfono Rode NT-USB Mini, 2 a resistencia. tambien quiero un escritorio. no quiero gastar mas de 500000. 30 por ciento con transferencia y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 memorias RAM para Villa General Belgrano, 3 Cooler Master Hyper 212 Halo (2 para Resistencia y 1 para Villa General Belgrano), y 3 impresoras, las mas caras, 2 para Resistencia y 1 para Villa General Belgrano. Tambien 2 microfonos Rode NT-USB Mini para Resistencia y un escritorio. No quiero gastar mas de 500 lucas, pago 30% con transferencia y 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G225",
@@ -21372,7 +21596,8 @@
    ]
   },
   "mensaje_plano": "2 cooler de marca Cooler Master, 2 a tucuman. 1 silla gamer que no pase de 400000 pesos, 1 a tucuman. 1 procesador de marca AMD, 1 a tucuman. tambien quiero un play station. 70 por ciento con visa y 30 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 coolers Cooler Master, una silla gamer que no pase de 400000 pesos y un procesador AMD, todo a Tucumán. Tambien quiero un PlayStation. Pago 70 por ciento con Visa y 30 por ciento por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G226",
@@ -21438,7 +21663,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 memoria ram de marca Patriot. 2 webcam Logitech C922 Pro",
-  "mensaje": null
+  "mensaje": "Hola, quería una memoria RAM Patriot y dos webcam Logitech C922 Pro, gracias.",
+  "perdio": []
  },
  {
   "clave": "G227",
@@ -21496,7 +21722,8 @@
    ]
   },
   "mensaje_plano": "1 motherboard de marca MSI el mas caro. tambien quiero un smartwatches",
-  "mensaje": null
+  "mensaje": "Hola, queria tambien un smartwatch y la motherboard MSI mas cara, si puede ser.",
+  "perdio": []
  },
  {
   "clave": "G228",
@@ -21584,7 +21811,8 @@
    ]
   },
   "mensaje_plano": "te pido 3 cosas. 2 impresora color blanco el mas caro, 2 a corrientes. si hay cuotas sin interes. no quiero gastar mas de 300000. 70 por ciento con mercado pago y 30 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, te pido 3 cosas: dos impresoras blancas, las más caras, las dos a Corrientes. No quiero gastar más de 300000, pagaría el 70% con Mercado Pago y el 30% con Mastercard. Hay cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G229",
@@ -21645,7 +21873,8 @@
    }
   },
   "mensaje_plano": "te pido 2 cosas. 1 impresora, 1 a tandil. 2 cooler DeepCool AG400, 1 a tandil y 1 a posadas",
-  "mensaje": null
+  "mensaje": "Te pido 2 cosas: una impresora para Tandil y dos cooler DeepCool AG400, uno para Tandil y el otro para Posadas.",
+  "perdio": []
  },
  {
   "clave": "G230",
@@ -21691,7 +21920,8 @@
    ]
   },
   "mensaje_plano": "1 motherboard MSI PRO B550M-VC. tambien quiero un escritorios. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, queria una MSI PRO B550M-VC y tambien un escritorio. En que horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G231",
@@ -21781,7 +22011,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video Zotac Twin Edge RTX 4060 Ti. 1 gabinete con luces el mas caro. tambien quiero un iphones. no quiero gastar mas de 800000. 30 por ciento con visa y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Che, quiero una placa Zotac Twin Edge RTX 4060 Ti y un gabinete con luces, el más caro. También quiero un iPhone, pero no quiero gastar más de 800000. Pago el 30% con Visa y el 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G232",
@@ -21924,7 +22155,8 @@
    ]
   },
   "mensaje_plano": "1 silla gamer de marca DT3, 1 a rafaela. 1 ssd que no pase de 79000 pesos que no sea Samsung, 1 a rafaela. 2 placa de video ASRock Challenger RX 7600 XT, 1 a la falda y 1 a villa maria. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Buenas, quería una silla gamer DT3 y un SSD de hasta 79 lucas que no sea Samsung, los dos a Rafaela. También dos placas ASRock Challenger RX 7600 XT, una a La Falda y la otra a Villa María. ¿Cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G233",
@@ -22052,7 +22284,8 @@
    ]
   },
   "mensaje_plano": "3 notebook Asus Vivobook 15 Ryzen 7 16GB 512GB SSD, 3 a san miguel de tucuman. 2 silla gamer de marca ProSeat color negro y rojo, 2 a san miguel de tucuman. 1 monitor Asus TUF VG249Q1A, 1 a san miguel de tucuman. tambien quiero un celular. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 notebooks Asus Vivobook 15 Ryzen 7, 16 GB y 512 GB SSD, y 2 sillas gamer ProSeat negras y rojas, todo a San Miguel de Tucumán. También un monitor Asus TUF VG249Q1A, 1 para allá, y un celular. Qué garantía tiene?",
+  "perdio": []
  },
  {
   "clave": "G234",
@@ -22191,7 +22424,8 @@
    }
   },
   "mensaje_plano": "1 monitor que no pase de 291000 pesos que no sea Samsung el mas caro, 1 a ushuaia. 1 memoria ram que no pase de 78000 pesos, 1 a ushuaia. 2 motherboard que no pase de 306000 pesos el mas barato, 2 a ushuaia",
-  "mensaje": null
+  "mensaje": "Hola, quería un monitor de hasta 291 lucas, que no sea Samsung, el más caro, y una memoria RAM de hasta 78 lucas. También dos motherboards de hasta 306 lucas, las más baratas. Todo a Ushuaia.",
+  "perdio": []
  },
  {
   "clave": "G235",
@@ -22271,7 +22505,8 @@
    ]
   },
   "mensaje_plano": "1 parlante color negro. 2 impresora. 30 por ciento con visa y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria un parlante negro y dos impresoras, pago 30% con Visa y 70% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G236",
@@ -22422,7 +22657,8 @@
    ]
   },
   "mensaje_plano": "te pido 3 cosas. 1 auriculares que no pase de 160000 pesos con cable el mas barato. 1 tablet con lector de huella que no sea Xiaomi. 2 impresora HP Smart Tank 720. tambien quiero un iphone. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Che, te pido 3 cosas: un iPhone también, una tablet con lector de huella que no sea Xiaomi, dos impresoras HP Smart Tank 720 y unos auriculares con cable, los más baratos que tengan y que no pasen de 160 lucas. ¿Cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G237",
@@ -22475,7 +22711,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "3 motherboard el mas barato, 3 a mendoza. tambien quiero un televisor. cuanto sale el envio. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Quería 3 motherboards, las más baratas, las 3 a Mendoza. También un televisor, pero no quiero gastar más de 1.200.000, cuánto sale el envío?",
+  "perdio": []
  },
  {
   "clave": "G238",
@@ -22552,7 +22789,8 @@
    ]
   },
   "mensaje_plano": "1 tablet con lector de huella, 1 a san juan. 30 por ciento con transferencia y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Buenas, queria una tablet con lector de huella para San Juan, pago el 30% por transferencia y el otro 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G239",
@@ -22616,7 +22854,8 @@
    ]
   },
   "mensaje_plano": "2 parlante color rojo el mas caro, 2 a villa dolores. tambien quiero un iphone",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 parlantes rojos, los mas caros, para Villa Dolores. Y tambien quiero un iPhone.",
+  "perdio": []
  },
  {
   "clave": "G240",
@@ -22743,7 +22982,8 @@
    ]
   },
   "mensaje_plano": "2 silla gamer, 2 a cordoba. 1 ssd que no pase de 79000 pesos de 1000 gb o mas, 1 a cordoba. 1 microfono que no sea HyperX el mas barato, 1 a cordoba. tambien quiero un smartwatches",
-  "mensaje": null
+  "mensaje": "Hola, también quiero un smartwatch. Y me pasás 2 sillas gamer, 2 a Córdoba; un SSD de 1000 GB o más que no pase de 79 lucas, 1 a Córdoba, y el micrófono más barato que no sea HyperX, 1 a Córdoba.",
+  "perdio": []
  },
  {
   "clave": "G241",
@@ -22823,7 +23063,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 notebook de marca HP color plata el mas barato. cuanto tarda en llegar. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, busco una notebook HP color plata, la más barata que tengan. No quiero gastar más de 2.000.000, cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G242",
@@ -22974,7 +23215,8 @@
    }
   },
   "mensaje_plano": "3 router color negro, 1 a venado tuerto y 2 a formosa. 1 motherboard de marca MSI que no pase de 306000 pesos, 1 a formosa. 1 monitor de marca AOC el mas barato, 1 a formosa",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 routers negros, uno para Venado Tuerto y los otros dos a Formosa. Tambien una motherboard MSI que no pase de 306 lucas, y un monitor AOC, el mas barato, los dos a Formosa.",
+  "perdio": []
  },
  {
   "clave": "G243",
@@ -23081,7 +23323,8 @@
    ]
   },
   "mensaje_plano": "2 memoria ram Patriot Viper DDR4 3200 16GB, 2 a rio gallegos. 1 gabinete NZXT H5 Flow, 1 a rio gallegos. 1 impresora de marca Canon, 1 a rio gallegos. cuanto tarda en llegar",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 memorias RAM Patriot Viper DDR4 3200 de 16 GB, un gabinete NZXT H5 Flow y una impresora Canon, todo para Río Gallegos. ¿Cuánto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G244",
@@ -23155,7 +23398,8 @@
    ]
   },
   "mensaje_plano": "3 monitor que no pase de 291000 pesos de marca Philips. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, tienen 3 monitores Philips que no pasen de 291000 pesos? Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G245",
@@ -23293,7 +23537,8 @@
    }
   },
   "mensaje_plano": "1 router TP-Link Deco X50 Mesh, 1 a carlos paz. 1 memoria ram que no pase de 78000 pesos el mas caro, 1 a carlos paz. 2 fuente Asus TUF Gaming 750W Gold, 2 a carlos paz. 2 monitor de al menos 29 pulgadas que no pase de 291000 pesos, 2 a carlos paz",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 monitores de al menos 29 pulgadas, que no pasen de 291 lucas, y 2 fuentes Asus TUF Gaming 750W Gold, todo a Carlos Paz. Tambien un router TP-Link Deco X50 Mesh y una memoria RAM, la mas cara que no pase de 78 lucas, esos tambien a Carlos Paz.",
+  "perdio": []
  },
  {
   "clave": "G246",
@@ -23364,7 +23609,8 @@
    }
   },
   "mensaje_plano": "2 notebook, 2 a la rioja. 1 ssd que no pase de 79000 pesos, 1 a rawson",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 notebooks para La Rioja y un SSD de hasta 79.000 pesos para Rawson, gracias.",
+  "perdio": []
  },
  {
   "clave": "G247",
@@ -23435,7 +23681,8 @@
    ]
   },
   "mensaje_plano": "1 webcam Logitech Brio 100. 2 parlante. en que horario atienden. 30 por ciento con mercado pago y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria una webcam Logitech Brio 100 y dos parlantes. En qué horario atienden? Pago el 30% con Mercado Pago y el 70% por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G248",
@@ -23495,7 +23742,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video, 1 a cosquin. tambien quiero un play 4. si hacen factura A. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería una placa de video, una para Cosquín, y también un Play 4. Hacen factura A? Y se puede devolver si no le gusta?",
+  "perdio": []
  },
  {
   "clave": "G249",
@@ -23575,7 +23823,8 @@
    ]
   },
   "mensaje_plano": "3 cargador que no pase de 56000 pesos. 1 teclado Redragon K617 Fizz. no quiero gastar mas de 500000. 30 por ciento con visa y 70 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 cargadores que no pasen de 56 lucas y un teclado Redragon K617 Fizz. No quiero gastar mas de 500.000, pago 30 por ciento con Visa y 70 por ciento por transferencia.",
+  "perdio": []
  },
  {
   "clave": "G250",
@@ -23654,7 +23903,8 @@
    }
   },
   "mensaje_plano": "1 almacenamiento externo Toshiba Canvio Advance 4TB, 1 a mar del plata. 1 monitor de marca MSI, 1 a mar del plata",
-  "mensaje": null
+  "mensaje": "Hola, queria pedir un monitor MSI y un Toshiba Canvio Advance de 4TB, los dos a Mar del Plata.",
+  "perdio": []
  },
  {
   "clave": "G251",
@@ -23791,7 +24041,8 @@
    ]
   },
   "mensaje_plano": "te pido 5 cosas. 1 silla gamer que no pase de 400000 pesos color negro y rojo, 1 a san salvador de jujuy. 2 notebook, 2 a san salvador de jujuy. 1 memoria ram, 1 a san salvador de jujuy. si hacen factura A. cuanto tarda en llegar. 50 por ciento con visa y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Te pido 5 cosas: una silla gamer negra y roja que no pase de 400 lucas, dos notebooks y una memoria RAM, todo a San Salvador de Jujuy. ¿Hacen factura A? ¿Cuánto tarda en llegar? Pagaría 50% con Visa y 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G252",
@@ -23934,7 +24185,8 @@
    "tope": 300000
   },
   "mensaje_plano": "1 gabinete color blanco que no pase de 172000 pesos. 3 impresora con pantalla tactil. 1 procesador que no sea AMD. si se puede devolver si no le gusta. si hay cuotas sin interes. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola! quería un gabinete blanco que no pase de 172 lucas, 3 impresoras con pantalla táctil y un procesador que no sea AMD. No quiero gastar más de 300 lucas. Se puede devolver si no me gusta? Y tienen cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G253",
@@ -24106,7 +24358,8 @@
    ]
   },
   "mensaje_plano": "1 mouse con luces, 1 a el calafate. 2 gabinete, 2 a san salvador de jujuy. 1 tablet de 128 gb o mas que no pase de 294000 pesos, 1 a villa dolores. 1 notebook, 1 a villa dolores. como se puede pagar. que garantia tiene. no quiero gastar mas de 2000000. 50 por ciento con mercado pago y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, quería un mouse con luces para El Calafate y dos gabinetes para San Salvador de Jujuy. También una notebook y una tablet de 128 GB o más, que no pase de 294000 pesos, las dos para Villa Dolores. No quiero gastar más de 2000000 en total. Se puede pagar 50 por ciento con Mercado Pago y 50 por ciento con Mastercard? Y qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G254",
@@ -24187,7 +24440,8 @@
    ]
   },
   "mensaje_plano": "1 parlante color rojo con bluetooth el mas barato. cuanto sale el envio. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Hola, tienen el parlante con bluetooth más barato, en rojo? Cuánto sale el envío y en qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G255",
@@ -24272,7 +24526,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo de marca Kingston. si hacen factura A. que garantia tiene. 70 por ciento con transferencia y 30 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería un almacenamiento externo Kingston. Hacen factura A? Y qué garantía tiene? Puedo pagar 70% por transferencia y 30% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G256",
@@ -24356,7 +24611,8 @@
    ]
   },
   "mensaje_plano": "1 monitor LG 32GN600. 2 tablet con lector de huella. tambien quiero un smartwatches. que garantia tiene. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, queria un monitor LG 32GN600 y dos tablets con lector de huella, tambien un smartwatch. Que garantia tiene? Y como se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G257",
@@ -24419,7 +24675,8 @@
    ]
   },
   "mensaje_plano": "1 router que no pase de 98000 pesos, 1 a rio gallegos. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, queria un router de hasta 98 lucas para Rio Gallegos, y saber si hacen factura A.",
+  "perdio": []
  },
  {
   "clave": "G258",
@@ -24491,7 +24748,8 @@
    ]
   },
   "mensaje_plano": "1 tablet, 1 a tucuman. 1 memoria ram Crucial Pro DDR5 5600 8GB, 1 a tucuman. tambien quiero un heladera. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, quería una tablet y una memoria RAM Crucial Pro DDR5 5600 8GB, las dos a Tucumán. También quiero una heladera, y cómo se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G259",
@@ -24557,7 +24815,8 @@
    ]
   },
   "mensaje_plano": "1 teclado inalambrico. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria un teclado inalambrico, y cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G260",
@@ -24666,7 +24925,8 @@
    ]
   },
   "mensaje_plano": "1 notebook con thunderbolt que no pase de 1428000 pesos, 1 a la falda. 2 webcam Logitech Brio 100, 2 a la falda. 30 por ciento con mercado pago y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "hola, queria una notebook con Thunderbolt de hasta 1428000 pesos y dos webcam Logitech Brio 100, todo para La Falda. pagaria un 30% con Mercado Pago y el 70% con Mastercard, medio mezclado pero seria asi jaja",
+  "perdio": []
  },
  {
   "clave": "G261",
@@ -24742,7 +25002,8 @@
    ]
   },
   "mensaje_plano": "1 procesador, 1 a salta. 1 motherboard Gigabyte B760M DS3H, 1 a salta. 30 por ciento con mercado pago y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria un procesador y una motherboard Gigabyte B760M DS3H, los dos a Salta. Pago el 30% con Mercado Pago y el 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G262",
@@ -24849,7 +25110,8 @@
    ]
   },
   "mensaje_plano": "2 impresora HP Smart Tank 720. 1 notebook de 120 hz o mas de marca Asus el mas barato. si se puede retirar en persona. 50 por ciento con mastercard y 50 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 impresoras HP Smart Tank 720 y una notebook Asus de 120 Hz o mas, la mas barata que tengan. Se puede retirar en persona? Y pagaria 50% con Mastercard y 50% con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G263",
@@ -24902,7 +25164,8 @@
    ]
   },
   "mensaje_plano": "2 ssd Crucial T500 2TB. 2 auriculares. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 SSD Crucial T500 2TB y 2 auris, y si no me gustan se pueden devolver?",
+  "perdio": []
  },
  {
   "clave": "G264",
@@ -24959,7 +25222,8 @@
    ]
   },
   "mensaje_plano": "3 impresora. si se puede retirar en persona. 70 por ciento con visa y 30 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 impresoras y pagar el 70% con Visa y el 30% con Mastercard, se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G265",
@@ -25119,7 +25383,8 @@
    ]
   },
   "mensaje_plano": "1 mouse color negro con luces. 2 router de marca Tenda. 1 cooler que no sea Cooler Master que no pase de 97000 pesos. tambien quiero un play station. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, queria un mouse negro con luces y dos routers Tenda, tambien un cooler que no sea Cooler Master y que no pase de 97 lucas. Y tambien quiero un PlayStation, si hay precio por cantidad",
+  "perdio": []
  },
  {
   "clave": "G266",
@@ -25173,7 +25438,8 @@
    }
   },
   "mensaje_plano": "1 gabinete que no pase de 172000 pesos, 1 a concordia",
-  "mensaje": null
+  "mensaje": "Hola, necesito un gabinete que no pase de 172 lucas, para Concordia.",
+  "perdio": []
  },
  {
   "clave": "G267",
@@ -25261,7 +25527,8 @@
    ]
   },
   "mensaje_plano": "2 motherboard que no sea Gigabyte que no pase de 306000 pesos el mas caro, 2 a viedma. tambien quiero un celular. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 motherboards que no sean Gigabyte, que la más cara no pase de 306 lucas, los dos a Viedma. También quiero un celular, y si hay precio por cantidad.",
+  "perdio": []
  },
  {
   "clave": "G268",
@@ -25394,7 +25661,8 @@
    ]
   },
   "mensaje_plano": "2 notebook que no pase de 1428000 pesos. 2 ssd que no sea Lexar. 2 motherboard de marca Asus que no pase de 306000 pesos. cuanto sale el envio",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 SSD que no sean Lexar y 2 motherboards Asus de hasta 306000 pesos, tambien 2 notebooks que no pasen de 1428000 pesos. Cuanto sale el envio?",
+  "perdio": []
  },
  {
   "clave": "G269",
@@ -25522,7 +25790,8 @@
    }
   },
   "mensaje_plano": "2 almacenamiento externo Western Digital Elements 1TB, 2 a tucuman. 1 procesador que no pase de 328000 pesos, 1 a tucuman. 2 memoria ram de marca G.Skill color negro, 2 a tucuman",
-  "mensaje": null
+  "mensaje": "Buenas, quería 2 memorias RAM G.Skill negras y dos Western Digital Elements de 1 TB, todo a Tucumán. También un procesador que no pase de $328.000, para Tucumán.",
+  "perdio": []
  },
  {
   "clave": "G270",
@@ -25582,7 +25851,8 @@
    ]
   },
   "mensaje_plano": "3 microfono que no pase de 172000 pesos. que garantia tiene. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 micrófonos que no pasen de 172 lucas. Qué garantía tienen? Y se pueden devolver si no me gustan?",
+  "perdio": []
  },
  {
   "clave": "G271",
@@ -25641,7 +25911,8 @@
    ]
   },
   "mensaje_plano": "1 placa de video el mas caro, 1 a rio grande. 70 por ciento con transferencia y 30 por ciento con mercado pago",
-  "mensaje": null
+  "mensaje": "Hola, queria una placa de video, la mas cara, para Rio Grande. Pago el 70 por ciento por transferencia y el otro 30 con Mercado Pago.",
+  "perdio": []
  },
  {
   "clave": "G272",
@@ -25774,7 +26045,8 @@
    ]
   },
   "mensaje_plano": "1 cargador que no pase de 56000 pesos, 1 a formosa. 2 motherboard que no pase de 306000 pesos, 2 a formosa. 1 fuente Cooler Master MWE 650 Bronze, 1 a formosa. si hay cuotas sin interes. 70 por ciento con mastercard y 30 por ciento con visa",
-  "mensaje": null
+  "mensaje": "Hola, quería una fuente Cooler Master MWE 650 Bronze y dos motherboards que no pasen de 306 lucas, más un cargador de hasta 56 lucas, todo para Formosa. Se puede pagar en cuotas sin interés? 70% con Mastercard y 30% con Visa.",
+  "perdio": []
  },
  {
   "clave": "G273",
@@ -25875,7 +26147,8 @@
    ]
   },
   "mensaje_plano": "3 fuente Asus ROG Strix 850W Gold, 3 a san luis. 2 gabinete color blanco, 2 a san luis. tambien quiero un play 4. 30 por ciento con visa y 70 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 fuentes Asus ROG Strix 850W Gold y 2 gabinetes blancos, todo a San Luis. Tambien un Play 4. El 30% con Visa y el 70% con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G274",
@@ -25966,7 +26239,8 @@
    "tope": 800000
   },
   "mensaje_plano": "1 gabinete color blanco el mas barato. 1 placa de video. 1 cooler Noctua NH-D15. tambien quiero un smartphone. si hay cuotas sin interes. no quiero gastar mas de 800000",
-  "mensaje": null
+  "mensaje": "Hola, queria un gabinete blanco, el mas barato, una placa de video y un cooler Noctua NH-D15. Tambien un smartphone, pero no quiero gastar mas de 800000. Hay cuotas sin interes?",
+  "perdio": []
  },
  {
   "clave": "G275",
@@ -26056,7 +26330,8 @@
    ]
   },
   "mensaje_plano": "2 mouse Glorious Model O, 2 a eldorado. 1 placa de video que no sea XFX el mas caro, 1 a rosario. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, quería 1 placa de video que no sea XFX, la más cara, para Rosario, y 2 mouse Glorious Model O para Eldorado. Si hay cuotas sin interés, mejor.",
+  "perdio": []
  },
  {
   "clave": "G276",
@@ -26138,7 +26413,8 @@
    ]
   },
   "mensaje_plano": "2 notebook color plata de 120 hz o mas. 2 cooler. en que horario atienden",
-  "mensaje": null
+  "mensaje": "Buenas, quería 2 notebooks color plata de 120 Hz o más y 2 coolers, en qué horario atienden?",
+  "perdio": []
  },
  {
   "clave": "G277",
@@ -26197,7 +26473,8 @@
    ]
   },
   "mensaje_plano": "2 notebook Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 1 a rafaela y 1 a san rafael. si se puede devolver si no le gusta. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 notebooks Asus TUF Gaming F15 Core i7, 16GB y 1TB SSD, una para Rafaela y la otra para San Rafael. Che, si no le gusta, ¿se puede devolver? Y se puede retirar en persona?",
+  "perdio": []
  },
  {
   "clave": "G278",
@@ -26281,7 +26558,8 @@
    ]
   },
   "mensaje_plano": "1 almacenamiento externo que no pase de 113000 pesos, 1 a villa carlos paz. 3 microfono Rode NT-USB+, 2 a villa carlos paz y 1 a salta. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Buenas, quería 3 micrófonos Rode NT-USB+, dos para Villa Carlos Paz y uno para Salta, y un almacenamiento externo que no pase de 113 lucas para Villa Carlos Paz. ¿Qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G279",
@@ -26372,7 +26650,8 @@
    ]
   },
   "mensaje_plano": "1 parlante Edifier R1700BT. 1 mouse con luces. 3 notebook HP Omen 16 Ryzen 7 16GB 512GB SSD. en que horario atienden. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, queria un parlante Edifier R1700BT y un mouse con luces. Tambien 3 notebook HP Omen 16 Ryzen 7 16GB 512GB SSD. En que horario atienden y que garantia tienen?",
+  "perdio": []
  },
  {
   "clave": "G280",
@@ -26464,7 +26743,8 @@
    ]
   },
   "mensaje_plano": "3 auriculares Sony WH-CH520, 2 a villa general belgrano y 1 a la plata. 1 procesador de marca AMD el mas caro, 1 a villa general belgrano. si se puede devolver si no le gusta",
-  "mensaje": null
+  "mensaje": "Hola, quería 3 auriculares Sony WH-CH520, 2 para Villa General Belgrano y 1 para La Plata, y 1 procesador AMD, el más caro. Ah, si no le gusta, se puede devolver?",
+  "perdio": []
  },
  {
   "clave": "G281",
@@ -26516,7 +26796,8 @@
    ]
   },
   "mensaje_plano": "1 fuente EVGA 600 BR, 1 a santa fe. como se puede pagar",
-  "mensaje": null
+  "mensaje": "Hola, queria una fuente EVGA 600 BR, una para Santa Fe. Y como se puede pagar?",
+  "perdio": []
  },
  {
   "clave": "G282",
@@ -26577,7 +26858,8 @@
    ]
   },
   "mensaje_plano": "1 gabinete. 3 placa de video. tambien quiero un smart tv. si hay cuotas sin interes. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, queria un gabinete y 3 placas de video, tambien un smart TV. Hacen cuotas sin interes? Y factura A?",
+  "perdio": []
  },
  {
   "clave": "G283",
@@ -26636,7 +26918,8 @@
    ]
   },
   "mensaje_plano": "2 teclado que no pase de 111000 pesos. tambien quiero un smartwatch. que garantia tiene",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 teclados que no pasen de 111.000 pesos y también un smartwatch. Qué garantía tienen?",
+  "perdio": []
  },
  {
   "clave": "G284",
@@ -26749,7 +27032,8 @@
    }
   },
   "mensaje_plano": "2 impresora con bluetooth de marca Brother, 2 a venado tuerto. 3 teclado con bluetooth, 3 a venado tuerto",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 impresoras Brother con bluetooth y 3 teclados con bluetooth, todo para Venado Tuerto.",
+  "perdio": []
  },
  {
   "clave": "G285",
@@ -26851,7 +27135,8 @@
    ]
   },
   "mensaje_plano": "1 teclado con cable color negro, 1 a la plata. tambien quiero un heladeras. si se puede devolver si no le gusta. si se puede retirar en persona",
-  "mensaje": null
+  "mensaje": "Hola, quería un teclado negro con cable para La Plata, y también una heladera. Se puede devolver si no me gusta? Y retirar en persona se puede?",
+  "perdio": []
  },
  {
   "clave": "G286",
@@ -26937,7 +27222,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 ssd de 1000 gb o mas que no pase de 79000 pesos. 1 fuente que no pase de 136000 pesos",
-  "mensaje": null
+  "mensaje": "Hola, quería un SSD de 1000 GB o más que no pase de 79 lucas, y una fuente que esté hasta 136 lucas maso.",
+  "perdio": []
  },
  {
   "clave": "G287",
@@ -27058,7 +27344,8 @@
    "tope": 1200000
   },
   "mensaje_plano": "2 parlante el mas barato, 2 a alta gracia. 1 microfono Rode NT-USB Mini, 1 a alta gracia. 1 motherboard MSI PRO B760M-A WiFi, 1 a rafaela. 2 almacenamiento externo que no pase de 113000 pesos, 2 a pergamino. cuanto tarda en llegar. no quiero gastar mas de 1200000",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 parlantes de los mas baratos y un microfono Rode NT-USB Mini para Alta Gracia; una motherboard MSI PRO B760M-A WiFi para Rafaela, y 2 almacenamientos externos que no pasen de 113 lucas cada uno para Pergamino. No quiero gastar mas de 1.200.000, y cuanto tarda en llegar?",
+  "perdio": []
  },
  {
   "clave": "G288",
@@ -27117,7 +27404,8 @@
    "tope": 500000
   },
   "mensaje_plano": "1 tablet el mas barato. 1 cooler que no pase de 97000 pesos. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, queria una tablet, la mas barata, y un cooler que no pase de 97 lucas. No quiero gastar mas de 500 lucas en total, gracias.",
+  "perdio": []
  },
  {
   "clave": "G289",
@@ -27185,7 +27473,8 @@
    }
   },
   "mensaje_plano": "1 auriculares inalambrico, 1 a cordoba",
-  "mensaje": null
+  "mensaje": "Hola, queria 1 auricular inalambrico para Cordoba, eso nomas.",
+  "perdio": []
  },
  {
   "clave": "G290",
@@ -27270,7 +27559,8 @@
    ]
   },
   "mensaje_plano": "2 procesador Intel Core i5-13600KF, 2 a rio gallegos. 1 cargador, 1 a rio gallegos. si hacen factura A. 50 por ciento con mercado pago y 50 por ciento con transferencia",
-  "mensaje": null
+  "mensaje": "Hola, quería pagar 50 por ciento con Mercado Pago y 50 por ciento con transferencia. Serían dos procesadores Intel Core i5-13600KF y un cargador, todo a Río Gallegos. ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G291",
@@ -27368,7 +27658,8 @@
    ]
   },
   "mensaje_plano": "2 teclado Corsair K55 RGB Pro, 1 a dean funes y 1 a cordoba. 2 motherboard, 1 a cordoba y 1 a san rafael. 1 mouse, 1 a cordoba. tambien quiero un playstation. en que horario atienden. si hacen factura A",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 teclados Corsair K55 RGB Pro, uno para Dean Funes y otro para Córdoba. También 2 motherboards, una para Córdoba y otra para San Rafael, y un mouse para Córdoba. Ah, y también quiero un PlayStation. ¿En qué horario atienden? ¿Hacen factura A?",
+  "perdio": []
  },
  {
   "clave": "G292",
@@ -27437,7 +27728,8 @@
    ]
   },
   "mensaje_plano": "2 router, 1 a bahia blanca y 1 a eldorado. si se puede retirar en persona. 50 por ciento con mercado pago y 50 por ciento con mastercard",
-  "mensaje": null
+  "mensaje": "Hola, queria 2 routers, uno para Bahia Blanca y el otro para Eldorado. Se puede retirar en persona? Pago la mitad con Mercado Pago y la otra mitad con Mastercard.",
+  "perdio": []
  },
  {
   "clave": "G293",
@@ -27467,7 +27759,8 @@
    "preguntar": "no"
   },
   "mensaje_plano": "1 memoria ram",
-  "mensaje": null
+  "mensaje": "Hola, queria una memoria RAM, gracias.",
+  "perdio": []
  },
  {
   "clave": "G294",
@@ -27516,7 +27809,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "2 parlante el mas barato, 2 a cipolletti. si se puede devolver si no le gusta. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 parlantes, los más baratos que tengas, los dos a Cipolletti. No quiero gastar más de 2.000.000 y si no me gustan, se pueden devolver?",
+  "perdio": []
  },
  {
   "clave": "G295",
@@ -27649,7 +27943,8 @@
    "tope": 2000000
   },
   "mensaje_plano": "1 parlante color rojo de marca Genius el mas barato. 1 microfono que no sea Blue el mas barato. 2 cargador que no pase de 56000 pesos el mas caro. no quiero gastar mas de 2000000",
-  "mensaje": null
+  "mensaje": "Hola, quería dos cargadores de hasta 56.000 pesos, los más caros que haya, y un parlante Genius rojo, el más barato. También un micrófono que no sea Blue, el más barato. No quiero gastar más de 2.000.000.",
+  "perdio": []
  },
  {
   "clave": "G296",
@@ -27724,7 +28019,8 @@
    ]
   },
   "mensaje_plano": "1 mouse de marca Genius, 1 a rio cuarto. cuanto sale el envio. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, queria un mouse Genius para Rio Cuarto, cuanto sale el envio? Y hay precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G297",
@@ -27800,7 +28096,8 @@
    "tope": 300000
   },
   "mensaje_plano": "3 fuente de marca Gigabyte, 3 a santa fe. si hay cuotas sin interes. si hay precio por cantidad. no quiero gastar mas de 300000",
-  "mensaje": null
+  "mensaje": "Hola, quiero 3 fuentes Gigabyte para Santa Fe, pero no quiero gastar más de 300000. ¿Tienen cuotas sin interés y precio por cantidad?",
+  "perdio": []
  },
  {
   "clave": "G298",
@@ -27885,7 +28182,8 @@
    ]
   },
   "mensaje_plano": "2 cooler DeepCool AK620. 3 mouse color blanco. 1 auriculares el mas caro. si hay precio por cantidad",
-  "mensaje": null
+  "mensaje": "Hola, queria 3 mouse blancos, un auricular el mas caro y 2 cooler DeepCool AK620. Si hay precio por cantidad, avisame.",
+  "perdio": []
  },
  {
   "clave": "G299",
@@ -28045,7 +28343,8 @@
    ]
   },
   "mensaje_plano": "te pido 8 cosas. 1 mouse de marca Razer. 2 cooler de marca Arctic. 3 ssd que no pase de 79000 pesos el mas caro. 1 placa de video de marca Zotac. que garantia tiene. si hay cuotas sin interes",
-  "mensaje": null
+  "mensaje": "Hola, te pido 8 cosas: un mouse Razer, 2 coolers Arctic, 3 SSD que el más caro no pase de 79 lucas y una placa de video Zotac. ¿Qué garantía tiene? ¿Hay cuotas sin interés?",
+  "perdio": []
  },
  {
   "clave": "G300",
@@ -28175,6 +28474,7 @@
    "tope": 500000
   },
   "mensaje_plano": "2 gabinete NZXT H7 Flow, 2 a bell ville. 1 teclado Genius KB-110X, 1 a bell ville. 2 router color negro que no pase de 98000 pesos, 2 a bell ville. tambien quiero un escritorios. si hacen factura A. si hay precio por cantidad. no quiero gastar mas de 500000",
-  "mensaje": null
+  "mensaje": "Hola, quería 2 gabinetes NZXT H7 Flow y 1 teclado Genius KB-110X, todo para Bell Ville; también 2 routers negros que no pasen de 98.000 pesos, para Bell Ville. Y un escritorio también. Hacen factura A? Hay precio por cantidad? No quiero gastar más de 500.000.",
+  "perdio": []
  }
 ]
