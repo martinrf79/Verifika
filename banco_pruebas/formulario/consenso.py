@@ -47,8 +47,13 @@ def firma(form):
     return (rubros, temas, form.get("tope"), pago, bool(form.get("dudas")))
 
 
+_POR_VALOR = {"marca", "color", "plataformas", "conecta_por"}  # puede haber varias del mismo campo
+
+
 def _cond_clave(k):
-    return (k.get("campo"), bool(k.get("niega")), _raiz(k.get("valor")), k.get("min"), k.get("max"))
+    """La misma condicion aunque se escriba distinto: 1tb y min 1000 son capacidad_gb las dos."""
+    campo = k.get("campo")
+    return (campo, bool(k.get("niega")), _raiz(k.get("valor")) if campo in _POR_VALOR else "")
 
 
 def _reparto(lineas):
@@ -94,9 +99,22 @@ def unir_casilla(forms):
         for ls in presentes:
             for k in {_cond_clave(c) for x in ls for c in (x.get("condiciones") or []) if c.get("campo") != "otra"}:
                 cuenta[k] = cuenta.get(k, 0) + 1
-        todas = {_cond_clave(c): c for ls in presentes for x in ls for c in (x.get("condiciones") or [])}
+        todas = {}
+        for ls in presentes:  # la primera version que aparece de cada condicion, con numero si alguna lo tiene
+            for x in ls:
+                for c in x.get("condiciones") or []:
+                    k = _cond_clave(c)
+                    if k not in todas or (todas[k].get("min") is None and todas[k].get("max") is None
+                                          and (c.get("min") is not None or c.get("max") is not None)):
+                        todas[k] = c
         conds = [todas[k] for k, n in cuenta.items() if n >= 2]
-        conds += [c for x in base for c in (x.get("condiciones") or []) if c.get("campo") == "otra"]
+        otras = {}  # lo que no es columna son palabras del cliente: se junta de todas las lecturas, sin repetir
+        for ls in presentes:
+            for x in ls:
+                for c in x.get("condiciones") or []:
+                    if c.get("campo") == "otra" and V.n(c.get("dicho")):
+                        otras.setdefault(V.n(c.get("dicho"))[:12], c)
+        conds += list(otras.values())
         ordenes = {}
         for ls in presentes:
             for o in {f"{(x.get('orden') or {}).get('campo')}:{(x.get('orden') or {}).get('sentido')}" for x in ls}:

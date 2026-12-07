@@ -153,7 +153,7 @@ def resolver(lec, mensaje=""):
     total = len(unidades)
     if lec.get("total_anunciado") and lec["total_anunciado"] != total:
         dudas.append(f"dijo {lec['total_anunciado']} cosas y nombro {total}")
-    reglas = lec.get("envios") or []
+    reglas = [r for r in lec.get("envios") or [] if F_n(r.get("destino")) or r.get("como") == "uno_a_cada"]
     def ya_van(r):
         """La regla repite un destino que esas unidades ya tienen: "todo a Salta, la memoria tambien a Salta"."""
         alcance = [u for u in unidades if r.get("g") is None or u["g"] == r.get("g")]

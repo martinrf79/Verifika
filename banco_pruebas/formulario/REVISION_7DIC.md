@@ -41,3 +41,23 @@ contaba mal, ahora salen bien: el reparto lo hace el código.
 Sobre 270 casos generados desde la fuente, con el oro exacto, la lectura 2 da entre 94 y 95 por ciento bien por corrida
 y entre 2 y 4 por ciento mal. Los mal que quedan son de ambigüedad del mensaje, "un par", "esos", o preguntas a la tienda
 que se olvidan. Se sacaron 30 casos mal armados por el generador; ya no los arma.
+
+## Segunda revisión: el arnés de la lectura entero, `--v3`, corridas RA1 y RA2
+
+Tres lecturas, relectura por cobertura, mayoría casilla por casilla, charla anterior aparte y control de invento. Antes
+de revisar se arregló un error de la mayoría: tomaba como distintas dos formas de la misma condición, 1tb y mil gigas, y
+la descartaba. Se volvió a unir sin llamar al modelo.
+
+| | RA1 | RA2 |
+| --- | --- | --- |
+| Bien, contando las repreguntas justificadas | 27 | 26 |
+| Repregunta innecesaria | 1, D035 | 0 |
+| Mal | 2: D006 duplica la placa; 06d, el par de auriculares, dudoso | 4: P133/5 pierde el orden; D013 pierde el destino; D001 anota solo Intel; 06d, dudoso |
+
+Lo que se arregló contra la primera revisión: P123 y P129 ya no arrastran la charla anterior; P133/7 entiende el
+aluminio; D004 ya no inventa el uso gaming; D012 y D040 salen bien.
+
+Generados: 252 de 270 bien, 10 mal, sobre `G1A1`. Ahí el arnés no cambia el número: los errores que quedan son de
+mensajes ambiguos y se repiten iguales en las tres lecturas.
+
+Costo de la corrida: 1,02 dólares. Tiempo por mensaje: 3 a 5 segundos.
