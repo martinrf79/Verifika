@@ -109,6 +109,14 @@ Cada paso se cierra con su número antes del siguiente. Todo en el banco hasta e
 6. La memoria, con charlas de varios turnos generadas desde la fuente.
 7. El pase a producción cuando el banco dé la meta en casos generados y en los reales revisados a mano.
 
+## 3 BIS. DÓNDE VA, 7-dic
+
+Pasos 1 a 7 hechos en el banco, `banco_pruebas/formulario/`, sin tocar producción: el generador, la lectura con reparto
+por código, las tres lecturas con mayoría y relectura, el cruce y la respuesta por bloques en `respuesta.py`, y la memoria
+como estado en `respuesta.turno`. Medido: 252 de 270 generados bien; los reales, 27 y 26 de 30 bien a mano en la
+interpretación. Falta: medir la memoria con el modelo en charlas de varios turnos, conectar `respuesta.turno` al camino
+vivo, y una corrida con el modelo de producción antes del pase.
+
 ## 4. LO QUE SE REUSA
 
 El índice, `agente.indice_texto` y `glosario`; los embeddings, `app/core/flujo/nuevo/vectores.py`; la identidad,

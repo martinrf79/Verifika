@@ -77,6 +77,11 @@ Como se anota:
 - dudas: solo si algo se puede entender de dos maneras y la lista no alcanza para anotarlo. Lo que no cierra en las
   cuentas lo ve el sistema; no lo anotes como duda.
 
+El estado de la charla, si viene, es la memoria: el pedido ya anotado, lo ofrecido con su numero, donde "el 2" o "el
+segundo" es el ofrecido 2, y la pregunta que le hicimos. Si el mensaje responde esa pregunta, anota la respuesta donde
+corresponde; si agrega, cambia o saca algo del pedido, anotalo con su accion. Lo que ya esta en el pedido no se anota de
+nuevo.
+
 La charla anterior, si viene, ya fue atendida y su pedido ya esta anotado. Anota solo lo que pide el mensaje de ahora.
 Usa la charla anterior solo para entender a que se refiere: "el ssd", "alguno", "la notebook que te pregunte". Ese
 grupo se anota con el rubro y lo nombrado que salen de la charla, y la accion que corresponda: cambiar, consultar o
@@ -88,8 +93,11 @@ medio de pago o un nombre, se anota eso y nada mas.
 SISTEMA = F.SISTEMA.split("<tarea>")[0] + TAREA
 
 
-def entrada(texto):
-    """La charla anterior va aparte, marcada como ya atendida: es contexto, no pedido."""
+def entrada(texto, memoria=""):
+    """La charla anterior va aparte, marcada como ya atendida: es contexto, no pedido. memoria: el estado de la charla,
+    de `respuesta.estado_para_lectura`, que en produccion reemplaza al texto de la charla."""
+    if memoria:
+        return memoria + F.entrada(texto.split("AHORA ESCRIBE:")[-1].strip())
     if "AHORA ESCRIBE:" not in texto:
         return F.entrada(texto)
     antes, ahora = texto.split("AHORA ESCRIBE:", 1)

@@ -26,6 +26,9 @@ estado, el código ejecuta. Es la arquitectura del formulario que Martín pidió
 | `generador.py` | paso 1 del arnés: arma pedidos al azar desde la fuente con su oro exacto, y un modelo los escribe como cliente |
 | `casos/G1.json` | 300 casos generados, con semilla fija; el oro es el pedido que eligió el código |
 | `lectura.py` | paso 2, la lectura 2: grupos en orden, el envío como reglas por referencia, y el código reparte y anota lo que no cierra |
+| `respuesta.py` | pasos 4 a 7: la respuesta armada por el código en bloques contra la fuente, las cuentas, la FAQ con sus valores, una sola pregunta, y la memoria como estado; `turno` es un turno entero |
+| `charlas.py` | las charlas de varios turnos, para medir la memoria con el modelo |
+| `RESPUESTAS_RA1.md`, `RESPUESTAS_RA2.md` | las 30 respuestas enteras, para revisar a mano |
 | `consenso.py` | paso 3: la mayoría casilla por casilla entre tres lecturas |
 | `REVISION_7DIC.md` | los 30 reales revisados a mano, con el tipo de cada error |
 | `grabado/` | las corridas: `L1` a `L3` es la línea de base, `F1` en adelante las del formulario, `G1L1` en adelante la lectura 2 sobre los casos |
@@ -44,17 +47,16 @@ embeddings. Cada corrida cuesta unos dos centavos y corta sola a los 25.
     python3 banco_pruebas/formulario/vara.py F1 F2 F3
     python3 banco_pruebas/formulario/vara.py F1 --ver
 
-## La corrida que sigue, 7-dic, con la clave de Luna, alrededor de 1,20 dólares
+## La corrida que sigue, 7-dic noche: la memoria en charlas de varios turnos, unos 20 centavos
 
-El arnés de la lectura entero, `--v3`: tres lecturas en paralelo, relectura cuando la cobertura marca algo sin anotar,
-mayoría casilla por casilla, la charla anterior aparte como contexto y las condiciones sin respaldo afuera.
+Los seis mensajes reales con charla anterior se vuelven a jugar turno por turno, 40 turnos en total, con tres lecturas
+por turno y la memoria como estado. Con la clave de Luna:
 
-    python3 banco_pruebas/formulario/formulario.py --correr G1A1 --casos G1 --v3
-    python3 banco_pruebas/formulario/formulario.py --correr RA1 --v3
-    python3 banco_pruebas/formulario/formulario.py --correr RA2 --v3
+    python3 banco_pruebas/formulario/charlas.py --correr M1
 
-Las corridas anteriores, `G1L1` a `G1L3` y `R1` a `R3`, fueron con una sola lectura, el 6-dic. La revisión a mano de
-`R1` está en `REVISION_7DIC.md`. Los reales no los decide la vara: se revisan a mano con los cuatro casilleros.
+Las respuestas de un turno suelto ya se arman sin modelo sobre lo grabado:
+
+    python3 banco_pruebas/formulario/respuesta.py RA1
 
 ## La línea de base, medida el 6-dic sin gastar
 

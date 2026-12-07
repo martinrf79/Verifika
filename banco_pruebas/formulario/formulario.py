@@ -166,7 +166,7 @@ def _llamar(texto, sistema=None, esquema=None):
     raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY. La paga de Gemini no se usa aca.")
 
 
-def leer_completo(texto):
+def leer_completo(texto, memoria=""):
     """El arnes de la lectura entero, pasos 2 y 3 de ARNES.md: tres lecturas en paralelo; a la que la cobertura le marca
     algo sin anotar se le pide una relectura; despues la mayoria casilla por casilla. Devuelve el formulario unido, lo
     de cada lectura y los tokens."""
@@ -175,14 +175,15 @@ def leer_completo(texto):
     import lectura
 
     def una(_):
-        crudo, ent, sal = _llamar(lectura.entrada(texto), lectura.SISTEMA, lectura.ESQUEMA)
+        crudo, ent, sal = _llamar(lectura.entrada(texto, memoria), lectura.SISTEMA, lectura.ESQUEMA)
         try:
             lec = json.loads(crudo)
         except json.JSONDecodeError:
             lec = None
         faltan = lectura.cobertura(lec, texto)
         if faltan:
-            crudo2, e2, s2 = _llamar(lectura.revisar(lectura.entrada(texto), faltan), lectura.SISTEMA, lectura.ESQUEMA)
+            crudo2, e2, s2 = _llamar(lectura.revisar(lectura.entrada(texto, memoria), faltan), lectura.SISTEMA,
+                                     lectura.ESQUEMA)
             ent, sal = ent + e2, sal + s2
             try:
                 lec2 = json.loads(crudo2)
