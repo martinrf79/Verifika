@@ -1,0 +1,1064 @@
+[
+ {
+  "corrida": "V1",
+  "charla": "K07",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "auriculares | Redragon | Zeus X x1 a Concordia",
+   "auriculares | Redragon | Zeus X x1 a Río cuarto",
+   "mouse | Genius | DX-110 x1 a Rosario",
+   "mouse | Genius | DX-110 x1 a Río cuarto",
+   "teclado | Genius | KB-110X x1 a Concordia",
+   "teclado | Genius | KB-110X x1 a Rosario"
+  ],
+  "montos": [
+   "$156.000.",
+   "$174.000.",
+   "$20.500",
+   "$6.000",
+   "$6.000.",
+   "$66.000",
+   "$69.500"
+  ],
+  "modelos": [
+   "Cloud Stinger 2",
+   "DX-110",
+   "K120",
+   "KB-110X",
+   "M170",
+   "NX-7000",
+   "Pandora",
+   "Slimstar 130",
+   "Zeus X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K07",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [
+   "auriculares | Redragon | Zeus X x1 a Concordia",
+   "auriculares | Redragon | Zeus X x1 a Río cuarto",
+   "mouse | Genius | DX-110 x1 a Rosario",
+   "mouse | Genius | DX-110 x1 a Río cuarto",
+   "teclado | Genius | KB-110X x1 a Concordia",
+   "teclado | Genius | KB-110X x1 a Rosario"
+  ],
+  "montos": [
+   "$156.000.",
+   "$174.000.",
+   "$20.500",
+   "$6.000",
+   "$6.000.",
+   "$66.000",
+   "$69.500",
+   "$78.300",
+   "$87.000."
+  ],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Cloud Stinger 2",
+   "DX-110",
+   "M170",
+   "M220 Silent",
+   "NX-7000",
+   "Pandora",
+   "Tune 510BT",
+   "Zeus X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 2,
+  "pedido": [
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "M170"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 3,
+  "pedido": [
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Cloud Stinger 2",
+   "Pandora",
+   "Tune 510BT",
+   "Zeus X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 4,
+  "pedido": [
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Cloud Stinger 2"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 6,
+  "pedido": [
+   "auriculares | HyperX | Cloud II x1 a ",
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$137.500."
+  ],
+  "modelos": [
+   "Cloud II"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K10",
+  "turno": 7,
+  "pedido": [
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Cloud II"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K11",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Genius | DX-110 x1 a ",
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "montos": [
+   "$20.500."
+  ],
+  "modelos": [
+   "DX-110",
+   "K120",
+   "KB-110X",
+   "M170",
+   "NX-7000",
+   "Slimstar 130"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K11",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "DX-110",
+   "KB-110X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K11",
+  "turno": 3,
+  "pedido": [
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "KB-110X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K11",
+  "turno": 4,
+  "pedido": [
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "K11",
+  "turno": 5,
+  "pedido": [
+   "teclado | Genius | KB-110X x3 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$36.000."
+  ],
+  "modelos": [
+   "KB-110X"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K12",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "K13",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K15",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Genius | DX-110 x1 a Rosario",
+   "teclado | Genius | KB-110X x1 a Rosario"
+  ],
+  "montos": [
+   "$20.500",
+   "$20.500.",
+   "$26.500.",
+   "$6.000."
+  ],
+  "modelos": [
+   "DX-110",
+   "K120",
+   "KB-110X",
+   "M170",
+   "NX-7000",
+   "Slimstar 130"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K17",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Redragon | Cobra M711 x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "Cobra",
+   "Cobra M711",
+   "King Cobra",
+   "Predator"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K18",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "notebook | Asus | ROG Strix G16 Core i7 16GB 1TB SSD x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "ROG Strix G16 Core i7 16GB 1TB SSD",
+   "ROG Strix G16 Ryzen 7 16GB 512GB SSD",
+   "ROG Strix RTX 4080 Super"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "K19",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "K21",
+  "turno": 5,
+  "pedido": [
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "J01",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "K120",
+   "KB-110X",
+   "Slimstar 130"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "J02",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "auriculares | JBL | Tune 510BT x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "Tune 510BT",
+   "Tune 520BT",
+   "WH-CH520"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "J09",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "placa de video | MSI | Gaming X RX 7600 x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "Dual RTX 4060",
+   "Eagle RTX 4060",
+   "Gaming X RX 7600"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "J10",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "C09",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "monitor | Samsung | T35F 24 x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "24B2XH",
+   "24MK430H",
+   "T35F 24"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C24",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Genius | DX-110 x1 a ",
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "montos": [
+   "$20.500."
+  ],
+  "modelos": [
+   "DX-110",
+   "K120",
+   "KB-110X",
+   "M170",
+   "NX-7000",
+   "Slimstar 130"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C28",
+  "turno": 1,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed",
+   "G502 Hero",
+   "Hero"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C29",
+  "turno": 1,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C30",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "T-Force Delta RGB DDR5 16GB"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C31",
+  "turno": 1,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x2 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$161.000."
+  ],
+  "modelos": [
+   "G305 Lightspeed",
+   "MX Master 3S"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C33",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "teclado | Logitech | K120 x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "G213 Prodigy",
+   "K120",
+   "K380"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C35",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Logitech | M170 x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync",
+   "M170",
+   "M220 Silent"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C35",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "DX-110",
+   "M170",
+   "M220 Silent",
+   "NX-7000"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C36",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C38",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Fury Beast DDR4 3200 16GB"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C42",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "C44",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync",
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C45",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "mouse | Logitech | G203 Lightsync x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync",
+   "G502 Hero",
+   "G600 MMO",
+   "Hero"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C46",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [
+   "teclado | Genius | KB-110X x1 a "
+  ],
+  "montos": [],
+  "modelos": [
+   "K120",
+   "KB-110X",
+   "Slimstar 130"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C47",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "V1",
+  "charla": "C47",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [
+   "$37.500",
+   "$37.500.",
+   "$46.500.",
+   "$9.000."
+  ],
+  "modelos": [
+   "G203 Lightsync"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C48",
+  "turno": 1,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C49",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "K120"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C49",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Quantum 200",
+   "Tune 510BT",
+   "Tune 520BT",
+   "Tune 770NC"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C49",
+  "turno": 3,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Brio 100",
+   "C270 HD",
+   "FaceCam 2000X",
+   "PW313"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C50",
+  "turno": 3,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C51",
+  "turno": 1,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x1 a Cordoba"
+  ],
+  "propuesta": [],
+  "montos": [
+   "$6.000.",
+   "$80.500",
+   "$80.500.",
+   "$86.500."
+  ],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C52",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync",
+   "G213 Prodigy",
+   "K120",
+   "K380",
+   "M170",
+   "M220 Silent",
+   "Quantum 200",
+   "Tune 510BT",
+   "Tune 520BT"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C55",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync",
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C55",
+  "turno": 2,
+  "pedido": [
+   "mouse | Logitech | G305 Lightspeed x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C55",
+  "turno": 3,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync"
+  ]
+ },
+ {
+  "corrida": "V1",
+  "charla": "C58",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G305 Lightspeed"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P123|5",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P123|5",
+  "turno": 4,
+  "pedido": [
+   "placa de video | MSI | Gaming X RX 7600 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Gaming X RX 7600"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P123|5",
+  "turno": 5,
+  "pedido": [
+   "placa de video | MSI | Gaming X RX 7600 x1 a cordoba capital"
+  ],
+  "propuesta": [],
+  "montos": [
+   "$572.000",
+   "$572.000."
+  ],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P131|9",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "DX-110",
+   "M170",
+   "M220 Silent",
+   "NX-7000"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P131|9",
+  "turno": 2,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a "
+  ],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P131|9",
+  "turno": 4,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a ",
+   "teclado | Logitech | K380 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$92.500."
+  ],
+  "modelos": [
+   "K380"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P131|9",
+  "turno": 5,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a ",
+   "teclado | Logitech | K380 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$37.500",
+   "$55.000.",
+   "$92.500."
+  ],
+  "modelos": [
+   "G203 Lightsync",
+   "K380"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P131|9",
+  "turno": 10,
+  "pedido": [
+   "mouse | Logitech | G203 Lightsync x1 a ",
+   "ssd | Samsung | 980 2TB x1 a ",
+   "teclado | Logitech | K380 x1 a "
+  ],
+  "propuesta": [],
+  "montos": [
+   "$143.000."
+  ],
+  "modelos": [
+   "980 2TB"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|7",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD",
+   "Vivobook 15 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|7",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD",
+   "Vivobook 15 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|7",
+  "turno": 4,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|7",
+  "turno": 5,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|7",
+  "turno": 7,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Core i5-13400F",
+   "Core i5-14600KF",
+   "Ryzen 5 7600"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P136|6",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P136|6",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P136|6",
+  "turno": 5,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Fury Beast DDR4 3200 16GB",
+   "Fury Beast DDR4 3200 8GB",
+   "Viper DDR4 3200 8GB"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P136|6",
+  "turno": 6,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "Fury Beast DDR4 3200 16GB",
+   "Fury Beast DDR4 3200 8GB",
+   "Viper DDR4 3200 16GB",
+   "Viper DDR4 3200 8GB"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P129|2",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "G203 Lightsync"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P129|2",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|5",
+  "turno": 1,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD",
+   "Vivobook 15 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|5",
+  "turno": 2,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD",
+   "Vivobook 15 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|5",
+  "turno": 3,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": [
+   "245 G9 Core i5 16GB 512GB SSD",
+   "245 G9 Core i7 16GB 1TB SSD",
+   "245 G9 Ryzen 7 16GB 512GB SSD",
+   "Aspire 5 Core i5 16GB 512GB SSD",
+   "Aspire 5 Ryzen 7 16GB 512GB SSD",
+   "IdeaPad 3 Core i5 16GB 512GB SSD",
+   "IdeaPad 3 Ryzen 7 16GB 512GB SSD",
+   "Inspiron 15 3520 Core i5 16GB 512GB SSD",
+   "Pavilion 15 Core i5 16GB 512GB SSD",
+   "Vivobook 15 Core i5 16GB 512GB SSD"
+  ]
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|5",
+  "turno": 4,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ },
+ {
+  "corrida": "M3",
+  "charla": "P133|5",
+  "turno": 5,
+  "pedido": [],
+  "propuesta": [],
+  "montos": [],
+  "modelos": []
+ }
+]

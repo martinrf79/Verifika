@@ -3,6 +3,7 @@ juega los turnos grabados de M1 con el codigo de hoy, sin modelo y sin red. Dond
 le pone al formulario grabado la casilla nueva, como la anotaria la lectura: lo que se prueba es lo que el codigo hace
 con ella. Si la lectura la anota de verdad lo dice la corrida con el modelo, no este test."""
 import json
+import re
 import os
 import sys
 
@@ -237,3 +238,42 @@ def test_el_esquema_de_la_lectura_es_estricto():
         for i, b in enumerate(s.get("anyOf") or []):
             ver(b, f"{donde}|{i}")
     ver(L.ESQUEMA)
+
+
+# LO QUE NO RETROCEDE, FICHA 128 seccion 2.4. Los turnos que la inspeccion a mano del 7-dic marco bien,
+# `banco_pruebas/formulario/INSPECCION_7DIC.md`, rearmados con el codigo de ese dia sobre lo grabado de V1 y M3. De cada
+# uno se congela la huella: el pedido, lo propuesto, los montos de las cuentas y los modelos que nombra. La redaccion no
+# se congela, para poder sacar lo que sobra. La huella se regenera solo con el ok de Martin: es la vara, no el codigo.
+
+def _jugar_corrida(corrida, charla, hasta):
+    filas = [json.loads(x) for x in open(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", corrida + ".jsonl"),
+                                         encoding="utf-8")]
+    estado, res = R.estado_vacio(), None
+    for d in filas:
+        if d["charla"] == charla and d["turno"] <= hasta:
+            res = R.armar(d["formulario"] or {"lineas": [], "dudas": ["las lecturas no coinciden"]}, estado)
+            estado = res["estado"]
+    return res
+
+
+def huella(corrida, charla, turno):
+    res = _jugar_corrida(corrida, charla, turno)
+    texto, e = res["texto"], res["estado"]
+    cuentas = [x for x in texto.splitlines() if x.startswith(("Cuentas:", "Total", "Tu pedido"))]
+    return {"pedido": sorted(f"{p['id']} x{p['cantidad']} a {p['destino']}" for p in e["pedido"]),
+            "propuesta": sorted(f"{p['id']} x{p['cantidad']} a {p.get('destino') or ''}" for p in e["propuesta"] or []),
+            "montos": sorted(set(re.findall(r"\$[\d.]+", " ".join(cuentas)))),
+            "modelos": sorted({k[2] for k in R.B.CLAVES if k[2] in texto})}
+
+
+CONGELADOS = json.load(open(os.path.join(RAIZ, "banco_pruebas", "formulario", "congelados.json"), encoding="utf-8"))
+
+
+def test_los_turnos_aprobados_no_retroceden():
+    rotos = []
+    for c in CONGELADOS:
+        h = huella(c["corrida"], c["charla"], c["turno"])
+        for k in ("pedido", "propuesta", "montos", "modelos"):
+            if h[k] != c[k]:
+                rotos.append(f"{c['corrida']} {c['charla']} t{c['turno']} {k}: era {c[k]}, ahora {h[k]}")
+    assert rotos == [], f"{len(rotos)} cambios sobre {len(CONGELADOS)} turnos congelados:\n" + "\n".join(rotos)
