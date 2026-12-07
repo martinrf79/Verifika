@@ -76,10 +76,26 @@ Como se anota:
 - tope: el maximo que dijo para todo. pago: los medios y el porcentaje de cada uno.
 - dudas: solo si algo se puede entender de dos maneras y la lista no alcanza para anotarlo. Lo que no cierra en las
   cuentas lo ve el sistema; no lo anotes como duda.
+
+La charla anterior, si viene, ya fue atendida y su pedido ya esta anotado. Anota solo lo que pide el mensaje de ahora.
+Usa la charla anterior solo para entender a que se refiere: "el ssd", "alguno", "la notebook que te pregunte". Ese
+grupo se anota con el rubro y lo nombrado que salen de la charla, y la accion que corresponda: cambiar, consultar o
+reservar. Lo que pidio antes y ahora no vuelve a nombrar, no se anota. Si el mensaje de ahora solo responde algo, como un
+medio de pago o un nombre, se anota eso y nada mas.
 </tarea>
 """
 
 SISTEMA = F.SISTEMA.split("<tarea>")[0] + TAREA
+
+
+def entrada(texto):
+    """La charla anterior va aparte, marcada como ya atendida: es contexto, no pedido."""
+    if "AHORA ESCRIBE:" not in texto:
+        return F.entrada(texto)
+    antes, ahora = texto.split("AHORA ESCRIBE:", 1)
+    antes = antes.replace("ANTES, EN ESTA MISMA CHARLA, EL CLIENTE ESCRIBIO:", "").strip()
+    return (f"<charla_anterior>\nYa atendida. No se anota de nuevo; sirve para entender referencias.\n{antes}\n"
+            f"</charla_anterior>\n<mensaje_del_cliente>\n{ahora.strip()}\n</mensaje_del_cliente>")
 
 
 def F_n(t):
@@ -88,11 +104,45 @@ def F_n(t):
     return " ".join("".join(c for c in t if unicodedata.category(c) != "Mn").split())
 
 
+def actual(mensaje):
+    """El mensaje de este turno, sin la charla anterior."""
+    return (mensaje or "").split("AHORA ESCRIBE:")[-1]
+
+
+_VALOR_DICHO = {"uso", "marca", "color", "material", "origen"}
+
+
+def respaldada(c, msg):
+    """Una condicion tiene respaldo si lo que el cliente dijo esta en el mensaje: la mitad de las palabras de su dicho,
+    o la raiz del valor. Lo que es otra son las palabras del cliente y queda siempre. Sin mensaje no se controla."""
+    if not msg or c.get("campo") == "otra":
+        return True
+    valor = F_n(c.get("valor"))
+    if c.get("campo") in _VALOR_DICHO and valor:
+        # en estas columnas el valor es una palabra que el cliente tiene que haber dicho, o su raiz
+        sin = {"gaming": ("jueg", "jug", "gam"), "oficina": ("ofic", "trabaj"), "streaming": ("stream",)}
+        raices = sin.get(valor.split()[0], (valor[:3],))
+        if not any(r in msg for r in raices):
+            return False
+    palabras = [w for w in F_n(c.get("dicho")).split() if len(w) >= 3]
+    if palabras and sum(1 for w in palabras if w[:4] in msg) >= max(1, len(palabras) / 2):
+        return True
+    return bool(valor) and valor[:4] in msg
+
+
 def resolver(lec, mensaje=""):
-    """Del anotado del modelo al formulario: el codigo reparte unidad por unidad y anota lo que no cierra."""
+    """Del anotado del modelo al formulario: el codigo reparte unidad por unidad, descarta las condiciones sin respaldo
+    en el mensaje y anota lo que no cierra."""
     if not lec:
         return None
+    msg_actual = F_n(actual(mensaje))
     grupos = sorted(lec.get("grupos") or [], key=lambda x: x.get("g") or 0)
+    descartadas = []
+    for x in grupos:
+        buenas = [c for c in x.get("condiciones") or [] if respaldada(c, msg_actual)]
+        descartadas += [f"{x.get('rubro')}: {c.get('campo')} {c.get('valor') or ''}".strip()
+                        for c in x.get("condiciones") or [] if c not in buenas]
+        x["condiciones"] = buenas
     dudas = list(lec.get("dudas") or [])
     msg = F_n(mensaje)
     falsos = [x["pedazo"] for x in grupos + (lec.get("envios") or []) if msg and x.get("pedazo")
@@ -154,7 +204,7 @@ def resolver(lec, mensaje=""):
         for dest, c in por.items():
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": c, "opciones": None, "destino": dest})
     return {"lineas": lineas, "tienda": lec.get("tienda") or [], "tope": lec.get("tope"), "pago": lec.get("pago") or [],
-            "dudas": dudas, "pedazos_que_no_estan": falsos}
+            "dudas": dudas, "pedazos_que_no_estan": falsos, "condiciones_sin_respaldo": descartadas}
 
 
 # ---- la cobertura: lo que el codigo puede ver que quedo sin anotar -------------------------------------------------

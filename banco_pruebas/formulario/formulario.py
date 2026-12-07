@@ -13,6 +13,8 @@ No toca el bot de produccion ni a la Luna con herramientas. No usa embeddings.
     python3 banco_pruebas/formulario/formulario.py --correr F1 K20|0    # uno solo
     python3 banco_pruebas/formulario/formulario.py --correr G1F1 --casos G1   # sobre los casos del generador
     python3 banco_pruebas/formulario/formulario.py --correr G1L1 --casos G1 --v2   # con la lectura 2, lectura.py
+    python3 banco_pruebas/formulario/formulario.py --correr G1A1 --casos G1 --v3   # el arnes de la lectura: 3 lecturas,
+                                                                                    # relectura y mayoria
 
 La clave: OPENAI_API_KEY, la misma de la Luna del banco; si no esta, OPENROUTER_API_KEY. La paga de Gemini no se usa.
 """
@@ -164,7 +166,41 @@ def _llamar(texto, sistema=None, esquema=None):
     raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY. La paga de Gemini no se usa aca.")
 
 
-def correr(corrida, solo=None, casos=None, v2=False):
+def leer_completo(texto):
+    """El arnes de la lectura entero, pasos 2 y 3 de ARNES.md: tres lecturas en paralelo; a la que la cobertura le marca
+    algo sin anotar se le pide una relectura; despues la mayoria casilla por casilla. Devuelve el formulario unido, lo
+    de cada lectura y los tokens."""
+    import concurrent.futures as cf
+    import consenso
+    import lectura
+
+    def una(_):
+        crudo, ent, sal = _llamar(lectura.entrada(texto), lectura.SISTEMA, lectura.ESQUEMA)
+        try:
+            lec = json.loads(crudo)
+        except json.JSONDecodeError:
+            lec = None
+        faltan = lectura.cobertura(lec, texto)
+        if faltan:
+            crudo2, e2, s2 = _llamar(lectura.revisar(lectura.entrada(texto), faltan), lectura.SISTEMA, lectura.ESQUEMA)
+            ent, sal = ent + e2, sal + s2
+            try:
+                lec2 = json.loads(crudo2)
+                if len(lectura.cobertura(lec2, texto)) < len(faltan):
+                    lec = lec2
+            except json.JSONDecodeError:
+                pass
+        return lec, faltan, ent, sal
+
+    with cf.ThreadPoolExecutor(3) as pool:
+        res = list(pool.map(una, range(3)))
+    forms = [lectura.resolver(json.loads(json.dumps(r[0])), texto) if r[0] else None for r in res]
+    unido, acuerdo = consenso.unir_casilla(forms)
+    return unido, {"lecturas": [r[0] for r in res], "formularios": forms, "cobertura": [r[1] for r in res],
+                   "acuerdo": acuerdo}, sum(r[2] for r in res), sum(r[3] for r in res)
+
+
+def correr(corrida, solo=None, casos=None, v2=False, v3=False):
     os.makedirs(GRABADO, exist_ok=True)
     ruta = os.path.join(GRABADO, corrida + ".jsonl")
     if casos:
@@ -180,24 +216,30 @@ def correr(corrida, solo=None, casos=None, v2=False):
         if (solo and clave not in solo) or clave in hechos:
             continue
         t0 = time.time()
-        if v2:
+        detalle = None
+        if v3:
+            form, detalle, ent, sal = leer_completo(texto)
+            leido, crudo = detalle["lecturas"][0], "-"
+        elif v2:
             import lectura
-            crudo, ent, sal = _llamar(texto, lectura.SISTEMA, lectura.ESQUEMA)
+            crudo, ent, sal = _llamar(lectura.entrada(texto), lectura.SISTEMA, lectura.ESQUEMA)
         else:
             crudo, ent, sal = _llamar(texto)
         gastado += ent * PRECIO[0] / 1e6 + sal * PRECIO[1] / 1e6
-        try:
-            leido = json.loads(crudo)
-        except json.JSONDecodeError:
-            leido = None
-        form = lectura.resolver(leido, texto) if v2 else leido
+        if not v3:
+            try:
+                leido = json.loads(crudo)
+            except json.JSONDecodeError:
+                leido = None
+            form = lectura.resolver(leido, texto) if v2 else leido
         with open(ruta, "a", encoding="utf-8") as f:
             f.write(json.dumps({"clave": clave, "modelo": MODELO, "esfuerzo": ESFUERZO, "seg": round(time.time() - t0, 1),
-                                "tokens": [ent, sal], "formulario": form, "lectura": leido if v2 else None,
+                                "tokens": [ent, sal], "formulario": form, "lectura": leido if (v2 or v3) else None,
+                                "detalle": detalle,
                                 "crudo": None if leido else crudo},
                                ensure_ascii=False) + "\n")
         print(f"{clave:14} {time.time() - t0:5.1f} s  {gastado:.4f} usd")
-        if gastado > TOPE_DOLARES:
+        if gastado > TOPE_DOLARES * (3 if v3 else 1):
             raise SystemExit(f"tope de {TOPE_DOLARES} dolares por corrida")
     print("grabado en", os.path.relpath(ruta, REPO))
 
@@ -212,8 +254,16 @@ def re_resolver(corrida, casos=None):
         textos = mensajes()
     ruta = os.path.join(GRABADO, corrida + ".jsonl")
     filas = [json.loads(x) for x in open(ruta, encoding="utf-8")]
+    import consenso
     for d in filas:
-        if d.get("lectura") is not None and d["clave"] in textos:
+        if d["clave"] not in textos:
+            continue
+        if d.get("detalle"):  # el arnes de tres lecturas: se vuelve a unir
+            forms = [lectura.resolver(json.loads(json.dumps(x)), textos[d["clave"]]) if x else None
+                     for x in d["detalle"]["lecturas"]]
+            d["detalle"]["formularios"] = forms
+            d["formulario"] = consenso.unir_casilla(forms)[0]
+        elif d.get("lectura") is not None:
             d["formulario"] = lectura.resolver(d["lectura"], textos[d["clave"]])
     with open(ruta, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in filas)
@@ -233,7 +283,7 @@ if __name__ == "__main__":
     elif a[:1] == ["--correr"]:
         casos = a[a.index("--casos") + 1] if "--casos" in a else None
         resto = [x for x in a[2:] if x not in ("--casos", casos)]
-        resto = [x for x in resto if x != "--v2"]
-        correr(a[1], set(resto) or None, casos, "--v2" in a)
+        resto = [x for x in resto if x not in ("--v2", "--v3")]
+        correr(a[1], set(resto) or None, casos, "--v2" in a, "--v3" in a)
     else:
         print(__doc__)
