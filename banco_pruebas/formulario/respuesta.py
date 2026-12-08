@@ -674,10 +674,42 @@ def armar(form, estado=None):
                                 f"{_pesos(e) if isinstance(e, int) else e}. Superando "
                                 f"{_pesos(O._envio_faq()['envio_gratis']['umbral_ars'])} es gratis."})
             form = {**form, "tienda": [t for t in form.get("tienda") or [] if t.get("tema") not in ("costo_envio", "envios")]}
+    # la FAQ con el dato a mano: si la charla ya tiene productos, la respuesta no invita a nombrar uno, y lo que la FAQ
+    # promete con el producto, el stock o el precio con descuento, se contesta desde la fila
+    ids_turno = list(dict.fromkeys(i for b in bloques if b.get("tipo") == "producto" for i in b.get("elegidos") or []))
+    ids_ctx = (ids_turno or [p["id"] for p in estado["pedido"]] or [p["id"] for p in estado["propuesta"]]
+               or (previos[:1] if len({_clave(i)[0] for i in previos}) == 1 else []))
+    cotizado = [b for b in bloques if b.get("tipo") in ("cuentas", "resumen") and b.get("cuentas")]
+    envio_hecho = any(c["cuentas"]["envio_por_destino"] and all(d and isinstance(v, int) for d, v in
+                                                                c["cuentas"]["envio_por_destino"].items())
+                      for c in cotizado)
     for t in form.get("tienda") or []:
         f = O._POR_TEMA.get(t.get("tema"))
-        if f and t["tema"] not in {b.get("tema") for b in bloques}:
-            bloques.append({"tipo": "faq", "tema": t["tema"], "texto": faq_texto(f)})
+        if not f or t["tema"] in {b.get("tema") for b in bloques}:
+            continue
+        if t["tema"] in ("costo_envio", "envios") and envio_hecho:
+            continue  # el envio de cada destino ya esta en la cuenta
+        # de que producto: lo que se muestra en este turno, o el pedido; nunca uno adivinado de turnos anteriores
+        ids_stock = vistos_turno[:OPCIONES + 1] or [p["id"] for p in estado["pedido"]]
+        if t["tema"] == "stock_disponibilidad" and ids_stock:
+            bloques.append({"tipo": "faq", "tema": t["tema"], "texto": "Stock: " + "; ".join(
+                f"{_fila(i)['marca']} {_fila(i)['modelo']}, "
+                + (f"{int(_dato(i, 'stock'))} unidad{'es' if int(_dato(i, 'stock')) > 1 else ''}" if (_dato(i, "stock") or 0) > 0 else "sin stock por ahora")
+                for i in ids_stock) + "."})
+            continue
+        texto = f["respuesta"] if ids_ctx else faq_texto(f)
+        if t["tema"] == "descuento_transferencia" and ids_ctx and not any(c["cuentas"].get("pago") for c in cotizado):
+            dv = next((v for v in O._valores("descuento_transferencia").values()
+                       if (v.get("unidad") or "").lower() == "porcentaje"), {})
+            pct = float(dv.get("monto") or 0)
+            if pct and cotizado:  # ya hay una cuenta: el total con el descuento
+                tot = cotizado[-1]["cuentas"]["total_productos"]
+                texto += f" Por transferencia, los productos te quedan {_pesos(tot * (1 - pct / 100))}."
+            elif pct:
+                texto += " Por transferencia te queda: " + "; ".join(
+                    f"{_fila(i)['marca']} {_fila(i)['modelo']} {_pesos(_fila(i)['precio'] * (1 - pct / 100))}"
+                    for i in ids_ctx) + "."
+        bloques.append({"tipo": "faq", "tema": t["tema"], "texto": texto})
     dudas = [_pregunta(d, form) for d in form.get("dudas") or []]
     if any("¿Cuál querés?" in p for p in preguntas):
         dudas = [d for d in dudas if d and "uál" not in d]  # el codigo ya pregunto cual, con las opciones reales
