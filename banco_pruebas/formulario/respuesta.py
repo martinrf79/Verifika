@@ -236,6 +236,14 @@ def de_lo_ofrecido(linea, estado, filtros):
         return linea, None
     o = _orden(linea)
     rubros = {_clave(i)[0] for i in cands}
+    if o and o["sentido"] in ("asc", "desc") and len(cands) > 1 and not linea.get("nombrado"):
+        # "el mas caro" y despues "y el mas barato?": si lo mostrado ya es el extremo opuesto por ese mismo campo, elegir
+        # entre eso no tiene sentido; se busca en el mismo alcance, el rubro o la tienda entera
+        alcance = B.filtrar("" if rubro in ("cualquiera", None) else rubro, filtros)
+        con = [k for k in alcance if B.FUENTE[k].get(o["campo"]) is not None]
+        punta = sorted(con, key=lambda k: B.FUENTE[k][o["campo"]], reverse=o["sentido"] == "asc")[:len(cands)]
+        if {B.ident(k) for k in punta} == set(cands):
+            return linea, None
     if o and o["sentido"] == "medio" and len(rubros) == 1:
         # "uno intermedio" despues de ver el mas barato y el mas caro: el del medio de ese rubro entero
         return {**linea, "rubro": rubros.pop()}, None
