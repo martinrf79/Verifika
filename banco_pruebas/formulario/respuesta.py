@@ -127,7 +127,8 @@ def filtros_de(conds, rubro=None):
     vistos, unicos = set(), []
     for a in aparte:
         k = B.n(a).replace("lleven ", "").replace("que ", "")[:12]
-        if a and k not in vistos:
+        # "para mas durabilidad" y "mas durabilidad" son la misma frase dicha dos veces
+        if a and k not in vistos and not any(B.n(a) in B.n(u) or B.n(u) in B.n(a) for u in unicos):
             vistos.add(k)
             unicos.append(a)
     return filtros, unicos
@@ -581,7 +582,11 @@ def armar(form, estado=None):
         if r["no_hay"] or (not r["elegidos"] and r["veredicto"] != "ambiguous" and not partes):
             condicion = ", ".join(_legible(x) for x in r["no_hay"]) or "lo que pediste"
             t = f"No tengo {rubro if rubro != 'cualquiera' else 'productos'} con {condicion}."
-            if r["casi"]:
+            # lo mas cercano solo si lo que falta es un numero, "hasta 10 mil", "de 27 pulgadas": ahi cerca tiene sentido; si
+            # falta un valor, "para notebook", lo cercano es justo lo que no lo tiene y no le sirve
+            numerico = r["no_hay"] and all(any(B.n(x).startswith(B.n(c).replace("_", " ")) or B.n(x).startswith(B.n(c))
+                                               for c in B.NUMEROS) for x in r["no_hay"])
+            if r["casi"] and numerico:
                 t += " Lo más cercano: " + "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']} a "
                                                      f"{_pesos(_fila(i)['precio'])}" for i in r["casi"]) + "."
             partes.append(t)
@@ -598,6 +603,9 @@ def armar(form, estado=None):
                 datos = "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_dato(i, campo) or 'la ficha no lo dice'}"
                                   for i in r["elegidos"] + r["opciones"])
                 partes.append(f"Sobre \"{a}\", lo que dice la ficha de {campo}: {datos}.")
+            elif r["elegidos"] and all(B._contiene(B.n(f"{_fila(i)['marca']} {_fila(i)['modelo']}"), a)
+                                       for i in r["elegidos"]):
+                partes.append(f"{a}: sí, figura en el nombre del modelo.")  # "DDR4" en la Fury Beast DDR4
             else:
                 partes.append(f"Sobre \"{a}\": la ficha no lo dice.")
         if r["elegidos"] and set(r["elegidos"]) <= mostrados and not linea.get("consulta"):
