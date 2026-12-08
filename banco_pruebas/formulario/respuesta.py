@@ -96,7 +96,8 @@ def filtros_de(conds, rubro=None):
     del_rubro = _columnas_del_rubro(rubro)
     for c in conds or []:
         campo = c.get("campo")
-        if campo not in COLUMNAS or campo in _TEXTO_LIBRE or campo not in del_rubro:
+        sin_valores = campo not in B.NUMEROS and campo not in B.SI_NO and not _VALORES.get(campo)
+        if campo not in COLUMNAS or campo in _TEXTO_LIBRE or campo not in del_rubro or sin_valores:
             if campo != "uso":  # uso es una etiqueta de la tienda, no una exigencia
                 aparte.append(c.get("dicho") or c.get("valor") or "")
             continue
@@ -152,16 +153,29 @@ def _valor_de_la_tienda(campo, valor):
     dentro = [w for w in palabras if any(B._contiene(v, w) for v in vals)]
     if dentro:
         return dentro[0]
+    for w in palabras:  # lo que la tienda dice con otra palabra, con el ok de Martin del 8-dic
+        if _raiz(w) in _SINONIMOS.get(campo, {}):
+            return _SINONIMOS[campo][_raiz(w)]
     # plural y genero: "inalambricos" es inalambrico, "negras" es negro; se compara la raiz, sin la vocal final ni la s
-    def raiz(w):
-        w = w[:-2] if w.endswith("es") and len(w) > 5 else w[:-1] if w.endswith("s") else w
-        return w[:-1] if w[-1:] in "aeo" and len(w) > 4 else w
     for w in palabras:
         for v in vals:
             for t in v.split():
-                if len(t) > 3 and raiz(t) == raiz(w):
+                if len(t) > 3 and _raiz(t) == _raiz(w):
                     return t
     return valor
+
+
+def _raiz(w):
+    """La palabra sin plural ni genero: "inalambricos" e "inalambrico", "negras" y "negro"."""
+    w = B.n(w)
+    w = w[:-2] if w.endswith("es") and len(w) > 5 else w[:-1] if w.endswith("s") else w
+    return w[:-1] if w[-1:] in "aeo" and len(w) > 4 else w
+
+
+# Martin, 8-dic: "juegos" es lo que la tienda llama gaming. Por la raiz.
+_SINONIMOS = {"uso": {"jueg": "gaming", "gamer": "gaming"}}
+# "aparte de monitores", "ademas de", "excepto", "salvo": lo nombrado despues sale de la lista de rubros
+_APARTE = ("aparte de", "ademas de", "excepto", "salvo", "fuera de", "menos")
 
 
 # ---------------------------------------------------------------- una linea contra la tienda
@@ -203,6 +217,13 @@ def catalogo(linea, filtros):
     if not ks:
         return {"tipo": "catalogo", "texto": f"No tengo modelos con eso{para}.", "ids": []}, None
     if rubro in ("cualquiera", None):
+        dicho = " ".join(B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}") for c in linea.get("condiciones") or [])
+        sacar = set()
+        for marca in _APARTE:
+            if marca in dicho:
+                resto = {_raiz(w) for w in dicho.split(marca, 1)[1].split()}
+                sacar |= {k[0] for k in ks if all(_raiz(w) in resto for w in B.n(k[0]).split() if len(w) > 2)}
+        ks = [k for k in ks if k[0] not in sacar]
         por = {}
         for k in ks:
             por[k[0]] = por.get(k[0], 0) + 1
@@ -569,7 +590,14 @@ def armar(form, estado=None):
                 bloques.append({"tipo": "quitado", "texto": "Saqué del pedido: " + ", ".join(
                     f"{_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}" for p in sacar) + "."})
             continue
-        filtros0, _ = filtros_de(linea.get("condiciones"), rubro)
+        filtros0, aparte0 = filtros_de(linea.get("condiciones"), rubro)
+        if (rubro == "cualquiera" and aparte0 and not filtros0 and not linea.get("nombrado") and not _orden(linea)
+                and linea.get("accion") != "listar"):
+            # "tenes alguno con partes de aluminio", sin rubro y con un dato que la ficha no tiene: se dice eso, no la
+            # lista de rubros ni un producto al azar
+            bloques.append({"tipo": "aparte", "texto": f"Sobre {', '.join(chr(34) + a + chr(34) for a in aparte0)}: "
+                                                         "la ficha no lo dice. ¿De qué producto me preguntás?"})
+            continue
         if _es_listar(linea, filtros0):
             b, preg = catalogo(linea, filtros0)
             if b["texto"] in {x.get("texto") for x in bloques}:
@@ -673,7 +701,7 @@ def armar(form, estado=None):
                                                        f"{_valor_legible(_dato(i, 'pulgadas'))} pulgadas"
                                                        for i in r["elegidos"] + r["opciones"]) + ".")
                 continue
-            if campo and r["elegidos"]:
+            if campo and r["elegidos"] and any(_dato(i, campo) for i in r["elegidos"] + r["opciones"]):
                 datos = "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_dato(i, campo) or 'la ficha no lo dice'}"
                                   for i in r["elegidos"] + r["opciones"])
                 partes.append(f"Sobre \"{a}\", lo que dice la ficha de {campo}: {datos}.")

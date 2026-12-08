@@ -38,7 +38,8 @@ def test_los_campos_filtrables_salen_del_catalogo_vivo():
     cambie una columna el filtro deja de filtrar EN SILENCIO."""
     campos = FC.campos_filtrables(TIENDA)
     # columnas del catalogo
-    for c in ("color", "material", "peso_gramos", "dimensiones",
+    # 8-dic: `material` salio, estaba puesto por rubro y se vacio con el ok de Martin
+    for c in ("color", "peso_gramos", "dimensiones",
               "garantia_meses", "contenido_caja"):
         assert c in campos, c
     # Y EL OTRO QUE DEJO DE ESTAR, 20-sep: `origen` es PROSA CON GEMELO. Sus

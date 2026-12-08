@@ -182,7 +182,7 @@ def r_fuente_por_rubro(form, res, cliente):
             if campo in res["texto"].lower() or campo in B.n(cliente):
                 vals = {str(f.get(campo)) for kk, f in B.FUENTE.items() if kk[0] == k[0]}
                 n = sum(1 for kk in B.FUENTE if kk[0] == k[0])
-                if len(vals) == 1 and n >= 8:
+                if len(vals) == 1 and n >= 8 and vals - {"", "None"}:
                     out.append(("fuente por rubro", "mal", f"{campo} igual en los {n} de {k[0]}"))
     mostrados = {R._clave(i)[0] for i in _ids(res) + [o for b in res["bloques"] for o in b.get("opciones") or []]}
     for x in form.get("lineas") or []:
@@ -191,7 +191,7 @@ def r_fuente_por_rubro(form, res, cliente):
                 continue
             for rub in ([x["rubro"]] if x.get("rubro") not in ("cualquiera", None) else []) + sorted(mostrados):
                 vals = {str(f.get("material")) for kk, f in B.FUENTE.items() if kk[0] == rub}
-                if len(vals) == 1:
+                if len(vals) == 1 and vals - {"", "None"}:
                     out.append(("fuente por rubro", "mal", f"material igual en todo {rub}"))
     return out[:1]
 

@@ -77,10 +77,21 @@ def test_g065_el_mismo_producto_a_dos_destinos_se_propone_una_vez():
         assert "2 Genius DX-110, 1 a Jujuy, 1 a Trelew" in res["texto"]
 
 
-def test_las_reglas_sobre_los_300_solo_marcan_la_fuente_pendiente():
+def test_las_reglas_sobre_los_300_no_marcan_nada():
     sys.path.insert(0, os.path.join(RAIZ, "banco_pruebas", "formulario"))
     import reglas as RG
     filas = RG.correr()
     mal = {(m, l) for m, l, h, _ in filas if any(p == "mal" for _, p, _ in h)}
     assert len(filas) == 300
-    assert {m for m, _ in mal} <= {"P133|7", "P133|7 t8"}  # el material puesto por rubro, espera el ok de Martin
+    assert not mal, sorted(mal)  # 8-dic: con el material vaciado, los 300 limpios para las reglas
+
+
+def test_juegos_es_gaming_y_aparte_de_saca_esos_rubros():
+    """Martin, 8-dic: "juegos" es gaming para la tienda; "aparte de monitores y placas" los saca de la lista."""
+    linea = {"n": 1, "accion": "listar", "cantidad": 1, "rubro": "cualquiera", "nombrado": None, "orden": None,
+             "condiciones": [{"campo": "uso", "valor": "juegos", "min": None, "max": None, "niega": False, "dicho": "para juegos"}]}
+    assert "Tenemos 8 rubros" in R.armar({"lineas": [linea]})["texto"]
+    linea2 = {**linea, "condiciones": [{"campo": "otra", "valor": "Aparte de monitores y placas de videos", "min": None,
+                                         "max": None, "niega": False, "dicho": None}]}
+    t = R.armar({"lineas": [linea2]})["texto"]
+    assert "monitor" not in t and "placa de video" not in t and "notebook" in t

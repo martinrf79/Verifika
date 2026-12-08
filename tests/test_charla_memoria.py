@@ -105,9 +105,11 @@ def test_clase6_nombre_y_localidad_quedan_anotados_y_la_localidad_es_el_destino(
 
 
 def test_clase7_el_valor_se_busca_por_la_palabra_que_tiene_la_tienda():
-    assert R._valor_de_la_tienda("material", "partes de aluminio") == "aluminio"
+    # 8-dic, requisito cambiado: el material estaba puesto por rubro en la fuente, todos los teclados de aluminio, y se
+    # vacio con el ok de Martin. La clase se sigue probando con color, y P133 t8 dice que la ficha no lo dice
+    assert R._valor_de_la_tienda("color", "partes negras") == "negro"
     res = _jugar("P133|7", 8)
-    assert "no tengo con material" not in res["texto"] and "Aluminio" in res["texto"]
+    assert "No tengo" not in res["texto"] and "la ficha no lo dice" in res["texto"] and "Aluminio" not in res["texto"]
 
 
 def test_clase7_la_capacidad_no_cuenta_como_palabra_del_modelo():
@@ -142,7 +144,7 @@ def test_primero_quien_es_despues_si_cumple():
                                          "niega": False, "dicho": "partes de aluminio"}]}]}
     res = R.armar(form)
     assert "no lo tengo" not in res["texto"] and "Ryzen 5 7600" in res["texto"]
-    assert "Lo que pediste de material" in res["texto"]
+    assert "la ficha no lo dice" in res["texto"]  # 8-dic: el material ya no esta en la fuente
 
 
 def test_con_orden_es_busqueda_aunque_la_lectura_diga_listar():

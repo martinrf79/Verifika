@@ -14,7 +14,7 @@ Productos en el repo: **880** | categorias: **22** | specs preguntables: **30**
 | origen | ficha: procedencia | 880/880 | - |
 | garantia_detalle | ficha: garantia | 880/880 | - |
 | garantia_meses | verificador | 880/880 | - |
-| material | ficha | 880/880 | - |
+| material | ficha | 0/880 | - |
 | peso_gramos | ficha: medidas | 880/880 | - |
 | dimensiones | ficha: medidas | 880/880 | - |
 | contenido_caja | ficha: que trae | 880/880 | - |
@@ -96,5 +96,5 @@ Temas de FAQ sin categoria espejo: **23**. NO es un hueco: el modelo los pide po
 
 ## 4. Calidad del dato: spec fantasma depurada
 
-Fichas del CSV que traian una spec de OTRO producto pegada: **418/880**. La ingesta las depura dejando la spec avalada por el nombre del propio producto.
+Fichas del CSV que traian una spec de OTRO producto pegada: **25/880**. La ingesta las depura dejando la spec avalada por el nombre del propio producto.
 
