@@ -48,3 +48,74 @@ Si el piloto no caza lo que se encontró a mano, no se sigue: se vuelve a la rev
 - Las reglas: `banco_pruebas/formulario/reglas.py`, sobre las salidas de `recorrido.py`.
 - Lo arreglado queda congelado en `tests/test_recorrido.py`, sobre las tres lecturas de cada mensaje.
 - El número de cada corrida va al commit, no a un documento.
+
+## 4. Dónde quedó, cierre del 8-dic
+
+Hecho, cada cosa en su commit de `git log`:
+
+- Piloto: `reglas.py --piloto` caza sobre el commit 97f8996 las 15 fallas que la revisión a mano encontró en la
+  tanda 1, más una que se le escapó.
+- Paso 2: `reglas.py --todo` corre once reglas sobre las 2.298 lecturas grabadas, sueltas y charlas: 0 mal.
+  Congelado en `tests/test_recorrido.py::test_las_reglas_sobre_todo_lo_grabado_no_marcan_nada`.
+- Paso 3, a medias: las tres lecturas de cada G dan la misma respuesta en 241 de 300, antes 181. En los 30 reales,
+  9 de 30. Medido con el guion de la sección 5.
+- La fuente: el material vaciado, estaba puesto por rubro. Subido y cargado en producción por Martín el 8-dic.
+- Martín, 8-dic: juegos y gamer son gaming en el uso; aparte de, además de, excepto, salvo sacan rubros de la lista.
+
+Ojo: que las reglas den 0 no quiere decir que todo esté bien. Solo controlan las clases que ya se vieron. Las clases
+nuevas salen de mirar a mano las respuestas que no convergen.
+
+## 5. Los pasos para la sesión nueva, en orden
+
+Antes de nada: `git pull`, leer el bloque 0 de `CLAUDE.md`, esta ficha y `PENDIENTE.md`. Instalar con
+`pip install -r requirements.txt`. Todo corre sin modelo y sin embeddings, salvo el paso D.
+
+**A. Confirmar el punto de partida, dos minutos.**
+
+    python3 -m pytest -q tests/test_recorrido.py
+    python3 banco_pruebas/formulario/reglas.py --todo
+
+Tienen que dar 14 pasan y 2.298 procesos con 0 mal. Si no, algo cambió: se mira `git log` antes de seguir.
+
+**B. Terminar el paso 3: lo que no converge.** Medir con este guion, desde `banco_pruebas/formulario/`:
+
+    python3 - <<'X'
+    import sys, json; sys.path.insert(0, '.')
+    import respuesta as R, recorrido as RC
+    for grupo in (("RA1", "RA2", "RA3"), ("G1L1", "G1L2", "G1L3")):
+        L = [{d["clave"]: d["formulario"] for d in RC._grabado(c)} for c in grupo]
+        for k in L[0]:
+            ts = [R.armar(l[k])["texto"] if l.get(k) else "" for l in L]
+            if len(set(ts)) > 1:
+                print(grupo[0], k)
+    X
+
+Por cada mensaje que sale, se comparan los bloques de las tres respuestas, partidos por renglón en blanco, y lo que
+leyó Luna en cada una, con `recorrido.py --ver`. Se separa en dos:
+
+1. Luna leyó lo mismo con otras palabras, y el código respondió distinto: es del código. Se arregla en la operación
+   donde vive, se congela en `tests/test_recorrido.py` con las tres lecturas, y si la clase puede volver, se suma
+   una regla a `reglas.py` que la cace. Ejemplos ya hechos: la garantía por línea o por tema, la marca dicha como
+   condición o como nombrado.
+2. Luna leyó distinto, un destino que falta, un tope que cambia: es del modelo. Se anota la clase en esta ficha,
+   sin tocar código.
+
+Después de cada arreglo: `reglas.py --todo` en 0, la batería entera con `python3 -m pytest -q`, y el número de
+convergencia al commit.
+
+**C. Lo que sigue abierto de la FICHA 128**, mismo método: K16 y K21, las correcciones parciales del pedido; C52 t2,
+"y ese cuánto" nombra lo que no mostró; P129 t3 y C18, la localidad dicha que no cotiza; C50 t1, comparar dos.
+
+**D. Paso 4, las charlas generadas.** `generador.py` arma hoy pedidos sueltos con su oro calculado por código. Se le
+suma un modo de charla: de un pedido generado, de tres a cinco turnos que agregan, cambian una cantidad, quitan,
+dan destino, pagan y confirman, cada turno con el estado correcto del pedido calculado por código desde la fuente. Se
+generan unas 50 charlas con semilla fija, a `casos/C1.json`. Luna las lee con la clave del banco, unos 20 centavos;
+la corrida la hace Martín con Claude Code, con un comando que se le pasa por escrito. Después, sin modelo, se arma
+cada turno con `respuesta.armar` y se compara el estado contra el calculado: el pedido, las cantidades, los destinos
+y el pago. Las fallas van por el mismo método de B.
+
+**E. El pase**, solo con el ok de Martín: el arnés reemplaza el camino vivo, y se vuelve con git. Antes, una corrida
+con Luna confirma.
+
+Reglas que no se olvidan: un arreglo por clase, nunca por caso; sumar una palabra a una lista o cambiar un umbral se
+consulta con Martín; un push que toca `data/` o `app/` deploya y lo sube Martín desde su Cloud Shell, en `~/verifika`.

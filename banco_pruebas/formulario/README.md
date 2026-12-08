@@ -31,11 +31,16 @@ estado, el código ejecuta. Es la arquitectura del formulario que Martín pidió
 | `RESPUESTAS_RA1.md`, `RESPUESTAS_RA2.md` | las 30 respuestas enteras, para revisar a mano |
 | `consenso.py` | paso 3: la mayoría casilla por casilla entre tres lecturas |
 | `REVISION_7DIC.md` | los 30 reales revisados a mano, con el tipo de cada error |
+| `recorrido.py`, `recorrido/` | los 100 mensajes más complejos con tres lecturas cada uno, 300 procesos, y la revisión a mano de la tanda 1 |
+| `reglas.py` | FICHA 129: once reglas contra la fuente sobre todo lo grabado, sin oros; `--piloto`, `--todo`, `--codigo <commit>` |
 | `grabado/` | las corridas: `L1` a `L3` es la línea de base, `F1` en adelante las del formulario, `G1L1` en adelante la lectura 2 sobre los casos |
 
 Los 30 mensajes son los de la FICHA 126 sección 6: W1, diez, y T1, veinte.
 
 ## Cómo se corre
+
+Lo de cada día, sin modelo: `python3 banco_pruebas/formulario/reglas.py --todo` y `python3 -m pytest -q tests/test_recorrido.py`.
+Lo que sigue está en la sección 5 de `arquitectura/FICHA_129_las_reglas_que_se_controlan_solas.md`.
 
 Necesita `OPENAI_API_KEY`, la misma de la Luna del banco, o `OPENROUTER_API_KEY`. La paga de Gemini no se usa. No usa
 embeddings. Cada corrida cuesta unos dos centavos y corta sola a los 25.
