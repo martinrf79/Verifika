@@ -61,8 +61,8 @@ def procesar(form, estado):
     vistos = []
     original = R.resolver_linea
 
-    def espia(linea):
-        r = original(linea)
+    def espia(linea, para=None):
+        r = original(linea, para)
         vistos.append(_seguir(r))
         return r
 

@@ -84,3 +84,17 @@ Martín y su comando de Cloud Shell.
 **Del modelo, sin arreglo de código:** mensaje 4 RA1 y RA2 pierden que se hablaba de procesadores; mensaje 6 RA1 no lee la
 variedad; mensaje 5 RA3 pierde Villa María, y el código lo detecta y pregunta; mensaje 5, "dime quién eres" leído como
 contacto humano.
+
+### Tanda 1 arreglada, 8-dic
+
+Arreglado en `respuesta.py`, cada uno en su operación, sin funciones por caso: C1 anotar; C2 y C3 preguntar, con la
+proporción ya dicha se pregunta solo el medio, y hasta tres preguntas juntas; C4 ordenar por origen; C5 y C8 tema, lo
+que la ficha no dice va en una sola frase y "pantalla grande" muestra las pulgadas si la ficha las tiene; C6 elegir; C7
+elegir con la compatibilidad del bot vivo, `app/core/compatibilidad.evaluar_par`, y el dato igual en todas las opciones
+se contesta; C9 tema, el plazo por destino.
+
+Después: bien 19, repregunta justificada 4, repregunta innecesaria 0, mal 4. Antes: 9, 2, 3 y 13. Las cuatro mal que
+quedan son del modelo, mensaje 4 RA1 y RA2 y mensaje 6 RA1, y de la fuente, mensaje 4, el material por rubro, que
+espera el ok de Martín.
+
+Congelado en `tests/test_recorrido.py`, sobre las tres lecturas de cada mensaje. La batería entera: 586 pasan.

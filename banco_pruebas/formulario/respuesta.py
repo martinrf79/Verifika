@@ -16,6 +16,7 @@ Cambiar, quitar y reservar se aplican sobre ese estado. El estado se le pasa a l
 """
 import json
 import os
+import re
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +35,8 @@ COLUMNAS = set(B.LISTAS + B.SI_NO + B.TEXTOS + B.NUMEROS)
 OPCIONES = 3  # productos que se muestran cuando el cliente no eligio uno
 # lo que el modelo anoto como otra pero tiene columna en la ficha: se contesta con el dato
 _PALABRA_COLUMNA = {"chin": "origen", "fabricad": "origen", "origen": "origen", "alumin": "material",
-                    "material": "material", "garant": "garantia_meses", "peso": "peso", "pesa": "peso"}
+                    "material": "material", "garant": "garantia_meses", "peso": "peso", "pesa": "peso",
+                    "pantalla": "pulgadas", "pulgad": "pulgadas"}
 
 
 def _valor_legible(v):
@@ -170,7 +172,7 @@ def _es_listar(linea, filtros):
     if linea.get("accion") == "listar":
         return True
     return (linea.get("rubro") == "cualquiera" and not linea.get("nombrado") and not _orden(linea)
-            and not linea.get("de_lo_ofrecido") and linea.get("accion") in ("consultar", None) and not filtros)
+            and not linea.get("de_lo_ofrecido") and linea.get("accion") in ("consultar", "pedir", None) and not filtros)
 
 
 def catalogo(linea, filtros):
@@ -333,7 +335,25 @@ def nombrado_real(linea):
     return {**linea, "nombrado": None, "condiciones": conds}
 
 
-def resolver_linea(linea):
+def _choca(id_, con):
+    """El motivo por el que id_ no va con alguno de `con`, con la compatibilidad del bot vivo; None si va o si no hay
+    dato. "Otra memoria igual" para una notebook no puede ser un modulo de escritorio."""
+    from app.core import compatibilidad as C
+    a = _clave(id_)
+    for j in con:
+        b = _clave(j)
+        if a not in B.FUENTE or b not in B.FUENTE or a[0] == b[0]:
+            continue
+        pa = {"marca": a[1], "modelo": a[2], "categoria": a[0], "nombre": B.FUENTE[a]["nombre"]}
+        pb = {"marca": b[1], "modelo": b[2], "categoria": b[0], "nombre": B.FUENTE[b]["nombre"]}
+        v, motivo = C.evaluar_par(pb, pa, B.TIENDA)
+        if v == "incompatible":
+            return motivo or f"no va con {b[1]} {b[2]}"
+    return None
+
+
+def resolver_linea(linea, para=None):
+    """para: los productos de la linea de la que esta depende; lo que no va con ellos no se elige ni se ofrece."""
     linea = nombrado_real(linea)
     rubro = linea.get("rubro")
     filtros, aparte = filtros_de(linea.get("condiciones"), rubro)
@@ -401,10 +421,24 @@ def resolver_linea(linea):
         return out
     usos = [B.n(_valor_de_la_tienda("uso", c.get("valor"))).split()[0] for c in linea.get("condiciones") or []
             if c.get("campo") == "uso" and B.n(c.get("valor"))]
-    r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, _orden(linea), cuantos=500 if usos else OPCIONES + 2)
+    # "las menos partes chinas posibles": el origen ordena, primero lo que no es fabricado en China
+    evita = [c for c in linea.get("condiciones") or []
+             if "chin" in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}")
+             and any(w in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}").split() for w in ("menos", "no", "sin", "nada"))]
+    r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, _orden(linea),
+                 cuantos=500 if usos or para or evita else OPCIONES + 2)
     filas = r["filas"]
+    if para and filas:
+        filas = [f for f in filas if not _choca(f["id"], para)]
+        if not filas:
+            ks = [_clave(i) for i in para]
+            comun = os.path.commonprefix([k[2] for k in ks]).strip() if len({k[1] for k in ks}) == 1 else ""
+            out["no_hay"] = [f"compatible con {ks[0][0]} {ks[0][1]} {comun}".strip()]
+            return out
     if not _orden(linea) and filas:
         filas = sorted(filas, key=lambda f: f["precio"])  # sin orden pedido, la opcion mas barata que cumple
+    if evita:
+        filas = sorted(filas, key=lambda f: "fabricado en china" in B.n(B.FUENTE[_clave(f["id"])].get("origen") or ""))
     if usos:
         # el uso no excluye, ordena: "mouse gamer Logitech" muestra primero los Logitech para gaming
         filas = sorted(filas, key=lambda f: not any(B._contiene(B.FUENTE[_clave(f["id"])].get("uso") or "", u)
@@ -446,6 +480,7 @@ def armar(form, estado=None):
     estado = _completar(json.loads(json.dumps(estado or estado_vacio())))
     bloques, renglones, preguntas = [], [], []
     vistas = {}
+    por_n = {}  # lo resuelto de cada linea, por su numero: la que depende de otra mira lo de esa
     mostrados = set()
     vistos_turno = []  # lo que se le muestra en este turno: sera "lo ofrecido" del siguiente
     toco_pedido = False
@@ -547,8 +582,12 @@ def armar(form, estado=None):
             vistas[clave + "#cant"] += linea.get("cantidad") or 1
             _a_cuentas(r, linea)
             continue
-        r = r or resolver_linea(linea)
+        base = por_n.get(linea.get("depende_de")) if linea.get("depende_de") else None
+        para = (base["elegidos"] or base["opciones"]) if base else None
+        r = r or resolver_linea(linea, para)
         linea = r.get("linea") or linea  # lo nombrado que era solo una marca ya es una condicion
+        if linea.get("n") is not None:
+            por_n[linea["n"]] = r
         vistas[clave] = r
         vistas[clave + "#cant"] = linea.get("cantidad") or 1
         partes = []
@@ -556,6 +595,15 @@ def armar(form, estado=None):
             ops = "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']} a {_pesos(_fila(i)['precio'])}" for i in r["opciones"])
             de = linea.get("nombrado") if linea.get("nombrado") else _clave(r["opciones"][0])[0]
             preguntas.append(f"De {de} tengo más de uno: {ops}. ¿Cuál querés?")
+            # lo que pregunto y es igual en todas las opciones se contesta igual: "la de 16 o la de 8", y las tres son de 16
+            campos = [c for c in (linea.get("consulta") or []) + [x.get("campo") for x in linea.get("condiciones") or []]
+                      if c in COLUMNAS and c not in ("precio", "marca", "modelo")]
+            for campo in dict.fromkeys(campos):
+                vals = {json.dumps(_dato(i, campo), ensure_ascii=False, default=str) for i in r["opciones"]}
+                if len(vals) == 1 and _dato(r["opciones"][0], campo) not in (None, "", []):
+                    partes.append(f"Todas vienen con {campo.replace('_gb', '').replace('_', ' ')} "
+                                  f"{_valor_legible(_dato(r['opciones'][0], campo))}"
+                                  f"{' GB' if campo.endswith('_gb') else ''}.")
         elif r["veredicto"] == "not_found" and not r["elegidos"]:
             t = f"{que}: ese modelo no lo tengo."
             if r["opciones"]:
@@ -582,6 +630,8 @@ def armar(form, estado=None):
         if r["no_hay"] or (not r["elegidos"] and r["veredicto"] != "ambiguous" and not partes):
             condicion = ", ".join(_legible(x) for x in r["no_hay"]) or "lo que pediste"
             t = f"No tengo {rubro if rubro != 'cualquiera' else 'productos'} con {condicion}."
+            if all(x.startswith("compatible con ") for x in r["no_hay"] or ["-"]):
+                t = f"No tengo {rubro} {condicion}."
             # lo mas cercano solo si lo que falta es un numero, "hasta 10 mil", "de 27 pulgadas": ahi cerca tiene sentido; si
             # falta un valor, "para notebook", lo cercano es justo lo que no lo tiene y no le sirve
             numerico = r["no_hay"] and all(any(B.n(x).startswith(B.n(c).replace("_", " ")) or B.n(x).startswith(B.n(c))
@@ -597,8 +647,19 @@ def armar(form, estado=None):
                 partes.append(f"{campo.replace('_', ' ')}: " + "; ".join(
                     f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_valor_legible(_dato(i, campo))}"
                     for i in r["elegidos"] + r["opciones"]) + ".")
-        for a in r["aparte"]:
+        sin_dato = []
+        for a in (r["aparte"] if r["elegidos"] or r["opciones"] else []):
             campo = next((c for w, c in _PALABRA_COLUMNA.items() if w in B.n(a)), None)
+            if campo and campo in consultas:
+                continue  # el dato ya salio por la consulta: no se dice dos veces
+            o = _orden(linea) or {}
+            if o.get("campo") == "precio" and any(w in B.n(a) for w in ("econom", "barat", "caro", "precio")):
+                continue  # "lo mas economico posible" ya es el orden
+            if campo == "pulgadas" and r["elegidos"] and all(_dato(i, "pulgadas") for i in r["elegidos"] + r["opciones"]):
+                partes.append("Pantalla: " + "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']}, "
+                                                       f"{_valor_legible(_dato(i, 'pulgadas'))} pulgadas"
+                                                       for i in r["elegidos"] + r["opciones"]) + ".")
+                continue
             if campo and r["elegidos"]:
                 datos = "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_dato(i, campo) or 'la ficha no lo dice'}"
                                   for i in r["elegidos"] + r["opciones"])
@@ -607,7 +668,9 @@ def armar(form, estado=None):
                                        for i in r["elegidos"]):
                 partes.append(f"{a}: sí, figura en el nombre del modelo.")  # "DDR4" en la Fury Beast DDR4
             else:
-                partes.append(f"Sobre \"{a}\": la ficha no lo dice.")
+                sin_dato.append(f"\"{a}\"")
+        if sin_dato:
+            partes.append(f"Sobre {', '.join(sin_dato)}: la ficha no lo dice.")
         if r["elegidos"] and set(r["elegidos"]) <= mostrados and not linea.get("consulta"):
             partes = []  # ya se mostro: "cuanto sale la Nitro" y despues "la Nitro, reservala"
         mostrados.update(r["elegidos"])
@@ -653,17 +716,22 @@ def armar(form, estado=None):
         estado["tope"] = form["tope"]
     pagos = [p for p in form.get("pago") or [] if any(m in B.n(p.get("medio")) for m in _MEDIOS)]
     if pagos:
-        estado["pago"] = pagos
+        # un medio que la tienda no toma no se anota: se dice que no se toma y van los que si; anotarlo y decir que no
+        # figura, en la misma respuesta, se contradice
         texto_pagos = B.n(faq_texto(O._POR_TEMA["formas_pago"]))
         genericas = {"tarjeta", "credito", "debito", "pago", "pagos", "con", "por"}
         no_acepta = [p["medio"] for p in pagos
                      if not all(m in texto_pagos for m in B.n(p["medio"]).split() if len(m) > 3 and m not in genericas)]
-        t = "Pago anotado: " + ", ".join(f"{p['medio']}{' ' + str(p['porcentaje']) + ' por ciento' if p.get('porcentaje') else ''}"
-                                         for p in pagos) + "."
+        pagos = [p for p in pagos if p["medio"] not in no_acepta]
+        partes_pago = []
+        if pagos:
+            estado["pago"] = pagos
+            partes_pago.append("Pago anotado: " + ", ".join(
+                f"{p['medio']}{' ' + str(p['porcentaje']) + ' por ciento' if p.get('porcentaje') else ''}" for p in pagos) + ".")
         if no_acepta:
-            t += f" {', '.join(no_acepta)} no figura entre nuestros medios de pago."
+            partes_pago.append(f"{', '.join(no_acepta)} no figura entre nuestros medios de pago.")
             form = {**form, "tienda": [*(form.get("tienda") or []), {"tema": "formas_pago", "puntual": ""}]}
-        bloques.append({"tipo": "pago", "texto": t})
+        bloques.append({"tipo": "pago", "texto": " ".join(partes_pago)})
     # las cuentas, con la misma funcion del banco: si el pedido cambio, sobre el pedido entero de la memoria
     del_pedido = [{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""} for p in estado["pedido"]]
     temas = {t.get("tema") for t in form.get("tienda") or []}
@@ -713,6 +781,23 @@ def armar(form, estado=None):
                 + (f"{int(_dato(i, 'stock'))} unidad{'es' if int(_dato(i, 'stock')) > 1 else ''}" if (_dato(i, "stock") or 0) > 0 else "sin stock por ahora")
                 for i in ids_stock) + "."})
             continue
+        if t["tema"] == "plazo_envio":
+            # el plazo del destino que dijo, no el texto entero: Rosario es interior, 4 a 7 dias
+            from app.core.envio import clasificar_zona
+            v = O._valores("plazo_envio")
+            lugares = list(dict.fromkeys(x.get("destino") for x in form.get("lineas") or [] if x.get("destino")))
+            lugares = lugares or ([localidad] if localidad else [])
+            zonas = [(lug, clasificar_zona(lug)) for lug in lugares]
+            if not zonas and clasificar_zona(t.get("puntual") or ""):
+                zonas = [("", clasificar_zona(t["puntual"]))]
+            if zonas and all(z for _, z in zonas) and v.get("dias_interior_max"):
+                def _dias(z):
+                    k = "caba" if z in ("caba", "gba") else "interior"
+                    return f"{int(v[f'dias_{k}_min']['monto'])} a {int(v[f'dias_{k}_max']['monto'])} días hábiles"
+                bloques.append({"tipo": "faq", "tema": t["tema"], "texto": "Plazo de entrega desde el pago acreditado: "
+                                + "; ".join(f"{('a ' + lug) if lug else ('a CABA y GBA' if z in ('caba', 'gba') else 'al interior')}, "
+                                            f"{_dias(z)}" for lug, z in zonas) + "."})
+                continue
         texto = f["respuesta"] if ids_ctx else faq_texto(f)
         if t["tema"] == "descuento_transferencia" and ids_ctx and not any(c["cuentas"].get("pago") for c in cotizado):
             dv = next((v for v in O._valores("descuento_transferencia").values()
@@ -727,11 +812,18 @@ def armar(form, estado=None):
                     for i in ids_ctx) + "."
         bloques.append({"tipo": "faq", "tema": t["tema"], "texto": texto})
     dudas = [_pregunta(d, form) for d in form.get("dudas") or []]
+    if not pagos and len([p for p in form.get("pago") or [] if p.get("porcentaje")]) > 1:
+        dudas.append(_pregunta("no hay acuerdo en el pago", form))  # dijo la proporcion y no los medios
+    # la duda sobre algo que un tema ya contesto no se pregunta: "aceptan t" ya va con los medios de pago
+    contestado = " ".join(B.n(t.get("puntual") or "") for t in form.get("tienda") or []
+                          if t.get("tema") in {b.get("tema") for b in bloques})
+    dudas = [d for d in dudas if not (d and re.findall(r"«([^»]+)»", d)
+                                      and all(B.n(x) in contestado for x in re.findall(r"«([^»]+)»", d)))]
     if any("¿Cuál querés?" in p for p in preguntas):
         dudas = [d for d in dudas if d and "uál" not in d]  # el codigo ya pregunto cual, con las opciones reales
     preguntas += dudas
     preguntas = [p for p in dict.fromkeys(preguntas) if p]
-    pregunta = " ".join(preguntas[:2]) if preguntas else None
+    pregunta = " ".join(preguntas[:3]) if preguntas else None
     if not bloques and not pregunta:
         # nunca una respuesta vacia: "cual es tu nombre", un saludo, algo que no es pedido
         bloques.append({"tipo": "atencion", "texto": "Soy el asistente de ventas de la tienda. Contame qué producto "
@@ -859,12 +951,20 @@ def _pregunta(duda, form):
     if d.startswith("no hay acuerdo en el tope"):
         return "¿Cuál es el máximo que querés gastar?"
     if d.startswith("no hay acuerdo en el pago"):
+        pct = [p.get("porcentaje") for p in form.get("pago") or [] if p.get("porcentaje")]
+        if len(pct) > 1:  # la proporcion ya la dijo: falta el medio de cada parte
+            return f"¿Con qué medio pagás el {pct[0]} por ciento y con cuál el {' y el '.join(str(x) for x in pct[1:])}?"
         return "¿Con qué medios y en qué proporción pagás?"
     if d.startswith(("no alcanzan", "no queda nada", "no cierra uno para cada")):
         return "¿Me confirmás qué va a cada destino?"
     if d == "las lecturas no coinciden":
         return "¿Me confirmás el pedido?"
-    return d if d.endswith("?") else None
+    if d.endswith("?"):
+        return d
+    # una duda del modelo dicha como observacion se pregunta igual, salvo que hable del esquema y no del pedido
+    if any(w in B.n(d) for w in ("esquema", "formulario", "casilla", "campo", "linea")):
+        return None
+    return d.rstrip(". ") + ". ¿Me lo confirmás?"
 
 
 def estado_para_lectura(estado):
