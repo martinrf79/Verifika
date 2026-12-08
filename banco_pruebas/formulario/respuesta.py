@@ -150,7 +150,18 @@ def _valor_de_la_tienda(campo, valor):
         return valor
     palabras = [w for w in B.n(valor).split() if len(w) > 2 and w not in _VACIAS]
     dentro = [w for w in palabras if any(B._contiene(v, w) for v in vals)]
-    return dentro[0] if dentro else valor
+    if dentro:
+        return dentro[0]
+    # plural y genero: "inalambricos" es inalambrico, "negras" es negro; se compara la raiz, sin la vocal final ni la s
+    def raiz(w):
+        w = w[:-2] if w.endswith("es") and len(w) > 5 else w[:-1] if w.endswith("s") else w
+        return w[:-1] if w[-1:] in "aeo" and len(w) > 4 else w
+    for w in palabras:
+        for v in vals:
+            for t in v.split():
+                if len(t) > 3 and raiz(t) == raiz(w):
+                    return t
+    return valor
 
 
 # ---------------------------------------------------------------- una linea contra la tienda
@@ -325,11 +336,13 @@ def nombrado_real(linea):
     marcas = {B.n(k[1]): k[1] for k in B.CLAVES}
     del_modelo = {w for k in ks for w in B.n(k[2]).split() if len(w) > 1}
     palabras = B.n(nom).split()
-    if any(any(ch.isdigit() for ch in w) or w in del_modelo for w in palabras if w not in marcas):
+    # la marca puede ser de dos palabras: "Western Digital"
+    de_marca = {w for m in marcas for w in m.split() if f" {m} " in f" {B.n(nom)} "}
+    if any(any(ch.isdigit() for ch in w) or w in del_modelo for w in palabras if w not in de_marca):
         return linea
     conds = list(linea.get("condiciones") or [])
     tiene_marca = any(c.get("campo") == "marca" for c in conds)
-    dicha = [marcas[w] for w in palabras if w in marcas]
+    dicha = [marcas[m] for m in marcas if f" {m} " in f" {B.n(nom)} "]
     if dicha and not tiene_marca:
         conds.append({"campo": "marca", "valor": dicha[0], "min": None, "max": None, "niega": False, "dicho": dicha[0]})
     return {**linea, "nombrado": None, "condiciones": conds}
@@ -693,8 +706,18 @@ def armar(form, estado=None):
         if x.get("rubro") not in ("cualquiera", "fuera", None) and not x.get("nombrado") and x.get("accion") != "quitar":
             estado["vigentes"][x["rubro"]] = [c for c in x.get("condiciones") or [] if c.get("campo") != "otra"]
     if propuestas:
-        preguntas.append("¿Te sumo al pedido " + " y ".join(
-            f"{p['cantidad']} {_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}" for p in propuestas) + "?")
+        # el mismo producto a dos destinos se dice una vez: "2 Genius DX-110, uno a Jujuy y otro a Trelew"
+        juntos = {}
+        for p in propuestas:
+            juntos.setdefault(p["id"], []).append(p)
+        def _dicho(ps):
+            f = _fila(ps[0]["id"])
+            total = sum(p["cantidad"] for p in ps)
+            if len({p.get("destino") or "" for p in ps}) < 2:
+                return f"{total} {f['marca']} {f['modelo']}"
+            return f"{total} {f['marca']} {f['modelo']}, " + ", ".join(
+                f"{p['cantidad']} a {p['destino'] or 'sin destino'}" for p in ps)
+        preguntas.append("¿Te sumo al pedido " + " y ".join(_dicho(ps) for ps in juntos.values()) + "?")
     estado["pregunto"] = "; ".join([t.get("puntual") or t.get("tema") or "" for t in form.get("tienda") or []]
                                    + [f"{x.get('rubro')}: {', '.join(x.get('consulta') or [])}"
                                       for x in form.get("lineas") or [] if x.get("consulta")])

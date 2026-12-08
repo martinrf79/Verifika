@@ -49,3 +49,38 @@ def test_k20_con_la_proporcion_dicha_se_pregunta_solo_el_medio_y_el_origen_no_se
         assert "¿Con qué medio pagás el 70 por ciento y con cuál el 30?" in res["texto"]
         assert res["texto"].count("Marca Redragon de China") <= 2
     assert "teclado" in _tres("K20|0")[2]["pregunta"]  # la duda de Luna del teclado ya no se pierde
+
+
+G1 = {c: {json.loads(x)["clave"]: json.loads(x)["formulario"] for x in
+          open(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", c + ".jsonl"), encoding="utf-8")}
+      for c in ("G1L1", "G1L2", "G1L3")}
+
+
+def _tres_g(clave):
+    return [R.armar(G1[c][clave]) for c in ("G1L1", "G1L2", "G1L3")]
+
+
+def test_g066_el_plural_y_el_genero_no_dejan_sin_producto():
+    for res in _tres_g("G066"):  # "mouse inalambricos", "memorias negras"
+        assert "No tengo mouse" not in res["texto"] and "No tengo memoria ram" not in res["texto"]
+        assert "Patriot" in res["texto"]
+
+
+def test_g093_la_marca_de_dos_palabras_se_respeta():
+    for res in _tres_g("G093"):  # "2 SSD Western Digital"
+        assert "Ssd: Western Digital" in res["texto"]
+
+
+def test_g065_el_mismo_producto_a_dos_destinos_se_propone_una_vez():
+    for res in _tres_g("G065"):
+        assert res["texto"].count("Genius DX-110 y 1 Genius DX-110") == 0
+        assert "2 Genius DX-110, 1 a Jujuy, 1 a Trelew" in res["texto"]
+
+
+def test_las_reglas_sobre_los_300_solo_marcan_la_fuente_pendiente():
+    sys.path.insert(0, os.path.join(RAIZ, "banco_pruebas", "formulario"))
+    import reglas as RG
+    filas = RG.correr()
+    mal = {(m, l) for m, l, h, _ in filas if any(p == "mal" for _, p, _ in h)}
+    assert len(filas) == 300
+    assert {m for m, _ in mal} <= {"P133|7", "P133|7 t8"}  # el material puesto por rubro, espera el ok de Martin
