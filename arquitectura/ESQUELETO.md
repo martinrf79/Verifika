@@ -4,6 +4,12 @@ Se lee entero en cada sesion, antes de proponer. Pedido de Martin, 4-dic: cada s
 demas, y quedaban cosas descolgadas que no eran errores de configuracion sino de union entre partes. Una propuesta dice
 que componente toca y que uniones de la seccion 5 cambia.
 
+**Martín, 8-dic:** lo vigente es el arnés del formulario, `arquitectura/ARNES.md` y la FICHA 129: Luna lee el mensaje
+entero en un formulario cerrado, `banco_pruebas/formulario/lectura.py`, y el código arma la respuesta con ocho
+operaciones, `banco_pruebas/formulario/respuesta.py`. Eso es lo que pasa a producción, con Luna como modelo; el bot de
+producción de hoy y sus configuraciones se usan muy poco. Lo de abajo describe la Luna con herramientas, que queda como
+historia hasta que este esqueleto se reescriba en el pase.
+
 Trabaja solo sobre el bot del banco, la Luna con herramientas de `banco_pruebas/flujo/herramientas/agente.py`.
 Martin, 4-dic: el bot de produccion queda fuera hasta el pase; cuando pase, este esqueleto se edita y dice que esta en
 produccion. Donde esta cada archivo lo dice `MAPA.md`; el estado de cada cosa abierta, `PENDIENTE.md`. Lo cuida

@@ -30,6 +30,11 @@ anterior, con las historias de cada regla, está en `archivo/documentacion/CLAUD
 **El objetivo:** que el bot venda y no alucine. En orden: que responda bien, con la plata bien; que sea
 conciso, sin repetir; que la memoria de la charla no se pierda.
 
+**Martín, 8-dic:** el bot de producción de hoy y sus configuraciones se van a usar muy poco, y el modelo de producción
+pasa de Gemini a Luna. Lo que pasa a producción es el arnés del formulario, `banco_pruebas/formulario/`, con el plan de la
+FICHA 129, `arquitectura/FICHA_129_las_reglas_que_se_controlan_solas.md`. Donde este archivo habla de Gemini o del camino
+vivo, vale hasta ese pase.
+
 **Qué es correcto, Martín, 6-dic:** hay dos fuentes de verdad, la tienda y lo que dijo el cliente. Una respuesta es
 correcta cuando contesta todo lo que coincide entre las dos, y sobre lo que no coincide lo dice, ofrece lo más cercano
 o pregunta una sola vez. Se revisa con cuatro casilleros: bien, repregunta justificada, repregunta innecesaria y mal;
