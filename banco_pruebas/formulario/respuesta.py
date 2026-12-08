@@ -606,7 +606,9 @@ def armar(form, estado=None):
         _a_cuentas(r, linea)
     if vistos_turno:
         estado["ultimos"] = vistos_turno
-    sigue = bool(form.get("pago") or form.get("tope")) and not toco_pedido  # "y con mitad y mitad?": sigue lo cotizado
+    # la propuesta sigue hasta que el cliente la contesta o pide otra cosa: "y con mitad y mitad?" se calcula sobre lo
+    # cotizado, y "mi nombre es Julio" o "total actualizado" no la borran
+    sigue = not toco_pedido and (bool(form.get("pago") or form.get("tope")) or not form.get("lineas"))
     estado["propuesta"] = propuestas or (propuesta_antes if sigue else [])
     for x in form.get("lineas") or []:  # lo que busco por rubro sigue valiendo: "que no sea Redragon" y "y mecanico?"
         if x.get("rubro") not in ("cualquiera", "fuera", None) and not x.get("nombrado") and x.get("accion") != "quitar":
@@ -653,7 +655,7 @@ def armar(form, estado=None):
     consultados = [{"id": i, "cantidad": (b.get("cantidad") or 1), "destino": localidad}
                    for b in bloques if b.get("tipo") == "producto" for i in b.get("elegidos") or []]
     if form.get("resumen"):
-        bloques.append(resumen(estado))
+        bloques.append(resumen(estado, estado["propuesta"]))
     elif toco_pedido or renglones or propuestas or pagos or form.get("tope") or (pregunta_envio and localidad):
         # la cuenta va sobre el pedido entero, con lo que se le propone, o si no hay pedido, sobre lo consultado
         cuenta = del_pedido + [{"id": p["id"], "cantidad": p["cantidad"], "destino": p["destino"]} for p in propuestas]
@@ -664,7 +666,7 @@ def armar(form, estado=None):
         hay_pedido = any(x.get("destino") for x in cuenta) or estado.get("tope") or pagos \
             or any((x.get("cantidad") or 1) > 1 for x in cuenta) or len(cuenta) > 1
         if cuenta and hay_pedido:
-            bloques.append(_bloque_cuentas(cuenta, estado))
+            bloques.append(_bloque_cuentas(cuenta, estado, con_propuesta=bool(propuestas or not del_pedido)))
         if pregunta_envio and localidad:
             if not cuenta:
                 e = _envio(localidad, 0)
@@ -692,7 +694,8 @@ def armar(form, estado=None):
     return {"bloques": bloques, "pregunta": pregunta, "texto": texto.strip(), "estado": estado}
 
 
-def _bloque_cuentas(renglones, estado):
+def _bloque_cuentas(renglones, estado, con_propuesta=False):
+    """con_propuesta: la cuenta lleva algo que el cliente todavia no confirmo; el total no se llama del pedido."""
     pago = [{"medio": p["medio"], "porcentaje": p["porcentaje"]} for p in estado["pago"] if p.get("porcentaje")]
     c = O.cuentas(renglones, pago or None)
     lineas_c = []
@@ -711,7 +714,7 @@ def _bloque_cuentas(renglones, estado):
                           "descuento": p["descuento_ars"]} for p in s["partes"]]
             c["total_a_pagar"] = s["total_final_ars"]
     if list(c["subtotal_por_destino"]) == [""] and not estado.get("tope") and not c.get("pago"):
-        return {"tipo": "cuentas", "cuentas": c, "texto": f"Total{' del pedido' if estado['pedido'] else ''}: "
+        return {"tipo": "cuentas", "cuentas": c, "texto": f"Total{' del pedido' if estado['pedido'] and not con_propuesta else ''}: "
                 f"{_pesos(c['total_productos'])}. El envío "
                 "te lo cotizo cuando me digas la localidad."}
     for d, s in c["subtotal_por_destino"].items():
@@ -754,20 +757,32 @@ def _envio(destino, subtotal):
     return f"entre {_pesos(i['monto_min'])} y {_pesos(i['monto_max'])}, según la localidad"
 
 
-def resumen(estado):
-    """"Cuanto llevo", "total actualizado", "te pedi algo mas": el pedido de la memoria, renglon por renglon, con la
-    cuenta. Sin pedido, se dice."""
-    if not estado["pedido"]:
+def resumen(estado, propuesta=None):
+    """"Cuanto llevo", "total actualizado", "sumame todo": el pedido de la memoria, renglon por renglon, y lo que se le
+    propuso y no confirmo todavia, aparte, con la cuenta de todo. Sin nada, se dice."""
+    propuesta = propuesta or []
+    if not estado["pedido"] and not propuesta:
         return {"tipo": "resumen", "texto": "Todavía no anotaste nada en el pedido."}
-    items = []
-    for p in estado["pedido"]:
+
+    def renglon(p):
         f = _fila(p["id"])
-        items.append(f"{p['cantidad']} {f['marca']} {f['modelo']}, {_pesos(f['precio'] * p['cantidad'])}"
-                     f"{' para ' + p['destino'] if p.get('destino') else ''}{', reservado' if p.get('reservado') else ''}")
-    c = _bloque_cuentas([{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""}
-                         for p in estado["pedido"]], estado)
-    return {"tipo": "resumen", "texto": "Tu pedido hasta acá: " + "; ".join(items) + ".\n\n" + c["texto"],
-            "cuentas": c["cuentas"]}
+        return (f"{p['cantidad']} {f['marca']} {f['modelo']}, {_pesos(f['precio'] * p['cantidad'])}"
+                f"{' para ' + p['destino'] if p.get('destino') else ''}{', reservado' if p.get('reservado') else ''}")
+    partes = []
+    if estado["pedido"]:
+        partes.append("Tu pedido hasta acá: " + "; ".join(renglon(p) for p in estado["pedido"]) + ".")
+    if propuesta:
+        partes.append(("Sin anotar todavía" if estado["pedido"] else "Te propongo") + ": "
+                      + "; ".join(renglon(p) for p in propuesta) + ".")
+    # la cuenta del pedido sola, y si hay algo sin anotar, el total sumandolo; sin pedido, la cuenta de lo propuesto
+    base = estado["pedido"] or propuesta
+    c = _bloque_cuentas([{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""} for p in base],
+                        estado, con_propuesta=not estado["pedido"])
+    texto = " ".join(partes) + "\n\n" + c["texto"]
+    if estado["pedido"] and propuesta:
+        todo = sum(_fila(p["id"])["precio"] * p["cantidad"] for p in estado["pedido"] + propuesta)
+        texto += f" Sumando lo sin anotar, los productos dan {_pesos(todo)}."
+    return {"tipo": "resumen", "texto": texto, "cuentas": c["cuentas"]}
 
 
 def faq_texto(f):
