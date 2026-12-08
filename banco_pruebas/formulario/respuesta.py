@@ -149,6 +149,9 @@ def _valor_de_la_tienda(campo, valor):
     vals = _VALORES[campo]
     if any(B.n(valor) == v or B._contiene(v, valor) for v in vals):
         return valor
+    entero = [v for v in vals if [_raiz(w) for w in v.split()] == [_raiz(w) for w in B.n(valor).split()]]
+    if entero:
+        return entero[0]  # "negra y azul" es "negro y azul", no "azul"
     palabras = [w for w in B.n(valor).split() if len(w) > 2 and w not in _VACIAS]
     dentro = [w for w in palabras if any(B._contiene(v, w) for v in vals)]
     if dentro:
@@ -299,6 +302,22 @@ def de_lo_ofrecido(linea, estado, filtros):
         out["veredicto"] = "ambiguous"
         out["opciones"] = cands[:OPCIONES]
     return linea, out
+
+
+def lo_tiene(texto):
+    """El producto de la tienda que el texto nombra con marca y casi todo el modelo, o None. Mas estricto que la
+    identidad: "un rincon de 1.20" no es el Peerless Assassin 120, y "celulares samsung" no es un cargador Samsung."""
+    dichos = set(B.n(texto).split())
+    mejor = None
+    for k in B.CLAVES:
+        marca = B.n(k[1]).split()
+        modelo = [w for w in B.n(k[2]).split() if len(w) > 1]
+        if not modelo or not all(w in dichos for w in marca):
+            continue
+        parte = sum(w in dichos for w in modelo) / len(modelo)
+        if parte >= 0.6 and (not mejor or parte > mejor[0]):
+            mejor = (parte, k)
+    return mejor[1] if mejor else None
 
 
 def identidad(nombrado, rubro, filtros):
@@ -512,6 +531,12 @@ def _alternativa(texto):
 def armar(form, estado=None):
     """Del formulario a los bloques, la pregunta, el texto y el estado nuevo. Ningun dato sale del modelo."""
     estado = _completar(json.loads(json.dumps(estado or estado_vacio())))
+    # la garantia pedida por linea o por tema es la misma pregunta: se contesta una vez, con los meses de cada producto
+    if any(c.startswith("garantia") for x in form.get("lineas") or [] for c in x.get("consulta") or []):
+        form = {**form, "lineas": [{**x, "consulta": [c for c in x.get("consulta") or [] if not c.startswith("garantia")]}
+                                   for x in form.get("lineas") or []]}
+        if not any(t.get("tema") == "garantia" for t in form.get("tienda") or []):
+            form["tienda"] = [*(form.get("tienda") or []), {"tema": "garantia", "puntual": ""}]
     bloques, renglones, preguntas = [], [], []
     vistas = {}
     por_n = {}  # lo resuelto de cada linea, por su numero: la que depende de otra mira lo de esa
@@ -569,7 +594,16 @@ def armar(form, estado=None):
     nombradas = {(x.get("rubro"), x.get("destino")) for x in form.get("lineas") or [] if x.get("nombrado")}
     for linea in form.get("lineas") or []:
         rubro = linea.get("rubro")
+        if rubro == "fuera" and linea.get("nombrado"):
+            # "Asus ROG Strix 850W Gold" marcado como fuera de la tienda: antes de decir que no lo vendemos se mira la
+            # identidad; si la tienda lo tiene, es una linea mas de su rubro
+            k = lo_tiene(linea["nombrado"])
+            if k:
+                rubro = k[0]
+                linea = {**linea, "rubro": rubro, "condiciones": [c for c in linea.get("condiciones") or []
+                                                                  if c.get("campo") in ("precio",)]}
         que = linea.get("nombrado") or linea.get("que") or rubro
+        que = re.sub(r"^(un|una|unos|unas|el|la|los|las)\s+", "", que or "", flags=re.I)  # "una consola" es consola
         if not linea.get("nombrado") and (rubro, linea.get("destino")) in nombradas and rubro != "fuera":
             continue  # "la placa de video" y "una 3060" son la misma placa
         if rubro == "fuera":
@@ -652,12 +686,17 @@ def armar(form, estado=None):
                                                     f"{_pesos(_fila(i)['precio'])}" for i in r["opciones"]) + "."
             partes.append(t)
         consultas = [c for c in linea.get("consulta") or [] if c not in ("precio", "otra")]
+        # la garantia se dice en meses: el detalle largo es el mismo texto para todos y solo alarga
+        if "garantia_detalle" in consultas:
+            consultas = [c if c != "garantia_detalle" else "garantia_meses" for c in consultas]
+            consultas = list(dict.fromkeys(consultas))
         for i in r["elegidos"]:
             f = _fila(i)
             etiqueta = f"{f['rubro']} " if rubro == "cualquiera" else ""
             partes.append(f"{etiqueta}{f['marca']} {f['modelo']}: {_pesos(f['precio'])} c/u.")
             ok = [f"{c.replace('_', ' ')} {('sí' if x else 'no') if isinstance(x, bool) else _valor_legible(x)}"
-                  for c, x in r.get("cumple") or [] if c not in ("precio",) and not isinstance(x, dict)]
+                  for c, x in r.get("cumple") or [] if c not in ("precio", "marca") and not isinstance(x, dict)]
+            # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
             if ok and linea.get("nombrado"):
                 partes.append(f"Cumple lo que pediste: {', '.join(ok)}.")
             for campo, v in r.get("no_cumple") or []:
@@ -707,7 +746,8 @@ def armar(form, estado=None):
                 partes.append(f"Sobre \"{a}\", lo que dice la ficha de {campo}: {datos}.")
             elif r["elegidos"] and all(B._contiene(B.n(f"{_fila(i)['marca']} {_fila(i)['modelo']}"), a)
                                        for i in r["elegidos"]):
-                partes.append(f"{a}: sí, figura en el nombre del modelo.")  # "DDR4" en la Fury Beast DDR4
+                if linea.get("consulta"):  # "¿es DDR4?": el si va; pedido como condicion, el nombre ya lo muestra
+                    partes.append(f"{a}: sí, figura en el nombre del modelo.")
             else:
                 sin_dato.append(f"\"{a}\"")
         if sin_dato:
@@ -719,7 +759,7 @@ def armar(form, estado=None):
             titulo = "Para vos" if rubro == "cualquiera" else rubro.capitalize()
             if partes[0].startswith("No tengo"):
                 titulo = ""
-            bloques.append({"tipo": "producto", "rubro": rubro, "texto": (f"{titulo}: " if titulo else "") + " ".join(partes),
+            bloques.append({"tipo": "producto", "rubro": rubro, "n": linea.get("n"), "texto": (f"{titulo}: " if titulo else "") + " ".join(partes),
                             "elegidos": r["elegidos"]})
         vistos_turno += [i for i in r["elegidos"] + r["opciones"] if i not in vistos_turno]
         estado["ofrecidos"] += [i for i in r["elegidos"] + r["opciones"] if i not in estado["ofrecidos"]]
@@ -831,6 +871,13 @@ def armar(form, estado=None):
                 f"{_fila(i)['marca']} {_fila(i)['modelo']}, "
                 + (f"{int(_dato(i, 'stock'))} unidad{'es' if int(_dato(i, 'stock')) > 1 else ''}" if (_dato(i, "stock") or 0) > 0 else "sin stock por ahora")
                 for i in ids_stock) + "."})
+            continue
+        con_productos = [i for b in bloques if b.get("tipo") == "producto" for i in b.get("elegidos") or []]
+        if t["tema"] == "garantia" and con_productos and all(_dato(i, "garantia_meses") for i in con_productos):
+            # "que garantia tiene" con productos en la respuesta: los meses de cada uno, no la frase general
+            bloques.append({"tipo": "faq", "tema": t["tema"], "texto": "Garantía oficial del fabricante: " + "; ".join(
+                f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_valor_legible(_dato(i, 'garantia_meses'))} meses"
+                for i in dict.fromkeys(con_productos)) + "."})
             continue
         if t["tema"] == "plazo_envio":
             # el plazo del destino que dijo, no el texto entero: Rosario es interior, 4 a 7 dias

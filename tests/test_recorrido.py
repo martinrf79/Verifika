@@ -95,3 +95,28 @@ def test_juegos_es_gaming_y_aparte_de_saca_esos_rubros():
                                          "max": None, "niega": False, "dicho": None}]}
     t = R.armar({"lineas": [linea2]})["texto"]
     assert "monitor" not in t and "placa de video" not in t and "notebook" in t
+
+
+def test_g011_lo_que_la_tienda_tiene_no_se_dice_que_no_se_vende():
+    for res in _tres_g("G011"):  # "las 2 fuentes Asus ROG Strix 850W Gold", leida como fuera de la tienda en G1L1 y G1L2
+        assert "Strix 850W Gold: no lo vendemos" not in res["texto"] and "Fuente: Asus ROG Strix 850W Gold" in res["texto"]
+        assert "consola: no lo vendemos" in res["texto"]  # "una consola": sin el articulo
+
+
+def test_g013_y_g025_la_garantia_por_linea_o_por_tema_da_la_misma_respuesta():
+    for clave in ("G013", "G025"):
+        assert len({res["texto"] for res in _tres_g(clave)}) == 1
+    assert "Garantía oficial del fabricante: Genius KB-110X, 24 meses." in _tres_g("G013")[0]["texto"]
+
+
+def test_g110_negra_y_azul_es_el_valor_entero():
+    assert R._valor_de_la_tienda("color", "negra y azul") == "negro y azul"
+    for res in _tres_g("G110"):
+        assert "No tengo silla gamer" not in res["texto"]
+
+
+def test_las_reglas_sobre_todo_lo_grabado_no_marcan_nada():
+    import reglas as RG
+    filas = RG.correr_todo()
+    assert len(filas) == 2298
+    assert not [(m, l) for m, l, h, _ in filas if any(p == "mal" for _, p, _ in h)]

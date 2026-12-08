@@ -7,6 +7,7 @@ mano.
     python3 banco_pruebas/formulario/reglas.py                    # los 300 del recorrido, con el codigo de hoy
     python3 banco_pruebas/formulario/reglas.py --codigo 97f8996   # lo mismo con respuesta.py de ese commit
     python3 banco_pruebas/formulario/reglas.py --piloto           # el piloto: contra la revision a mano de la tanda 1
+    python3 banco_pruebas/formulario/reglas.py --todo             # las 2.298 lecturas grabadas
 """
 import importlib.util
 import json
@@ -147,8 +148,9 @@ def r_al_azar(form, res, cliente):
     for x in form.get("lineas") or []:
         if x.get("rubro") == "cualquiera" and not x.get("nombrado") and not (x.get("orden") or {}).get("campo") \
                 and not [c for c in x.get("condiciones") or [] if c.get("campo") not in ("otra", None)] \
-                and not x.get("de_lo_ofrecido") and "¿Te sumo" in res["texto"]:
-            out.append(("al azar", "mal", "propone un producto para una linea vacia"))
+                and not x.get("de_lo_ofrecido") \
+                and any(b.get("tipo") == "producto" and b.get("n") == x.get("n") and b.get("elegidos") for b in res["bloques"]):
+            out.append(("al azar", "mal", "elige un producto para una linea vacia"))
     return out
 
 
@@ -242,24 +244,43 @@ def r_marca(form, res, cliente):
     """Lo que se elige para una linea con marca pedida es de esa marca."""
     out = []
     for x in form.get("lineas") or []:
-        marcas = [B.n(c.get("valor")) for c in x.get("condiciones") or [] if c.get("campo") == "marca"
-                  and not c.get("niega") and c.get("valor")]
+        marcas = [m.strip() for c in x.get("condiciones") or [] if c.get("campo") == "marca"
+                  and not c.get("niega") and c.get("valor") for m in re.split(r" o |/|,| y ", B.n(c["valor"]))]
         nom = B.n(x.get("nombrado") or "")
-        marcas += [B.n(k[1]) for k in {(None, m) for m in {kk[1] for kk in B.CLAVES}} if f" {B.n(k[1])} " in f" {nom} "]
+        todas = {B.n(kk[1]) for kk in B.CLAVES}
+        if nom in todas:  # lo nombrado es solo una marca: "2 SSD Western Digital"; con modelo es una referencia
+            marcas.append(nom)
         if not marcas or not x.get("rubro"):
             continue
+        mismas = [y for y in form.get("lineas") or [] if B.n(y.get("rubro") or "") == B.n(x["rubro"])]
         for b in res["bloques"]:
-            if b.get("tipo") != "producto" or B.n(b.get("rubro") or "") != B.n(x["rubro"]):
+            if b.get("tipo") != "producto":
                 continue
+            if x.get("n") is not None and b.get("n") != x.get("n"):
+                continue
+            if x.get("n") is None and (len(mismas) > 1 or B.n(b.get("rubro") or "") != B.n(x["rubro"])):
+                continue  # lecturas viejas sin numero de linea: solo si la linea es la unica de su rubro
             for i in b.get("elegidos") or []:
-                if B.n(R._clave(i)[1]) not in marcas:
+                if not any(m.startswith(B.n(R._clave(i)[1])) for m in marcas):  # "asus rog strix" es Asus
                     out.append(("marca", "mal", f"pidio {marcas[0]} y sale {_nombre(i)}"))
     return out[:1]
 
 
+def r_no_vendemos_falso(form, res, cliente):
+    """"X: no lo vendemos" con X que la tienda tiene por nombre es mentirle al cliente y perder la venta."""
+    out = []
+    for b in res["bloques"]:
+        if b.get("tipo") != "no_vendemos":
+            continue
+        que = b["texto"].split(": no lo vendemos")[0]
+        if R.lo_tiene(que) if hasattr(R, "lo_tiene") else None:
+            out.append(("no vendemos falso", "mal", f"dice que no vende {que} y la tienda lo tiene"))
+    return out
+
+
 # r_verificador no entra: el verificador vivo lee el catalogo de Firestore y el banco corre sin credenciales
 REGLAS = [r_compatibilidad, r_pago, r_repregunta, r_duda_perdida, r_al_azar, r_repetido, r_plazo, r_fuente_por_rubro,
-          r_no_hay_falso, r_marca]
+          r_no_hay_falso, r_marca, r_no_vendemos_falso]
 
 
 def controlar(form, res, cliente):
@@ -308,6 +329,35 @@ def correr(commit=None, solo=None):
         R = guardado
 
 
+SUELTAS = ("RA1", "RA2", "RA3", "R1", "R2", "R3", "L1", "L2", "L3", "RC", "G1L1", "G1L2", "G1L3", "G1A1", "G1A2", "G1C")
+CHARLAS = ("M1", "M2", "M3", "V1")
+
+
+def correr_todo():
+    """Todas las lecturas grabadas: los mensajes sueltos de cada corrida y las charlas turno a turno. El texto del
+    cliente sale de formulario.mensajes() para los reales y de casos/G1.json para los generados."""
+    import formulario as F
+    reales = {k: m.split("AHORA ESCRIBE:")[-1] for k, m in F.mensajes().items()}
+    gs = {c["clave"]: c["mensaje"] for c in json.load(open(os.path.join(AQUI, "casos", "G1.json"), encoding="utf-8"))}
+    out = []
+    for corrida in SUELTAS:
+        for d in RC._grabado(corrida):
+            form = d.get("formulario") or {"lineas": [], "dudas": ["las lecturas no coinciden"]}
+            res = R.armar(form)
+            cli = reales.get(d["clave"]) or gs.get(d["clave"]) or ""
+            out.append((d["clave"], corrida, controlar(form, res, cli), res["texto"]))
+    for corrida in CHARLAS:
+        charla, estado = None, None
+        for d in RC._grabado(corrida):
+            if d["charla"] != charla:
+                charla, estado = d["charla"], R.estado_vacio()
+            form = d["formulario"] or {"lineas": [], "dudas": ["las lecturas no coinciden"]}
+            res = R.armar(form, estado)
+            estado = res["estado"]
+            out.append((f"{d['charla']} t{d['turno']}", corrida, controlar(form, res, d["cliente"]), res["texto"]))
+    return out
+
+
 # Lo que encontro la revision a mano de la tanda 1, recorrido/REVISION.md: mal o repregunta innecesaria antes de los
 # arreglos, commit 97f8996. M4 RA1 y RA2 son del modelo, el rubro perdido: las reglas solo pueden ver la fuente.
 # M6 RA1 es del modelo y no se puede ver sin oro: queda fuera de lo que se le pide al piloto.
@@ -341,7 +391,7 @@ if __name__ == "__main__":
     if "--piloto" in a:
         piloto()
     else:
-        filas = correr(a[a.index("--codigo") + 1] if "--codigo" in a else None)
+        filas = correr_todo() if "--todo" in a else correr(a[a.index("--codigo") + 1] if "--codigo" in a else None)
         mal = [f for f in filas if any(p == "mal" for _, p, _ in f[2])]
         gris = [f for f in filas if f not in mal and f[2]]
         print(f"{len(filas)} procesos: mal {len(mal)}, gris {len(gris)}, limpios {len(filas) - len(mal) - len(gris)}")
