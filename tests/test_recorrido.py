@@ -139,8 +139,23 @@ def test_p120_no_fabricado_en_china_es_por_pais_aunque_luna_deje_el_valor_vacio(
 
 
 def test_el_dato_dos_no_baja_sobre_los_300_generados():
-    """El articulo que elige el codigo, contra la tienda, sobre las tres lecturas: 9-dic, 553, 555 y 557 de 571."""
+    """El articulo que elige el codigo, contra la tienda, sobre las tres lecturas: 9-dic, 561, 559 y 563 de 571; y
+    donde Luna leyo bien, el techo del codigo: 541 de 543, 545 de 547 y 546 de 547. Los que faltan son de la lectura."""
     import articulo
-    for corrida, piso in (("G1L1", 553), ("G1L2", 555), ("G1L3", 557)):
+    for corrida, piso in (("G1L1", 561), ("G1L2", 559), ("G1L3", 563)):
         tot, ok, _, _ = articulo.medir(corrida)
         assert tot == 571 and ok >= piso, (corrida, ok)
+    for corrida, piso in (("G1L1", 541), ("G1L2", 545), ("G1L3", 546)):
+        tot, ok, _, _ = articulo.medir(corrida, techo=True)
+        assert ok >= piso, (corrida, ok)
+
+
+def test_el_articulo_nombrado_entre_versiones_parecidas():
+    """La capacidad dicha elige la version, la palabra del modelo manda y gana el nombre mas completo."""
+    casos = [("Crucial Pro ranura_ddr5 Crucial 8", "memoria ram", "Crucial Pro", ["8gb"], "Pro DDR5 5600 8GB"),
+             ("Toshiba Canvio Advance Toshiba", "almacenamiento externo", "Toshiba Canvio Advance", ["1000gb", "1tb"],
+              "Canvio Advance 1TB"),
+             ("Rode NT-USB Mini Rode", "microfono", "Rode NT-USB Mini", [], "NT-USB Mini")]
+    for texto, rubro, nombrado, caps, modelo in casos:
+        ver, ks = R.identidad(texto, rubro, {}, nombrado, caps)
+        assert ver == "exists" and ks[0][2] == modelo, (texto, ver, ks)

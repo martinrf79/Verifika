@@ -2,6 +2,7 @@
 sobre las lecturas grabadas de los 300 casos generados. Sin modelo.
 
     python3 banco_pruebas/formulario/articulo.py G1L1 G1L2 G1L3
+    python3 banco_pruebas/formulario/articulo.py --techo G1L1 G1L2 G1L3   # solo donde Luna leyo bien: el techo del codigo
 """
 import sys, json, csv, unicodedata
 import os
@@ -33,8 +34,30 @@ def permitidos(rubro, oro):
         rs = [r for r in rs if int(r['precio_ars']) == ext]
     return {f"{r['categoria']} | {r['marca']} | {r['modelo']}" for r in rs}, verif
 casos = {x['clave']: x for x in json.load(open(os.path.join(AQUI, 'casos/G1.json')))}
-def medir(corrida):
-    """Cuantas lineas verificables, cuantas bien y cuales mal, de una corrida grabada."""
+def dato1_ok(lineas, oro):
+    """Luna leyo bien la linea: la cantidad, el orden y cada condicion del oro, con su valor o su tope."""
+    if not lineas or sum(int(x.get('cantidad') or 1) for x in lineas) != oro['cantidad']:
+        return False
+    for x in lineas:
+        lo = x.get('orden') or {}
+        if (f"{lo.get('campo')}:{lo.get('sentido')}" if lo.get('campo') else None) != oro.get('orden'):
+            return False
+        cs = x.get('condiciones') or []
+        for c in oro.get('condiciones', []):
+            hit = [y for y in cs if y.get('campo') in c['campos'] and bool(y.get('niega')) == bool(c.get('niega'))]
+            if not hit:
+                return False
+            if 'max' in c and not any((y.get('max') or 0) == c['max'] for y in hit):
+                return False
+            if 'valores' in c and not any(any(n(v) in n(y.get('valor') or y.get('dicho')) for v in c['valores'])
+                                          for y in hit):
+                return False
+    return True
+
+
+def medir(corrida, techo=False):
+    """Cuantas lineas verificables, cuantas bien y cuales mal, de una corrida grabada. Con techo, solo las lineas que
+    Luna leyo bien: lo que mide es el codigo solo."""
     tot = ok = nover = 0; malos = []
     for l in open(os.path.join(AQUI, f'grabado/{corrida}.jsonl')):
         d = json.loads(l); caso = casos.get(d['clave'])
@@ -42,6 +65,7 @@ def medir(corrida):
         for rubro, oro in caso['oro']['rubros'].items():
             lineas = [x for x in d['formulario'].get('lineas', []) if x.get('rubro') == rubro]
             nombrado = next((p.get('nombrado') for p in caso['plan']['lineas'] if p['rubro'] == rubro), None)
+            if techo and not dato1_ok(lineas, oro): continue
             perm, verif = permitidos(rubro, {**oro, 'nombrado': nombrado})
             if not verif: nover += 1; continue
             tot += 1
@@ -55,7 +79,8 @@ def medir(corrida):
 
 
 if __name__ == '__main__':
-    for cor in sys.argv[1:]:
-        tot, ok, nover, malos = medir(cor)
+    techo = '--techo' in sys.argv
+    for cor in [a for a in sys.argv[1:] if a != '--techo']:
+        tot, ok, nover, malos = medir(cor, techo)
         print(f'{cor}: lineas verificables {tot}, bien {ok}, mal {tot - ok}; no verificables por fichas {nover}')
         for m in malos[:25]: print(m)

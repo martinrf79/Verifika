@@ -193,7 +193,8 @@ def _valor_de_la_tienda(campo, valor):
 def _raiz(w):
     """La palabra sin plural ni genero: "inalambricos" e "inalambrico", "negras" y "negro"."""
     w = B.n(w)
-    w = w[:-2] if w.endswith("es") and len(w) > 5 else w[:-1] if w.endswith("s") else w
+    # "gris" no es plural: una s sola se saca si la palabra es larga, "negras", "rojos"; "grises" pierde el es
+    w = w[:-2] if w.endswith("es") and len(w) > 5 else w[:-1] if w.endswith("s") and len(w) > 4 else w
     return w[:-1] if w[-1:] in "aeo" and len(w) > 4 else w
 
 
@@ -342,7 +343,7 @@ def lo_tiene(texto):
     return mejor[1] if mejor else None
 
 
-def identidad(nombrado, rubro, filtros):
+def identidad(nombrado, rubro, filtros, nombrado_solo=None, capacidades=()):
     """exists, ambiguous o not_found, por codigo: los modelos del rubro con stock que el texto nombra."""
     ks = B.filtrar(rubro if rubro not in ("cualquiera",) else "", filtros)
     nombran = [k for k in ks if B.nombra(nombrado, k)]
@@ -377,6 +378,31 @@ def identidad(nombrado, rubro, filtros):
     if len(modelos) > 1 and len(exactos) == 1:  # "Samsung 980" es el 980, no el 980 PRO
         modelos = exactos
     if len(modelos) > 1:
+        # la capacidad dicha elige entre las versiones del mismo modelo: "Canvio Advance de 1TB" es el de 1TB, no el de
+        # 2TB; el filtro de capacidad es "o mas", asi que solo no alcanzaba
+        caps = {w for w in dichas if _CAPACIDAD.match(w)} | set(capacidades)
+        con_cap = [k for k in modelos if caps & set(B.n(k[2]).split())]
+        familia = {(k[1], tuple(w for w in B.n(k[2]).split() if not _CAPACIDAD.match(w))) for k in modelos}
+        if caps and con_cap and len(familia) == 1:  # solo entre versiones del mismo modelo, nunca salta de marca
+            modelos = con_cap
+    if len(modelos) > 1 and len(exactos) > 1:
+        # "NT-USB Mini": el NT-USB+ tambien tiene todas sus palabras dichas, pero el Mini tiene una mas; gana el que
+        # dice mas de lo que dijo el cliente, si es uno solo
+        largo = {k: len({w for w in B.n(k[2]).split() if not _CAPACIDAD.match(w)}) for k in exactos if k in modelos}
+        tope = max(largo.values(), default=0)
+        mas = [k for k, v in largo.items() if v == tope]
+        if len(mas) == 1:
+            modelos = mas
+    if len(modelos) > 1:
+        # la palabra del modelo que dijo el cliente manda sobre las que coinciden por las condiciones: "Lenovo Legion 5"
+        # con 16GB y 1TB es la Legion, no la IdeaPad Slim 5 que tambien tiene 16GB y 1TB
+        propias = [w for w in B.n(nombrado_solo or "").split() if len(w) > 2 and not w.isdigit()
+                   and not _CAPACIDAD.match(w)]
+        cuenta = {k: sum(w in B.n(k[2]).split() for w in propias) for k in modelos}
+        tope = max(cuenta.values(), default=0)
+        if tope:
+            modelos = [k for k in modelos if cuenta[k] == tope]
+    if len(modelos) > 1:
         # los numeros sueltos dichos son parte del modelo: "IdeaPad 3 con Ryzen 7" es el IdeaPad 3 Ryzen 7, no el
         # IdeaPad Slim 5 Ryzen 7. Si ninguno los tiene todos, no se achica: "16 de ram" no es parte del nombre
         numeros = [w for w in dichas if w.isdigit()]
@@ -391,6 +417,24 @@ def identidad(nombrado, rubro, filtros):
 
 
 _CAPACIDAD = __import__("re").compile(r"^\d+(gb|tb)$")
+
+
+def _capacidades_dichas(linea):
+    """La capacidad que dijo el cliente, escrita como en los nombres de la tienda: 1000 es 1tb y 1000gb, 8 es 8gb."""
+    out = []
+    for c in linea.get("condiciones") or []:
+        if "capacidad" not in str(c.get("campo")) and "memoria_video" not in str(c.get("campo")):
+            continue
+        for v in (c.get("valor"), c.get("min")):
+            try:
+                x = float(str(v).lower().replace("tb", "000").replace("gb", "").strip())
+            except ValueError:
+                continue
+            out.append(f"{int(x)}gb")
+            if x >= 1000 and x % 1000 == 0:
+                out.append(f"{int(x // 1000)}tb")
+            break
+    return out
 
 
 def nombrado_real(linea):
@@ -461,7 +505,7 @@ def resolver_linea(linea, para=None):
         if filtros and linea.get("accion") != "cambiar":
             # primero quien es, sin las condiciones: "el G502 Hero en negro" es el G502 Hero, y si no viene en negro se
             # dice; con las condiciones adentro, la busqueda saltaba a otro modelo que si cumplia
-            ver0, ks0 = identidad(texto, rubro, {})
+            ver0, ks0 = identidad(texto, rubro, {}, linea["nombrado"], _capacidades_dichas(linea))
             if ver0 == "exists":
                 k = ks0[0]
                 out["veredicto"] = "exists"
@@ -473,7 +517,7 @@ def resolver_linea(linea, para=None):
                     else:
                         out["no_cumple"].append((base, B.FUENTE[k].get(base)))
                 return out
-        ver, ks = identidad(texto, rubro, filtros)
+        ver, ks = identidad(texto, rubro, filtros, linea["nombrado"], _capacidades_dichas(linea))
         out["veredicto"] = ver
         if ver == "exists":
             out["elegidos"] = [B.ident(ks[0])]
@@ -487,7 +531,7 @@ def resolver_linea(linea, para=None):
         if filtros:
             # primero quien es, despues si cumple: "el Ryzen 5 7600 con partes de aluminio" es el Ryzen 5 7600, que la
             # tienda tiene; lo que no cumple se dice, no se contesta "ese modelo no lo tengo"
-            ver2, ks2 = identidad(texto, rubro, {})
+            ver2, ks2 = identidad(texto, rubro, {}, linea["nombrado"], _capacidades_dichas(linea))
             if ver2 == "exists":
                 k = ks2[0]
                 out["veredicto"] = "exists"
