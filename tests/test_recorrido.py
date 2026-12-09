@@ -201,3 +201,53 @@ def test_k20_lo_que_queda_sin_destino_entra_en_la_cuenta_y_se_pregunta():
         pedido = 2 * 57500 + 2 * 8500 + 2 * 34500
         assert cuenta["total_productos"] >= pedido, c
         assert "sin destino todavía" in res["texto"], c
+
+
+def _todo_lo_grabado():
+    """Cada formulario grabado de todas las corridas, con su respuesta: la clase se mide en todo, no en el caso."""
+    import glob
+    for f in sorted(glob.glob(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", "*.jsonl"))):
+        for x in open(f, encoding="utf-8"):
+            d = json.loads(x)
+            if d.get("formulario") and d["formulario"].get("lineas"):
+                yield os.path.basename(f), d.get("clave"), d["formulario"], R.armar(d["formulario"])
+
+
+def test_clase_nada_se_cotiza_por_encima_del_stock_sin_decirlo():
+    """En todas las lecturas grabadas, 2229 formularios: lo propuesto o anotado nunca pasa el stock de la fuente sin que la
+    respuesta diga cuantas unidades hay. El 9-dic, antes del arreglo, eran 85."""
+    import buscador as B
+    malos, n = [], 0
+    for corrida, clave, form, res in _todo_lo_grabado():
+        n += 1
+        por = {}
+        for p in res["estado"]["propuesta"] + res["estado"]["pedido"]:
+            por[p["id"]] = por.get(p["id"], 0) + p["cantidad"]
+        for i, c in por.items():
+            k = tuple(i.split(" | "))
+            if k in B.FUENTE and B.FUENTE[k]["stock"] < c and "unidad" not in res["texto"]:
+                malos.append((corrida, clave, i, c))
+    assert n > 2000 and not malos, (n, malos[:5])
+
+
+def test_clase_la_cuenta_por_destinos_no_da_menos_que_lo_pedido_sin_avisar():
+    """En todas las lecturas con destinos: la cuenta no puede dar menos que una unidad del producto mas barato elegido por
+    cada unidad pedida, salvo que la respuesta diga que algo no esta, pregunte cual o pregunte a donde va. El 9-dic,
+    antes del arreglo, K20 en R1 y RC dejaba afuera lo consultado cuando habia algo pedido."""
+    import buscador as B
+    malos, n = [], 0
+    avisos = ("sin destino", "¿A dónde", "¿Cuál querés?", "No tengo", "no lo tengo")
+    for corrida, clave, form, res in _todo_lo_grabado():
+        if not any(l.get("destino") for l in form["lineas"]):
+            continue
+        cuenta = next((b["cuentas"] for b in res["bloques"] if b.get("tipo") == "cuentas"), None)
+        precios = [B.fila(tuple(i.split(" | ")))["precio"] for b in res["bloques"]
+                   if b.get("tipo") == "producto" for i in b.get("elegidos") or []]
+        if not cuenta or not precios:
+            continue
+        n += 1
+        pide = sum(l.get("cantidad") or 1 for l in form["lineas"] if l.get("rubro") not in ("fuera", "cualquiera", None)
+                   and l.get("accion") not in ("quitar", "listar"))
+        if cuenta["total_productos"] < min(precios) * pide and not any(a in res["texto"] for a in avisos):
+            malos.append((corrida, clave))
+    assert n > 500 and not malos, (n, malos[:5])

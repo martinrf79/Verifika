@@ -635,6 +635,7 @@ def armar(form, estado=None):
     vistos_turno = []  # lo que se le muestra en este turno: sera "lo ofrecido" del siguiente
     toco_pedido = False
     propuestas = []
+    consultado_por_destino = []  # lo que se consulto en un mensaje que reparte por destinos: va a la cuenta igual
     previos = list(estado.get("ultimos") or [])  # lo mostrado el turno anterior: "de esos" se refiere a eso
     ofrecidos_antes = list(estado.get("ofrecidos") or [])
     propuesta_antes = list(estado.get("propuesta") or [])
@@ -671,6 +672,7 @@ def armar(form, estado=None):
                 continue
             renglones.append({"id": i, "cantidad": cant, "destino": destino})
             if not pide:
+                consultado_por_destino.append({"id": i, "cantidad": cant, "destino": destino})
                 continue
             toco_pedido = True
             if linea.get("accion") == "cambiar":
@@ -950,6 +952,9 @@ def armar(form, estado=None):
     elif toco_pedido or renglones or propuestas or pagos or form.get("tope") or (pregunta_envio and localidad):
         # la cuenta va sobre el pedido entero, con lo que se le propone, o si no hay pedido, sobre lo consultado
         cuenta = del_pedido + [{"id": p["id"], "cantidad": p["cantidad"], "destino": p["destino"]} for p in propuestas]
+        if cuenta and por_destinos:
+            # "precio de dos auriculares a Cordoba" y "un teclado a Concordia, sumalo": la cuenta lleva las dos cosas
+            cuenta += consultado_por_destino
         if not cuenta and (pagos or form.get("tope")):  # "como queda mitad y mitad": sobre lo que se le cotizo
             cuenta = [{"id": p["id"], "cantidad": p["cantidad"], "destino": p["destino"]} for p in propuesta_antes]
         if not cuenta:
