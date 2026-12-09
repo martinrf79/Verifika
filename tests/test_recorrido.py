@@ -178,3 +178,26 @@ def test_el_control_de_la_lectura_saca_el_tope_ajeno_y_recupera_la_capacidad():
     assert g[0]["condiciones"] == [] and len(g[1]["condiciones"]) == 1
     assert g[2]["capacidades"] == ["1000gb", "1tb"]
     assert len(g[3]["condiciones"]) == 1  # lo que no es tope no se mueve: puede estar dicho con otras palabras
+
+
+def test_d009_el_modelo_elegido_tiene_las_unidades_pedidas_y_usb_es_cualquier_usb():
+    """20 auriculares USB con microfono y 20 webcams: el Zeus X tiene 18 y la FaceCam 16. Se elige uno que tenga las 20,
+    se dice cuantas tiene el mas barato, y "USB" escrito asi no deja sin auriculares a la lectura RA2."""
+    import buscador as B
+    for res in _tres("D009|0"):
+        props = res["estado"]["propuesta"]
+        assert {p["rubro"] for p in props} == {"auriculares", "webcam"}
+        for p in props:
+            assert B.FUENTE[tuple(p["id"].split(" | "))]["stock"] >= p["cantidad"] == 20
+        assert "hay 18 unidades" in res["texto"] and "hay 16 unidades" in res["texto"]
+        assert "No tengo auriculares" not in res["texto"]
+
+
+def test_k20_lo_que_queda_sin_destino_entra_en_la_cuenta_y_se_pregunta():
+    """Dos auriculares y uno solo tiene destino: el otro no puede salir de la cuenta sin aviso. 2 auriculares, 2 mouse y
+    2 memorias, mas el teclado si la lectura lo suma: los productos nunca dan menos que lo pedido."""
+    for c, res in zip(("RA1", "RA2", "RA3"), _tres("K20|0")):
+        cuenta = next(b for b in res["bloques"] if b.get("tipo") == "cuentas")["cuentas"]
+        pedido = 2 * 57500 + 2 * 8500 + 2 * 34500
+        assert cuenta["total_productos"] >= pedido, c
+        assert "sin destino todavía" in res["texto"], c
