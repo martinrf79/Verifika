@@ -34,6 +34,15 @@ def permitidos(rubro, oro):
         rs = [r for r in rs if int(r['precio_ars']) == ext]
     return {f"{r['categoria']} | {r['marca']} | {r['modelo']}" for r in rs}, verif
 casos = {x['clave']: x for x in json.load(open(os.path.join(AQUI, 'casos/G1.json')))}
+
+
+def _formulario(d):
+    """Lo que leyo Luna pasado por la lectura de hoy, sin modelo: asi cuenta el control de la lectura. Lo grabado queda
+    como estaba."""
+    import lectura
+    if d.get('lectura') and d['clave'] in casos:
+        return lectura.resolver(json.loads(json.dumps(d['lectura'])), casos[d['clave']]['mensaje']) or d['formulario']
+    return d['formulario']
 def dato1_ok(lineas, oro):
     """Luna leyo bien la linea: la cantidad, el orden y cada condicion del oro, con su valor o su tope."""
     if not lineas or sum(int(x.get('cantidad') or 1) for x in lineas) != oro['cantidad']:
@@ -62,8 +71,9 @@ def medir(corrida, techo=False):
     for l in open(os.path.join(AQUI, f'grabado/{corrida}.jsonl')):
         d = json.loads(l); caso = casos.get(d['clave'])
         if not caso: continue
+        form = _formulario(d)
         for rubro, oro in caso['oro']['rubros'].items():
-            lineas = [x for x in d['formulario'].get('lineas', []) if x.get('rubro') == rubro]
+            lineas = [x for x in form.get('lineas', []) if x.get('rubro') == rubro]
             nombrado = next((p.get('nombrado') for p in caso['plan']['lineas'] if p['rubro'] == rubro), None)
             if techo and not dato1_ok(lineas, oro): continue
             perm, verif = permitidos(rubro, {**oro, 'nombrado': nombrado})

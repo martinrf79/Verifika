@@ -154,6 +154,9 @@ def entrada(texto, memoria=""):
             f"</charla_anterior>\n<mensaje_del_cliente>\n{ahora.strip()}\n</mensaje_del_cliente>")
 
 
+import re as _re_mod
+
+
 def F_n(t):
     import unicodedata
     t = unicodedata.normalize("NFD", str(t or "").lower())
@@ -198,6 +201,46 @@ def respaldada(c, msg, ajenas=frozenset()):
     return bool(valor) and valor[:4] in msg
 
 
+_CAPACIDAD_DICHA = _re_mod.compile(r"\b(\d+)\s*(gb|tb)\b")
+
+
+def control_de_lectura(grupos):
+    """El control de la lectura, 9-dic: lo que el codigo puede ver que Luna anoto mal, contra el pedazo del mensaje de
+    cada grupo. Lo que se puede arreglar con el pedazo se arregla; lo que no, se pregunta una sola vez.
+    1. Una condicion que no esta en el pedazo de su grupo y si en el de otro es de ese otro: "una notebook y una webcam
+       que no pase de 114000" no le pone el tope a la notebook. Se saca y se pregunta si tambien va para ese.
+    2. La capacidad dicha en el pedazo de un producto nombrado que no llego a ninguna condicion: "SanDisk Ultra Dual
+       Drive de 1 TB" es el de 1TB. Va a la linea como capacidad dicha y elige la version."""
+    preguntas = []
+    pedazos = {x.get("g"): F_n(x.get("pedazo")) for x in grupos}
+    for x in grupos:
+        propio = pedazos.get(x.get("g")) or ""
+        if not propio:
+            continue
+        quedan = []
+        for c in x.get("condiciones") or []:
+            dicho = F_n(c.get("dicho"))
+            otros = [y for y in grupos if y is not x and dicho and dicho in (pedazos.get(y.get("g")) or "")]
+            # solo topes y minimos: "para el avion" o "core i5" pueden estar dichos con otras palabras en el pedazo propio
+            numerica = c.get("min") is not None or c.get("max") is not None
+            if numerica and dicho not in propio and otros:
+                preguntas.append(f"¿Lo de \"{c.get('dicho')}\" es solo para {otros[0].get('que') or otros[0].get('rubro')}"
+                                 f" o también para {x.get('que') or x.get('rubro')}?")
+                continue
+            quedan.append(c)
+        x["condiciones"] = quedan
+        dichas_cap = any("capacidad" in str(c.get("campo")) or "memoria_video" in str(c.get("campo"))
+                         for c in quedan)
+        if x.get("nombrado") and not dichas_cap:
+            caps = []
+            for num, uni in _CAPACIDAD_DICHA.findall(propio):
+                gb = int(num) * (1000 if uni == "tb" else 1)
+                caps += [f"{gb}gb"] + ([f"{gb // 1000}tb"] if gb >= 1000 and gb % 1000 == 0 else [])
+            if caps:
+                x["capacidades"] = caps
+    return preguntas[:1]  # una sola pregunta
+
+
 def resolver(lec, mensaje=""):
     """Del anotado del modelo al formulario: el codigo reparte unidad por unidad, descarta las condiciones sin respaldo
     en el mensaje y anota lo que no cierra."""
@@ -217,6 +260,7 @@ def resolver(lec, mensaje=""):
                         for c in x.get("condiciones") or [] if c not in buenas]
         x["condiciones"] = buenas
     dudas = list(lec.get("dudas") or [])
+    dudas += control_de_lectura(grupos)
     msg = F_n(mensaje)
     falsos = [x["pedazo"] for x in grupos + (lec.get("envios") or []) if msg and x.get("pedazo")
               and F_n(x["pedazo"])[:25] not in msg]
@@ -268,6 +312,8 @@ def resolver(lec, mensaje=""):
     for x in grupos:
         base = {k: x.get(k) for k in ("que", "accion", "rubro", "nombrado", "condiciones", "orden", "consulta",
                                        "depende_de", "si_cumple", "de_lo_ofrecido")}
+        if x.get("capacidades"):
+            base["capacidades"] = x["capacidades"]
         us = [u for u in unidades if u["g"] == x["g"]]
         if not us:
             lineas.append({**base, "n": len(lineas) + 1, "cantidad": x.get("cantidad"), "opciones": None,

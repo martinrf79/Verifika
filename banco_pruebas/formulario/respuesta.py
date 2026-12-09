@@ -421,7 +421,7 @@ _CAPACIDAD = __import__("re").compile(r"^\d+(gb|tb)$")
 
 def _capacidades_dichas(linea):
     """La capacidad que dijo el cliente, escrita como en los nombres de la tienda: 1000 es 1tb y 1000gb, 8 es 8gb."""
-    out = []
+    out = list(linea.get("capacidades") or [])  # la que el control de la lectura saco del pedazo del mensaje
     for c in linea.get("condiciones") or []:
         if "capacidad" not in str(c.get("campo")) and "memoria_video" not in str(c.get("campo")):
             continue

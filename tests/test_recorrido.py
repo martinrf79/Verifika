@@ -139,13 +139,13 @@ def test_p120_no_fabricado_en_china_es_por_pais_aunque_luna_deje_el_valor_vacio(
 
 
 def test_el_dato_dos_no_baja_sobre_los_300_generados():
-    """El articulo que elige el codigo, contra la tienda, sobre las tres lecturas: 9-dic, 561, 559 y 563 de 571; y
-    donde Luna leyo bien, el techo del codigo: 541 de 543, 545 de 547 y 546 de 547. Los que faltan son de la lectura."""
+    """El articulo que elige el codigo, contra la tienda, sobre las tres lecturas: 9-dic, con el control de la lectura,
+    562, 561 y 563 de 571; y donde Luna leyo bien, el techo del codigo: 542 de 543, 547 de 547 y 546 de 547."""
     import articulo
-    for corrida, piso in (("G1L1", 561), ("G1L2", 559), ("G1L3", 563)):
+    for corrida, piso in (("G1L1", 562), ("G1L2", 561), ("G1L3", 563)):
         tot, ok, _, _ = articulo.medir(corrida)
         assert tot == 571 and ok >= piso, (corrida, ok)
-    for corrida, piso in (("G1L1", 541), ("G1L2", 545), ("G1L3", 546)):
+    for corrida, piso in (("G1L1", 542), ("G1L2", 547), ("G1L3", 546)):
         tot, ok, _, _ = articulo.medir(corrida, techo=True)
         assert ok >= piso, (corrida, ok)
 
@@ -159,3 +159,22 @@ def test_el_articulo_nombrado_entre_versiones_parecidas():
     for texto, rubro, nombrado, caps, modelo in casos:
         ver, ks = R.identidad(texto, rubro, {}, nombrado, caps)
         assert ver == "exists" and ks[0][2] == modelo, (texto, ver, ks)
+
+
+def test_el_control_de_la_lectura_saca_el_tope_ajeno_y_recupera_la_capacidad():
+    import lectura
+    g = [{"g": 1, "pedazo": "una notebook", "que": "notebook", "rubro": "notebook",
+          "condiciones": [{"campo": "precio", "max": 114000, "dicho": "que no pase de 114000 pesos"}]},
+         {"g": 2, "pedazo": "una webcam que no pase de 114000 pesos", "que": "webcam", "rubro": "webcam",
+          "condiciones": [{"campo": "precio", "max": 114000, "dicho": "que no pase de 114000 pesos"}]},
+         {"g": 3, "pedazo": "2 SanDisk Ultra Dual Drive de 1 TB", "que": "discos", "rubro": "almacenamiento externo",
+          "nombrado": "SanDisk Ultra Dual Drive", "condiciones": []},
+         {"g": 4, "pedazo": "auriculares con cancelacion para el avion", "que": "auriculares", "rubro": "auriculares",
+          "condiciones": [{"campo": "otra", "dicho": "adaptador para el avion de dos pines"}]},
+         {"g": 5, "pedazo": "un adaptador para el avion de dos pines", "que": "adaptador", "rubro": "fuera",
+          "condiciones": []}]
+    preguntas = lectura.control_de_lectura(g)
+    assert len(preguntas) == 1 and "webcam" in preguntas[0] and "notebook" in preguntas[0]
+    assert g[0]["condiciones"] == [] and len(g[1]["condiciones"]) == 1
+    assert g[2]["capacidades"] == ["1000gb", "1tb"]
+    assert len(g[3]["condiciones"]) == 1  # lo que no es tope no se mueve: puede estar dicho con otras palabras
