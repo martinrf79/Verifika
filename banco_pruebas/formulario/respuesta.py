@@ -32,6 +32,9 @@ import otras as O  # noqa: E402
 NO_VENDIDAS = json.load(open(os.path.join(REPO, "data", "clientes", B.TIENDA, "no_vendidas.json"),
                              encoding="utf-8"))["no_vendidas"]
 COLUMNAS = set(B.LISTAS + B.SI_NO + B.TEXTOS + B.NUMEROS)
+# los rubros de genero femenino, para el articulo: "la fuente", "el mouse". Un dato, no una regla por la ultima letra
+FEMENINOS = {"memoria ram", "placa de video", "fuente", "notebook", "silla gamer", "tablet", "webcam", "impresora",
+             "motherboard"}
 OPCIONES = 3  # productos que se muestran cuando el cliente no eligio uno
 # lo que el modelo anoto como otra pero tiene columna en la ficha: se contesta con el dato
 _PALABRA_COLUMNA = {"chin": "origen", "fabricad": "origen", "origen": "origen", "alumin": "material",
@@ -165,6 +168,32 @@ def _ya_dicho(a, partes):
     texto = B.n(" ".join(partes))
     pesadas = [w for w in B.n(a).split() if len(w) >= 5 and w not in _COMUNES]
     return bool(pesadas) and all(w in texto for w in pesadas)
+
+
+_CANTIDADES = {"sea", "sean", "un", "una", "uno", "unos", "unas", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve",
+               "diez", "par", "otro", "otra", "otros", "otras"}
+
+
+def _lo_dice_la_ficha(a, ids, ya=""):
+    """Lo pedido aparte que la ficha de cada producto elegido ya tiene, palabra por palabra: "Core i7, 16 gb y 1tb ssd"
+    esta en el nombre de la notebook, y "dos auriculares" o "mouse Logitech G203" repiten lo pedido. Decir que la ficha
+    no lo dice es falso. Se compara con las palabras del modelo que usa la busqueda: nombre, etiquetas de la tienda y
+    cada columna. Las cantidades, el nombre del rubro y lo que ya se aplico, ya: el destino, lo nombrado y los valores
+    de los filtros, como "que no sea Genius ni Logitech", no cuentan: son el pedido, no una condicion que falte."""
+    if not ids:
+        return False
+    texto = re.sub(r"\b(\d+)\s+(gb|tb|w|hz|mhz|mm|cm|kg)\b", r"\1\2", B.n(a))
+    rubros = {w for i in ids for w in B.n(_clave(i)[0]).split()} | set(B.n(ya).split())
+    pesadas = [w for w in texto.split() if len(w) >= 3 and w not in _COMUNES and w not in _CANTIDADES
+               and not w.isdigit() and w not in rubros and _raiz(w) not in {_raiz(x) for x in rubros}]
+    if not pesadas:
+        return True  # "dos auriculares": no pide nada mas que lo que ya se muestra
+    for i in ids:
+        doc = B._DOC_TOK.get(_clave(i)) or set()
+        raices = {_raiz(x) for x in doc}
+        if not all(w in doc or _raiz(w) in raices for w in pesadas):
+            return False
+    return True
 
 
 def _valor_de_la_tienda(campo, valor):
@@ -597,6 +626,39 @@ def resolver_linea(linea, para=None, unidades=1):
     return out
 
 
+def _no_se_cumple(si_cumple, base):
+    """(campo, valor) si la condicion de la linea dependiente es un numero que no tiene ninguno de los productos de la
+    linea base, y todos comparten el mismo valor en una columna numerica que esa linea pregunta o pide; si no, None.
+    "si es la de 8" con tres notebooks de 16 de ram es falso; sin numero o sin dato, no se decide."""
+    if not si_cumple or not base:
+        return None
+    ids = base["elegidos"] or base["opciones"]
+    numeros = {float(x) for x in re.findall(r"\d+(?:[.,]\d+)?", si_cumple.replace(",", "."))}
+    if not ids or not numeros:
+        return None
+    l0 = base.get("linea") or {}
+    campos = [c for c in (l0.get("consulta") or []) + [x.get("campo") for x in l0.get("condiciones") or []]
+              if c in B.NUMEROS and c != "precio"]
+    for campo in dict.fromkeys(campos):
+        # el numero de la condicion tiene que ser uno que el cliente dijo para esta misma columna en la linea base:
+        # "si es la de 8" con "la de 16 de ram o la de 8"; el 3060 de "si para la 3060 hace falta fuente" es un modelo
+        dichos = set()
+        for x in l0.get("condiciones") or []:
+            if x.get("campo") == campo:
+                for v in (x.get("min"), x.get("max"), x.get("valor")):
+                    try:
+                        dichos.add(float(v))
+                    except (TypeError, ValueError):
+                        pass
+                dichos |= {float(y) for y in re.findall(r"\d+(?:\.\d+)?", str(x.get("dicho") or ""))}
+        if not numeros & dichos:
+            continue
+        vals = {_dato(i, campo) for i in ids}
+        if len(vals) == 1 and isinstance(next(iter(vals)), (int, float)) and float(next(iter(vals))) not in numeros:
+            return campo, next(iter(vals))
+    return None
+
+
 def _fila(id_):
     return B.fila(tuple(id_.split(" | ")))
 
@@ -764,6 +826,15 @@ def armar(form, estado=None):
             continue
         base = por_n.get(linea.get("depende_de")) if linea.get("depende_de") else None
         para = (base["elegidos"] or base["opciones"]) if base else None
+        falla = _no_se_cumple(linea.get("si_cumple"), base)
+        if falla:
+            # "si es la de 8, otra memoria igual" y las tres son de 16: la condicion no se cumple y la linea no va
+            campo, v = falla
+            bloques.append({"tipo": "condicion", "texto": f"Como {'todas vienen' if len(para) > 1 else 'viene'} con "
+                            f"{_valor_legible(v)}{' GB' if campo.endswith('_gb') else ''} de "
+                            f"{campo.replace('_gb', '').replace('_', ' ')}, {'la' if B.n(rubro) in FEMENINOS else 'el'} "
+                            f"{rubro} que pedías para el caso «{linea['si_cumple'].strip()}» no hace falta."})
+            continue
         r = r or resolver_linea(linea, para, unidades.get(clave, 1))
         linea = r.get("linea") or linea  # lo nombrado que era solo una marca ya es una condicion
         if linea.get("n") is not None:
@@ -806,7 +877,7 @@ def armar(form, estado=None):
             if hay < unidades.get(clave, 1) and rubro != "cualquiera":
                 # el stock es de la fuente: se dice cuantas hay y se pregunta, no se cotiza lo que no hay
                 partes.append(f"De ese modelo hay {hay} unidad{'es' if hay != 1 else ''}.")
-                preguntas.append(f"¿Te sirven {hay} {f['marca']} {f['modelo']} o lo completo con otro modelo?")
+                preguntas.append(f"¿Te {'sirve' if hay == 1 else 'sirven'} {hay} {f['marca']} {f['modelo']} o lo completo con otro modelo?")
             ok = [f"{c.replace('_', ' ')} {('sí' if x else 'no') if isinstance(x, bool) else _valor_legible(x)}"
                   for c, x in r.get("cumple") or [] if c not in ("precio", "marca") and not isinstance(x, dict)]
             # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
@@ -864,7 +935,8 @@ def armar(form, estado=None):
                                        for i in r["elegidos"]):
                 if linea.get("consulta"):  # "¿es DDR4?": el si va; pedido como condicion, el nombre ya lo muestra
                     partes.append(f"{a}: sí, figura en el nombre del modelo.")
-            elif a in contestados or _ya_dicho(a, partes):
+            elif a in contestados or _ya_dicho(a, partes) or _lo_dice_la_ficha(a, r["elegidos"], " ".join(
+                    [str(linea.get("destino") or ""), str(linea.get("nombrado") or ""), json.dumps(r["filtros"])])):
                 continue  # "si viene con windows" y el renglon de arriba dice "Viene con Windows": no se contradice
             else:
                 sin_dato.append(f"\"{a}\"")
@@ -1049,8 +1121,31 @@ def armar(form, estado=None):
                         "buscás y te paso precio y stock." if not estado["pedido"] else
                         "¿Querés sumar algo más al pedido o lo cerramos?"})
     estado["pendiente"] = pregunta
-    texto = "\n\n".join(b["texto"] for b in bloques) + (f"\n\n{pregunta}" if pregunta else "")
-    return {"bloques": bloques, "pregunta": pregunta, "texto": texto.strip(), "estado": estado}
+    return {"bloques": bloques, "pregunta": pregunta, "texto": redactar(bloques, pregunta), "estado": estado}
+
+
+def _mayuscula(t):
+    """La primera letra del bloque en mayuscula, salvo una marca escrita asi, "iPhone"."""
+    w = t.split(" ", 1)[0]
+    return t[:1].upper() + t[1:] if t[:1].islower() and w[1:] == w[1:].lower() else t
+
+
+def redactar(bloques, pregunta=None):
+    """El texto que lee el cliente, de los bloques en orden y la pregunta al final. Vale para toda respuesta: cada
+    bloque empieza en mayuscula, una frase ya dicha en un bloque anterior no se repite, y ningun nombre interno con
+    guion bajo llega al cliente."""
+    dichas, partes = set(), []
+    for b in bloques:
+        frases = re.split(r"(?<=[.?!])\s+", b["texto"].strip())
+        nuevas = [f for f in frases if not (len(f) > 25 and f in dichas)]
+        dichas |= set(frases)
+        if nuevas:
+            partes.append(_mayuscula(" ".join(nuevas)))
+    if pregunta:  # cada pregunta empieza en mayuscula, aunque venga de una duda escrita en minuscula
+        pregunta = " ".join(_mayuscula(f) for f in re.split(r"(?<=[.?!])\s+", pregunta.strip()))
+    texto = "\n\n".join(partes) + (f"\n\n{pregunta}" if pregunta else "")
+    texto = re.sub(r"(?<!\.)\.\.(?!\.)", ".", texto)  # el dato de la ficha ya traia su punto
+    return re.sub(r"\b([a-z]+)_([a-z_]+)\b", lambda m: m.group(0).replace("_", " "), texto).strip()
 
 
 def _bloque_cuentas(renglones, estado, con_propuesta=False):

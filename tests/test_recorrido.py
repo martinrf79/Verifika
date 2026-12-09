@@ -29,7 +29,9 @@ def test_p123_el_medio_que_no_se_toma_no_se_anota():
 def test_d015_no_se_ofrece_una_memoria_que_no_entra_en_la_notebook():
     for res in _tres("D015|0"):
         assert "Fury Beast" not in res["texto"] and "Viper" not in res["texto"]
-        assert "No tengo memoria ram compatible con notebook Asus TUF Gaming F15" in res["texto"]
+        # requisito cambiado el 9-dic con el ok de Martin: si la condicion de la linea dependiente no se cumple, se dice
+        # que no hace falta, no "no tengo memoria compatible"; las tres TUF vienen con 16 y la memoria era para la de 8
+        assert "no hace falta" in res["texto"] and "No tengo memoria ram compatible" not in res["texto"]
         assert "Todas vienen con ram 16 GB" in res["texto"]
 
 
@@ -100,7 +102,7 @@ def test_juegos_es_gaming_y_aparte_de_saca_esos_rubros():
 def test_g011_lo_que_la_tienda_tiene_no_se_dice_que_no_se_vende():
     for res in _tres_g("G011"):  # "las 2 fuentes Asus ROG Strix 850W Gold", leida como fuera de la tienda en G1L1 y G1L2
         assert "Strix 850W Gold: no lo vendemos" not in res["texto"] and "Fuente: Asus ROG Strix 850W Gold" in res["texto"]
-        assert "consola: no lo vendemos" in res["texto"]  # "una consola": sin el articulo
+        assert "Consola: no lo vendemos" in res["texto"]  # "una consola": sin el articulo; con mayuscula desde el 9-dic
 
 
 def test_g013_y_g025_la_garantia_por_linea_o_por_tema_da_la_misma_respuesta():
@@ -251,3 +253,27 @@ def test_clase_la_cuenta_por_destinos_no_da_menos_que_lo_pedido_sin_avisar():
         if cuenta["total_productos"] < min(precios) * pide and not any(a in res["texto"] for a in avisos):
             malos.append((corrida, clave))
     assert n > 500 and not malos, (n, malos[:5])
+
+
+def test_el_guardian_del_redactor_sobre_todo_lo_grabado():
+    """Las clases de escritura del guardian, `banco_pruebas/formulario/guardian.py`, sobre cada formulario grabado de
+    todas las corridas, 2277 respuestas el 9-dic. En cero: huecos sin llenar o nombres internos, montos que no salen de
+    la fuente ni de la cuenta, frases repetidas, concordancia, forma y contradicciones. "La ficha no lo dice" tiene
+    techo: 140 respuestas el 9-dic, eran 189 antes de no decirlo de lo que la ficha si tiene; solo baja."""
+    import guardian as G
+    por, n = G.correr()
+    assert n > 2200
+    for c in ("hueco", "monto", "repetido", "concordancia", "forma", "contradiccion"):
+        assert not por[c], (c, por[c][:3])
+    assert len({(x[0], x[1]) for x in por["no_lo_dice"]}) <= 140
+
+
+def test_d006_la_condicion_con_un_modelo_no_decide_que_algo_no_hace_falta():
+    """D006, "si para la 3060 hace falta comprar fuente": el 3060 es un modelo de placa, no un valor de la fuente. El
+    9-dic una primera version del condicional dijo "la fuente no hace falta" con la placa que pide 550W y el cliente con
+    una de 500W. En todo lo grabado, la condicion no cumplida solo se decide con un numero que el cliente dijo para esa
+    misma columna."""
+    import guardian as G
+    for corrida, clave, form in G.casos():
+        if clave.startswith("D006"):
+            assert "no hace falta" not in R.armar(form)["texto"], corrida
