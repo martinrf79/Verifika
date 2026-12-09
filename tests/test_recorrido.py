@@ -120,3 +120,27 @@ def test_las_reglas_sobre_todo_lo_grabado_no_marcan_nada():
     filas = RG.correr_todo()
     assert len(filas) == 2298
     assert not [(m, l) for m, l, h, _ in filas if any(p == "mal" for _, p, _ in h)]
+
+
+def test_d004_el_numero_dicho_es_parte_del_modelo_y_lo_que_la_ficha_muestra_no_se_niega():
+    for res in _tres("D004|0"):
+        assert "Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000" in res["texto"]
+        assert "Slim 5" not in res["texto"]
+        assert "windows\": la ficha no lo dice" not in res["texto"].lower()
+        assert "ryzen 7\": la ficha no lo dice" not in res["texto"].lower()
+
+
+def test_p120_no_fabricado_en_china_es_por_pais_aunque_luna_deje_el_valor_vacio():
+    for res in _tres("P120|0"):
+        t = res["texto"]
+        assert "almacenamiento externo" in t
+        assert "memoria ram" not in t and "ssd" not in t.lower().split("almacenamiento")[0]
+        assert "22 rubros" not in t
+
+
+def test_el_dato_dos_no_baja_sobre_los_300_generados():
+    """El articulo que elige el codigo, contra la tienda, sobre las tres lecturas: 9-dic, 553, 555 y 557 de 571."""
+    import articulo
+    for corrida, piso in (("G1L1", 553), ("G1L2", 555), ("G1L3", 557)):
+        tot, ok, _, _ = articulo.medir(corrida)
+        assert tot == 571 and ok >= piso, (corrida, ok)

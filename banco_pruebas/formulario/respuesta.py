@@ -119,7 +119,17 @@ def filtros_de(conds, rubro=None):
             filtros[campo] = B.n(c.get("valor") or "si").startswith("si") and not niega
         else:
             clave = campo + ("_no" if niega else "")
-            valor = _valor_de_la_tienda(campo, c.get("valor"))
+            crudo = c.get("valor")
+            if not crudo and c.get("dicho"):
+                # Luna dejo el valor vacio pero lo dijo: "que no sea fabricado en china" sin valor se perdia entero
+                import re as _re
+                crudo = _re.sub(r"^(que\s+)?(no\s+sea[n]?\s+|no\s+|ni\s+|sin\s+)", "", B.n(c["dicho"])).strip()
+            if campo == "origen" and crudo:
+                # el origen se pregunta por pais: "fabricado en china" es china, y asi tambien sale lo que dice
+                # "Taiwan o China segun linea"; antes la frase entera dejaba pasar esas filas y sacaba otras
+                import re as _re
+                crudo = _re.sub(r"^(fabricad[oa]s?|hech[oa]s?|origen|de|en|\s)+", "", B.n(crudo)).strip() or crudo
+            valor = _valor_de_la_tienda(campo, crudo)
             if not valor:
                 continue
             if campo in B.LISTAS and any(s in B.n(valor) for s in (" y ", ",", "/", "|")):
@@ -139,6 +149,18 @@ def filtros_de(conds, rubro=None):
 
 _VALORES = {c: [B.n(v) for v in vs] for c, vs in B.vocabulario()["valores"].items()}
 _VACIAS = {"partes", "parte", "para", "con", "color", "tipo", "material", "hecho", "hecha", "de", "que"}
+
+
+_COMUNES = {"viene", "tiene", "tenga", "tengan", "quiero", "queria", "sirve", "sirva", "necesito", "puede", "puedo",
+            "algun", "alguno", "alguna", "cual", "cuales", "sobre", "entre", "desde", "hasta", "para", "como", "tambien"}
+
+
+def _ya_dicho(a, partes):
+    """Lo pedido aparte ya esta contestado si sus palabras de peso estan en lo que la respuesta acaba de mostrar de la
+    ficha: decir despues que la ficha no lo dice es contradecirse."""
+    texto = B.n(" ".join(partes))
+    pesadas = [w for w in B.n(a).split() if len(w) >= 5 and w not in _COMUNES]
+    return bool(pesadas) and all(w in texto for w in pesadas)
 
 
 def _valor_de_la_tienda(campo, valor):
@@ -354,6 +376,13 @@ def identidad(nombrado, rubro, filtros):
     exactos = [k for k in modelos if {w for w in B.n(k[2]).split() if not _CAPACIDAD.match(w)} <= dichas]
     if len(modelos) > 1 and len(exactos) == 1:  # "Samsung 980" es el 980, no el 980 PRO
         modelos = exactos
+    if len(modelos) > 1:
+        # los numeros sueltos dichos son parte del modelo: "IdeaPad 3 con Ryzen 7" es el IdeaPad 3 Ryzen 7, no el
+        # IdeaPad Slim 5 Ryzen 7. Si ninguno los tiene todos, no se achica: "16 de ram" no es parte del nombre
+        numeros = [w for w in dichas if w.isdigit()]
+        con_numeros = [k for k in modelos if all(w in B.n(k[2]).split() for w in numeros)]
+        if numeros and con_numeros:
+            modelos = con_numeros
     if len(modelos) == 1:
         return "exists", modelos
     if modelos:
@@ -748,6 +777,8 @@ def armar(form, estado=None):
                                        for i in r["elegidos"]):
                 if linea.get("consulta"):  # "¿es DDR4?": el si va; pedido como condicion, el nombre ya lo muestra
                     partes.append(f"{a}: sí, figura en el nombre del modelo.")
+            elif _ya_dicho(a, partes):
+                continue  # "si viene con windows" y el renglon de arriba dice "Viene con Windows": no se contradice
             else:
                 sin_dato.append(f"\"{a}\"")
         if sin_dato:
