@@ -11,27 +11,59 @@ La salida de `resolver` tiene la forma del formulario de la version 1, asi la va
 """
 import formulario as F
 import buscador as _B
+import re as _re_mod
 
 # LA TRADUCCION, 7-dic: en las columnas de valores cerrados el modelo solo puede escribir un valor que la tienda tiene.
 # "para juegos", "para viciar" o "para jugar al fifa" se anotan Gaming: traduce el modelo, que entiende las mil formas de
-# decirlo, y el esquema garantiza que lo que escribe existe. Lo que no tiene valor en la tienda va como otra, con las
-# palabras del cliente. Las columnas de texto largo, como origen o nota, se filtran por palabras y quedan libres; la
-# marca tambien, porque una marca que la tienda no tiene se contesta "no tengo esa marca".
-_LIBRES = {"marca", "extra", "nota", "dimensiones", "origen", "contenido_caja", "garantia_detalle", "puertos", "bateria"}
-CERRADAS = {c: vs for c, vs in _B.vocabulario()["valores"].items() if c not in _LIBRES and c in F.CAMPOS}
+# decirlo, y el esquema garantiza que lo que escribe existe.
+#
+# LA CONDICION CERRADA, 10-dic: las tres lecturas del mismo mensaje divergian por el texto libre de las condiciones, la
+# columna "otra" con lo que se le ocurria escribir. Ahora toda condicion se elige, no se escribe:
+# - columnas de texto o de listas: el valor es uno de los de la fuente, el vocabulario de `respuesta._VALORES`;
+# - si o no: si o no;
+# - numeros: solo min y max, sin texto;
+# - etiqueta: una de las etiquetas de la tienda, `buscador._TAGS` normalizadas, sin repetir;
+# - lo que no entra en ninguno va al grupo como sin_cubrir: nunca filtra, solo dice que la ficha no lo dice.
+# Las columnas de texto largo que la respuesta no filtra, nota, puertos, garantia, medidas, contenido o extra, no son
+# condicion: se preguntan por consulta. El origen se elige por pais, las palabras de "Fabricado en ..." de la fuente.
+_LIBRES = {"extra", "nota", "dimensiones", "contenido_caja", "garantia_detalle", "puertos"}
+_VOCAB = _B.vocabulario()["valores"]
 
 
-def _cond(campos, valores=None):
-    props = dict(F._COND["properties"])
-    props["campo"] = {"type": "string", "enum": campos}
-    if valores is not None:
-        props["valor"] = {"type": ["string", "null"], "enum": valores + [None],
-                          "description": "el valor de la tienda que corresponde a lo que dijo, o null"}
-    return {**F._COND, "properties": props}
+def _paises():
+    out = set()
+    for v in _VOCAB.get("origen") or []:
+        m = _re_mod.search(r"[Ff]abricad[oa]s? en ([^.]*)", v)
+        for w in _re_mod.split(r",| o | y ", (m.group(1) if m else "").replace("segun linea", "")):
+            if w.strip():
+                out.add(w.strip())
+    return sorted(out)
 
 
-COND = {"anyOf": [_cond([c], vs) for c, vs in CERRADAS.items()]
-        + [_cond([c for c in F.CAMPOS if c not in CERRADAS])]}
+VALORES = {c: sorted(set(vs)) for c, vs in _VOCAB.items() if c not in _LIBRES and c != "origen" and vs}
+VALORES["origen"] = _paises()
+CERRADAS = {c: vs for c, vs in VALORES.items() if c not in ("marca", "origen")}
+ETIQUETAS = sorted({_B.n(w) for t in _B._TAGS.values() for w in t.split(",")} - {""})
+
+
+def _cond(campos, valores):
+    return {"type": "object", "additionalProperties": False, "properties": {
+        "campo": {"type": "string", "enum": campos},
+        "valor": {"type": "string", "enum": valores},
+        "niega": {"type": "boolean", "description": "true si el cliente NO lo quiere"},
+        "dicho": {"type": "string", "description": "el pedazo literal del mensaje de donde sale; no se le muestra al "
+                                                   "cliente"}},
+        "required": ["campo", "valor", "niega", "dicho"]}
+
+
+_NUMERICA = {"type": "object", "additionalProperties": False, "properties": {
+    "campo": {"type": "string", "enum": list(_B.NUMEROS)},
+    "min": {"type": ["number", "null"]},
+    "max": {"type": ["number", "null"]}},
+    "required": ["campo", "min", "max"]}
+
+COND = {"anyOf": [_cond([c], vs) for c, vs in VALORES.items()] + [_cond(list(_B.SI_NO), ["si", "no"])]
+        + [_cond(["etiqueta"], ETIQUETAS), _NUMERICA]}
 
 _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
     "g": {"type": "integer", "description": "numero del grupo, desde 1, en el orden en que el cliente lo nombro"},
@@ -47,9 +79,12 @@ _GRUPO = {"type": "object", "additionalProperties": False, "properties": {
     "orden": F._LINEA["properties"]["orden"],
     "consulta": F._LINEA["properties"]["consulta"],
     "depende_de": {"type": ["integer", "null"], "description": "g del grupo del que depende"},
-    "si_cumple": {"type": ["string", "null"]}},
+    "si_cumple": {"type": ["string", "null"]},
+    "sin_cubrir": {"type": "array", "items": {"type": "string"},
+                   "description": "lo que pidio de este producto que no entra en ninguna columna ni etiqueta, con sus "
+                                  "palabras; nunca filtra"}},
     "required": ["g", "pedazo", "que", "accion", "rubro", "nombrado", "de_lo_ofrecido", "cantidad", "condiciones",
-                 "orden", "consulta", "depende_de", "si_cumple"]}
+                 "orden", "consulta", "depende_de", "si_cumple", "sin_cubrir"]}
 
 _REGLA = {"type": "object", "additionalProperties": False, "properties": {
     "pedazo": {"type": "string", "description": "el pedazo literal del mensaje que dice este envio"},
@@ -93,10 +128,14 @@ Como se anota:
 - grupos: cada cosa que pide, en el orden en que la nombro por primera vez, con su cantidad. "dos mouse" es un grupo de
   cantidad 2. Si pide lo mismo con condiciones distintas, son dos grupos. pedazo: copia literal del mensaje.
 - rubro: uno de la lista. "cualquiera" si pide algo de toda la tienda sin decir rubro. "fuera" si la tienda no vende eso.
-- condiciones: traduci lo que dice el cliente a la columna y al valor de la tienda: "para juegos", "para viciar" o
-  "para el fifa" es uso Gaming; "sin cables" es conexion inalambrico o bluetooth; "blanquito" es color Blanco. En dicho
-  van sus palabras. Si lo que pide no tiene columna o ningun valor de la tienda le corresponde, campo "otra" con sus
-  palabras. No inventes valores. "que no sea X" es niega true.
+- condiciones: elegi la columna y el valor de la tienda que corresponde a lo que dice el cliente: "para juegos",
+  "para viciar" o "para el fifa" es uso Gaming; "sin cables" es conexion inalambrico o bluetooth; "blanquito" es color
+  Blanco. En dicho va el pedazo literal del mensaje. Los numeros, como precio, capacidad o pulgadas, van solo con min
+  y max. Si no hay columna para lo que pide pero si una etiqueta de la tienda que lo dice, campo etiqueta con esa
+  etiqueta. "que no sea X" es niega true. Un dato de texto largo, como puertos, garantia o lo que trae la caja, va en
+  consulta.
+- sin_cubrir: lo que pide de ese producto que no entra en ninguna columna ni etiqueta, con sus palabras: "que no haga
+  ruido", "para poca luz". No lo fuerces a un valor que no dice lo mismo.
 - Si el mensaje completa una pregunta suya anterior, como "de las memorias ram" despues de preguntar el origen, anota
   el grupo con el dato que habia preguntado en consulta.
 - orden: "el mas barato" es precio asc; "el mas caro", precio desc; "uno intermedio", "precio medio", precio medio.
@@ -184,8 +223,10 @@ def respaldada(c, msg, ajenas=frozenset()):
     es el rubro e inalambrico es otra condicion; "para viciar" si."""
     if not msg or c.get("campo") == "otra":
         return True
+    if c.get("campo") in _B.NUMEROS and "dicho" not in c:
+        return _numero_dicho(c, msg)
     valor = F_n(c.get("valor"))
-    if c.get("campo") in CERRADAS and valor and valor[:4] not in msg:
+    if (c.get("campo") in CERRADAS or c.get("campo") == "etiqueta") and valor and valor[:4] not in msg:
         propias = [w for w in F_n(c.get("dicho")).split() if len(w) >= 3 and w not in _CONECTORES]
         if not propias or any(w in ajenas for w in propias):
             return False
@@ -199,6 +240,18 @@ def respaldada(c, msg, ajenas=frozenset()):
     if palabras and sum(1 for w in palabras if w[:4] in msg) >= max(1, len(palabras) / 2):
         return True
     return bool(valor) and valor[:4] in msg
+
+
+def _numero_dicho(c, msg):
+    """La condicion numerica de la lectura cerrada no trae texto: tiene respaldo si su min o su max es un numero del
+    mensaje, con lucas, mil, palos o tb resueltos."""
+    vistos = set()
+    for m in _NUMERO.finditer(msg):
+        v = _valor(m.group(1), m.group(2))
+        if v is not None:
+            vistos |= {v, v * 1000}  # "1 tb" es capacidad_gb 1000
+    topes = [float(c[k]) for k in ("min", "max") if isinstance(c.get(k), (int, float))]
+    return bool(topes) and any(abs(t - v) <= max(1, 0.01 * t) for t in topes for v in vistos)
 
 
 _CAPACIDAD_DICHA = _re_mod.compile(r"\b(\d+)\s*(gb|tb)\b")
@@ -261,6 +314,18 @@ def resolver(lec, mensaje=""):
         x["condiciones"] = buenas
     dudas = list(lec.get("dudas") or [])
     dudas += control_de_lectura(grupos)
+    for x in grupos:
+        if "sin_cubrir" in x:
+            # la lectura cerrada: una etiqueta que ningun producto del rubro tiene no cubre lo pedido, va a sin_cubrir;
+            # el dicho solo servia de respaldo, al cliente le llegan nombres de la tienda
+            del_rubro = [k for k in _B.TODAS if x.get("rubro") in ("cualquiera", None) or _B.n(k[0]) == _B.n(x["rubro"])]
+            quedan = []
+            for c in x.get("condiciones") or []:
+                if c.get("campo") == "etiqueta" and not any(_B.n(c.get("valor")) in _B.ETIQUETAS[k] for k in del_rubro):
+                    x["sin_cubrir"] = list(x.get("sin_cubrir") or []) + [c.get("dicho") or c.get("valor")]
+                    continue
+                quedan.append({k: v for k, v in c.items() if k != "dicho"})
+            x["condiciones"] = quedan
     msg = F_n(mensaje)
     falsos = [x["pedazo"] for x in grupos + (lec.get("envios") or []) if msg and x.get("pedazo")
               and F_n(x["pedazo"])[:25] not in msg]
@@ -311,7 +376,7 @@ def resolver(lec, mensaje=""):
     lineas = []
     for x in grupos:
         base = {k: x.get(k) for k in ("que", "accion", "rubro", "nombrado", "condiciones", "orden", "consulta",
-                                       "depende_de", "si_cumple", "de_lo_ofrecido")}
+                                       "depende_de", "si_cumple", "de_lo_ofrecido", "sin_cubrir")}
         if x.get("capacidades"):
             base["capacidades"] = x["capacidades"]
         us = [u for u in unidades if u["g"] == x["g"]]

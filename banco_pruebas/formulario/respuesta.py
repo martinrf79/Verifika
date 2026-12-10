@@ -99,6 +99,17 @@ def filtros_de(conds, rubro=None):
     del_rubro = _columnas_del_rubro(rubro)
     for c in conds or []:
         campo = c.get("campo")
+        if campo == "etiqueta":
+            # la etiqueta filtra contra las etiquetas del producto; si ningun producto del rubro la tiene, va aparte
+            # con el nombre de la tienda, para decir que la ficha no lo dice
+            et = B.n(c.get("valor"))
+            del_rubro_et = [k for k in B.TODAS if rubro in ("cualquiera", None) or B.n(k[0]) == B.n(rubro)]
+            if et and any(et in B.ETIQUETAS[k] for k in del_rubro_et):
+                clave = "etiqueta" + ("_no" if c.get("niega") else "")
+                filtros[clave] = [*(filtros.get(clave) or []), et]
+            elif et:
+                aparte.append(c.get("valor"))
+            continue
         sin_valores = campo not in B.NUMEROS and campo not in B.SI_NO and not _VALORES.get(campo)
         if campo not in COLUMNAS or campo in _TEXTO_LIBRE or campo not in del_rubro or sin_valores:
             if campo != "uso":  # uso es una etiqueta de la tienda, no una exigencia
@@ -792,12 +803,14 @@ def armar(form, estado=None):
                     f"{_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}" for p in sacar) + "."})
             continue
         filtros0, aparte0 = filtros_de(linea.get("condiciones"), rubro)
-        if (rubro == "cualquiera" and aparte0 and not filtros0 and not linea.get("nombrado") and not _orden(linea)
+        if (rubro == "cualquiera" and (aparte0 or linea.get("sin_cubrir")) and not filtros0 and not linea.get("nombrado") and not _orden(linea)
                 and linea.get("accion") != "listar"):
             # "tenes alguno con partes de aluminio", sin rubro y con un dato que la ficha no tiene: se dice eso, no la
             # lista de rubros ni un producto al azar
-            bloques.append({"tipo": "aparte", "texto": f"Sobre {', '.join(chr(34) + a + chr(34) for a in aparte0)}: "
-                                                         "la ficha no lo dice. ¿De qué producto me preguntás?"})
+            bloques.append({"tipo": "aparte", "texto": (f"Sobre {', '.join(chr(34) + a + chr(34) for a in aparte0)}: "
+                                                         "la ficha no lo dice." if aparte0 else
+                                                         "Eso no figura en la ficha.")
+                            + " ¿De qué producto me preguntás?"})
             continue
         if _es_listar(linea, filtros0):
             b, preg = catalogo(linea, filtros0)
@@ -942,6 +955,9 @@ def armar(form, estado=None):
                 sin_dato.append(f"\"{a}\"")
         if sin_dato:
             partes.append(f"Sobre {', '.join(sin_dato)}: la ficha no lo dice.")
+        if linea.get("sin_cubrir") and (r["elegidos"] or r["opciones"]):
+            # lo que no entra en ninguna columna ni etiqueta no filtra; no se repiten las palabras de la lectura
+            partes.append("Lo demás que pediste no figura en la ficha.")
         if r["elegidos"] and set(r["elegidos"]) <= mostrados and not linea.get("consulta"):
             partes = []  # ya se mostro: "cuanto sale la Nitro" y despues "la Nitro, reservala"
         mostrados.update(r["elegidos"])

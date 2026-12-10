@@ -140,6 +140,9 @@ def _contiene(texto, quiere):
 def _cumple(v, campo, x):
     """True o False segun la fuente. Sin dato en esa columna es None: la fuente no dice, y no pasa ningun filtro, ni el
     que pide ni el que excluye."""
+    if campo == "etiqueta":
+        quiere = x if isinstance(x, list) else [x]
+        return bool(set(_ETIQUETAS_DE.get(v.get("nombre")) or []) & {n(q) for q in quiere})
     if campo not in LISTAS + SI_NO + TEXTOS + NUMEROS:
         raise ValueError(f"campo desconocido: {campo}")
     if not tiene_dato(v, campo):
@@ -211,6 +214,10 @@ def _tokens(t):
 # Las palabras de cada modelo: el nombre, las palabras de busqueda que escribio la tienda, `tags`, y el texto de toda
 # columna de la fuente. Asi el texto libre encuentra lo que esta en cualquier columna, "wifi 6" o "hdmi 2.1".
 _TAGS = {k: " ".join(f["tags"] for f in F.MOD[k]) for k in TODAS}
+# La etiqueta de la tienda como filtro, 10-dic: la lectura cerrada elige una de estas en vez de escribir "otra".
+# Fuera de la fila: la fila es lo que leen Luna y sus verificadores. Se busca por el nombre del modelo, que la fila trae.
+ETIQUETAS = {k: sorted({n(w) for w in _TAGS[k].split(",")} - {""}) for k in TODAS}
+_ETIQUETAS_DE = {FUENTE[k]["nombre"]: ETIQUETAS[k] for k in TODAS}
 _DOC_TOK = {k: set(_tokens(" ".join([k[0], k[1], k[2], FUENTE[k]["nombre"], _TAGS[k]]
                                     + [str(FUENTE[k].get(c) or "") for c in TEXTOS + SI_NO]
                                     + [" ".join(FUENTE[k].get(c) or []) for c in LISTAS])))
@@ -390,6 +397,8 @@ def _ordenar(ks, texto, orden):
 
 
 def _nombre_filtro(campo, x):
+    if campo.startswith("etiqueta") and isinstance(x, list):
+        return f"{campo} " + ", ".join(x)
     if isinstance(x, dict):
         return f"{campo} " + " ".join(f"{a} {x[a]:g}" for a in ("min", "max") if x.get(a) is not None)
     return f"{campo} {x}"
