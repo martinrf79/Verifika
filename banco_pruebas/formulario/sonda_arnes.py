@@ -60,6 +60,11 @@ def main():
 
     reales = F.mensajes()
     con_charla = C.charlas()
+    # el grupo guardado del loop de mejora, banco_pruebas/loop/guardado.json: mensajes reescritos, claves X01 en adelante
+    ruta_g = os.path.join(AQUI, "..", "loop", "guardado.json")
+    if os.path.exists(ruta_g):
+        for k, v in json.load(open(ruta_g, encoding="utf-8"))["casos"].items():
+            con_charla[k] = v["turnos"]
     if a.lista:
         for k, m in reales.items():
             print(k, "|", ("charla de " + str(len(con_charla[k])) + " turnos") if k in con_charla else "un turno", "|",
