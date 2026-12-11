@@ -28,6 +28,7 @@ millón de tokens de Luna:
 | 48888209723 | Guardado rearmado sobre sus lecturas, con condición libre y redacción | 0,15 | 0,003 | 0,291 |
 | 48890804051 | Guardado rearmado tras las vueltas 2 y 3 | 0,05 | 0,004 | 0,295 |
 | 48892872534 | Guardado rearmado tras la vuelta 5 | 0,05 | 0,004 | 0,299 |
+| 48895658619 | Guardado rearmado tras la vuelta 6 | 0,05 | 0,003 | 0,302 |
 
 ## Las vueltas
 
