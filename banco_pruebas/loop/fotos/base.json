@@ -187,14 +187,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "mi viejo tiene 78 años y quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar y una funda con soporte para que la pueda dejar parada en la mesa y unos auriculares con cable comunes porque los bluetooth no los sabe conectar todo lo mas economico posible",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable, Bluetooth: no. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice."
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice."
 },
 {
 "tipo": "no_vendemos",
@@ -202,7 +202,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable, Bluetooth: no. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
 },
 {
 "tipo": "cuentas",
@@ -329,14 +329,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "busco auriculares sin cable pero no JBL // ah no, con cable está bien",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 }
 ],
 "pedido_legible": []
@@ -347,7 +347,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
@@ -362,7 +362,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
+"texto": "Mouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -473,22 +473,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -571,14 +571,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "buen dia les escribo de un colegio necesitamos cotizacion por 20 auriculares con microfono usb para el laboratorio de computacion 20 webcams basicas y 2 proyectores que se vean bien con luz de dia pagamos por transferencia con factura a nombre de la institucion y necesitamos saber el plazo de entrega a san isidro",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: micrófono, conexión puerto usb a. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pregunta": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000."
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: micrófono, conexión puerto usb a. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000."
 },
 {
 "tipo": "producto",
@@ -683,18 +683,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "Okay dame el precio de los dos artículos más baratos que tengas en la tienda y de los dos más caros en total serían cuatro artículos de los cuales luego te diré a dónde sería el envío Dime qué medios de pago reciben Y si tienen descuentos por cantidad",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia te queda: Genius DX-110 $7.650; Logitech M170 $10.800; Asus ROG Strix G16 Core i7 16GB 1TB SSD $2.790.450; Asus ROG Strix RTX 4080 Super $2.665.800.",
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia te queda: Genius DX-110 $7.650; Logitech M170 $10.800; Asus ROG Strix G16 Core i7 16GB 1TB SSD $2.790.450; Asus ROG Strix RTX 4080 Super $2.665.800.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
 },
 {
 "tipo": "producto",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
 },
 {
 "tipo": "faq",
@@ -747,18 +747,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.\n\n¿Te sumo al pedido 1 Intel Core i3-12100F y 1 Intel Core i9-14900K?",
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.\n\n¿Te sumo al pedido 1 Intel Core i3-12100F y 1 Intel Core i9-14900K?",
 "pregunta": "¿Te sumo al pedido 1 Intel Core i3-12100F y 1 Intel Core i9-14900K?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Intel Core i3-12100F y 1 Intel Core i9-14900K?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000."
 },
 {
 "tipo": "cuentas",
@@ -1073,14 +1073,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "mi viejo tiene 78 años y quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar y una funda con soporte para que la pueda dejar parada en la mesa y unos auriculares con cable comunes porque los bluetooth no los sabe conectar todo lo mas economico posible",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"que sea facil de usar\": la ficha no lo dice.\n\nFunda con soporte para que la pueda dejar parada en la mesa: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"que sea facil de usar\": la ficha no lo dice.\n\nFunda con soporte para que la pueda dejar parada en la mesa: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"que sea facil de usar\": la ficha no lo dice."
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"que sea facil de usar\": la ficha no lo dice."
 },
 {
 "tipo": "no_vendemos",
@@ -1088,7 +1088,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
 },
 {
 "tipo": "cuentas",
@@ -1215,14 +1215,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "busco auriculares sin cable pero no JBL // ah no, con cable está bien",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 }
 ],
 "pedido_legible": []
@@ -1233,7 +1233,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
@@ -1248,7 +1248,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
+"texto": "Mouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -1363,22 +1363,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -1461,14 +1461,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "buen dia les escribo de un colegio necesitamos cotizacion por 20 auriculares con microfono usb para el laboratorio de computacion 20 webcams basicas y 2 proyectores que se vean bien con luz de dia pagamos por transferencia con factura a nombre de la institucion y necesitamos saber el plazo de entrega a san isidro",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: conexión puerto usb a, puerto usb c, receptor usb, micrófono. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pregunta": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500."
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: conexión puerto usb a, puerto usb c, receptor usb, micrófono. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500."
 },
 {
 "tipo": "producto",
@@ -1573,18 +1573,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "Okay dame el precio de los dos artículos más baratos que tengas en la tienda y de los dos más caros en total serían cuatro artículos de los cuales luego te diré a dónde sería el envío Dime qué medios de pago reciben Y si tienen descuentos por cantidad",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.",
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
 },
 {
 "tipo": "producto",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
 },
 {
 "tipo": "faq",
@@ -1857,14 +1857,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Dame precio de 7 articulos 2 notebooks 1 microfono y los demas serian memorias pasame ee acuerdo a la crisis el presupuesto.\nEnvio de los dos primeros a la plata y los otros 5 envios 2 a villa maria y el resto a toledo, dame algun cupon de descuento por cantidad si no compro a la competencia que esta mas barato. Los envios no pueden durar mas de 4 dias si no no compro nada. Dime quken eres porque",
-"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.\n\nMicrofono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nCuentas: la plata: productos $1.386.000, envío gratis; toledo: productos $207.000, envío $6.000. Total de productos: $1.593.000. Total con envío: $1.599.000.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia, los productos te quedan $1.433.700.\n\nPlazo de entrega desde el pago acreditado: a la plata, 4 a 7 días hábiles; a toledo, 4 a 7 días hábiles.\n\nPara casos urgentes te podemos derivar al WhatsApp del encargado. Decime tu consulta y armamos el contacto.\n\n¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB? ¿Me confirmás qué va a cada destino?",
+"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. Es el más barato que tengo. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.\n\nMicrofono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nCuentas: la plata: productos $1.386.000, envío gratis; toledo: productos $207.000, envío $6.000. Total de productos: $1.593.000. Total con envío: $1.599.000.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia, los productos te quedan $1.433.700.\n\nPlazo de entrega desde el pago acreditado: a la plata, 4 a 7 días hábiles; a toledo, 4 a 7 días hábiles.\n\nPara casos urgentes te podemos derivar al WhatsApp del encargado. Decime tu consulta y armamos el contacto.\n\n¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB? ¿Me confirmás qué va a cada destino?",
 "pregunta": "¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB? ¿Me confirmás qué va a cada destino?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB? ¿Me confirmás qué va a cada destino?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000."
+"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. Es el más barato que tengo. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000."
 },
 {
 "tipo": "producto",
@@ -1872,7 +1872,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. Es el más barato que tengo. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
 },
 {
 "tipo": "cuentas",
@@ -1947,14 +1947,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "mi viejo tiene 78 años y quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar y una funda con soporte para que la pueda dejar parada en la mesa y unos auriculares con cable comunes porque los bluetooth no los sabe conectar todo lo mas economico posible",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice.\n\nFunda con soporte para que la pueda dejar parada en la mesa: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice.\n\nFunda con soporte para que la pueda dejar parada en la mesa: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice."
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice."
 },
 {
 "tipo": "no_vendemos",
@@ -1962,7 +1962,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice."
 },
 {
 "tipo": "cuentas",
@@ -2093,14 +2093,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "busco auriculares sin cable pero no JBL // ah no, con cable está bien",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\n¿Te sumo al pedido 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: conexión con cable. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 }
 ],
 "pedido_legible": []
@@ -2111,7 +2111,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
@@ -2126,7 +2126,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
+"texto": "Mouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -2245,22 +2245,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -2343,14 +2343,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "buen dia les escribo de un colegio necesitamos cotizacion por 20 auriculares con microfono usb para el laboratorio de computacion 20 webcams basicas y 2 proyectores que se vean bien con luz de dia pagamos por transferencia con factura a nombre de la institucion y necesitamos saber el plazo de entrega a san isidro",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: conexión puerto usb a, micrófono. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000.\n\nWebcam: Logitech C920 HD Pro: $141.000 c/u. De Genius FaceCam 2000X, a $45.000, hay 16 unidades: no alcanza para las 20. También: Logitech StreamCam a $246.000. Sobre \"basicas\": la ficha no lo dice.\n\nProyectores que se vean bien con luz de dia: no lo vendemos.\n\nPago anotado: transferencia.\n\nCuentas: san isidro: productos $4.070.000, envío gratis. Total de productos: $4.070.000. Total con envío: $4.070.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.\n\nPlazo de entrega desde el pago acreditado: a san isidro, 2 a 3 días hábiles.\n\n¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pregunta": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 20 Redragon Pandora y 20 Logitech C920 HD Pro?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Pandora: $62.500 c/u. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000."
+"texto": "Auriculares: Redragon Pandora: $62.500 c/u. Cumple lo que pediste: conexión puerto usb a, micrófono. De Redragon Zeus X, a $57.500, hay 18 unidades: no alcanza para las 20. También: Razer Kraken V3 a $145.500; Razer Kraken Kitty V2 a $273.000."
 },
 {
 "tipo": "producto",
@@ -2459,18 +2459,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "Okay dame el precio de los dos artículos más baratos que tengas en la tienda y de los dos más caros en total serían cuatro artículos de los cuales luego te diré a dónde sería el envío Dime qué medios de pago reciben Y si tienen descuentos por cantidad",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia te queda: Genius DX-110 $7.650; Logitech M170 $10.800; Asus ROG Strix G16 Core i7 16GB 1TB SSD $2.790.450; Asus ROG Strix RTX 4080 Super $2.665.800.",
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia te queda: Genius DX-110 $7.650; Logitech M170 $10.800; Asus ROG Strix G16 Core i7 16GB 1TB SSD $2.790.450; Asus ROG Strix RTX 4080 Super $2.665.800.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
 },
 {
 "tipo": "producto",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
 },
 {
 "tipo": "faq",
@@ -2523,18 +2523,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.",
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "faq",
@@ -2811,7 +2811,7 @@
 "turno": 3,
 "grupo": "arreglar",
 "cliente": "ahora teclados, algo inalambrico",
-"texto": "Teclado: Logitech K380: $55.000 c/u. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500.\n\nTotal: $92.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Logitech K380?",
+"texto": "Teclado: Logitech K380: $55.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500.\n\nTotal: $92.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Logitech K380?",
 "pregunta": "¿Te sumo al pedido 1 Logitech K380?",
 "pedido": [
 "mouse | Logitech | G203 Lightsync x1"
@@ -2820,7 +2820,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Logitech K380: $55.000 c/u. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500."
+"texto": "Teclado: Logitech K380: $55.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500."
 },
 {
 "tipo": "cuentas",
@@ -2923,7 +2923,7 @@
 "turno": 7,
 "grupo": "arreglar",
 "cliente": "y una memoria ram de 16 negro, 2 unidades",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.\n\nTotal: $218.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Cumple lo que pediste: color negro. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.\n\nTotal: $218.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
 "pregunta": "¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
 "pedido": [
 "mouse | Logitech | G203 Lightsync x1",
@@ -2934,7 +2934,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Cumple lo que pediste: color negro. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500."
 },
 {
 "tipo": "cuentas",
@@ -3129,18 +3129,18 @@
 "turno": 6,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.",
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -3481,18 +3481,18 @@
 "turno": 6,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.",
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -3775,7 +3775,7 @@
 "turno": 7,
 "grupo": "arreglar",
 "cliente": "y una memoria ram de 16 negro, 2 unidades",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.\n\nTotal: $218.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Cumple lo que pediste: color negro. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.\n\nTotal: $218.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
 "pregunta": "¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?",
 "pedido": [
 "mouse | Logitech | G203 Lightsync x1",
@@ -3786,7 +3786,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Cumple lo que pediste: color negro. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500."
 },
 {
 "tipo": "cuentas",
@@ -4317,18 +4317,18 @@
 "turno": 6,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.",
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000."
 },
 {
 "tipo": "faq",
@@ -4511,7 +4511,7 @@
 "turno": 3,
 "grupo": "arreglar",
 "cliente": "ahora teclados, algo inalambrico",
-"texto": "Teclado: Logitech K380: $55.000 c/u. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500.\n\nTotal: $92.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Logitech K380?",
+"texto": "Teclado: Logitech K380: $55.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500.\n\nTotal: $92.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Logitech K380?",
 "pregunta": "¿Te sumo al pedido 1 Logitech K380?",
 "pedido": [
 "mouse | Logitech | G203 Lightsync x1"
@@ -4520,7 +4520,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Logitech K380: $55.000 c/u. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500."
+"texto": "Teclado: Logitech K380: $55.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Keychron K2 a $178.500; Logitech MX Keys S a $257.500."
 },
 {
 "tipo": "cuentas",
@@ -4608,7 +4608,7 @@
 "turno": 7,
 "grupo": "arreglar",
 "cliente": "y una memoria ram de 16 negro, 2 unidades",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nTotal: $161.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 8GB?",
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. Cumple lo que pediste: color Negro. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nTotal: $161.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 8GB?",
 "pregunta": "¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 8GB?",
 "pedido": [
 "mouse | Logitech | G203 Lightsync x1",
@@ -4618,7 +4618,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. Cumple lo que pediste: color Negro. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
 },
 {
 "tipo": "cuentas",
@@ -4804,18 +4804,18 @@
 "turno": 6,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.\n\n¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\nEnvio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.\n\n¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "pregunta": "¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "cuentas",
@@ -5152,18 +5152,18 @@
 "turno": 6,
 "grupo": "arreglar",
 "cliente": "procesadores cual es el mas caro y el mas barato con envio gratis",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice.\n\nProcesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000.\n\nTotal: $1.215.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "pregunta": "¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Intel Core i9-14900K y 1 Intel Core i3-12100F?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i9-14900K: $1.120.500 c/u. Es el más caro que tengo. También: AMD Ryzen 9 7900X a $853.500; Intel Core i7-14700KF a $732.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. Es el más barato que tengo. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"con envio gratis\": la ficha no lo dice."
 },
 {
 "tipo": "cuentas",
@@ -5272,14 +5272,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "quiero un mouse inalambrico, preferentemente Logitech",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G305 Lightspeed a $80.500.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Mouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Logitech M220 Silent a $18.000; Logitech G305 Lightspeed a $80.500.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G305 Lightspeed a $80.500."
+"texto": "Mouse: Logitech M170: $12.000 c/u. Cumple lo que pediste: conexión inalambrico. También: Logitech M220 Silent a $18.000; Logitech G305 Lightspeed a $80.500."
 }
 ],
 "pedido_legible": []
@@ -5326,14 +5326,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "cual es el monitor mas barato?",
-"texto": "Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.\n\n¿Te sumo al pedido 1 Samsung T35F 24?",
+"texto": "Monitor: Samsung T35F 24: $151.000 c/u. Es el más barato que tengo. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.\n\n¿Te sumo al pedido 1 Samsung T35F 24?",
 "pregunta": "¿Te sumo al pedido 1 Samsung T35F 24?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung T35F 24?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500."
+"texto": "Monitor: Samsung T35F 24: $151.000 c/u. Es el más barato que tengo. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500."
 }
 ],
 "pedido_legible": []
@@ -5702,18 +5702,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "teclado y mouse, los dos lo mas baratos posible",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTotal: $20.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Genius KB-110X y 1 Genius DX-110?",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTotal: $20.500. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Genius KB-110X y 1 Genius DX-110?",
 "pregunta": "¿Te sumo al pedido 1 Genius KB-110X y 1 Genius DX-110?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Genius KB-110X y 1 Genius DX-110?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "cuentas",
@@ -6264,14 +6264,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "busco un mouse Logitech con cable",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. También: Logitech G502 Hero a $70.000; Logitech G600 MMO a $105.500.\n\n¿Te sumo al pedido 1 Logitech G203 Lightsync?",
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: conexión con cable USB. También: Logitech G502 Hero a $70.000; Logitech G600 MMO a $105.500.\n\n¿Te sumo al pedido 1 Logitech G203 Lightsync?",
 "pregunta": "¿Te sumo al pedido 1 Logitech G203 Lightsync?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech G203 Lightsync?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. También: Logitech G502 Hero a $70.000; Logitech G600 MMO a $105.500."
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: conexión con cable USB. También: Logitech G502 Hero a $70.000; Logitech G600 MMO a $105.500."
 }
 ],
 "pedido_legible": []
@@ -6318,14 +6318,14 @@
 "turno": 2,
 "grupo": "arreglar",
 "cliente": "y alguno mecanico?",
-"texto": "Teclado: Redragon Kumara K552: $36.000 c/u. También: Redragon K617 Fizz a $38.000; Redragon Vara K551 a $47.500.\n\n¿Te sumo al pedido 1 Redragon Kumara K552?",
+"texto": "Teclado: Redragon Kumara K552: $36.000 c/u. Cumple lo que pediste: switches mecanico. También: Redragon K617 Fizz a $38.000; Redragon Vara K551 a $47.500.\n\n¿Te sumo al pedido 1 Redragon Kumara K552?",
 "pregunta": "¿Te sumo al pedido 1 Redragon Kumara K552?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Redragon Kumara K552?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Redragon Kumara K552: $36.000 c/u. También: Redragon K617 Fizz a $38.000; Redragon Vara K551 a $47.500."
+"texto": "Teclado: Redragon Kumara K552: $36.000 c/u. Cumple lo que pediste: switches mecanico. También: Redragon K617 Fizz a $38.000; Redragon Vara K551 a $47.500."
 }
 ],
 "pedido_legible": []
@@ -6804,14 +6804,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "necesito un aparato rectangular con teclas y dada la crisis dame uno acorde",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\n¿Te sumo al pedido 1 Genius KB-110X?",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\n¿Te sumo al pedido 1 Genius KB-110X?",
 "pregunta": "¿Te sumo al pedido 1 Genius KB-110X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Genius KB-110X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 }
 ],
 "pedido_legible": []
@@ -6822,14 +6822,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "algo para escuchar musica sin cables en el colectivo",
-"texto": "Auriculares: JBL Tune 510BT: $78.000 c/u. También: JBL Tune 520BT a $87.500; Sony WH-CH520 a $91.500.\n\n¿Te sumo al pedido 1 JBL Tune 510BT?",
+"texto": "Auriculares: JBL Tune 510BT: $78.000 c/u. Cumple lo que pediste: conexión inalambrico. También: JBL Tune 520BT a $87.500; Sony WH-CH520 a $91.500.\n\n¿Te sumo al pedido 1 JBL Tune 510BT?",
 "pregunta": "¿Te sumo al pedido 1 JBL Tune 510BT?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 JBL Tune 510BT?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: JBL Tune 510BT: $78.000 c/u. También: JBL Tune 520BT a $87.500; Sony WH-CH520 a $91.500."
+"texto": "Auriculares: JBL Tune 510BT: $78.000 c/u. Cumple lo que pediste: conexión inalambrico. También: JBL Tune 520BT a $87.500; Sony WH-CH520 a $91.500."
 }
 ],
 "pedido_legible": []
@@ -6984,18 +6984,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Okay dame el precio de los dos artículos más baratos que tengas en la tienda y de los dos más caros en total serían cuatro artículos de los cuales luego te diré a dónde sería el envío Dime qué medios de pago reciben Y si tienen descuentos por cantidad",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTotal: $6.083.000. El envío te lo cotizo cuando me digas la localidad.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia, los productos te quedan $5.474.700.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Logitech M170 y 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD y 1 Asus ROG Strix RTX 4080 Super?",
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500.\n\nPara vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000.\n\nTotal: $6.083.000. El envío te lo cotizo cuando me digas la localidad.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\nTenemos 10 por ciento de descuento pagando por transferencia bancaria. Por transferencia, los productos te quedan $5.474.700.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Logitech M170 y 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD y 1 Asus ROG Strix RTX 4080 Super?",
 "pregunta": "¿Te sumo al pedido 1 Genius DX-110 y 1 Logitech M170 y 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD y 1 Asus ROG Strix RTX 4080 Super?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Genius DX-110 y 1 Logitech M170 y 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD y 1 Asus ROG Strix RTX 4080 Super?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. mouse Logitech M170: $12.000 c/u. También: Genius KB-110X a $12.000; Kingston DataTraveler Exodia 1TB a $13.500."
 },
 {
 "tipo": "producto",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. placa de video Asus ROG Strix RTX 4080 Super: $2.962.000 c/u. También: Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000; HP Omen 16 Core i7 16GB 1TB SSD a $2.642.000."
 },
 {
 "tipo": "cuentas",
@@ -7048,18 +7048,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "dos auriculares y dos mouse, los mas baratos, sumame todo con envio a Cordoba capital",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTe propongo: 2 Redragon Zeus X, $115.000 para Cordoba capital; 2 Genius DX-110, $17.000 para Cordoba capital. Cuentas: Cordoba capital: productos $132.000, envío $6.000. Total de productos: $132.000. Total con envío: $138.000.\n\n¿Te sumo al pedido 2 Redragon Zeus X y 2 Genius DX-110?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTe propongo: 2 Redragon Zeus X, $115.000 para Cordoba capital; 2 Genius DX-110, $17.000 para Cordoba capital. Cuentas: Cordoba capital: productos $132.000, envío $6.000. Total de productos: $132.000. Total con envío: $138.000.\n\n¿Te sumo al pedido 2 Redragon Zeus X y 2 Genius DX-110?",
 "pregunta": "¿Te sumo al pedido 2 Redragon Zeus X y 2 Genius DX-110?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Redragon Zeus X y 2 Genius DX-110?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "resumen",
@@ -7074,18 +7074,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el mouse mas liviano y el teclado mas barato, los dos a Rosario, cuanto es todo?",
-"texto": "Mouse: Logitech G Pro Wireless: $186.000 c/u. También: Razer Naga V2 Pro a $302.500; Logitech G502 X a $140.500.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nTe propongo: 1 Logitech G Pro Wireless, $186.000 para Rosario; 1 Genius KB-110X, $12.000 para Rosario. Cuentas: Rosario: productos $198.000, envío $6.000. Total de productos: $198.000. Total con envío: $204.000.\n\n¿Te sumo al pedido 1 Logitech G Pro Wireless y 1 Genius KB-110X?",
+"texto": "Mouse: Logitech G Pro Wireless: $186.000 c/u. Es el de menor peso que tengo: Negro 99 g, Blanco 70 g. También: Razer Naga V2 Pro a $302.500; Logitech G502 X a $140.500.\n\nTeclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nTe propongo: 1 Logitech G Pro Wireless, $186.000 para Rosario; 1 Genius KB-110X, $12.000 para Rosario. Cuentas: Rosario: productos $198.000, envío $6.000. Total de productos: $198.000. Total con envío: $204.000.\n\n¿Te sumo al pedido 1 Logitech G Pro Wireless y 1 Genius KB-110X?",
 "pregunta": "¿Te sumo al pedido 1 Logitech G Pro Wireless y 1 Genius KB-110X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech G Pro Wireless y 1 Genius KB-110X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G Pro Wireless: $186.000 c/u. También: Razer Naga V2 Pro a $302.500; Logitech G502 X a $140.500."
+"texto": "Mouse: Logitech G Pro Wireless: $186.000 c/u. Es el de menor peso que tengo: Negro 99 g, Blanco 70 g. También: Razer Naga V2 Pro a $302.500; Logitech G502 X a $140.500."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "resumen",
@@ -7100,14 +7100,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "pasame los 3 teclados mas baratos",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nTotal: $36.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 3 Genius KB-110X?",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nTotal: $36.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 3 Genius KB-110X?",
 "pregunta": "¿Te sumo al pedido 3 Genius KB-110X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 3 Genius KB-110X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "cuentas",
@@ -7122,18 +7122,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "necesito 2 teclados y 2 mouse, los mas baratos. un envio a Cordoba a Colon 1500 y otro a Rio Tercero a Sabatini 2000, pago transferencia",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nPago anotado: transferencia.\n\nCuentas: Cordoba: productos $41.000, envío $6.000. Total de productos: $41.000. Total con envío: $47.000.\n\n¿Te sumo al pedido 2 Genius KB-110X y 2 Genius DX-110? No queda claro cómo repartir los teclados y los mouse entre los dos envíos. ¿Me lo confirmás? ¿Me confirmás qué va a cada destino?",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nPago anotado: transferencia.\n\nCuentas: Cordoba: productos $41.000, envío $6.000. Total de productos: $41.000. Total con envío: $47.000.\n\n¿Te sumo al pedido 2 Genius KB-110X y 2 Genius DX-110? No queda claro cómo repartir los teclados y los mouse entre los dos envíos. ¿Me lo confirmás? ¿Me confirmás qué va a cada destino?",
 "pregunta": "¿Te sumo al pedido 2 Genius KB-110X y 2 Genius DX-110? No queda claro cómo repartir los teclados y los mouse entre los dos envíos. ¿Me lo confirmás? ¿Me confirmás qué va a cada destino?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Genius KB-110X y 2 Genius DX-110? No queda claro cómo repartir los teclados y los mouse entre los dos envíos. ¿Me lo confirmás? ¿Me confirmás qué va a cada destino?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "pago",
@@ -7152,22 +7152,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "pregunta": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -7634,14 +7634,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "cuanto sale la notebook mas barata que tengas?",
-"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500.",
+"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. Es el más barato que tengo. También: Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500."
+"texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. Es el más barato que tengo. También: Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500."
 }
 ],
 "pedido_legible": []
@@ -7710,18 +7710,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "tengo 30 lucas para un mouse y un teclado, los mas baratos, con envio a Rosario, me alcanza?",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nCuentas: Rosario: productos $20.500, envío $6.000. Total de productos: $20.500. Total con envío: $26.500. Entra en tu tope.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Genius KB-110X?",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nCuentas: Rosario: productos $20.500, envío $6.000. Total de productos: $20.500. Total con envío: $26.500. Entra en tu tope.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Genius KB-110X?",
 "pregunta": "¿Te sumo al pedido 1 Genius DX-110 y 1 Genius KB-110X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Genius DX-110 y 1 Genius KB-110X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "cuentas",
@@ -7860,14 +7860,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "cual es el articulo mas caro que vendes?",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. También: Asus ROG Strix RTX 4080 Super a $2.962.000; Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000.\n\n¿Te sumo al pedido 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD?",
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. También: Asus ROG Strix RTX 4080 Super a $2.962.000; Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000.\n\n¿Te sumo al pedido 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD?",
 "pregunta": "¿Te sumo al pedido 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Asus ROG Strix G16 Core i7 16GB 1TB SSD?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. También: Asus ROG Strix RTX 4080 Super a $2.962.000; Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000."
+"texto": "Para vos: notebook Asus ROG Strix G16 Core i7 16GB 1TB SSD: $3.100.500 c/u. Es el más caro que tengo. También: Asus ROG Strix RTX 4080 Super a $2.962.000; Asus ROG Strix G16 Ryzen 7 16GB 512GB SSD a $2.827.000."
 }
 ],
 "pedido_legible": []
@@ -7878,14 +7878,14 @@
 "turno": 2,
 "grupo": "arreglar",
 "cliente": "y el mas barato?",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius KB-110X a $12.000.\n\n¿Te sumo al pedido 1 Genius DX-110?",
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius KB-110X a $12.000.\n\n¿Te sumo al pedido 1 Genius DX-110?",
 "pregunta": "¿Te sumo al pedido 1 Genius DX-110?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Genius DX-110?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius KB-110X a $12.000."
+"texto": "Para vos: mouse Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius KB-110X a $12.000."
 }
 ],
 "pedido_legible": []
@@ -8047,7 +8047,7 @@
 "turno": 3,
 "grupo": "arreglar",
 "cliente": "Como son chinos seria todo igual salvo el precio, quiero los mas economicos de cada clase.",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nTeclado: Genius KB-110X: $12.000 c/u.\n\nTotal: $55.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Kingston Fury Beast DDR4 3200 8GB?",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nTeclado: Genius KB-110X: $12.000 c/u.\n\nTotal: $55.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Genius DX-110 y 1 Kingston Fury Beast DDR4 3200 8GB?",
 "pregunta": "¿Te sumo al pedido 1 Genius DX-110 y 1 Kingston Fury Beast DDR4 3200 8GB?",
 "pedido": [
 "teclado | Genius | KB-110X x1"
@@ -8056,11 +8056,11 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. Es el más barato que tengo. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000."
 },
 {
 "tipo": "producto",
@@ -8203,22 +8203,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río Cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río Cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
 "pregunta": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -8309,14 +8309,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "mi viejo tiene 78 años y quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar y una funda con soporte para que la pueda dejar parada en la mesa y unos auriculares con cable comunes porque los bluetooth no los sabe conectar todo lo mas economico posible",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: Bluetooth: no, conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha."
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "no_vendemos",
@@ -8324,7 +8324,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Cumple lo que pediste: Bluetooth: no, conexión con cable. Es el más barato de los que cumplen. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -8555,22 +8555,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "pregunta": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. Es el más barato que tengo. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000."
 },
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "cuentas",
@@ -8611,22 +8611,22 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "necesito cotizar 2 teclados 2 parlantes y 2 webcams, lo mas economico que tengas. un teclado y una webcam van a Mendoza, un parlante y un teclado a Salta, y lo que queda a San Luis. como puedo pagar?",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.\n\nCuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.\n\nCuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
 "pregunta": "¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500."
 },
 {
 "tipo": "producto",
-"texto": "Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000."
+"texto": "Parlante: Genius SP-HF180: $29.000 c/u. Es el más barato que tengo. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000."
 },
 {
 "tipo": "producto",
-"texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500."
+"texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. Es el más barato que tengo. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500."
 },
 {
 "tipo": "cuentas",
@@ -8761,18 +8761,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "es para mi mama que no sabe nada de tecnologia, una tablet con pantalla grande para leer el diario que le dure mucho la bateria y un cargador rapido que le sirva. lo mas barato posible",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nCargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.\n\nTotal: $241.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nCargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.\n\nTotal: $241.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
 "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha."
+"texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "producto",
-"texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500."
+"texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. Es el más barato que tengo. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500."
 },
 {
 "tipo": "cuentas",
@@ -8853,14 +8853,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "quiero un teclado inalambrico que no sea logitech ni redragon",
-"texto": "Teclado: Keychron K2: $178.500 c/u.\n\n¿Te sumo al pedido 1 Keychron K2?",
+"texto": "Teclado: Keychron K2: $178.500 c/u. Cumple lo que pediste: conexión inalambrico.\n\n¿Te sumo al pedido 1 Keychron K2?",
 "pregunta": "¿Te sumo al pedido 1 Keychron K2?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Keychron K2?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Keychron K2: $178.500 c/u."
+"texto": "Teclado: Keychron K2: $178.500 c/u. Cumple lo que pediste: conexión inalambrico."
 }
 ],
 "pedido_legible": []
@@ -8897,18 +8897,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "pasame el precio de los tres auriculares mas baratos y el del mas caro, y decime si hacen factura A",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nAuriculares: Sony WH-1000XM5: $680.500 c/u. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nAuriculares: Sony WH-1000XM5: $680.500 c/u. Es el más caro que tengo. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000."
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Es el más caro que tengo. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000."
 },
 {
 "tipo": "faq",
@@ -8953,7 +8953,7 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram? y aparte necesito un mouse silencioso y una mochila",
-"texto": "Notebook: La ficha de todas dice: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con RAM ampliable si, dos slots SO-DIMM.\n\nMouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\".\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
+"texto": "Notebook: La ficha de todas dice: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con RAM ampliable si, dos slots SO-DIMM.\n\nMouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"modelo: M220 Silent\".\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
 "pregunta": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
 "pedido": [],
 "pendiente": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
@@ -8964,7 +8964,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\"."
+"texto": "Mouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"modelo: M220 Silent\"."
 },
 {
 "tipo": "no_vendemos",
@@ -9079,7 +9079,7 @@
 "turno": 3,
 "grupo": "guardado",
 "cliente": "y un ssd de 1tb, el mas barato",
-"texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nTotal: $115.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
+"texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. Es el más barato de los que cumplen. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nTotal: $115.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
 "pregunta": "¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
 "pedido": [
 "memoria ram | Kingston | Fury Beast DDR4 3200 16GB x2"
@@ -9088,7 +9088,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500."
+"texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. Es el más barato de los que cumplen. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500."
 },
 {
 "tipo": "cuentas",

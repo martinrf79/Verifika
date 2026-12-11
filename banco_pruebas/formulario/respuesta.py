@@ -82,6 +82,8 @@ def _con_unidad(campo, v):
     """El valor como se dice: el booleano, si o no; el numero, con su unidad."""
     if isinstance(v, bool):
         return "sí" if v else "no"
+    if isinstance(v, dict):  # el dato por color: "Negro 99 g, Blanco 70 g"
+        return ", ".join(f"{k} {_con_unidad(campo, x)}" for k, x in v.items())
     t = _valor_legible(v)
     return t + ROTULOS.get(campo, ("", ""))[1] if t != "la ficha no lo dice" else t
 
@@ -758,6 +760,13 @@ def resolver_linea(linea, para=None, unidades=1):
     if filas:
         n_el = max(1, cuantos_distintos or 1)
         out["elegidos"] = [f["id"] for f in filas[:n_el]]
+        # lo que pidio y el elegido cumple porque la busqueda lo filtro: se dice, asi la respuesta muestra por que es
+        # ese. Lo que excluye, "que no sea Logitech", no: ya se ve en lo que se muestra
+        # ni lo que se pidio evitar, "lo menos chino posible", que ordena y no se cumple
+        evitar = {c.get("campo") for c in evita}
+        out["cumple"] = [(c, x) for c, x in B.normalizar(filtros) if not c.endswith("_no") and c not in evitar]
+        out["con_filtros"] = bool(filtros)
+        out["por_orden"] = bool(_orden(linea))
         out["opciones"] = [f["id"] for f in filas[n_el:n_el + OPCIONES - 1]]
     else:
         out["no_hay"] = r.get("ningun_producto_tiene") or []
@@ -1033,8 +1042,17 @@ def armar(form, estado=None):
                   and not isinstance(x, dict)]
             ok = [x.strip() for x in ok if x.strip()]
             # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
-            if ok and linea.get("nombrado"):
+            if ok:
                 partes.append(f"Cumple lo que pediste: {', '.join(ok)}.")
+            o = _orden(linea)
+            if r.get("por_orden") and o and o["sentido"] in ("asc", "desc") and i == r["elegidos"][0]:
+                # por que es este y no otro: "el mas liviano" se elige por el peso, y se dice
+                if o["campo"] == "precio":
+                    partes.append(f"Es {'el más barato' if o['sentido'] == 'asc' else 'el más caro'} "
+                                  f"{'de los que cumplen' if r.get('con_filtros') else 'que tengo'}.")
+                elif _rotulo(o["campo"]):
+                    partes.append(f"Es el de {'menor' if o['sentido'] == 'asc' else 'mayor'} {_rotulo(o['campo'])} "
+                                  f"{'de los que cumplen' if r.get('con_filtros') else 'que tengo'}: {_con_unidad(o['campo'], _dato(i, o['campo']))}.")
             for campo, v in r.get("no_cumple") or []:
                 partes.append(f"Lo que pediste de {_rotulo(campo) or 'eso'}: "
                               f"{'la ficha dice ' + _con_unidad(campo, v) if v not in (None, '', []) else 'la ficha no lo dice'}.")

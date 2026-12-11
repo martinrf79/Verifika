@@ -140,3 +140,23 @@ pediste: etiqueta g203", "capacidad gb: 8", "potencia w: 600", "nota: Viene con 
 "Potencia: 600 W", "Viene con Windows". Guardado: 8 de 74 cambian; X01 "La ficha de todas dice: sensor optico", X05
 muestra la memoria de video de cada placa, X08 pierde el "Cumple lo que pediste: etiqueta", X14 pierde "con nota".
 Tests del arnés: 76 pasan, sin tocar ninguno. Sin gasto. fotos/base.json queda con el código de hoy.
+
+## Medida del guardado tras las vueltas 2 y 3, 11-dic
+
+Corrida 48890804051, rearmado de X01 a X17 con condición libre y redacción, 0,004 dólares. Aparece una falla nueva de
+la redacción: en X10 dice "No tengo el dato de si es inalámbrico" y el Keychron K2 sí es inalámbrico; el armado lo eligió
+por ese filtro pero el bloque no lo decía. Lo vi primero en X10, que es del guardado. Antes de tocar nada busqué la
+misma clase en el grupo para arreglar, en las corridas de la vuelta 1: K04 "no tengo el dato de cuál es el mouse más
+liviano", C27 "no tengo el dato para comparar cuál es el más barato", los dos elegidos por orden y sin decirlo. El
+cambio se diseñó con esos.
+
+## Vuelta 5, 11-dic: el armado dice por qué eligió cada producto
+
+Cambio general: en una búsqueda sin modelo nombrado, el producto elegido lleva lo que pidió y cumple porque la
+búsqueda lo filtró, "Cumple lo que pediste: conexión inalámbrico", y si se eligió por un orden, "Es el más barato que
+tengo", "Es el de menor peso que tengo: 70 g". Lo que el cliente pidió evitar, "lo menos chino posible", no se dice
+como cumplido. El peso por color se dice por color.
+
+Rejuego gratis: 43 turnos de 310 cambian en el grupo para arreglar, ninguno cambia el pedido; 15 de 74 en el guardado.
+Revisé las frases nuevas: 36 "Es el más barato que tengo", 13 "el más caro", 18 "color Negro", 10 "conexión
+inalámbrico"; la de origen china salió mal en C08 y la corregí antes de cerrar. Tests del arnés: 76 pasan. Sin gasto.
