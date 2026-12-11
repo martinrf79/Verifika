@@ -1385,9 +1385,24 @@ def estado_para_lectura(estado):
             f"Tope: {estado['tope'] or 'no dijo'}\n</estado_de_la_charla>\n")
 
 
-def turno(mensaje, estado=None, leer=None):
+def pedido_legible(estado):
+    """El pedido anotado, un renglon por producto, para la redaccion."""
+    out = []
+    for p in (estado or {}).get("pedido") or []:
+        try:
+            f = _fila(p["id"])
+            nombre = f"{f['marca']} {f['modelo']}"
+        except Exception:  # noqa: BLE001
+            nombre = str(p.get("id"))
+        out.append(f"{p.get('cantidad')} {nombre}" + (f" a {p['destino']}" if p.get("destino") else ""))
+    return out
+
+
+def turno(mensaje, estado=None, leer=None, charla=()):
     """Un turno entero del arnes: la memoria como estado entra a la lectura, el codigo arma la respuesta y devuelve el
-    estado nuevo. leer: la lectura, por defecto `formulario.leer_completo`, tres lecturas con mayoria."""
+    estado nuevo. leer: la lectura, por defecto `formulario.leer_completo`, tres lecturas con mayoria. Con
+    FORMULARIO_REDACCION=luna, Luna redacta sobre los bloques, FICHA 132, `redaccion.py`; charla: los ultimos turnos,
+    pares de quien y texto."""
     if leer is None:
         import formulario as F
         leer = F.leer_completo
@@ -1395,6 +1410,11 @@ def turno(mensaje, estado=None, leer=None):
     form, detalle, *_ = leer(mensaje, estado_para_lectura(estado))
     res = armar(form or {"lineas": [], "dudas": ["las lecturas no coinciden"]}, estado)
     res["formulario"], res["detalle"] = form, detalle
+    import redaccion
+    if redaccion.activa():
+        res["texto_armado"] = res["texto"]
+        res["texto"], res["redaccion"] = redaccion.redactar(mensaje, res["bloques"], res["pregunta"], res["texto"],
+                                                            charla, pedido_legible(res["estado"]))
     return res
 
 

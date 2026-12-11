@@ -71,8 +71,19 @@ def main():
                   m.split("AHORA ESCRIBE:")[-1].strip()[:120].replace("\n", " "))
         return
 
-    casos = []
+    casos, rejuego = [], []
     for k in [x.strip() for x in a.casos.split(",") if x.strip()]:
+        # palabras del loop de mejora, banco_pruebas/loop/BITACORA.md: redaccion prende la FICHA 132; libre, la
+        # condicion libre con el modelo; rejugar-FOTO-FUENTE redacta sobre los bloques grabados en una foto, sin leer
+        if k == "redaccion":
+            os.environ["FORMULARIO_REDACCION"] = "luna"
+            continue
+        if k == "libre":
+            os.environ["LIBRE_CON_MODELO"] = "1"
+            continue
+        if k.startswith("rejugar-"):
+            rejuego.append(k.split("-")[1:])
+            continue
         if k in con_charla:
             casos.append((k, con_charla[k]))
         elif k in reales:
@@ -81,6 +92,8 @@ def main():
             print("AVISO: no existe el caso " + k + "; las claves salen con --lista")
     if a.mensaje:
         casos.append(("libre", [" ".join(a.mensaje)]))
+    if rejuego:
+        return _rejugar(rejuego, a, F)
     if not casos:
         raise SystemExit("Sin casos ni mensaje. Las claves salen con --lista.")
 
@@ -100,7 +113,7 @@ def main():
     registro = []
     t_total = time.time()
     for clave, turnos in casos:
-        estado = R.estado_vacio()
+        estado, charla = R.estado_vacio(), []
         for i, msg in enumerate(turnos):
             gastado = sum(x["entrada"] * F.PRECIO[0] + x["salida"] * F.PRECIO[1] for x in F.LLAMADAS) / 1e6
             if gastado > a.tope:
@@ -113,7 +126,7 @@ def main():
             n0, t0 = len(F.LLAMADAS), time.time()
             fila = {"caso": clave, "turno": i + 1, "cliente": msg, "memoria": memoria}
             try:
-                res = R.turno(msg, estado)
+                res = R.turno(msg, estado, charla=charla[-6:])
             except Exception as e:  # noqa: BLE001
                 print("\nEL TURNO SE ROMPIO: " + type(e).__name__ + ": " + str(e)[:800])
                 traceback.print_exc()
@@ -138,6 +151,7 @@ def main():
             print("  pregunta: " + str(res.get("pregunta")))
             print("\n5. LO QUE LEE EL CLIENTE\n" + res.get("texto", ""))
             estado = res["estado"]
+            charla += [("cliente", msg), ("vendedor", res.get("texto", ""))]
             ped = [p.get("id", "?") + " x" + str(p.get("cantidad")) for p in estado.get("pedido") or []]
             print("\n6. LA MEMORIA QUE SALE\n  pedido: " + str(ped) + "\n  pendiente: " + str(estado.get("pendiente")))
             ll = F.LLAMADAS[n0:]
@@ -154,7 +168,8 @@ def main():
                          "formularios": det.get("formularios"), "acuerdo": det.get("acuerdo"),
                          "formulario": res.get("formulario"), "bloques": res.get("bloques"),
                          "pregunta": res.get("pregunta"), "texto": res.get("texto"), "pedido": ped,
-                         "pendiente": estado.get("pendiente"), "llamadas": ll})
+                         "pendiente": estado.get("pendiente"), "llamadas": ll,
+                         "texto_armado": res.get("texto_armado"), "redaccion": res.get("redaccion")})
             registro.append(fila)
 
     e = sum(x["entrada"] for x in F.LLAMADAS)
@@ -169,6 +184,46 @@ def main():
             json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "esfuerzo": F.ESFUERZO, "dolares": round(dol, 4),
                        "turnos": registro}, f, ensure_ascii=False, indent=1, default=str)
         print("capturado en " + a.json)
+
+
+def _rejugar(pedidos, a, F):
+    """La FICHA 132 sola: Luna redacta sobre los bloques que grabo una foto del loop, sin volver a leer. Cada pedido
+    es [foto, fuente]: la fuente es el comienzo de la etiqueta, RA1 o luna_, o guardado para ese grupo."""
+    import redaccion
+    os.environ["FORMULARIO_REDACCION"] = "luna"
+    filas = []
+    for foto, fuente in pedidos:
+        ruta = os.path.join(AQUI, "..", "loop", "fotos", foto + ".json")
+        todo = json.load(open(ruta, encoding="utf-8"))
+        filas += [f for f in todo if (f["grupo"] == "guardado" if fuente == "guardado" else
+                                      f["fuente"].startswith(fuente))]
+    print(f"rejuego de la redaccion: {len(filas)} turnos, tope {a.tope} dolares")
+    out, charla, previo = [], [], None
+    for f in filas:
+        gastado = sum(x["entrada"] * F.PRECIO[0] + x["salida"] * F.PRECIO[1] for x in F.LLAMADAS) / 1e6
+        if gastado > a.tope:
+            print(f"CORTE: lo gastado, {gastado:.3f} dolares, paso el tope de {a.tope}.")
+            break
+        if (f["fuente"], f["caso"]) != previo:
+            previo, charla = (f["fuente"], f["caso"]), []
+        bloques = f.get("bloques") or []
+        texto, det = redaccion.redactar(f["cliente"], bloques, f.get("pregunta"), f["texto"], charla[-6:],
+                                        f.get("pedido_legible") or [])
+        _titulo(f"{f['fuente']} {f['caso']} turno {f['turno']} ({f['grupo']}): {det.get('redaccion')}")
+        print("CLIENTE: " + f["cliente"] + "\n\nARMADO:\n" + f["texto"] + "\n\nLUNA:\n" + texto)
+        charla += [("cliente", f["cliente"]), ("vendedor", texto)]
+        out.append({**{k: f[k] for k in ("fuente", "caso", "turno", "grupo", "cliente")}, "armado": f["texto"],
+                    "texto": texto, "detalle": det})
+    e = sum(x["entrada"] for x in F.LLAMADAS)
+    s = sum(x["salida"] for x in F.LLAMADAS)
+    dol = (e * F.PRECIO[0] + s * F.PRECIO[1]) / 1e6
+    _titulo("TOTAL")
+    pasaron = sum(1 for x in out if x["detalle"].get("redaccion") == "luna")
+    print(f"turnos {len(out)}, pasaron el control {pasaron}, llamadas {len(F.LLAMADAS)}, gasto estimado {dol:.4f}")
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "dolares": round(dol, 4), "redaccion": out}, fh,
+                      ensure_ascii=False, indent=1, default=str)
 
 
 if __name__ == "__main__":

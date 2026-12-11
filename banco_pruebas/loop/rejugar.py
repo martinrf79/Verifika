@@ -58,7 +58,9 @@ def _fila(fuente, caso, turno, cliente, res, estado):
             "pedido": [p.get("id", "?") + " x" + str(p.get("cantidad")) + (" a " + str(p.get("destino"))
                                                                           if p.get("destino") else "")
                        for p in estado.get("pedido") or []],
-            "pendiente": estado.get("pendiente")}
+            "pendiente": estado.get("pendiente"),
+            "bloques": [{"tipo": b.get("tipo", ""), "texto": b.get("texto", "")} for b in res.get("bloques") or []],
+            "pedido_legible": R.pedido_legible(estado)}
 
 
 def _seguro(fn, *a):
