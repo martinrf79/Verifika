@@ -35,6 +35,21 @@ name: sonda y vara
 #            un user_id de sonda y no pisa ninguna charla
 #   tienda   TIENDA_ID a usar. Default verifika_prod
 #   tope     caracteres por valor impreso en cada etapa. Default 2500
+#
+# TERCER PEDIDO, 11-dic-2026, por orden de Martin: el arnes con el modelo
+# enchufable.
+#
+#   /arnes casos=K07|0,P129|2   un turno del arnes de arquitectura/ARNES.md,
+#                       banco_pruebas/formulario/sonda_arnes.py: que recibio el
+#                       modelo, que devolvio en cada lectura, que hizo el codigo
+#                       y que leyo el cliente. Los casos son los 30 mensajes
+#                       reales; los que traen charla se juegan turno por turno.
+#                       Tambien acepta un mensaje libre despues de los pares.
+#   proveedor  gemini, el default, con GEMINI_API_KEY_PROD; openai, la Luna,
+#              con el secreto OPENAI_API_KEY; cada clave entra solo si se usa
+#   modelo     para cambiar el del proveedor
+#   dolares    tope de gasto de la corrida. Default 0.50, maximo 1
+# No usa Google ni Firestore: lee la tienda de data/clientes/.
 
 on:
   issue_comment:
@@ -46,7 +61,7 @@ on:
         required: true
         default: "31"
       pedido:
-        description: "Linea de pedido: /sonda tu pregunta   o   /vara"
+        description: "Linea de pedido: /sonda tu pregunta   o   /vara   o   /arnes casos=K07|0"
         required: true
         default: "/vara"
 
@@ -62,7 +77,8 @@ jobs:
       ( github.event.issue.pull_request == null &&
         github.event.comment.user.login == 'martinrf79' &&
         ( startsWith(github.event.comment.body, '/sonda') ||
-          startsWith(github.event.comment.body, '/vara') ) )
+          startsWith(github.event.comment.body, '/vara') ||
+          startsWith(github.event.comment.body, '/arnes') ) )
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -88,6 +104,7 @@ jobs:
 
           case "$LINEA" in
             /vara*) MODO=vara ;;
+            /arnes*) MODO=arnes ;;
             *)      MODO=sonda ;;
           esac
 
@@ -97,11 +114,18 @@ jobs:
           TIENDA=$(leer tienda | tr -dc 'A-Za-z0-9_-'); [ -z "$TIENDA" ] && TIENDA=verifika_prod
           TOPE=$(leer tope | tr -dc '0-9'); [ -z "$TOPE" ] && TOPE=2500
           [ "$TOPE" -gt 20000 ] && TOPE=20000
+          PROVEEDOR=$(leer proveedor | tr -dc 'a-z')
+          case "$PROVEEDOR" in openai|openrouter) ;; *) PROVEEDOR=gemini ;; esac
+          MODELO=$(leer modelo | tr -dc 'A-Za-z0-9._/-')
+          CASOS=$(leer casos | tr -dc 'A-Za-z0-9|,_-')
+          DOLARES=$(leer dolares | tr -dc '0-9.')
+          [ -z "$DOLARES" ] && DOLARES=0.50
+          awk -v d="$DOLARES" 'BEGIN { exit !(d + 0 > 1) }' && DOLARES=1
 
           # La pregunta es la linea sin el prefijo y sin los pares clave=valor.
           PREGUNTA=$(printf '%s' "$LINEA" \
-            | sed -E 's@^/(sonda|vara)[[:space:]]*@@' \
-            | sed -E 's@(^|[[:space:]])(usuario|tienda|tope)=[^[:space:]]+@@g' \
+            | sed -E 's@^/(sonda|vara|arnes)[[:space:]]*@@' \
+            | sed -E 's@(^|[[:space:]])(usuario|tienda|tope|proveedor|modelo|casos|dolares)=[^[:space:]]+@@g' \
             | sed -E 's@^[[:space:]]+|[[:space:]]+$@@g')
 
           if [ "$MODO" = "sonda" ] && [ -z "$PREGUNTA" ]; then
@@ -114,12 +138,17 @@ jobs:
             echo "usuario=$USUARIO"
             echo "tienda=$TIENDA"
             echo "tope=$TOPE"
+            echo "proveedor=$PROVEEDOR"
+            echo "modelo=$MODELO"
+            echo "casos=$CASOS"
+            echo "dolares=$DOLARES"
             echo "pregunta<<FIN"
             echo "$PREGUNTA"
             echo "FIN"
           } >> "$GITHUB_OUTPUT"
 
       - name: Autenticar a Google (WIF, sin llave)
+        if: steps.pedido.outputs.modo != 'arnes'
         uses: google-github-actions/auth@v2
         with:
           project_id: memory-engine-v1
@@ -127,6 +156,7 @@ jobs:
           service_account: claude-bridge@memory-engine-v1.iam.gserviceaccount.com
 
       - name: Setup gcloud
+        if: steps.pedido.outputs.modo != 'arnes'
         uses: google-github-actions/setup-gcloud@v2
 
       - name: Setup Python
@@ -145,7 +175,14 @@ jobs:
         env:
           # Si el secreto no esta, la corrida lo dice y el informe queda marcado
           # como no valido. No se imprime la clave.
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PROD }}
+          # El arnes con otro proveedor no recibe la de Gemini, y la de OpenAI
+          # entra solo para el arnes con proveedor=openai.
+          GEMINI_API_KEY: ${{ (steps.pedido.outputs.modo != 'arnes' || steps.pedido.outputs.proveedor == 'gemini') && secrets.GEMINI_API_KEY_PROD || '' }}
+          OPENAI_API_KEY: ${{ (steps.pedido.outputs.modo == 'arnes' && steps.pedido.outputs.proveedor == 'openai') && secrets.OPENAI_API_KEY || '' }}
+          PROVEEDOR: ${{ steps.pedido.outputs.proveedor }}
+          MODELO: ${{ steps.pedido.outputs.modelo }}
+          CASOS: ${{ steps.pedido.outputs.casos }}
+          DOLARES: ${{ steps.pedido.outputs.dolares }}
           GOOGLE_CLOUD_PROJECT: memory-engine-v1
           TIENDA_ID: ${{ steps.pedido.outputs.tienda }}
           MODO: ${{ steps.pedido.outputs.modo }}
@@ -154,13 +191,24 @@ jobs:
           TOPE: ${{ steps.pedido.outputs.tope }}
           BANCO_PAUSA_S: "1"
         run: |
-          if [ -n "$GEMINI_API_KEY" ]; then
+          if [ "$MODO" = "arnes" ] && [ "$PROVEEDOR" != "gemini" ]; then
+            echo "Proveedor $PROVEEDOR: la clave de Gemini no entra en esta corrida."
+          elif [ -n "$GEMINI_API_KEY" ]; then
             echo "Secreto GEMINI_API_KEY_PROD: presente."
           else
             echo "AVISO: no hay secreto GEMINI_API_KEY_PROD en el repo."
             echo "La corrida va a salir sin modelo y NO mide el codigo."
           fi
-          if [ "$MODO" = "vara" ]; then
+          if [ "$MODO" = "arnes" ]; then
+            echo "MODO ARNES: banco_pruebas/formulario/sonda_arnes.py"
+            ARGS=(--proveedor "$PROVEEDOR" --largo "$TOPE" --tope "$DOLARES" --json salida.json)
+            [ -n "$MODELO" ] && ARGS+=(--modelo "$MODELO")
+            [ -n "$CASOS" ] && ARGS+=(--casos "$CASOS")
+            [ -n "$PREGUNTA" ] && ARGS+=("$PREGUNTA")
+            [ -z "$CASOS" ] && [ -z "$PREGUNTA" ] && ARGS+=(--lista)
+            python3 banco_pruebas/formulario/sonda_arnes.py "${ARGS[@]}" \
+              > sonda.txt 2>&1 || true
+          elif [ "$MODO" = "vara" ]; then
             echo "MODO VARA: los casos de banco_llamada_uno.py"
             python3 banco_pruebas/banco_llamada_uno.py --json salida.json \
               > sonda.txt 2>&1 || true
@@ -196,6 +244,8 @@ jobs:
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
           PREGUNTA: ${{ steps.pedido.outputs.pregunta }}
           MODO: ${{ steps.pedido.outputs.modo }}
+          CASOS: ${{ steps.pedido.outputs.casos }}
+          PROVEEDOR: ${{ steps.pedido.outputs.proveedor }}
           RUN: ${{ github.run_id }}
         run: |
           python3 - <<'PY' > cuerpo.md
@@ -206,8 +256,11 @@ jobs:
           run = os.environ["RUN"]
           modo = os.environ["MODO"]
           print("## Informe de la " + modo + "\n")
-          if modo == "sonda":
+          if modo == "sonda" or (modo == "arnes" and os.environ.get("PREGUNTA")):
               print("Pregunta: `" + os.environ.get("PREGUNTA", "") + "`\n")
+          if modo == "arnes":
+              print("Casos: `" + (os.environ.get("CASOS") or "ninguno") + "`, proveedor `"
+                    + os.environ.get("PROVEEDOR", "") + "`\n")
           print("Salida completa en el repo, sin recortar:")
           print("`banco_pruebas/salidas/" + modo + "_" + run + ".txt`")
           print("y el capturado en `banco_pruebas/salidas/" + modo + "_" + run + ".json`\n")
