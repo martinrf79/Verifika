@@ -1,0 +1,1386 @@
+{
+ "proveedor": "openai",
+ "modelo": "gpt-6-luna",
+ "dolares": 0.0031,
+ "rearmado": [
+  {
+   "caso": "X01",
+   "turno": 1,
+   "cliente": "el logitech g502 trae 2 años de garantia verdad? y que sensor tiene",
+   "texto": "Mouse: Todas vienen con extra sensor optico.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nDe g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
+   "texto_armado": "Mouse: Todas vienen con extra sensor optico.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nDe g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\n{{B2}}\n\n{{B3}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 1,
+     "texto": "Mouse: Todas vienen con extra sensor optico.",
+     "elegidos": []
+    },
+    {
+     "tipo": "faq",
+     "tema": "garantia",
+     "texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X02",
+   "turno": 1,
+   "cliente": "necesito cotizar 2 teclados 2 parlantes y 2 webcams, lo mas economico que tengas. un teclado y una webcam van a Mendoza, un parlante y un teclado a Salta, y lo que queda a San Luis. como puedo pagar?",
+   "texto": "Te paso la cotización y las formas de pago.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.\n\nCuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
+   "texto_armado": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.\n\nCuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso la cotización y las formas de pago.\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}\n\n{{B5}}\n\n{{B6}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 1,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "parlante",
+     "n": 3,
+     "texto": "Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.",
+     "elegidos": [
+      "parlante | Genius | SP-HF180"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "webcam",
+     "n": 5,
+     "texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.",
+     "elegidos": [
+      "webcam | Genius | FaceCam 2000X"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Mendoza"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Salta"
+       },
+       {
+        "id": "parlante | Genius | SP-HF180",
+        "cantidad": 1,
+        "subtotal": 29000,
+        "destino": "Salta"
+       },
+       {
+        "id": "parlante | Genius | SP-HF180",
+        "cantidad": 1,
+        "subtotal": 29000,
+        "destino": "San Luis"
+       },
+       {
+        "id": "webcam | Genius | FaceCam 2000X",
+        "cantidad": 1,
+        "subtotal": 45000,
+        "destino": "Mendoza"
+       },
+       {
+        "id": "webcam | Genius | FaceCam 2000X",
+        "cantidad": 1,
+        "subtotal": 45000,
+        "destino": "San Luis"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Mendoza": 57000,
+       "Salta": 41000,
+       "San Luis": 74000
+      },
+      "envio_por_destino": {
+       "Mendoza": 9000,
+       "Salta": 9000,
+       "San Luis": 9000
+      },
+      "total_productos": 172000,
+      "total_con_envios_fijos": 199000,
+      "errores": []
+     }
+    },
+    {
+     "tipo": "faq",
+     "tema": "formas_pago",
+     "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X03",
+   "turno": 1,
+   "cliente": "presupuestame 6 cosas: 3 monitores y el resto mouses. los primeros tres van a Mar del Plata, de lo que sobra uno a Tandil y los otros a Bahia Blanca. tienen descuento si llevo varios? el envio no puede tardar mas de una semana",
+   "texto": "Te paso el detalle:\n\nMonitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nCuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.\n\nPlazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles.\n\n¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?",
+   "texto_armado": "Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nCuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.\n\nPlazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles.\n\n¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso el detalle:\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}\n\n{{B5}}\n\n{{B6}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "monitor",
+     "n": 1,
+     "texto": "Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.",
+     "elegidos": [
+      "monitor | Samsung | T35F 24"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 2,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "monitor | Samsung | T35F 24",
+        "cantidad": 3,
+        "subtotal": 453000,
+        "destino": "Mar del Plata"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Tandil"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 2,
+        "subtotal": 17000,
+        "destino": "Bahia Blanca"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Mar del Plata": 453000,
+       "Tandil": 8500,
+       "Bahia Blanca": 17000
+      },
+      "envio_por_destino": {
+       "Mar del Plata": 0,
+       "Tandil": 6000,
+       "Bahia Blanca": 6000
+      },
+      "total_productos": 478500,
+      "total_con_envios_fijos": 490500,
+      "errores": []
+     }
+    },
+    {
+     "tipo": "faq",
+     "tema": "promociones",
+     "texto": "Tenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial."
+    },
+    {
+     "tipo": "faq",
+     "tema": "plazo_envio",
+     "texto": "Plazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X04",
+   "turno": 1,
+   "cliente": "quiero dos tablets, un parlante y dos mouse, tope 400 mil todo. una tablet y el parlante a Santa Fe, lo demas a Parana. pago 70 por ciento transferencia y el resto con visa",
+   "texto": "Te paso el detalle.\n\nTablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nPago anotado: transferencia 70 por ciento, visa.\n\nCuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000.\n\n¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?",
+   "texto_armado": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.\n\nParlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nPago anotado: transferencia 70 por ciento, visa.\n\nCuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000.\n\n¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso el detalle.\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}\n\n{{B5}}\n\n{{B6}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "tablet",
+     "n": 1,
+     "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.",
+     "elegidos": [
+      "tablet | Samsung | Galaxy Tab A9"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "parlante",
+     "n": 3,
+     "texto": "Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.",
+     "elegidos": [
+      "parlante | Genius | SP-HF180"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 4,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "pago",
+     "texto": "Pago anotado: transferencia 70 por ciento, visa."
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "tablet | Samsung | Galaxy Tab A9",
+        "cantidad": 1,
+        "subtotal": 211500,
+        "destino": "Santa Fe"
+       },
+       {
+        "id": "tablet | Samsung | Galaxy Tab A9",
+        "cantidad": 1,
+        "subtotal": 211500,
+        "destino": "Parana"
+       },
+       {
+        "id": "parlante | Genius | SP-HF180",
+        "cantidad": 1,
+        "subtotal": 29000,
+        "destino": "Santa Fe"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 2,
+        "subtotal": 17000,
+        "destino": "Parana"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Santa Fe": 240500,
+       "Parana": 228500
+      },
+      "envio_por_destino": {
+       "Santa Fe": 6000,
+       "Parana": 6000
+      },
+      "total_productos": 469000,
+      "total_con_envios_fijos": 481000,
+      "errores": [
+       "el pago no se puede repartir: los porcentajes suman 70, no 100"
+      ]
+     }
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X05",
+   "turno": 1,
+   "cliente": "tienen la placa rtx 3070? y la 4070 super? que diferencia hay entre esas dos",
+   "texto": "No tengo el dato de la diferencia entre ambas.\n\nPlaca de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nDe 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
+   "texto_armado": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nDe 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "No tengo el dato de la diferencia entre ambas.\n\n{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "placa de video",
+     "n": 1,
+     "texto": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.",
+     "elegidos": []
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X06",
+   "turno": 1,
+   "cliente": "busco una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95. tambien quiero saber si hacen envio a Ushuaia y cuanto tarda",
+   "texto": "Te paso la opción disponible:\n\nSilla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\".\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\nNo tengo el dato de si cumple con \"180 grados\", si incluye apoyapies ni si es adecuada para tu altura de \"1.95\".\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
+   "texto_armado": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha.\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso la opción disponible:\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\nNo tengo el dato de si cumple con \"180 grados\", si incluye apoyapies ni si es adecuada para tu altura de \"1.95\".\n\n{{B4}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [
+     "otras cosas que pidió"
+    ],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "silla gamer",
+     "n": 1,
+     "texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "silla gamer | Gamemax | GCR07"
+     ]
+    },
+    {
+     "tipo": "faq",
+     "tema": "envios",
+     "texto": "Hacemos envios a todo el pais por Andreani y OCA."
+    },
+    {
+     "tipo": "faq",
+     "tema": "plazo_envio",
+     "texto": "CABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X07",
+   "turno": 1,
+   "cliente": "es para mi mama que no sabe nada de tecnologia, una tablet con pantalla grande para leer el diario que le dure mucho la bateria y un cargador rapido que le sirva. lo mas barato posible",
+   "texto": "No tengo el dato sobre el tamaño de pantalla, cuánto dura la batería, la facilidad de uso ni si el cargador le sirve.\n\nTablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.\n\nCargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.\n\nTotal: $241.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
+   "texto_armado": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nCargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.\n\nTotal: $241.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "No tengo el dato sobre el tamaño de pantalla, cuánto dura la batería, la facilidad de uso ni si el cargador le sirve.\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [
+     "otras cosas que pidió"
+    ],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "tablet",
+     "n": 1,
+     "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "tablet | Samsung | Galaxy Tab A9"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "cargador",
+     "n": 2,
+     "texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.",
+     "elegidos": [
+      "cargador | Anker | 511 Nano 3"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "tablet | Samsung | Galaxy Tab A9",
+        "cantidad": 1,
+        "subtotal": 211500,
+        "destino": ""
+       },
+       {
+        "id": "cargador | Anker | 511 Nano 3",
+        "cantidad": 1,
+        "subtotal": 29500,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 241000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 241000,
+      "total_con_envios_fijos": 241000,
+      "errores": []
+     },
+     "texto": "Total: $241.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X08",
+   "turno": 1,
+   "cliente": "cuanto esta el monitor lg 27gp850?",
+   "texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.",
+   "texto_armado": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "monitor",
+     "n": 1,
+     "texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.",
+     "elegidos": [
+      "monitor | LG | 27GP850 UltraGear"
+     ]
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X08",
+   "turno": 2,
+   "cliente": "dale, apartamelo que paso el sabado a buscarlo",
+   "texto": "No tengo confirmado si puedo apartártelo para el sábado.\n\nMonitor: LG 27GP850 UltraGear: $594.000 c/u.\n\nSi no tenemos stock podemos tomar reserva con sena del 20 por ciento. El plazo depende del producto y proveedor.",
+   "texto_armado": "Monitor: LG 27GP850 UltraGear: $594.000 c/u.\n\nSi no tenemos stock podemos tomar reserva con sena del 20 por ciento. El plazo depende del producto y proveedor.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "No tengo confirmado si puedo apartártelo para el sábado.\n\n{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "monitor",
+     "n": 1,
+     "texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u.",
+     "elegidos": [
+      "monitor | LG | 27GP850 UltraGear"
+     ]
+    },
+    {
+     "tipo": "faq",
+     "tema": "reservas",
+     "texto": "Si no tenemos stock podemos tomar reserva con sena del 20 por ciento. El plazo depende del producto y proveedor."
+    }
+   ],
+   "pedido": [
+    "1 LG 27GP850 UltraGear"
+   ]
+  },
+  {
+   "caso": "X09",
+   "turno": 1,
+   "cliente": "tenes el samsung galaxy s24 ultra? cuanto sale",
+   "texto": "Samsung galaxy s24 ultra: no lo vendemos.\n\nEl precio no lo tengo.",
+   "texto_armado": "Samsung galaxy s24 ultra: no lo vendemos.\n\nLa disponibilidad te la confirmo al instante contra el catalogo real. Decime que producto buscas y te digo si hay stock; si esta agotado, lo podemos reservar con una sena.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\nEl precio no lo tengo.",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": [
+     2
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "no_vendemos",
+     "texto": "samsung galaxy s24 ultra: no lo vendemos."
+    },
+    {
+     "tipo": "faq",
+     "tema": "stock_disponibilidad",
+     "texto": "La disponibilidad te la confirmo al instante contra el catalogo real. Decime que producto buscas y te digo si hay stock; si esta agotado, lo podemos reservar con una sena."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X10",
+   "turno": 1,
+   "cliente": "quiero un teclado inalambrico que no sea logitech ni redragon",
+   "texto": "Te paso una opción que cumple con lo que buscás:\n\nTeclado: Keychron K2: $178.500 c/u.\n\n¿Te sumo al pedido 1 Keychron K2?",
+   "texto_armado": "Teclado: Keychron K2: $178.500 c/u.\n\n¿Te sumo al pedido 1 Keychron K2?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso una opción que cumple con lo que buscás:\n\n{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 1,
+     "texto": "Teclado: Keychron K2: $178.500 c/u.",
+     "elegidos": [
+      "teclado | Keychron | K2"
+     ]
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X11",
+   "turno": 1,
+   "cliente": "si la tab a9 sale menos de 250 mil te llevo dos",
+   "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u.\n\nTotal del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad.",
+   "texto_armado": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u.\n\nTotal del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "tablet",
+     "n": 1,
+     "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u.",
+     "elegidos": [
+      "tablet | Samsung | Galaxy Tab A9"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "tablet | Samsung | Galaxy Tab A9",
+        "cantidad": 2,
+        "subtotal": 423000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 423000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 423000,
+      "total_con_envios_fijos": 423000,
+      "errores": []
+     },
+     "texto": "Total del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pedido": [
+    "2 Samsung Galaxy Tab A9"
+   ]
+  },
+  {
+   "caso": "X12",
+   "turno": 1,
+   "cliente": "pasame el precio de los tres auriculares mas baratos y el del mas caro, y decime si hacen factura A",
+   "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nAuriculares: Sony WH-1000XM5: $680.500 c/u. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.",
+   "texto_armado": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nAuriculares: Sony WH-1000XM5: $680.500 c/u. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.\n\nEmitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\n{{B2}}\n\n{{B3}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 1,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 2,
+     "texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.",
+     "elegidos": [
+      "auriculares | Sony | WH-1000XM5"
+     ]
+    },
+    {
+     "tipo": "faq",
+     "tema": "factura",
+     "texto": "Emitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X13",
+   "turno": 1,
+   "cliente": "cotizame tres memorias ram y dos ssd, que tengan lo menos posible de china. dos memorias van a Neuquen, el resto a Cipolletti. el pago lo divido 60 y 40 entre transferencia y tarjeta",
+   "texto": "Te paso las opciones y el cálculo:\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nSsd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500.\n\nNo tengo informado el origen de fabricación de los productos.\n\nPago anotado: transferencia 60 por ciento, tarjeta 40 por ciento.\n\nCuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400.\n\n¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?",
+   "texto_armado": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Lo demás que pediste no figura en la ficha.\n\nSsd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500.\n\nPago anotado: transferencia 60 por ciento, tarjeta 40 por ciento.\n\nCuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400.\n\n¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso las opciones y el cálculo:\n\n{{B1}}\n\n{{B2}}\n\nNo tengo informado el origen de fabricación de los productos.\n\n{{B3}}\n\n{{B4}}\n\n{{B5}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [
+     "otras cosas que pidió"
+    ],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "memoria ram",
+     "n": 1,
+     "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 8GB"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "ssd",
+     "n": 3,
+     "texto": "Ssd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "ssd | Kingston | A400 SATA 500GB"
+     ]
+    },
+    {
+     "tipo": "pago",
+     "texto": "Pago anotado: transferencia 60 por ciento, tarjeta 40 por ciento."
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 2,
+        "subtotal": 69000,
+        "destino": "Neuquen"
+       },
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 1,
+        "subtotal": 34500,
+        "destino": "Cipolletti"
+       },
+       {
+        "id": "ssd | Kingston | A400 SATA 500GB",
+        "cantidad": 2,
+        "subtotal": 57000,
+        "destino": "Cipolletti"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Neuquen": 69000,
+       "Cipolletti": 91500
+      },
+      "envio_por_destino": {
+       "Neuquen": 9000,
+       "Cipolletti": 9000
+      },
+      "total_productos": 160500,
+      "total_con_envios_fijos": 178500,
+      "errores": [],
+      "pago": [
+       {
+        "medio": "transferencia",
+        "porcentaje": 60.0,
+        "monto": 96390,
+        "descuento": 10710
+       },
+       {
+        "medio": "tarjeta",
+        "porcentaje": 40.0,
+        "monto": 71400,
+        "descuento": 0
+       }
+      ],
+      "total_a_pagar": 167790
+     }
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X14",
+   "turno": 1,
+   "cliente": "la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram? y aparte necesito un mouse silencioso y una mochila",
+   "texto": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.\n\nMouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\".\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
+   "texto_armado": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.\n\nMouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\".\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "notebook",
+     "n": 1,
+     "texto": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.",
+     "elegidos": []
+    },
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 2,
+     "texto": "Mouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\".",
+     "elegidos": [
+      "mouse | Logitech | M220 Silent"
+     ]
+    },
+    {
+     "tipo": "no_vendemos",
+     "texto": "mochila: no lo vendemos."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X15",
+   "turno": 1,
+   "cliente": "tenes ssd de 1tb? cuanto sale, cuanto tarda a cordoba y se puede pagar con mercado pago?",
+   "texto": "Tenemos estas opciones:\n\nSsd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nPlazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
+   "texto_armado": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nPlazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Tenemos estas opciones:\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "ssd",
+     "n": 1,
+     "texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.",
+     "elegidos": [
+      "ssd | Kingston | A400 SATA 1TB"
+     ]
+    },
+    {
+     "tipo": "faq",
+     "tema": "plazo_envio",
+     "texto": "Plazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles."
+    },
+    {
+     "tipo": "faq",
+     "tema": "formas_pago",
+     "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X16",
+   "turno": 1,
+   "cliente": "quiero arrancar a grabar podcasts: un microfono que no capte ruido de fondo, una webcam buena y un brazo para el mic. tengo 300 mil, si me paso un poquito no importa",
+   "texto": "No tengo el dato sobre cuánto ruido de fondo capta el micrófono.\n\nMicrofono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.\n\nBrazo para el mic: no lo vendemos.\n\nCuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope.\n\n¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?",
+   "texto_armado": "Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000. Lo demás que pediste no figura en la ficha.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.\n\nBrazo para el mic: no lo vendemos.\n\nCuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope.\n\n¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "No tengo el dato sobre cuánto ruido de fondo capta el micrófono.\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}\n\n{{B4}}\n\n{{B5}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [
+     "otras cosas que pidió"
+    ],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "microfono",
+     "n": 1,
+     "texto": "Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "microfono | FIFINE | K669B"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "webcam",
+     "n": 2,
+     "texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.",
+     "elegidos": [
+      "webcam | Genius | FaceCam 2000X"
+     ]
+    },
+    {
+     "tipo": "no_vendemos",
+     "texto": "brazo para el mic: no lo vendemos."
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "microfono | FIFINE | K669B",
+        "cantidad": 1,
+        "subtotal": 69000,
+        "destino": ""
+       },
+       {
+        "id": "webcam | Genius | FaceCam 2000X",
+        "cantidad": 1,
+        "subtotal": 45000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 114000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 114000,
+      "total_con_envios_fijos": 114000,
+      "errores": []
+     }
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X17",
+   "turno": 1,
+   "cliente": "mostrame memorias ram de 16",
+   "texto": "De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.\n\n¿Buscás alguna marca, precio o característica?",
+   "texto_armado": "De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.\n\n¿Buscás alguna marca, precio o característica?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "\n{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "catalogo",
+     "texto": "De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.",
+     "ids": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 16GB",
+      "memoria ram | Patriot | Viper DDR4 3200 16GB",
+      "memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB",
+      "memoria ram | Kingston | Fury Beast DDR4 3200 32GB"
+     ]
+    }
+   ],
+   "pedido": []
+  },
+  {
+   "caso": "X17",
+   "turno": 2,
+   "cliente": "sumame la kingston fury negra, dos",
+   "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.\n\nTotal del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad.",
+   "texto_armado": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.\n\nTotal del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "memoria ram",
+     "n": 1,
+     "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.",
+     "elegidos": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 16GB"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 16GB",
+        "cantidad": 2,
+        "subtotal": 82000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 82000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 82000,
+      "total_con_envios_fijos": 82000,
+      "errores": []
+     },
+     "texto": "Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pedido": [
+    "2 Kingston Fury Beast DDR4 3200 16GB"
+   ]
+  },
+  {
+   "caso": "X17",
+   "turno": 3,
+   "cliente": "y un ssd de 1tb, el mas barato",
+   "texto": "Te paso las opciones:\n\nSsd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nTotal: $115.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
+   "texto_armado": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nTotal: $115.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Kingston A400 SATA 1TB?",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Te paso las opciones:\n\n{{B1}}\n\n{{B2}}\n\n{{B3}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "ssd",
+     "n": 1,
+     "texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.",
+     "elegidos": [
+      "ssd | Kingston | A400 SATA 1TB"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 16GB",
+        "cantidad": 2,
+        "subtotal": 82000,
+        "destino": ""
+       },
+       {
+        "id": "ssd | Kingston | A400 SATA 1TB",
+        "cantidad": 1,
+        "subtotal": 33000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 115000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 115000,
+      "total_con_envios_fijos": 115000,
+      "errores": []
+     },
+     "texto": "Total: $115.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pedido": [
+    "2 Kingston Fury Beast DDR4 3200 16GB"
+   ]
+  },
+  {
+   "caso": "X17",
+   "turno": 4,
+   "cliente": "cuanto va el total?",
+   "texto": "Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000. Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000.",
+   "texto_armado": "Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000. Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "{{B1}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "resumen",
+     "texto": "Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000.\n\nTotal del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 16GB",
+        "cantidad": 2,
+        "subtotal": 82000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 82000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 82000,
+      "total_con_envios_fijos": 82000,
+      "errores": []
+     }
+    }
+   ],
+   "pedido": [
+    "2 Kingston Fury Beast DDR4 3200 16GB"
+   ]
+  },
+  {
+   "caso": "X17",
+   "turno": 5,
+   "cliente": "cambiame el ssd por uno de 2tb",
+   "texto": "Dale, te paso las opciones y el total:\n\nSsd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.\n\nTotal del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad.",
+   "texto_armado": "Ssd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.\n\nTotal del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad.",
+   "redaccion": {
+    "redaccion": "luna",
+    "intentos": [
+     {
+      "crudo": "Dale, te paso las opciones y el total:\n\n{{B1}}\n\n{{B2}}",
+      "motivo": null
+     }
+    ],
+    "sin_dato": [],
+    "omitidos": []
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "ssd",
+     "n": 1,
+     "texto": "Ssd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.",
+     "elegidos": [
+      "ssd | Western Digital | Green SATA 2TB"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 16GB",
+        "cantidad": 2,
+        "subtotal": 82000,
+        "destino": ""
+       },
+       {
+        "id": "ssd | Western Digital | Green SATA 2TB",
+        "cantidad": 1,
+        "subtotal": 42000,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 124000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 124000,
+      "total_con_envios_fijos": 124000,
+      "errores": []
+     },
+     "texto": "Total del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pedido": [
+    "2 Kingston Fury Beast DDR4 3200 16GB",
+    "1 Western Digital Green SATA 2TB"
+   ]
+  }
+ ],
+ "libre_nuevo": {
+  "silla gamer|reclinable a 180 grados": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "silla gamer|que tenga apoyapies": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "silla gamer|soy alto mido 1.95": {
+   "como": "no_es_del_producto",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "no_es_del_producto",
+    "no_es_del_producto",
+    "no_es_del_producto"
+   ]
+  },
+  "silla gamer|reclinable": {
+   "como": "filtrar",
+   "ok": [
+    {
+     "id": "silla gamer | Redragon | Coeus",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Redragon | Fishbones",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Cougar | Armor S",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Gamemax | GCR07",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Noblechairs | Hero",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Redragon | King of War",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Redragon | Gaia",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Cougar | Fusion",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Gamemax | GCR08",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | DT3 | Elise",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Corsair | TC100 Relaxed",
+     "cita": "extra: reclinable"
+    },
+    {
+     "id": "silla gamer | Noblechairs | Epic",
+     "cita": "extra: reclinable"
+    }
+   ],
+   "orden": null,
+   "lecturas": [
+    "filtrar",
+    "filtrar",
+    "filtrar"
+   ]
+  },
+  "tablet|para leer el diario": {
+   "como": "no_es_del_producto",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "no_es_del_producto",
+    "no_es_del_producto",
+    "no_es_del_producto"
+   ]
+  },
+  "tablet|que le dure mucho la bateria": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "cargador|rapido": {
+   "como": "no_es_del_producto",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "no_es_del_producto",
+    "no_es_del_producto",
+    "no_es_del_producto"
+   ]
+  },
+  "memoria ram|que tengan lo menos posible de china": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "ssd|que tengan lo menos posible de china": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "mouse|silencioso": {
+   "como": "filtrar",
+   "ok": [
+    {
+     "id": "mouse | Logitech | M220 Silent",
+     "cita": "nombre: Mouse Logitech M220 Silent Negro"
+    }
+   ],
+   "orden": null,
+   "lecturas": [
+    "filtrar",
+    "filtrar",
+    "filtrar"
+   ]
+  },
+  "microfono|que no capte ruido de fondo": {
+   "como": "ninguna_ficha_lo_dice",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice",
+    "ninguna_ficha_lo_dice"
+   ]
+  },
+  "webcam|buena": {
+   "como": "no_es_del_producto",
+   "ok": [],
+   "orden": null,
+   "lecturas": [
+    "no_es_del_producto",
+    "no_es_del_producto",
+    "no_es_del_producto"
+   ]
+  }
+ }
+}
