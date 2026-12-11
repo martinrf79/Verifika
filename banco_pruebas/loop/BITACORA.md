@@ -116,3 +116,13 @@ viene armada y ahora sale "Silla desarmada en caja, kit de tornillos, herramient
 notebook. D035 suma lo que trae la caja sin que lo pregunte: queda como opcional para la redacción.
 Guardado: 1 de 74 cambia, X01 ahora dice 24 meses de cada G502, que contesta los 2 años.
 Tests del arnés: 76 pasan. Sin gasto.
+
+## Vuelta 4, 11-dic: modelos parecidos, deshecha
+
+Cambio probado: entre varios modelos que nombra el cliente, gana el que tiene seguidas las palabras que dijo, "4070
+super" es la 4070 Super y no la 4070 Ti Super. Rejuego: 0 turnos cambian en el grupo para arreglar y 1 en el guardado,
+X05, que pasa a ofrecer solo la Asus Dual RTX 4070 Super.
+
+Lo deshice porque la idea salió de mirar X05, que es del grupo guardado, y el grupo para arreglar no tiene ningún caso
+que lo pida. Aplicarlo ensuciaría la medida del guardado. Queda en vuelta4_tira.patch para cuando aparezca un caso del
+grupo para arreglar con el mismo problema, o para aplicarlo sacando X05 de la cuenta.
