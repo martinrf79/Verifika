@@ -1,0 +1,1131 @@
+{
+ "proveedor": "openai",
+ "modelo": "gpt-6-luna",
+ "esfuerzo": "low",
+ "dolares": 0.007,
+ "turnos": [
+  {
+   "caso": "K07|0",
+   "turno": 1,
+   "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
+   "memoria": "",
+   "luna_ra1": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 3,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río cuarto",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 3,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río cuarto",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "el un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "el un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 3,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río cuarto",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos Mouse los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares los más baratos que tengan",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "dos Mouse los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "dos Mouse los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Río cuarto"
+     },
+     {
+      "que": "dos teclados los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "dos teclados los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "dos auriculares los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 5,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "dos auriculares los más baratos que tengan",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 6,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Río cuarto"
+     }
+    ],
+    "tienda": [
+     {
+      "tema": "formas_pago",
+      "puntual": "Cuáles serían las modalidades de pagos"
+     }
+    ],
+    "tope": null,
+    "pago": [],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 1,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 3,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 5,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Rosario"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Río cuarto"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Rosario"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Concordia"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Concordia"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Río cuarto"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Rosario": 20500,
+       "Río cuarto": 66000,
+       "Concordia": 69500
+      },
+      "envio_por_destino": {
+       "Rosario": 6000,
+       "Río cuarto": 6000,
+       "Concordia": 6000
+      },
+      "total_productos": 156000,
+      "total_con_envios_fijos": 174000,
+      "errores": []
+     }
+    },
+    {
+     "tipo": "faq",
+     "tema": "formas_pago",
+     "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
+   "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río cuarto?",
+   "llamadas": [
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20207,
+     "salida": 548,
+     "seg": 6.4,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20207,
+     "salida": 674,
+     "seg": 6.7,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20207,
+     "salida": 689,
+     "seg": 6.7,
+     "modo": "esquema"
+    }
+   ]
+  }
+ ]
+}
