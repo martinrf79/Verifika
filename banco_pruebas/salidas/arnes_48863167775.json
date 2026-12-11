@@ -1,0 +1,520 @@
+{
+ "proveedor": "gemini",
+ "modelo": "gemini-3.1-flash-lite",
+ "esfuerzo": "low",
+ "dolares": 0.0413,
+ "turnos": [
+  {
+   "caso": "P128|0",
+   "turno": 1,
+   "cliente": "el mouse logitech g203 tiene 12 meses de garantia, no?\ny cuantos dpi tiene? deci",
+   "memoria": "",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "el mouse logitech g203",
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "g203",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false,
+         "dicho": "logitech"
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false,
+         "dicho": "g203"
+        },
+        {
+         "campo": "garantia_meses",
+         "min": 12,
+         "max": 12
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses",
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "el mouse logitech g203 tiene 12 meses de garantia, no? y cuantos dpi tiene?",
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "logitech g203",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false,
+         "dicho": "logitech"
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false,
+         "dicho": "g203"
+        },
+        {
+         "campo": "garantia_meses",
+         "min": 12,
+         "max": 12
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [
+      {
+       "tema": "mouse_dpi",
+       "puntual": "cuantos dpi tiene"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "el mouse logitech g203",
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "g203",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false,
+         "dicho": "logitech"
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false,
+         "dicho": "g203"
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses",
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [
+      {
+       "tema": "mouse_dpi",
+       "puntual": "cuantos dpi tiene"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [
+     "pregunta: y cuantos dpi tiene?",
+     "numero: 12"
+    ],
+    [
+     "pregunta: y cuantos dpi tiene?",
+     "numero: 12"
+    ],
+    [
+     "numero: 12"
+    ]
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "g203",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false
+        },
+        {
+         "campo": "garantia_meses",
+         "min": 12,
+         "max": 12
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses",
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "logitech g203",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false
+        },
+        {
+         "campo": "garantia_meses",
+         "min": 12,
+         "max": 12
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "mouse_dpi",
+       "puntual": "cuantos dpi tiene"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "mouse logitech g203",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": "g203",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Logitech",
+         "niega": false
+        },
+        {
+         "campo": "etiqueta",
+         "valor": "g203",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "garantia_meses",
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cuantos dpi tiene"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "mouse_dpi",
+       "puntual": "cuantos dpi tiene"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "mouse logitech g203",
+      "accion": "consultar",
+      "rubro": "mouse",
+      "nombrado": "g203",
+      "condiciones": [
+       {
+        "campo": "garantia_meses",
+        "min": 12,
+        "max": 12
+       },
+       {
+        "campo": "marca",
+        "valor": "Logitech",
+        "niega": false
+       },
+       {
+        "campo": "etiqueta",
+        "valor": "g203",
+        "niega": false
+       }
+      ],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "garantia_meses",
+       "otra"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "cuantos dpi tiene"
+      ],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     }
+    ],
+    "tienda": [
+     {
+      "tema": "mouse_dpi",
+      "puntual": ""
+     }
+    ],
+    "tope": null,
+    "pago": [],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 1,
+     "texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "mouse | Logitech | G203 Lightsync"
+     ]
+    },
+    {
+     "tipo": "faq",
+     "tema": "mouse_dpi",
+     "texto": "El DPI es la sensibilidad del sensor del mouse: a mas DPI, mas rapido se mueve el puntero con el mismo movimiento de mano. Para oficina alcanza una sensibilidad baja; para gaming se busca mas rango y precision. El valor exacto de cada modelo figura en su ficha."
+    },
+    {
+     "tipo": "faq",
+     "tema": "garantia",
+     "texto": "Garantía oficial del fabricante: Logitech G203 Lightsync, 24 meses."
+    }
+   ],
+   "pregunta": null,
+   "texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203. Lo demás que pediste no figura en la ficha.\n\nEl DPI es la sensibilidad del sensor del mouse: a mas DPI, mas rapido se mueve el puntero con el mismo movimiento de mano. Para oficina alcanza una sensibilidad baja; para gaming se busca mas rango y precision. El valor exacto de cada modelo figura en su ficha.\n\nGarantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.",
+   "pedido": [],
+   "pendiente": null,
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25528,
+     "salida": 273,
+     "seg": 3.0,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25528,
+     "salida": 334,
+     "seg": 4.3,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25528,
+     "salida": 274,
+     "seg": 4.8,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25611,
+     "salida": 361,
+     "seg": 1.7,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25620,
+     "salida": 452,
+     "seg": 2.4,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25620,
+     "salida": 279,
+     "seg": 4.7,
+     "modo": "json"
+    }
+   ]
+  }
+ ]
+}
