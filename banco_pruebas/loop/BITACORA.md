@@ -21,6 +21,29 @@ millón de tokens de Luna:
 
 | Corrida | Qué | Tope pedido | Gastado estimado | Acumulado Luna |
 | --- | --- | --- | --- | --- |
+| 48880586428 | Punto de partida del guardado: X01 a X17, 22 turnos, lectura y armado | 0,35 | 0,158 | 0,158 |
 
 ## Las vueltas
+
+### Punto de partida, guardado, 11-dic
+
+Luna leyó los 17 reescritos, corrida 48880586428; el armado de hoy, sin redacción de Luna y sin la condición libre
+con el modelo. Revisado a mano: 8 de 17 bien, X02, X03, X07, X09, X10, X11, X15, X16. Mal o a medias: X01 garantía
+genérica y "Todas vienen con extra sensor óptico"; X04 no dice que dos tablets solas ya pasan el tope; X05 ofrece las
+Ti Super como si fueran la 4070 Super y no contesta la diferencia; X06 y X13 "lo demás no figura en la ficha", aunque
+el origen es columna; X08 "Cumple lo que pediste: etiqueta" y la reserva no se confirma; X12 lee "los tres más baratos
+y el más caro" como tres unidades del más caro; X14 ignora "silencioso" y escribe "Todas vienen con nota"; X17 el
+total del turno 4 separa lo "sin anotar" aunque el cliente lo pidió.
+
+Clases que más se repiten, en los dos grupos: texto de máquina y párrafos genéricos de la FAQ, que nacen en la
+redacción del código; preferencias blandas ignoradas, que nacen en la condición libre apagada en el arnés; y modelos
+parecidos ofrecidos como el mismo.
+
+### Vuelta 1: Luna redacta sobre los bloques, FICHA 132
+
+Cambio general: `redaccion.py`. Luna recibe el mensaje literal, la charla, el pedido y un bloque por marca, y escribe
+el texto que une los bloques; el código controla que estén todos una vez y que fuera de las marcas no haya números,
+pesos ni marcas de la tienda; dos reintentos con el motivo y si no, sale el armado. Apagado por defecto:
+`FORMULARIO_REDACCION=luna`. En el issue 31, la palabra `redaccion` en casos lo prende, y `rejugar-FOTO-FUENTE`
+redacta sobre los bloques grabados sin volver a leer, que es lo barato.
 
