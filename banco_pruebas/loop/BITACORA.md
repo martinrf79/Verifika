@@ -29,6 +29,7 @@ millón de tokens de Luna:
 | 48890804051 | Guardado rearmado tras las vueltas 2 y 3 | 0,05 | 0,004 | 0,295 |
 | 48892872534 | Guardado rearmado tras la vuelta 5 | 0,05 | 0,004 | 0,299 |
 | 48895658619 | Guardado rearmado tras la vuelta 6 | 0,05 | 0,003 | 0,302 |
+| 48899102747 | Punto de partida del guardado ampliado: Y01 a Y30 y los 10 originales, 80 turnos, lectura y armado | 0,62 | 0,584 | 0,886 |
 
 ## Las vueltas
 
@@ -213,3 +214,22 @@ dice; cuando la misma frase llega como condición, K20 y K02 del grupo para arre
 producto. El cambio, mandar al dato de la columna toda frase libre que nombra una columna que el rubro tiene, arregla
 X13 y no cambia ningún turno del grupo para arreglar. Como la idea salió del guardado, se deshace, igual que la
 vuelta 4, y queda en `vuelta7_columna_nombrada.patch` por si aparece la misma falla en el grupo para arreglar.
+
+## Guardado ampliado, 11-dic, a pedido de Martín
+
+Martín pidió que la medida abarque más preguntas complejas del repo. Se sumaron 30 casos Y, de 64 turnos, sacados
+de los casetes de sonda del 25-ago, la vara de guiones, los guiones y las charlas reales del examen, todos con poco
+parecido a los mensajes del grupo para arreglar; cada charla cortada a sus primeros turnos para no pasar el tope.
+El guardado queda en 57 casos: 17 X, 30 Y y los 10 originales.
+
+Punto de partida, corrida 48899102747, leído a mano: 39 de 57, el 68 por ciento. X 14 de 17; Y 18 de 30;
+originales 7 de 10. El 90 por ciento pide 52.
+
+Las fallas de los Y, por clase, sin mirar cómo arreglarlas:
+- memoria que pierde cantidad o destino: Y01 el negro deja 1 de 2, Y04 olvida los destinos al confirmar, Y06, Y14
+  "todas las que tengas" anota 1;
+- anota sin que el cliente lo pida: Y05, D040;
+- identidad: Y13 ofrece una Acer como si fuera la HP 245 G9, Y18 ofrece el G5 de 32 sin decir que el de 27 no está;
+- dice que no tiene un dato que la ficha tiene: Y16 origen, Y22 gaming, P120;
+- pedidos vagos o charla: Y09 regateo sin respuesta, Y10 regalo con presupuesto, Y17 4K, P136 "cuál es tu nombre".
+Estas clases sí aparecen en el grupo para arreglar, así que el loop puede seguir sin mirar el guardado.
