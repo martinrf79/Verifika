@@ -1,0 +1,284 @@
+2026-12-11 01:05:24 [info     ] geo_cp_cargado                 localidades=16164 max_ngram=7
+turnos en total 258
+
+===== V1 C41 turno 1
+CLIENTE: soy jubilado, tienen descuento?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA tienda: [{'tema': 'promociones', 'puntual': 'soy jubilado, tienen descuento?'}] tope: None pago: [] dudas: [] resumen: False
+BOT: Hoy tenes descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo segun lo que mires. Contame que buscas y te digo si tiene algo especial.
+PEDIDO DESPUES: []
+
+===== M2 P133|5 turno 4
+CLIENTE: son pocos modelos dime en que tienes mas stock o tipos
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | HP | 245 G9 Core i5 16GB 512GB SSD; 2) notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; 3) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; 4) notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD | Lo ultimo que le mostramos: notebook | HP | 245 G9 Core i5 16GB 512GB SSD; notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD | Pregunta que le hicimos y espera respuesta: ¿Buscás alguna marca, precio o característica? ¿Me confirmás cuántos notebook y a dónde
+  LUNA linea 1: listar rubro=cualquiera nombrado=None cant=1 dest=None conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Tenemos 22 rubros, con cuántos modelos hay de cada uno: notebook 57; ssd 54; memoria ram 47; almacenamiento externo 36; mouse 26; teclado 24; auriculares 23; monitor 22; procesador 19; placa de video 18; gabinete 15; cooler 13; silla gamer 13; motherboard 12; microfono 12; parlante 12; fuente 11; router 11; impresora 10; cargador 10; webcam 9; tablet 9.
+
+¿De qué rubro te muestro modelos?
+PEDIDO DESPUES: []
+
+===== V1 J05 turno 1
+CLIENTE: un disco externo de 2 teras
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: pedir rubro=almacenamiento externo nombrado=disco externo cant=1 dest=None conds=['capacidad_gb:2000'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Almacenamiento externo: Kingston DataTraveler Exodia 2TB: $16.500 c/u. También: Kingston DataTraveler Exodia 4TB a $18.500; SanDisk Ultra Flair 2TB a $19.500.
+
+¿Te sumo al pedido 1 Kingston DataTraveler Exodia 2TB?
+PEDIDO DESPUES: []
+
+===== V1 C42 turno 1
+CLIENTE: quiero una notebook con 64 GB de RAM por menos de 200 mil
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: pedir rubro=notebook nombrado=None cant=1 dest=None conds=['ram_gb:64', 'precio:200000'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: No tengo notebook con ram gb desde 64, precio hasta $200.000.
+PEDIDO DESPUES: []
+
+===== M1 P131|9 turno 7
+CLIENTE: y una memoria ram de 16 negro, 2 unidades
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync; 1 teclado | Logitech | K380; 1 ssd | Samsung | 980 1TB | Ofrecido, con numero: 1) mouse | Genius | DX-110; 2) mouse | Logitech | M170; 3) mouse | Genius | NX-7000; 4) mouse | Logitech | G203 Lightsync; 5) teclado | Logitech | K380; 6) teclado | Keychron | K2; 7) teclado | Logitech | MX Keys S; 8) ssd | Samsung | 980 1TB | Lo ultimo que le mostramos: ssd | Samsung | 980 1TB | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: nada | Condici
+  LUNA linea 1: pedir rubro=memoria ram nombrado=None cant=2 dest=None conds=['capacidad_gb:16', 'color:negro'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.
+
+Total: $218.500. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 2 Kingston Fury Beast DDR4 3200 16GB?
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1', 'ssd | Samsung | 980 1TB x1']
+
+===== M1 P133|7 turno 3
+CLIENTE: o sea solo 3 y las otras 145 tipos?
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | HP | 245 G9 Core i5 16GB 512GB SSD; 2) notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; 3) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD | Lo ultimo que le mostramos: notebook | HP | 245 G9 Core i5 16GB 512GB SSD; notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: cuantos tipos tienes | Condiciones vigentes por rubro: ni
+  LUNA linea 1: consultar rubro=notebook nombrado=None cant=1 dest=None conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: ['no hay acuerdo en cantidad o destino de notebook'] resumen: None
+BOT: Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500.
+
+¿Me confirmás cuántos notebook y a dónde van?
+PEDIDO DESPUES: []
+
+===== V1 K03 turno 1
+CLIENTE: dos auriculares y dos mouse, los mas baratos, sumame todo con envio a Cordoba capital
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: pedir rubro=auriculares nombrado=None cant=2 dest=Cordoba capital conds=[] consulta=[]
+  LUNA linea 2: pedir rubro=mouse nombrado=None cant=2 dest=Cordoba capital conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: True
+BOT: Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Te propongo: 2 Redragon Zeus X, $115.000 para Cordoba capital; 2 Genius DX-110, $17.000 para Cordoba capital. Cuentas: Cordoba capital: productos $132.000, envío $6.000. Total de productos: $132.000. Total con envío: $138.000.
+
+¿Te sumo al pedido 2 Redragon Zeus X y 2 Genius DX-110?
+PEDIDO DESPUES: []
+
+===== V1 C18 turno 1
+CLIENTE: tenes auriculares JBL y cuanto sale mandarlos a Cordoba?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=auriculares nombrado=JBL cant=1 dest=None conds=['marca:JBL'] consulta=['precio']
+  LUNA tienda: [{'tema': 'costo_envio', 'puntual': 'cuanto sale mandarlos a Cordoba'}] tope: None pago: [] dudas: [] resumen: False
+BOT: Auriculares: JBL Tune 510BT: $78.000 c/u. También: JBL Tune 520BT a $87.500; JBL Quantum 200 a $99.000.
+
+Envio a CABA y GBA 3000 pesos. Interior segun localidad entre 5000 y 12000 pesos. Envio gratis en compras superiores a 250000 pesos.
+PEDIDO DESPUES: []
+
+===== M1 P136|6 turno 1
+CLIENTE: ola quien esta ahi
+MEMORIA QUE VIO LUNA: vacia
+  LUNA tienda: [{'tema': 'contacto_humano', 'puntual': 'quien esta ahi'}] tope: None pago: [] dudas: [] resumen: None
+BOT: Si, te puedo derivar con una persona del equipo. Contame brevemente tu consulta asi la paso con todo el contexto y te contactan a la brevedad.
+PEDIDO DESPUES: []
+
+===== M3 P131|9 turno 8
+CLIENTE: total actualizado
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync; 1 teclado | Logitech | K380 | Ofrecido, con numero: 1) teclado | Keychron | K2; 2) teclado | Logitech | MX Keys S; 3) ssd | Samsung | 980 1TB; 4) ssd | Samsung | 980 2TB; 5) ssd | Samsung | 980 PRO 1TB; 6) memoria ram | Kingston | Fury Beast DDR4 3200 8GB; 7) memoria ram | Patriot | Viper DDR4 3200 8GB; 8) memoria ram | Kingston | Fury Beast DDR4 3200 16GB | Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 8GB; memoria ram | Patriot | Viper DDR4 3200 8GB; memoria ram | Kingston | Fury Beast DD
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: True
+BOT: Tu pedido hasta acá: 1 Logitech G203 Lightsync, $37.500; 1 Logitech K380, $55.000. Sin anotar todavía: 2 Kingston Fury Beast DDR4 3200 8GB, $69.000. Total del pedido: $92.500. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $161.500.
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1']
+
+===== V1 C28 turno 1
+CLIENTE: si no hay G502 Hero en negro, pasame el G305
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=mouse nombrado=G502 Hero cant=1 dest=None conds=['color:Negro'] consulta=['color', 'precio']
+  LUNA linea 2: pedir rubro=mouse nombrado=G305 cant=1 dest=None conds=['color:Negro'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Mouse: Logitech G502 Hero: $70.000 c/u. Lo que pediste de color: la ficha dice Blanco. color: Blanco.
+
+Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: color Negro.
+PEDIDO DESPUES: ['mouse | Logitech | G305 Lightspeed x1']
+
+===== M1 P131|9 turno 9
+CLIENTE: pero te pedi algo mas verdad
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync; 1 teclado | Logitech | K380; 1 ssd | Samsung | 980 1TB | Ofrecido, con numero: 1) mouse | Logitech | G203 Lightsync; 2) teclado | Logitech | K380; 3) teclado | Keychron | K2; 4) teclado | Logitech | MX Keys S; 5) ssd | Samsung | 980 1TB; 6) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 7) memoria ram | Patriot | Viper DDR4 3200 16GB; 8) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB | Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 16GB; memoria ram | Patriot | Viper DDR4 3200 16GB; m
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: ¿Querés sumar algo más al pedido o lo cerramos?
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1', 'ssd | Samsung | 980 1TB x1']
+
+===== V1 K12 turno 1
+CLIENTE: tenes celulares samsung o iphone?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=fuera nombrado=None cant=1 dest=None conds=['marca:Samsung o iphone'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Celulares samsung o iphone: no lo vendemos. Si te sirve, tenemos tablet.
+PEDIDO DESPUES: []
+
+===== V1 C10 turno 1
+CLIENTE: cuanto sale el envio a Posadas?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA tienda: [{'tema': 'costo_envio', 'puntual': 'cuanto sale el envio a Posadas?'}] tope: None pago: [] dudas: [] resumen: False
+BOT: Si, llegamos a todo el pais. A CABA y GBA el envio sale $3.000; al interior depende de la provincia: pasame tu provincia o codigo postal y te digo la tarifa exacta. Y un dato: superando los $250.000 el envio te queda gratis. A donde te lo mandariamos?
+PEDIDO DESPUES: []
+
+===== M2 P131|9 turno 9
+CLIENTE: pero te pedi algo mas verdad
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync; 1 teclado | Logitech | K380; 1 ssd | Samsung | 980 1TB | Ofrecido, con numero: 1) teclado | Logitech | K380; 2) teclado | Keychron | K2; 3) teclado | Logitech | MX Keys S; 4) teclado | Logitech | G915 TKL; 5) ssd | Samsung | 980 1TB; 6) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 7) memoria ram | Patriot | Viper DDR4 3200 16GB; 8) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB | Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 16GB; memoria ram | Patriot | Viper DDR4 3200 16GB; memor
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: True
+BOT: Tu pedido hasta acá: 1 Logitech G203 Lightsync, $37.500; 1 Logitech K380, $55.000; 1 Samsung 980 1TB, $44.000. Sin anotar todavía: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Total del pedido: $136.500. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $218.500.
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1', 'ssd | Samsung | 980 1TB x1']
+
+===== M1 P131|9 turno 4
+CLIENTE: el k380 negro sumalo
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync | Ofrecido, con numero: 1) mouse | Genius | DX-110; 2) mouse | Logitech | M170; 3) mouse | Genius | NX-7000; 4) mouse | Logitech | G203 Lightsync; 5) teclado | Logitech | K380; 6) teclado | Keychron | K2; 7) teclado | Logitech | MX Keys S | Lo ultimo que le mostramos: teclado | Logitech | K380; teclado | Keychron | K2; teclado | Logitech | MX Keys S | Pregunta que le hicimos y espera respuesta: ¿Te sumo al pedido 1 Logitech K380? | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: nada | Cond
+  LUNA linea 1: pedir rubro=teclado nombrado=Logitech K380 cant=1 dest=None conds=['color:Negro'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Teclado: Logitech K380: $55.000 c/u. Cumple lo que pediste: color Negro.
+
+Total del pedido: $92.500. El envío te lo cotizo cuando me digas la localidad.
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1']
+
+===== M1 P133|7 turno 7
+CLIENTE: dame un precio intermedio
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; 2) notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD; 3) procesador | Intel | Core i3-12100F; 4) procesador | Intel | Core i3-14100F; 5) procesador | AMD | Ryzen 5 5500; 6) procesador | Intel | Core i9-14900K; 7) procesador | AMD | Ryzen 9 7900X; 8) procesador | Intel | Core i7-14700KF | Lo ultimo que le mostramos: procesador | Intel | Core i3-12100F; procesador | Intel | Core i3-14100F; procesador | AMD | Ryzen 5 5500; procesador | Intel | Core i9-14900K; procesador | 
+  LUNA linea 1: consultar rubro=cualquiera nombrado=None cant=1 dest=None conds=[] consulta=['precio']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Para vos: procesador Intel Core i3-12100F: $95.000 c/u.
+PEDIDO DESPUES: []
+
+===== M3 P129|2 turno 1
+CLIENTE: que garantia tiene el mouse logitech g203?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=mouse nombrado=Logitech G203 cant=1 dest=None conds=[] consulta=['garantia_meses']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Mouse: Logitech G203 Lightsync: $37.500 c/u.
+
+Garantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.
+PEDIDO DESPUES: []
+
+===== M3 P136|6 turno 4
+CLIENTE: Quiero saber si tenes productos con partes de estados unidos
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: nada | Lo ultimo que le mostramos: nada | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: Cual es tu nombre | Condiciones vigentes por rubro: ninguna | Tope: no dijo | </estado_de_la_charla> | 
+  LUNA tienda: [{'tema': 'origen_procedencia', 'puntual': 'Quiero saber si tenes productos con partes de estados unidos'}] tope: None pago: [] dudas: [] resumen: False
+BOT: Trabajamos productos importados y nacionales segun la marca y el modelo; la procedencia figura en la ficha de cada uno. Decime cual te interesa y te la confirmo, no te la invento.
+PEDIDO DESPUES: []
+
+===== M1 P133|7 turno 2
+CLIENTE: cuantos tipos tienes
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | HP | 245 G9 Core i5 16GB 512GB SSD; 2) notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; 3) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD | Lo ultimo que le mostramos: notebook | HP | 245 G9 Core i5 16GB 512GB SSD; notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: nada | Condiciones vigentes por rubro: ninguna | Tope: no
+  LUNA tienda: [{'tema': 'stock_disponibilidad', 'puntual': 'cuantos tipos tienes'}] tope: None pago: [] dudas: [] resumen: None
+BOT: La disponibilidad la confirmo en el momento contra el catalogo. Decime que producto buscas y te digo si esta disponible. Si esta sin stock, podemos tomar reserva con sena del 20 por ciento.
+PEDIDO DESPUES: []
+
+===== M2 P133|7 turno 6
+CLIENTE: procesadores cual es el mas caro y el mas barato con envio gratis
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | HP | 245 G9 Core i5 16GB 512GB SSD; 2) notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; 3) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; 4) notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD | Lo ultimo que le mostramos: notebook | HP | 245 G9 Core i5 16GB 512GB SSD; notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD | Pregunta que le hicimos y espera respuesta: ¿De qué rubro te muestro modelos?
+  LUNA linea 1: listar rubro=procesador nombrado=None cant=1 dest=None conds=['otra:envio gratis'] consulta=[]
+  LUNA linea 2: listar rubro=procesador nombrado=None cant=1 dest=None conds=['otra:envio gratis'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: De procesador tengo 19 modelos, de $95.000 a $1.120.500, de 2 marcas: Intel, AMD. Los más económicos: Intel Core i3-12100F a $95.000; Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000; AMD Ryzen 5 5600 a $181.000.
+
+¿Buscás alguna marca, precio o característica?
+PEDIDO DESPUES: []
+
+===== M1 P133|7 turno 8
+CLIENTE: tienes alguno con partes de aluminio para mas durabilidad
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; 2) notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD; 3) procesador | Intel | Core i3-12100F; 4) procesador | Intel | Core i3-14100F; 5) procesador | AMD | Ryzen 5 5500; 6) procesador | Intel | Core i9-14900K; 7) procesador | AMD | Ryzen 9 7900X; 8) procesador | Intel | Core i7-14700KF | Lo ultimo que le mostramos: procesador | Intel | Core i3-12100F | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turn
+  LUNA linea 1: consultar rubro=cualquiera nombrado=None cant=1 dest=None conds=['material:partes de aluminio', 'otra:para mas durabilidad'] consulta=['material']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Sobre "partes de aluminio", "para mas durabilidad": la ficha no lo dice. ¿De qué producto me preguntás?
+PEDIDO DESPUES: []
+
+===== V1 C21 turno 2
+CLIENTE: sumame todo y pago 70 por ciento transferencia y 30 por ciento Mercado Pago
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G305 Lightspeed; 1 teclado | Logitech | K120 | Ofrecido, con numero: 1) mouse | Logitech | G305 Lightspeed; 2) teclado | Logitech | K120 | Lo ultimo que le mostramos: mouse | Logitech | G305 Lightspeed; teclado | Logitech | K120 | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: nada | Condiciones vigentes por rubro: ninguna | Tope: no dijo | </estado_de_la_charla> | 
+  LUNA tienda: [] tope: None pago: [{'medio': 'transferencia', 'porcentaje': 70}, {'medio': 'Mercado Pago', 'porcentaje': 30}] dudas: [] resumen: True
+BOT: Pago anotado: transferencia 70 por ciento, Mercado Pago 30 por ciento.
+
+Tu pedido hasta acá: 1 Logitech G305 Lightspeed, $80.500; 1 Logitech K120, $14.500. Cuentas: productos $95.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $95.000. Pago: transferencia $59.850; Mercado Pago $28.500.
+PEDIDO DESPUES: ['mouse | Logitech | G305 Lightspeed x1', 'teclado | Logitech | K120 x1']
+
+===== M3 P136|6 turno 5
+CLIENTE: de las memorias ram
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: nada | Lo ultimo que le mostramos: nada | Pregunta que le hicimos y espera respuesta: ninguna | Datos del cliente: no dio | Lo que pregunto el cliente en el turno anterior: Quiero saber si tenes productos con partes de estados unidos | Condiciones vigentes por rubro: ninguna | Tope: no dijo | </estado_de_la_charla> | 
+  LUNA linea 1: consultar rubro=memoria ram nombrado=None cant=1 dest=None conds=[] consulta=['origen']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.
+PEDIDO DESPUES: []
+
+===== M1 P131|9 turno 10
+CLIENTE: el ssd cambialo por el de 2tb
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: 1 mouse | Logitech | G203 Lightsync; 1 teclado | Logitech | K380; 1 ssd | Samsung | 980 1TB | Ofrecido, con numero: 1) mouse | Logitech | G203 Lightsync; 2) teclado | Logitech | K380; 3) teclado | Keychron | K2; 4) teclado | Logitech | MX Keys S; 5) ssd | Samsung | 980 1TB; 6) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 7) memoria ram | Patriot | Viper DDR4 3200 16GB; 8) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB | Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 16GB; memoria ram | Patriot | Viper DDR4 3200 16GB; m
+  LUNA linea 1: cambiar rubro=ssd nombrado=Samsung 980 1TB cant=1 dest=None conds=['capacidad_gb:2000'] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Ssd: Samsung 980 2TB: $50.500 c/u.
+
+Total del pedido: $143.000. El envío te lo cotizo cuando me digas la localidad.
+PEDIDO DESPUES: ['mouse | Logitech | G203 Lightsync x1', 'teclado | Logitech | K380 x1', 'ssd | Samsung | 980 2TB x1']
+
+===== V1 K04 turno 1
+CLIENTE: el mouse mas liviano y el teclado mas barato, los dos a Rosario, cuanto es todo?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: pedir rubro=mouse nombrado=None cant=1 dest=Rosario conds=[] consulta=[]
+  LUNA linea 2: pedir rubro=teclado nombrado=None cant=1 dest=Rosario conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: True
+BOT: Mouse: Logitech G Pro Wireless: $186.000 c/u. También: Razer Naga V2 Pro a $302.500; Logitech G502 X a $140.500.
+
+Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.
+
+Te propongo: 1 Logitech G Pro Wireless, $186.000 para Rosario; 1 Genius KB-110X, $12.000 para Rosario. Cuentas: Rosario: productos $198.000, envío $6.000. Total de productos: $198.000. Total con envío: $204.000.
+
+¿Te sumo al pedido 1 Logitech G Pro Wireless y 1 Genius KB-110X?
+PEDIDO DESPUES: []
+
+===== V1 C24 turno 1
+CLIENTE: teclado y mouse, los dos lo mas baratos posible
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: pedir rubro=teclado nombrado=None cant=1 dest=None conds=[] consulta=[]
+  LUNA linea 2: pedir rubro=mouse nombrado=None cant=1 dest=None conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Total: $20.500. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 1 Genius KB-110X y 1 Genius DX-110?
+PEDIDO DESPUES: []
+
+===== M1 P129|2 turno 1
+CLIENTE: que garantia tiene el mouse logitech g203?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=mouse nombrado=Logitech G203 cant=1 dest=None conds=[] consulta=['garantia_meses', 'garantia_detalle']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: None
+BOT: Mouse: Logitech G203 Lightsync: $37.500 c/u.
+
+Garantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.
+PEDIDO DESPUES: []
+
+===== M2 P133|7 turno 2
+CLIENTE: cuantos tipos tienes
+MEMORIA QUE VIO LUNA: <estado_de_la_charla> | Pedido anotado: nada | Ofrecido, con numero: 1) notebook | HP | 245 G9 Core i5 16GB 512GB SSD; 2) notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; 3) notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; 4) notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD | Lo ultimo que le mostramos: notebook | HP | 245 G9 Core i5 16GB 512GB SSD; notebook | Lenovo | IdeaPad 3 Core i5 16GB 512GB SSD; notebook | Acer | Aspire 5 Core i5 16GB 512GB SSD; notebook | Asus | Vivobook 15 Core i5 16GB 512GB SSD | Pregunta que le hicimos y espera respuesta: ¿Buscás alguna marca, precio o ca
+  LUNA linea 1: listar rubro=notebook nombrado=None cant=1 dest=None conds=[] consulta=[]
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: De notebook tengo 57 modelos, de $693.000 a $3.100.500, de 5 marcas: HP, Lenovo, Acer, Asus, Dell. Los más económicos: HP 245 G9 Core i5 16GB 512GB SSD a $693.000; Lenovo IdeaPad 3 Core i5 16GB 512GB SSD a $727.500; Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.
+
+¿Buscás alguna marca, precio o característica?
+PEDIDO DESPUES: []
+
+===== V1 C38 turno 1
+CLIENTE: cuanto sale la Kingston Fury Beast DDR4 16GB?
+MEMORIA QUE VIO LUNA: vacia
+  LUNA linea 1: consultar rubro=memoria ram nombrado=Kingston Fury Beast DDR4 16GB cant=1 dest=None conds=['marca:Kingston', 'capacidad_gb:16', 'otra:DDR4'] consulta=['precio']
+  LUNA tienda: [] tope: None pago: [] dudas: [] resumen: False
+BOT: Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. DDR4: sí, figura en el nombre del modelo.
+PEDIDO DESPUES: []
