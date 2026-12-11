@@ -25,6 +25,7 @@ millón de tokens de Luna:
 | 48882073385 | Vuelta 1, forma a: redacción sobre 181 turnos grabados | 0,15 | 0,028 | 0,186 |
 | 48883501188 | Vuelta 1, forma b: la FAQ general opcional | 0,10 | 0,026 | 0,211 |
 | 48884505452 | Vuelta 1, forma c: tres veces los mismos 181 turnos | 0,15 | 0,077 | 0,288 |
+| 48888209723 | Guardado rearmado sobre sus lecturas, con condición libre y redacción | 0,15 | 0,003 | 0,291 |
 
 ## Las vueltas
 
@@ -82,3 +83,22 @@ Frena en un test: `test_recorrido.py::test_d015` pide la frase literal "Todas vi
 dice "En todas, RAM: 16 GB". Por CLAUDE.md un test no se cambia sin Martín: el cambio queda en
 `vuelta2_rotulos.patch`, sin aplicar.
 
+
+## Medida sobre el guardado, 11-dic
+
+Corrida 48888209723: las lecturas grabadas de X01 a X17 pasan por el armado de hoy, con la condición libre encendida
+y la redacción de la vuelta 1. Costó 0,003 dólares.
+
+Bien 9 de 17, antes 8: X02, X03, X06, X07, X09, X10, X11, X15, X16. Sube X06: ahora dice qué silla es reclinable
+según la ficha y dice que no tiene el dato de los 180 grados, el apoyapiés y la altura.
+
+Mejoran en sinceridad sin llegar a bien: X05 dice que no tiene el dato de la diferencia; X08 turno 2 dice que no tiene
+confirmado si puede apartarlo; X14 ahora encuentra el mouse silencioso por la condición libre.
+
+Siguen mal: X01 garantía genérica y "Todas vienen con extra"; X04 no propone nada ante el tope; X05 ofrece la Ti Super
+como 4070 Super; X08 "Cumple lo que pediste: etiqueta" y la reserva no se hace; X12 lee mal el pedido; X13 la redacción
+dice que no tiene el origen y la ficha sí lo dice, Taiwan o China según línea, la condición libre lo da como que
+ninguna ficha lo dice; X14 "Todas vienen con nota"; X17 turno 4 el total separado.
+
+Lectura: la redacción no inventó nada en los 22 turnos. Lo que falta para el 90 está casi todo en la comprensión y el
+armado, no en la redacción.
