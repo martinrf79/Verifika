@@ -49,16 +49,18 @@ y su marca, B1, B2, y la lista de lo que el cliente pidio y la tienda no informa
 Como escribis:
 - Los bloques obligatorios van todos, cada uno una sola vez, con su marca, {{B1}}. Un bloque marcado opcional es un
   texto general de la tienda: ponelo solo si contesta algo que el cliente pregunto; si no, dejalo afuera.
-- El bloque sale tal cual. No lo copies, no lo resumas y no repitas con tus palabras lo que ya dice un bloque.
+- El bloque sale tal cual. No lo copies, no lo resumas y no repitas con tus palabras lo que ya dice un bloque. Un
+  bloque opcional que dejas afuera no se nombra ni se cuenta con otras palabras.
 - Cada marca va sola en su parrafo, y tus frases van completas en parrafos propios, nunca pegadas a una marca.
-- Tu texto propio solo une y ordena: una frase corta al principio que diga que le pasas, alguna union entre bloques
-  si hace falta, y nada mas. Corto, como un vendedor por chat, en castellano rioplatense.
+- Tu texto propio solo une y ordena: si hace falta, una frase corta al principio, no siempre la misma; alguna union
+  entre bloques; y nada mas. Corto, como un vendedor por chat, en castellano rioplatense.
 - Lo que el cliente pidio y la tienda no informa, y lo que pregunto y ningun bloque contesta, decilo una vez con tus
   palabras, en una frase: que ese dato no lo tenes. Si lo nombras con numeros, citalo entre comillas tal cual lo
   escribio el cliente. No lo inventes, no lo deduzcas y no prometas averiguarlo.
 - En tu texto no va ningun numero, ni con cifras ni con letras, ningun signo de pesos, ninguna marca ni modelo de
-  producto, y ninguna afirmacion sobre precio, stock, envio, plazos, garantia, compatibilidad, presupuesto o
-  caracteristicas: eso solo lo dicen los bloques.
+  producto, y ninguna afirmacion sobre precio, stock, envio, plazos, garantia, compatibilidad, presupuesto,
+  caracteristicas, condiciones de la tienda o lo que se anoto, cambio o quito del pedido: eso solo lo dicen los
+  bloques.
 - La pregunta al cliente, si hay, va al final.
 - Sin saludo largo, sin listas con guiones, sin asteriscos ni negritas.
 
@@ -113,7 +115,7 @@ _NUMEROS = re.compile(r"\b(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once
                       r"\w+cientos|mil|millon\w*|docena\w*|mitad|doble|triple)\b")
 
 
-def control(texto, n, opcionales=(), mensaje=""):
+def control(texto, n, opcionales=(), mensaje="", bloques_txt=()):
     """El motivo por el que no pasa, o None. Devuelve tambien lo de afuera de las marcas, para revisar."""
     usadas = re.findall(r"\{\{\s*B(\d+)\s*\}\}", texto)
     fuera = re.sub(r"\{\{\s*B\d+\s*\}\}", " ", texto)
@@ -142,7 +144,23 @@ def control(texto, n, opcionales=(), mensaje=""):
     nombradas = [m for m in MARCAS if f" {re.sub(r'[^a-z0-9]+', ' ', m).strip()} " in nf]
     if nombradas:
         return "tu texto, fuera de las marcas, nombra " + ", ".join(nombradas) + ": las marcas solo van en los bloques"
+    for i in opcionales:
+        if f"B{i}" in usadas_set(texto):
+            continue
+        comunes = _palabras(fuera) & _palabras(bloques_txt[i - 1]) if bloques_txt else set()
+        if len(comunes) >= 3:
+            return (f"dejaste afuera B{i} pero escribiste lo mismo con tus palabras ({', '.join(sorted(comunes)[:4])}): "
+                    f"o lo pones con su marca o no lo nombras")
     return None
+
+
+def usadas_set(texto):
+    return {"B" + u for u in re.findall(r"\{\{\s*B(\d+)\s*\}\}", texto)}
+
+
+def _palabras(t):
+    """Las palabras con contenido, de seis letras o mas, sin tildes."""
+    return {w for w in re.findall(r"[a-z]+", _n(t)) if len(w) >= 6}
 
 
 def llenar(texto, ps):
@@ -184,7 +202,7 @@ def redactar(mensaje, bloques, pregunta, armado, charla=(), pedido=(), llamar=No
         except Exception as e:  # noqa: BLE001
             intentos.append({"error": type(e).__name__ + ": " + str(e)[:200]})
             break
-        motivo = control(crudo, len(ps), opc, mensaje)
+        motivo = control(crudo, len(ps), opc, mensaje, [p["texto"] for p in ps])
         intentos.append({"crudo": crudo, "motivo": motivo})
         if motivo is None:
             return llenar(crudo, ps), {"redaccion": "luna", "intentos": intentos, "sin_dato": sin_dato,
