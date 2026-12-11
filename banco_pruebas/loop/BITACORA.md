@@ -22,6 +22,9 @@ millón de tokens de Luna:
 | Corrida | Qué | Tope pedido | Gastado estimado | Acumulado Luna |
 | --- | --- | --- | --- | --- |
 | 48880586428 | Punto de partida del guardado: X01 a X17, 22 turnos, lectura y armado | 0,35 | 0,158 | 0,158 |
+| 48882073385 | Vuelta 1, forma a: redacción sobre 181 turnos grabados | 0,15 | 0,028 | 0,186 |
+| 48883501188 | Vuelta 1, forma b: la FAQ general opcional | 0,10 | 0,026 | 0,211 |
+| 48884505452 | Vuelta 1, forma c: tres veces los mismos 181 turnos | 0,15 | 0,077 | 0,288 |
 
 ## Las vueltas
 
@@ -46,4 +49,36 @@ el texto que une los bloques; el código controla que estén todos una vez y que
 pesos ni marcas de la tienda; dos reintentos con el motivo y si no, sale el armado. Apagado por defecto:
 `FORMULARIO_REDACCION=luna`. En el issue 31, la palabra `redaccion` en casos lo prende, y `rejugar-FOTO-FUENTE`
 redacta sobre los bloques grabados sin volver a leer, que es lo barato.
+
+Medido sobre 181 turnos grabados del grupo arreglar, RA1, Gemini y V1, redactando sin volver a leer:
+
+- Forma a, todos los bloques obligatorios: pasa el control casi siempre, pero Luna repite con sus palabras lo que ya
+  dice un bloque y escribe conclusiones, "dieciséis GB" en letras para esquivar el control de números, "dentro de tu
+  presupuesto", "viene en su caja sellada". Más largo que el armado. No sirve así.
+- Forma b: la FAQ general es opcional, lo que la tienda no informa va en una lista aparte para que Luna lo diga una
+  vez, y el control también rechaza números escritos con letras. 181 de 181 pasan. Aparecen dos fallas nuevas: C13
+  deja afuera el bloque de reventa y lo escribe con sus palabras, y K11 dice "te anoto el teclado".
+- Forma c: el control rechaza el bloque opcional contado con otras palabras, por las palabras largas que comparte, y
+  el texto propio no habla del pedido. Tres corridas: 542 de 543 pasan el control, una sale con el armado.
+
+Revisado a mano en las tres corridas: el texto propio de Luna queda en una frase de apertura y, cuando hace falta, una
+sola frase de "no tengo el dato de..." que reemplaza las frases de máquina "Sobre ...: la ficha no lo dice". Ningún
+dato inventado en lo revisado. "Te dejo anotado" aparece en tres turnos y en los tres el código sí lo había anotado.
+Lo que no cambia: Luna deja afuera la FAQ general solo en el 4 por ciento de los turnos, y la jerga de los bloques
+sigue, porque está dentro de las marcas. La redacción suma unos dos segundos por turno y una décima de centavo.
+
+Veredicto: no peor que el armado en ningún turno revisado, mejor en los que tienen algo sin dato. Queda prendible con
+`redaccion` en el issue 31. Falta verlo sobre el guardado.
+
+### Vuelta 2: cómo se dice un dato de la ficha — en espera del ok de Martín
+
+Cambio general: una tabla con el rótulo y la unidad de cada columna de la ficha, que es un dato del esquema, y tres
+frases: "Garantía: 24 meses", "En todas, RAM: 16 GB", y, cuando lo preguntado cambia entre las opciones, el dato de
+cada una. "Cumple lo que pediste" ya no repite el nombre ni lo que se contesta abajo. Gratis, sobre lo grabado: 32
+turnos cambian de 310, todos en la forma; ningún pedido cambia. Sale "capacidad gb: ..., 8" y entra "Capacidad: ...,
+8 GB"; sale "Cumple lo que pediste: etiqueta 27gp850"; en X05 aparece la memoria de video de cada placa.
+
+Frena en un test: `test_recorrido.py::test_d015` pide la frase literal "Todas vienen con ram 16 GB". El texto nuevo
+dice "En todas, RAM: 16 GB". Por CLAUDE.md un test no se cambia sin Martín: el cambio queda en
+`vuelta2_rotulos.patch`, sin aplicar.
 

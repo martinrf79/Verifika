@@ -102,6 +102,8 @@ def foto():
     # 3. las corridas del arnes por el issue 31, con sus lecturas crudas y la memoria turno a turno
     for ruta in sorted(glob.glob(os.path.join(SALIDAS, "arnes_*.json"))):
         d = json.load(open(ruta, encoding="utf-8"))
+        if "turnos" not in d:  # las corridas de solo redaccion no traen lecturas
+            continue
         etiqueta = ("gem" if d.get("proveedor") == "gemini" else "luna") + "_" + os.path.basename(ruta)[6:-5]
         caso, estado = None, None
         for t in d["turnos"]:
