@@ -232,4 +232,4 @@ Las fallas de los Y, por clase, sin mirar cómo arreglarlas:
 - identidad: Y13 ofrece una Acer como si fuera la HP 245 G9, Y18 ofrece el G5 de 32 sin decir que el de 27 no está;
 - dice que no tiene un dato que la ficha tiene: Y16 origen, Y22 gaming, P120;
 - pedidos vagos o charla: Y09 regateo sin respuesta, Y10 regalo con presupuesto, Y17 4K, P136 "cuál es tu nombre".
-Estas clases sí aparecen en el grupo para arreglar, así que el loop puede seguir sin mirar el guardado.
+La memoria que pierde cantidad y el dato que se niega ya se vieron en el grupo para arreglar, K16, K04 y C27; las otras clases hay que buscarlas ahí antes de tocarlas.
