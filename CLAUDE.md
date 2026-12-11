@@ -42,6 +42,14 @@ mal se separa en entendió mal, olvidó o inventó. El diseño del arnés que lo
 proyectos, está en `arquitectura/ARNES.md`. Martín le dio el ok el 6-dic: es el plan, y lo de abajo queda como historia hasta que el
 arnés pase a producción.
 
+**Cómo se mide y qué se trabaja, Martín, 11-dic. Gana sobre todo lo de abajo que diga otra cosa.** La vara automática y
+el oro no deciden si un cambio entra: no sirvieron. Se mide contra las dos fuentes de verdad, con la prioridad 1 y los
+cuatro casilleros de arriba; repreguntar cuando hace falta y decir "no tengo ese dato" están bien. Se revisa turno por
+turno dentro del flujo, qué recibió Luna, qué devolvió, qué hizo el código y qué leyó el cliente, con tres corridas por
+cambio. Se trabaja sobre el bot del banco, `banco_pruebas/formulario/`, no sobre el de WhatsApp. El plan es la FICHA 132,
+`arquitectura/FICHA_132_luna_redacta_sin_llenar_datos.md`: Luna redacta y no llena ningún dato; el código pone los datos
+y decide la plata, el stock y el pedido. Los tests de la batería quedan como candado de lo que ya anda.
+
 ### El flujo de un mensaje, desde el 17-nov
 
 Por orden de Martín, el turno lo contesta el flujo nuevo de dos llamadas, `app/core/flujo/nuevo/`, FICHA 101. El agente
@@ -75,15 +83,16 @@ con el esqueleto, `arquitectura/ESQUELETO.md`. Desde el 6-dic el plan es la FICH
 y `git log` cuenta el orden. Nada se informa como robusto sin decir con qué entradas se probó y con cuáles no. Se sigue
 el orden de `PENDIENTE.md`, y el bot sigue con la FICHA 102. Cada arreglo queda en producción.
 
-El resto está en `PENDIENTE.md`. Cada arreglo se mide con `tests/test_flujo_nuevo.py` sin modelo y con corridas de
-`segunda.py --correr`. Si el código cambia lo que lee el modelo, se graba una corrida nueva.
+El resto está en `PENDIENTE.md`. Desde el 11-dic, el plan de la FICHA 126 y la vara de este apartado quedan como
+historia: manda la FICHA 132 y la forma de medir de arriba.
 
 ### Qué es parche, y cómo no se cae en eso
 
 - **Un arreglo corrige la causa donde vive, y cubre la clase entera.** La prueba: si mañana llega la misma
   falla dicha de otra forma, ¿queda cubierta sin tocar nada?
-- **No se juzga a ojo: se mide.** Un cambio que mueve sólo el caso que lo motivó es parche y no entra. Lo decide
-  `tests/test_flujo_nuevo.py` y la corrida final con el modelo, no la sesión.
+- **Se mide, no se cree.** Un cambio que mueve sólo el caso que lo motivó es parche y no entra. Lo decide la revisión
+  turno por turno con los cuatro casilleros, en tres corridas y con charlas que la sesión no escribió, no la impresión
+  de la sesión.
 - **No se suma un campo, una pregunta o una capa nueva por cada falla.** Ese es el patrón que trajo la
   maraña. Lo que falla seguido, se le achica al modelo.
 - **Si para que pase un caso hay que cambiar un test, sumar una palabra a una lista o poner un umbral, se para
