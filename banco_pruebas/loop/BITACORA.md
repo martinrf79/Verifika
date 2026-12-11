@@ -192,3 +192,23 @@ Rejuego gratis: 25 turnos de 310 cambian en el grupo para arreglar, 4 de 74 en e
 Quedan a la vista dos fallas que ya estaban, de la lectura y la memoria, no de esta vuelta: C55 "me gusta el G305"
 anota el mouse, y K16 deja 1 Genius DX-110 cuando eran 2. Antes no se veían; ahora el cliente puede corregirlas.
 Tests del arnés: 76 pasan. Sin gasto.
+
+## Medida tras la vuelta 6, 11-dic, corrida 48895658619
+
+Rearmado de las lecturas grabadas del guardado con el código de hoy, redacción y libre con Luna. Gasto 0,0030.
+Leído a mano: 14 de 17 bien, dos de ellos justos.
+- Mejoran: X04 ahora propone y dice que se pasa del tope de 400 mil, cosa que no tiene arreglo porque dos tablets
+  ya pasan el tope; falta repartir el pago 70 y 30. X08 dice que quedó reservado y que no tiene el dato de si se
+  puede retirar el sábado. X12 lee bien los tres más baratos y el más caro; ese cambio viene de la parte que Luna
+  vuelve a leer en cada corrida, no de una vuelta, y no lo cuento como logro del loop.
+- Siguen mal: X05, ofrece la 4070 Ti Super como si fuera la 4070 Super y no contesta la diferencia. X13, dice que no
+  tiene el dato del origen y la ficha sí lo tiene. X17 turno 4, separa lo sin anotar del total.
+Falta para el 90 por ciento: 16 de 17.
+
+## Vuelta 7 deshecha, 11-dic: la frase que nombra una columna
+
+X13: la lectura dejó "lo menos posible de china" como pedido libre y el modelo de libre dijo que ninguna ficha lo
+dice; cuando la misma frase llega como condición, K20 y K02 del grupo para arreglar contestan con el origen de cada
+producto. El cambio, mandar al dato de la columna toda frase libre que nombra una columna que el rubro tiene, arregla
+X13 y no cambia ningún turno del grupo para arreglar. Como la idea salió del guardado, se deshace, igual que la
+vuelta 4, y queda en `vuelta7_columna_nombrada.patch` por si aparece la misma falla en el grupo para arreglar.

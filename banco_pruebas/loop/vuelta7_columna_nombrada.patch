@@ -1,0 +1,40 @@
+diff --git a/banco_pruebas/formulario/respuesta.py b/banco_pruebas/formulario/respuesta.py
+index 3d388c18..3b218cc0 100644
+--- a/banco_pruebas/formulario/respuesta.py
++++ b/banco_pruebas/formulario/respuesta.py
+@@ -657,12 +657,26 @@ def _libre_texto(r):
+     return partes
+ 
+ 
++def _columna_del_rubro(frase, rubro):
++    """La columna que nombra la frase, si algun producto del rubro la tiene en su ficha."""
++    campo = next((c for w, c in _PALABRA_COLUMNA.items() if w in B.n(frase)), None)
++    if not campo or rubro in (None, "cualquiera", "fuera"):
++        return None
++    return campo if any(k[0] == rubro and v.get(campo) not in (None, "") for k, v in B.FUENTE.items()) else None
++
++
+ def resolver_linea(linea, para=None, unidades=1):
+     """para: los productos de la linea de la que esta depende; lo que no va con ellos no se elige ni se ofrece.
+     unidades: cuantas pide el mensaje entero de esto mismo, sumando los destinos; se elige un modelo que las tenga."""
+     linea = nombrado_real(linea)
+     rubro = linea.get("rubro")
+     filtros, aparte = filtros_de(linea.get("condiciones"), rubro)
++    # lo que el cliente pide sin columna pero nombra una que la ficha tiene, "lo menos posible de china", "pantalla
++    # grande": se contesta con el dato de esa columna, igual que si la lectura lo hubiera dado como condicion
++    con_columna = [s for s in linea.get("sin_cubrir") or [] if _columna_del_rubro(s, rubro)]
++    if con_columna:
++        linea = {**linea, "sin_cubrir": [s for s in linea["sin_cubrir"] if s not in con_columna]}
++        aparte = aparte + con_columna
+     out = {"linea": linea, "filtros": filtros, "aparte": aparte, "elegidos": [], "opciones": [], "veredicto": None,
+            "no_hay": [], "casi": [], "no_cumple": [], "cumple": []}
+     o = _orden(linea)
+@@ -728,7 +742,7 @@ def resolver_linea(linea, para=None, unidades=1):
+     usos = [B.n(_valor_de_la_tienda("uso", c.get("valor"))).split()[0] for c in linea.get("condiciones") or []
+             if c.get("campo") == "uso" and B.n(c.get("valor"))]
+     # "las menos partes chinas posibles": el origen ordena, primero lo que no es fabricado en China
+-    evita = [c for c in linea.get("condiciones") or []
++    evita = [c for c in (linea.get("condiciones") or []) + [{"campo": "origen", "dicho": s} for s in con_columna]
+              if "chin" in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}")
+              and any(w in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}").split() for w in ("menos", "no", "sin", "nada"))]
+     r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, _orden(linea),
