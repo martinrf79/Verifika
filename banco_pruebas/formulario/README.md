@@ -39,6 +39,10 @@ Los 30 mensajes son los de la FICHA 126 sección 6: W1, diez, y T1, veinte.
 
 ## Cómo se corre
 
+Con cualquier modelo, un turno por dentro, desde el issue 31: `/arnes casos=K07|0`, Gemini por defecto, o
+`proveedor=openai` para Luna. Lo corre `sonda_arnes.py`; lo medido con Gemini el 11-dic, en
+`banco_pruebas/INFORME_ARNES_GEMINI_11DIC.md`.
+
 Lo de cada día, sin modelo: `python3 banco_pruebas/formulario/reglas.py --todo` y `python3 -m pytest -q tests/test_recorrido.py`.
 Lo que sigue está en la sección 5 de `arquitectura/FICHA_129_las_reglas_que_se_controlan_solas.md`.
 
