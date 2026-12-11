@@ -85,6 +85,13 @@ def main():
     print(f"clave {env}: {'presente' if env and os.environ.get(env) else 'NO ESTA, la corrida no mide nada'}")
     print(f"casos: {', '.join(k for k, _ in casos)}; tope {a.tope} dolares")
 
+    luna = {}  # lo que leyo Luna en la corrida RA1 de los 30 reales, para separar el modelo del codigo
+    ruta_ra1 = os.path.join(AQUI, "grabado", "RA1.jsonl")
+    if os.path.exists(ruta_ra1):
+        for x in open(ruta_ra1, encoding="utf-8"):
+            d = json.loads(x)
+            if d.get("formulario"):
+                luna[d["clave"]] = d["formulario"]
     registro = []
     t_total = time.time()
     for clave, turnos in casos:
@@ -129,6 +136,12 @@ def main():
             ped = [p.get("id", "?") + " x" + str(p.get("cantidad")) for p in estado.get("pedido") or []]
             print("\n6. LA MEMORIA QUE SALE\n  pedido: " + str(ped) + "\n  pendiente: " + str(estado.get("pendiente")))
             ll = F.LLAMADAS[n0:]
+            if len(turnos) == 1 and clave in luna:
+                otro = R.armar(luna[clave], R.estado_vacio())
+                print("\n7. LO MISMO CON LO QUE LEYO LUNA EN RA1, GRABADO, ARMADO CON EL CODIGO DE HOY, SIN GASTAR")
+                print("  formulario de Luna: " + _corto(luna[clave], a.largo))
+                print("  lee el cliente:\n" + otro["texto"])
+                fila["luna_ra1"] = otro["texto"]
             print(f"\nllamadas {len(ll)}, tokens {sum(x['entrada'] for x in ll)} de entrada y "
                   f"{sum(x['salida'] for x in ll)} de salida, modos {sorted({x['modo'] for x in ll})}, "
                   f"{round(time.time() - t0, 1)} s")

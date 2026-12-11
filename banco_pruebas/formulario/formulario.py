@@ -201,7 +201,9 @@ def _llamar_gemini(texto, sistema, esquema):
                 "type": "json_schema", "json_schema": {"name": "formulario", "schema": esquema, "strict": True}})
         except BadRequestError as e:
             _SIN_ESQUEMA.add(id(esquema))
-            print("Gemini no acepto el esquema cerrado, sigue en modo JSON:", str(e)[:300])
+            if len(_SIN_ESQUEMA) == 1:
+                cuerpo = getattr(getattr(e, "response", None), "text", "") or str(e.body or "")
+                print("Gemini no acepto el esquema cerrado, sigue en modo JSON:", str(e)[:100], cuerpo[:600])
     if r is None:
         modo = "json"
         k["messages"][0]["content"] = sistema + "\n\nDevolve solo el JSON, con este esquema:\n" + json.dumps(
