@@ -42,6 +42,14 @@ _PALABRA_COLUMNA = {"chin": "origen", "fabricad": "origen", "origen": "origen", 
                     "pantalla": "pulgadas", "pulgad": "pulgadas"}
 
 
+# temas de la FAQ cuya respuesta general remite a la ficha de cada producto: la columna, el titulo y la unidad
+_FAQ_COLUMNA = {"garantia": ("garantia_meses", "Garantía oficial del fabricante", " meses"),
+                "contenido_caja": ("contenido_caja", "Qué trae la caja según la ficha", ""),
+                "origen_procedencia": ("origen", "Origen según la ficha", ""),
+                "fabricacion": ("origen", "Origen según la ficha", ""),
+                "material_composicion": ("material", "Material según la ficha", "")}
+
+
 def _valor_legible(v):
     """24.0 se dice 24; una lista, separada por comas; sin dato, que la ficha no lo dice."""
     if v in (None, "", []):
@@ -1146,11 +1154,18 @@ def armar(form, estado=None):
                 for i in ids_stock) + "."})
             continue
         con_productos = [i for b in bloques if b.get("tipo") == "producto" for i in b.get("elegidos") or []]
-        if t["tema"] == "garantia" and con_productos and all(_dato(i, "garantia_meses") for i in con_productos):
-            # "que garantia tiene" con productos en la respuesta: los meses de cada uno, no la frase general
-            bloques.append({"tipo": "faq", "tema": t["tema"], "texto": "Garantía oficial del fabricante: " + "; ".join(
-                f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_valor_legible(_dato(i, 'garantia_meses'))} meses"
-                for i in dict.fromkeys(con_productos)) + "."})
+        # la FAQ que remite a "la ficha de cada producto" se contesta con la ficha de lo que se muestra: lo elegido, o
+        # si no hay elegido, las opciones a la vista ("el g502": la Hero y la X). Sin el dato en ninguna, la frase general
+        de_ficha = list(dict.fromkeys(con_productos or vistos_turno[:OPCIONES + 1]))
+        col = _FAQ_COLUMNA.get(t["tema"])
+        if col and de_ficha and any(_dato(i, col[0]) not in (None, "", []) for i in de_ficha):
+            campo, titulo, unidad = col
+            def _uno(i):
+                v = _dato(i, campo)
+                return (f"{_fila(i)['marca']} {_fila(i)['modelo']}, "
+                        + (f"{_valor_legible(v)}".rstrip(".") + unidad if v not in (None, "", []) else "la ficha no lo dice"))
+            bloques.append({"tipo": "faq", "tema": t["tema"], "texto": f"{titulo}: " + "; ".join(
+                _uno(i) for i in de_ficha).rstrip(".") + "."})
             continue
         if t["tema"] == "plazo_envio":
             # el plazo del destino que dijo, no el texto entero: Rosario es interior, 4 a 7 dias

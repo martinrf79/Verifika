@@ -102,3 +102,17 @@ ninguna ficha lo dice; X14 "Todas vienen con nota"; X17 turno 4 el total separad
 
 Lectura: la redacción no inventó nada en los 22 turnos. Lo que falta para el 90 está casi todo en la comprensión y el
 armado, no en la redacción.
+
+## Vuelta 3, 11-dic: la FAQ que remite a la ficha se contesta con la ficha
+
+Falla de partida, en el armado: cuando la FAQ general dice que el dato figura en la ficha de cada producto, garantía,
+qué trae la caja, origen o material, y en pantalla hay productos sin uno elegido, salía la frase general.
+
+Cambio general: esos temas se contestan con la columna de la ficha de lo que se muestra, lo elegido o si no las
+opciones a la vista. Si ninguna tiene el dato, queda la frase general. Un solo mapa de tema a columna, sin frases.
+
+Rejuego gratis: 6 turnos de 310 cambian en el grupo para arreglar, todos a mejor o igual. D013 pregunta si la silla
+viene armada y ahora sale "Silla desarmada en caja, kit de tornillos, herramientas"; D015 dice 12 meses por cada
+notebook. D035 suma lo que trae la caja sin que lo pregunte: queda como opcional para la redacción.
+Guardado: 1 de 74 cambia, X01 ahora dice 24 meses de cada G502, que contesta los 2 años.
+Tests del arnés: 76 pasan. Sin gasto.
