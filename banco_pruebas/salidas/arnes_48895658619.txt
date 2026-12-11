@@ -1,0 +1,311 @@
+
+========================================================================
+48880586428 X01 turno 1
+========================================================================
+CLIENTE: el logitech g502 trae 2 años de garantia verdad? y que sensor tiene
+
+LEE EL CLIENTE:
+Garantía oficial del fabricante: Logitech G502 Hero, 24 meses; Logitech G502 X, 24 meses.
+
+Mouse: La ficha de todas dice: sensor optico.
+
+De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?
+2026-12-11 23:11:48 [info     ] geo_cp_cargado                 localidades=16164 max_ngram=7
+
+========================================================================
+48880586428 X02 turno 1
+========================================================================
+CLIENTE: necesito cotizar 2 teclados 2 parlantes y 2 webcams, lo mas economico que tengas. un teclado y una webcam van a Mendoza, un parlante y un teclado a Salta, y lo que queda a San Luis. como puedo pagar?
+
+LEE EL CLIENTE:
+Teclado: Genius KB-110X: $12.000 c/u. Es el más barato que tengo. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.
+
+Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.
+
+Webcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.
+
+Cuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.
+
+Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.
+
+¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?
+
+========================================================================
+48880586428 X03 turno 1
+========================================================================
+CLIENTE: presupuestame 6 cosas: 3 monitores y el resto mouses. los primeros tres van a Mar del Plata, de lo que sobra uno a Tandil y los otros a Bahia Blanca. tienen descuento si llevo varios? el envio no puede tardar mas de una semana
+
+LEE EL CLIENTE:
+Te paso el detalle:
+
+Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Cuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500.
+
+Tenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.
+
+Plazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles.
+
+¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?
+
+========================================================================
+48880586428 X04 turno 1
+========================================================================
+CLIENTE: quiero dos tablets, un parlante y dos mouse, tope 400 mil todo. una tablet y el parlante a Santa Fe, lo demas a Parana. pago 70 por ciento transferencia y el resto con visa
+
+LEE EL CLIENTE:
+Te paso las opciones y las cuentas.
+
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.
+
+Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Pago anotado: transferencia 70 por ciento, visa.
+
+Cuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000.
+
+¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?
+
+========================================================================
+48880586428 X05 turno 1
+========================================================================
+CLIENTE: tienen la placa rtx 3070? y la 4070 super? que diferencia hay entre esas dos
+
+LEE EL CLIENTE:
+Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.
+
+Placa de video: Según la ficha: Gigabyte Gaming OC RTX 4070 Ti Super, 16GB GDDR6X; Asus Dual RTX 4070 Super, 12GB GDDR6X; MSI Gaming X RTX 4070 Ti Super, 16GB GDDR6X.
+
+De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?
+
+========================================================================
+48880586428 X06 turno 1
+========================================================================
+CLIENTE: busco una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95. tambien quiero saber si hacen envio a Ushuaia y cuanto tarda
+
+LEE EL CLIENTE:
+Te paso la información disponible.
+
+Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre "reclinable": la ficha de Gamemax GCR07 dice "extra: reclinable".
+
+No tengo el dato sobre si reclina por completo, si tiene apoyapiés ni si resulta adecuada para tu altura.
+
+Hacemos envios a todo el pais por Andreani y OCA.
+
+CABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.
+
+¿Te sumo al pedido 1 Gamemax GCR07?
+
+========================================================================
+48880586428 X07 turno 1
+========================================================================
+CLIENTE: es para mi mama que no sabe nada de tecnologia, una tablet con pantalla grande para leer el diario que le dure mucho la bateria y un cargador rapido que le sirva. lo mas barato posible
+
+LEE EL CLIENTE:
+No tengo el dato sobre el tamaño de pantalla, cuánto dura la batería, si el cargador le sirve ni si es fácil de usar.
+
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u. Es el más barato que tengo. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.
+
+Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.
+
+Total: $241.000. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?
+
+========================================================================
+48880586428 X08 turno 1
+========================================================================
+CLIENTE: cuanto esta el monitor lg 27gp850?
+
+LEE EL CLIENTE:
+Monitor: LG 27GP850 UltraGear: $594.000 c/u.
+
+========================================================================
+48880586428 X08 turno 2
+========================================================================
+CLIENTE: dale, apartamelo que paso el sabado a buscarlo
+
+LEE EL CLIENTE:
+Monitor: LG 27GP850 UltraGear: $594.000 c/u.
+
+Quedó anotado en el pedido: 1 LG 27GP850 UltraGear, reservado.
+
+No tengo el dato de si podés pasar a buscarlo el sábado.
+
+========================================================================
+48880586428 X09 turno 1
+========================================================================
+CLIENTE: tenes el samsung galaxy s24 ultra? cuanto sale
+
+LEE EL CLIENTE:
+No tengo el dato del precio.
+
+Samsung galaxy s24 ultra: no lo vendemos.
+
+========================================================================
+48880586428 X10 turno 1
+========================================================================
+CLIENTE: quiero un teclado inalambrico que no sea logitech ni redragon
+
+LEE EL CLIENTE:
+Te paso una opción.
+
+Teclado: Keychron K2: $178.500 c/u. Cumple lo que pediste: conexión inalambrico.
+
+¿Te sumo al pedido 1 Keychron K2?
+
+========================================================================
+48880586428 X11 turno 1
+========================================================================
+CLIENTE: si la tab a9 sale menos de 250 mil te llevo dos
+
+LEE EL CLIENTE:
+Sí, te sirve.
+
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u.
+
+Total del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad.
+
+========================================================================
+48880586428 X12 turno 1
+========================================================================
+CLIENTE: pasame el precio de los tres auriculares mas baratos y el del mas caro, y decime si hacen factura A
+
+LEE EL CLIENTE:
+Auriculares: Redragon Zeus X: $57.500 c/u. Es el más barato que tengo. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.
+
+Auriculares: Sony WH-1000XM5: $680.500 c/u. Es el más caro que tengo. También: Sony ULT Wear a $444.000; Sennheiser HD 599 a $416.000.
+
+Emitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.
+
+========================================================================
+48880586428 X13 turno 1
+========================================================================
+CLIENTE: cotizame tres memorias ram y dos ssd, que tengan lo menos posible de china. dos memorias van a Neuquen, el resto a Cipolletti. el pago lo divido 60 y 40 entre transferencia y tarjeta
+
+LEE EL CLIENTE:
+No tengo el dato sobre el origen de las memorias y los SSD.
+
+Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.
+
+Ssd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500.
+
+Pago anotado: transferencia 60 por ciento, tarjeta 40 por ciento.
+
+Cuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400.
+
+¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?
+
+========================================================================
+48880586428 X14 turno 1
+========================================================================
+CLIENTE: la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram? y aparte necesito un mouse silencioso y una mochila
+
+LEE EL CLIENTE:
+La notebook viene con Windows y se le puede ampliar la RAM.
+
+Notebook: La ficha de todas dice: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con RAM ampliable si, dos slots SO-DIMM.
+
+Para el mouse silencioso, tenemos esta opción.
+
+Mouse: Logitech M220 Silent: $18.000 c/u. Sobre "silencioso": la ficha de Logitech M220 Silent dice "modelo: M220 Silent".
+
+La mochila no la vendemos.
+
+Mochila: no lo vendemos.
+
+De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?
+
+========================================================================
+48880586428 X15 turno 1
+========================================================================
+CLIENTE: tenes ssd de 1tb? cuanto sale, cuanto tarda a cordoba y se puede pagar con mercado pago?
+
+LEE EL CLIENTE:
+Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.
+
+Plazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles.
+
+Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.
+
+¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+========================================================================
+48880586428 X16 turno 1
+========================================================================
+CLIENTE: quiero arrancar a grabar podcasts: un microfono que no capte ruido de fondo, una webcam buena y un brazo para el mic. tengo 300 mil, si me paso un poquito no importa
+
+LEE EL CLIENTE:
+No tengo el dato de qué tanto ruido de fondo capta el micrófono.
+
+Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.
+
+Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.
+
+Brazo para el mic: no lo vendemos.
+
+Cuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope.
+
+¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?
+
+========================================================================
+48880586428 X17 turno 1
+========================================================================
+CLIENTE: mostrame memorias ram de 16
+
+LEE EL CLIENTE:
+De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.
+¿Buscás alguna marca, precio o característica?
+
+========================================================================
+48880586428 X17 turno 2
+========================================================================
+CLIENTE: sumame la kingston fury negra, dos
+
+LEE EL CLIENTE:
+Dale.
+
+Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.
+
+Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad.
+
+========================================================================
+48880586428 X17 turno 3
+========================================================================
+CLIENTE: y un ssd de 1tb, el mas barato
+
+LEE EL CLIENTE:
+Ssd: Kingston A400 SATA 1TB: $33.000 c/u. Es el más barato de los que cumplen. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.
+
+Total: $115.000. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+========================================================================
+48880586428 X17 turno 4
+========================================================================
+CLIENTE: cuanto va el total?
+
+LEE EL CLIENTE:
+Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000. Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000.
+
+========================================================================
+48880586428 X17 turno 5
+========================================================================
+CLIENTE: cambiame el ssd por uno de 2tb
+
+LEE EL CLIENTE:
+Listo, te lo cambio.
+
+Ssd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.
+
+Total del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad.
+
+========================================================================
+TOTAL
+========================================================================
+turnos 22, llamadas 22, gasto estimado 0.0030
