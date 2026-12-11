@@ -1,0 +1,4844 @@
+{
+ "proveedor": "gemini",
+ "modelo": "gemini-3.1-flash-lite",
+ "esfuerzo": "low",
+ "dolares": 0.144,
+ "turnos": [
+  {
+   "caso": "K07|0",
+   "turno": 1,
+   "cliente": "Hola quisiera preguntar precio por dos Mouse dos teclados y dos auriculares los más baratos que tengan el un Mouse y un teclado es envío a Rosario un teclado y un auricular es envío a Concordia y lo demás será enviado a Río cuarto Pásame los precios y Cuáles serían las modalidades de pagos",
+   "memoria": "",
+   "luna_ra1": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "Mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "el un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "el un Mouse y un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un teclado y un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 3,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río Cuarto",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "un Mouse ... envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado es envío a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado ... envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un auricular es envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "g": 3,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río Cuarto",
+       "como": "el_resto",
+       "g": null,
+       "cuantos": null,
+       "lugares": []
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos Mouse",
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "un Mouse ... a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado ... a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "un auricular a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "g": 3,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río cuarto",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "lo demás será enviado a Río cuarto",
+       "destino": "Río cuarto",
+       "como": "del_grupo",
+       "g": 3,
+       "cuantos": 1,
+       "lugares": []
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "Mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "Mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río Cuarto"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río Cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "Cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río Cuarto"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río Cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [
+      "un Mouse ... envío a Rosario",
+      "un teclado ... envío a Concordia"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos Mouse",
+       "accion": "consultar",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "consultar",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos auriculares",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Río cuarto"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "formas_pago",
+       "puntual": "cuáles serían las modalidades de pagos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [
+      "un Mouse ... a Rosario",
+      "un teclado a Rosario",
+      "un teclado ... a Concordia",
+      "un auricular a Concordia"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "Mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "Mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Río Cuarto"
+     },
+     {
+      "que": "teclados",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "teclados",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "auriculares",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 5,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "auriculares",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 6,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Río Cuarto"
+     }
+    ],
+    "tienda": [
+     {
+      "tema": "formas_pago",
+      "puntual": "Cuáles serían las modalidades de pagos"
+     }
+    ],
+    "tope": null,
+    "pago": [],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 1,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 3,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 5,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Rosario: productos $20.500, envío $6.000; Río Cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Rosario"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Río Cuarto"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Rosario"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Concordia"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Concordia"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Río Cuarto"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Rosario": 20500,
+       "Río Cuarto": 66000,
+       "Concordia": 69500
+      },
+      "envio_por_destino": {
+       "Rosario": 6000,
+       "Río Cuarto": 6000,
+       "Concordia": 6000
+      },
+      "total_productos": 156000,
+      "total_con_envios_fijos": 174000,
+      "errores": []
+     }
+    },
+    {
+     "tipo": "faq",
+     "tema": "formas_pago",
+     "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
+   "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nCuentas: Rosario: productos $20.500, envío $6.000; Río Cuarto: productos $66.000, envío $6.000; Concordia: productos $69.500, envío $6.000. Total de productos: $156.000. Total con envío: $174.000.\n\nTransferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.\n\n¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 2 Genius DX-110, 1 a Rosario, 1 a Río Cuarto y 2 Genius KB-110X, 1 a Rosario, 1 a Concordia y 2 Redragon Zeus X, 1 a Concordia, 1 a Río Cuarto?",
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25561,
+     "salida": 986,
+     "seg": 5.2,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25561,
+     "salida": 933,
+     "seg": 6.4,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25561,
+     "salida": 646,
+     "seg": 7.3,
+     "modo": "json"
+    }
+   ]
+  },
+  {
+   "caso": "P067|0",
+   "turno": 1,
+   "cliente": "Dame precio de 7 articulos 2 notebooks 1 microfono y los demas serian memorias pasame ee acuerdo a la crisis el presupuesto.\nEnvio de los dos primeros a la plata y los otros 5 envios 2 a villa maria y el resto a toledo, dame algun cupon de descuento por cantidad si no compro a la competencia que esta mas barato. Los envios no pueden durar mas de 4 dias si no no compro nada. Dime quken eres porque",
+   "memoria": "",
+   "luna_ra1": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.\n\nMicrofono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nCuentas: la plata: productos $1.386.000, envío gratis; villa maria: productos $103.500, envío $6.000; toledo: productos $103.500, envío $6.000. Total de productos: $1.593.000. Total con envío: $1.605.000.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.\n\nPlazo de entrega desde el pago acreditado: a la plata, 4 a 7 días hábiles; a villa maria, 4 a 7 días hábiles; a toledo, 4 a 7 días hábiles.\n\nPara casos urgentes te podemos derivar al WhatsApp del encargado. Decime tu consulta y armamos el contacto.\n\n¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB, 1 a villa maria, 3 a toledo?",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "2 notebooks",
+       "que": "notebooks",
+       "accion": "pedir",
+       "rubro": "notebook",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "1 microfono",
+       "que": "microfono",
+       "accion": "pedir",
+       "rubro": "microfono",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "las demas serian memorias",
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 4,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "Envio de los dos primeros a la plata",
+       "destino": "La Plata",
+       "como": "los_primeros",
+       "g": null,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "2 a villa maria",
+       "destino": "Villa Maria",
+       "como": "los_primeros",
+       "g": null,
+       "cuantos": 4,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a toledo",
+       "destino": "Toledo",
+       "como": "el_resto",
+       "g": null,
+       "cuantos": null,
+       "lugares": []
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "asesoramiento",
+       "puntual": "Dime quién eres"
+      },
+      {
+       "tema": "promociones",
+       "puntual": "cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "los envios no pueden durar mas de 4 dias"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "2 notebooks",
+       "que": "notebooks",
+       "accion": "pedir",
+       "rubro": "notebook",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "1 microfono",
+       "que": "microfono",
+       "accion": "pedir",
+       "rubro": "microfono",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "memorias",
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 4,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "Envio de los dos primeros a la plata",
+       "destino": "La Plata",
+       "como": "los_primeros",
+       "lugares": [],
+       "g": null,
+       "cuantos": 2
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "promociones",
+       "puntual": "dame algun cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "Los envios no pueden durar mas de 4 dias"
+      },
+      {
+       "tema": "otra",
+       "puntual": "Dime quken eres"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "2 notebooks",
+       "que": "notebooks",
+       "accion": "consultar",
+       "rubro": "notebook",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "1 microfono",
+       "que": "microfono",
+       "accion": "consultar",
+       "rubro": "microfono",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "los demas serian memorias",
+       "que": "memorias",
+       "accion": "consultar",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 4,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "Envio de los dos primeros a la plata",
+       "destino": "La Plata",
+       "como": "los_primeros",
+       "g": null,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "2 a villa maria",
+       "destino": "Villa Maria",
+       "como": "del_grupo",
+       "g": 3,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a toledo",
+       "destino": "Toledo",
+       "como": "el_resto",
+       "g": null,
+       "cuantos": null,
+       "lugares": []
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "promociones",
+       "puntual": "cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "envios no pueden durar mas de 4 dias"
+      },
+      {
+       "tema": "contacto_humano",
+       "puntual": "Dime quien eres"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "notebooks",
+       "accion": "pedir",
+       "rubro": "notebook",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "La Plata"
+      },
+      {
+       "que": "microfono",
+       "accion": "pedir",
+       "rubro": "microfono",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Villa Maria"
+      },
+      {
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 3,
+       "opciones": null,
+       "destino": "Villa Maria"
+      },
+      {
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Toledo"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "asesoramiento",
+       "puntual": "Dime quién eres"
+      },
+      {
+       "tema": "promociones",
+       "puntual": "cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "los envios no pueden durar mas de 4 dias"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [
+      "las demas serian memorias"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "notebooks",
+       "accion": "pedir",
+       "rubro": "notebook",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "La Plata"
+      },
+      {
+       "que": "microfono",
+       "accion": "pedir",
+       "rubro": "microfono",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 4,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "promociones",
+       "puntual": "dame algun cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "Los envios no pueden durar mas de 4 dias"
+      },
+      {
+       "tema": "otra",
+       "puntual": "Dime quken eres"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [
+      "hay cosas sin destino"
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "notebooks",
+       "accion": "consultar",
+       "rubro": "notebook",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "La Plata"
+      },
+      {
+       "que": "microfono",
+       "accion": "consultar",
+       "rubro": "microfono",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Toledo"
+      },
+      {
+       "que": "memorias",
+       "accion": "consultar",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "Villa Maria"
+      },
+      {
+       "que": "memorias",
+       "accion": "consultar",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "Toledo"
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "promociones",
+       "puntual": "cupon de descuento por cantidad"
+      },
+      {
+       "tema": "plazo_envio",
+       "puntual": "envios no pueden durar mas de 4 dias"
+      },
+      {
+       "tema": "contacto_humano",
+       "puntual": "Dime quien eres"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": false,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "notebooks",
+      "accion": "pedir",
+      "rubro": "notebook",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 2,
+      "opciones": null,
+      "destino": "La Plata"
+     },
+     {
+      "que": "microfono",
+      "accion": "pedir",
+      "rubro": "microfono",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Villa Maria"
+     },
+     {
+      "que": "memorias",
+      "accion": "pedir",
+      "rubro": "memoria ram",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 3,
+      "cantidad": 3,
+      "opciones": null,
+      "destino": "Villa Maria"
+     },
+     {
+      "que": "memorias",
+      "accion": "pedir",
+      "rubro": "memoria ram",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Toledo"
+     }
+    ],
+    "tienda": [
+     {
+      "tema": "promociones",
+      "puntual": "cupon de descuento por cantidad"
+     },
+     {
+      "tema": "plazo_envio",
+      "puntual": "los envios no pueden durar mas de 4 dias"
+     }
+    ],
+    "tope": null,
+    "pago": [],
+    "dudas": [
+     "no hay acuerdo en cantidad o destino de microfono",
+     "no hay acuerdo en cantidad o destino de memoria ram"
+    ],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "notebook",
+     "n": 1,
+     "texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.",
+     "elegidos": [
+      "notebook | HP | 245 G9 Core i5 16GB 512GB SSD"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "microfono",
+     "n": 2,
+     "texto": "Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.",
+     "elegidos": [
+      "microfono | FIFINE | K669B"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "memoria ram",
+     "n": 3,
+     "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.",
+     "elegidos": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 8GB"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: La Plata: productos $1.386.000, envío gratis; Villa Maria: productos $172.500, envío $6.000; Toledo: productos $34.500, envío $6.000. Total de productos: $1.593.000. Total con envío: $1.605.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "notebook | HP | 245 G9 Core i5 16GB 512GB SSD",
+        "cantidad": 2,
+        "subtotal": 1386000,
+        "destino": "La Plata"
+       },
+       {
+        "id": "microfono | FIFINE | K669B",
+        "cantidad": 1,
+        "subtotal": 69000,
+        "destino": "Villa Maria"
+       },
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 3,
+        "subtotal": 103500,
+        "destino": "Villa Maria"
+       },
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 1,
+        "subtotal": 34500,
+        "destino": "Toledo"
+       }
+      ],
+      "subtotal_por_destino": {
+       "La Plata": 1386000,
+       "Villa Maria": 172500,
+       "Toledo": 34500
+      },
+      "envio_por_destino": {
+       "La Plata": 0,
+       "Villa Maria": 6000,
+       "Toledo": 6000
+      },
+      "total_productos": 1593000,
+      "total_con_envios_fijos": 1605000,
+      "errores": []
+     }
+    },
+    {
+     "tipo": "faq",
+     "tema": "promociones",
+     "texto": "Tenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial."
+    },
+    {
+     "tipo": "faq",
+     "tema": "plazo_envio",
+     "texto": "Plazo de entrega desde el pago acreditado: a La Plata, 4 a 7 días hábiles; a Villa Maria, 4 a 7 días hábiles; a Toledo, 4 a 7 días hábiles."
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB, 3 a Villa Maria, 1 a Toledo? ¿Me confirmás cuántos microfono y a dónde van? ¿Me confirmás cuántos ram y a dónde van?",
+   "texto": "Notebook: HP 245 G9 Core i5 16GB 512GB SSD: $693.000 c/u. También: Acer Aspire 5 Core i5 16GB 512GB SSD a $732.500; Asus Vivobook 15 Core i5 16GB 512GB SSD a $808.000.\n\nMicrofono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nCuentas: La Plata: productos $1.386.000, envío gratis; Villa Maria: productos $172.500, envío $6.000; Toledo: productos $34.500, envío $6.000. Total de productos: $1.593.000. Total con envío: $1.605.000.\n\nTenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.\n\nPlazo de entrega desde el pago acreditado: a La Plata, 4 a 7 días hábiles; a Villa Maria, 4 a 7 días hábiles; a Toledo, 4 a 7 días hábiles.\n\n¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB, 3 a Villa Maria, 1 a Toledo? ¿Me confirmás cuántos microfono y a dónde van? ¿Me confirmás cuántos ram y a dónde van?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 2 HP 245 G9 Core i5 16GB 512GB SSD y 1 FIFINE K669B y 4 Kingston Fury Beast DDR4 3200 8GB, 3 a Villa Maria, 1 a Toledo? ¿Me confirmás cuántos microfono y a dónde van? ¿Me confirmás cuántos ram y a dónde van?",
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25607,
+     "salida": 852,
+     "seg": 5.8,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25607,
+     "salida": 586,
+     "seg": 6.0,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25607,
+     "salida": 497,
+     "seg": 6.3,
+     "modo": "json"
+    }
+   ]
+  },
+  {
+   "caso": "06d02631b7|0",
+   "turno": 1,
+   "cliente": "Necesito tres mouse, dos teclados y un par de auriculares. No quiero gastar más de 600 mil en total. Dos mouse y un teclado van a Rosario, el resto a Neuquén, y sumame una webcam para Rosario. Pago la mitad con transferencia y la mitad con Mastercard",
+   "memoria": "",
+   "luna_ra1": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.\n\nPago anotado: transferencia 50 por ciento, Mastercard 50 por ciento.\n\nCuentas: Rosario: productos $74.000, envío $6.000; Neuquén: productos $135.500, envío $9.000. Total de productos: $209.500. Total con envío: $224.500. Entra en tu tope. Pago: transferencia $101.025; Mastercard $112.250.\n\n¿Te sumo al pedido 3 Genius DX-110, 2 a Rosario, 1 a Neuquén y 2 Genius KB-110X, 1 a Rosario, 1 a Neuquén y 2 Redragon Zeus X y 1 Genius FaceCam 2000X?",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "tres mouse",
+       "que": "tres mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 3,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "dos teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "un par de auriculares",
+       "que": "un par de auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 4,
+       "pedazo": "sumame una webcam para Rosario",
+       "que": "una webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Dos mouse ... van a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado van a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "sumame una webcam para Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 4,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a Neuquén",
+       "destino": "Neuquén",
+       "como": "el_resto",
+       "g": 1,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a Neuquén",
+       "destino": "Neuquén",
+       "como": "el_resto",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a Neuquén",
+       "destino": "Neuquén",
+       "como": "el_resto",
+       "g": 3,
+       "cuantos": 1,
+       "lugares": []
+      }
+     ],
+     "tienda": [],
+     "tope": 600000,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "tres mouse",
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 3,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "un par de auriculares",
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 4,
+       "pedazo": "sumame una webcam",
+       "que": "webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Dos mouse y un teclado van a Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "y un teclado",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a Neuquén",
+       "destino": "Neuquén",
+       "como": "el_resto",
+       "g": null,
+       "cuantos": null,
+       "lugares": []
+      },
+      {
+       "pedazo": "sumame una webcam para Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 4,
+       "cuantos": 1,
+       "lugares": []
+      }
+     ],
+     "tienda": [],
+     "tope": 600000.0,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50.0
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50.0
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "tres mouse",
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 3,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos teclados",
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "un par de auriculares",
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 4,
+       "pedazo": "una webcam",
+       "que": "webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Dos mouse",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 1,
+       "cuantos": 2,
+       "lugares": []
+      },
+      {
+       "pedazo": "un teclado",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 2,
+       "cuantos": 1,
+       "lugares": []
+      },
+      {
+       "pedazo": "el resto a Neuquén",
+       "destino": "Neuquén",
+       "como": "el_resto",
+       "g": null,
+       "cuantos": null,
+       "lugares": []
+      },
+      {
+       "pedazo": "sumame una webcam para Rosario",
+       "destino": "Rosario",
+       "como": "del_grupo",
+       "g": 4,
+       "cuantos": 1,
+       "lugares": []
+      }
+     ],
+     "tienda": [],
+     "tope": 600000,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "tres mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "tres mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "dos teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "un par de auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "una webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      }
+     ],
+     "tienda": [],
+     "tope": 600000,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50
+      }
+     ],
+     "dudas": [
+      "no queda nada para mandar a Neuquén"
+     ],
+     "pedazos_que_no_estan": [
+      "Dos mouse ... van a Rosario"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      }
+     ],
+     "tienda": [],
+     "tope": 600000.0,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50.0
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50.0
+      }
+     ],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      },
+      {
+       "que": "teclados",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Neuquén"
+      },
+      {
+       "que": "webcam",
+       "accion": "pedir",
+       "rubro": "webcam",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Rosario"
+      }
+     ],
+     "tienda": [],
+     "tope": 600000,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 50
+      },
+      {
+       "medio": "Mastercard",
+       "porcentaje": 50
+      }
+     ],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "tres mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 2,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "tres mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Neuquén"
+     },
+     {
+      "que": "dos teclados",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     },
+     {
+      "que": "dos teclados",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Neuquén"
+     },
+     {
+      "que": "un par de auriculares",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 5,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Neuquén"
+     },
+     {
+      "que": "una webcam",
+      "accion": "pedir",
+      "rubro": "webcam",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [],
+      "n": 6,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Rosario"
+     }
+    ],
+    "tienda": [],
+    "tope": 600000,
+    "pago": [
+     {
+      "medio": "transferencia",
+      "porcentaje": 50
+     },
+     {
+      "medio": "Mastercard",
+      "porcentaje": 50
+     }
+    ],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 1,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 3,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 5,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "webcam",
+     "n": 6,
+     "texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.",
+     "elegidos": [
+      "webcam | Genius | FaceCam 2000X"
+     ]
+    },
+    {
+     "tipo": "pago",
+     "texto": "Pago anotado: transferencia 50 por ciento, Mastercard 50 por ciento."
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Rosario: productos $74.000, envío $6.000; Neuquén: productos $78.000, envío $9.000. Total de productos: $152.000. Total con envío: $167.000. Entra en tu tope. Pago: transferencia $75.150; Mastercard $83.500.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 2,
+        "subtotal": 17000,
+        "destino": "Rosario"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Neuquén"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Rosario"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Neuquén"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Neuquén"
+       },
+       {
+        "id": "webcam | Genius | FaceCam 2000X",
+        "cantidad": 1,
+        "subtotal": 45000,
+        "destino": "Rosario"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Rosario": 74000,
+       "Neuquén": 78000
+      },
+      "envio_por_destino": {
+       "Rosario": 6000,
+       "Neuquén": 9000
+      },
+      "total_productos": 152000,
+      "total_con_envios_fijos": 167000,
+      "errores": [],
+      "pago": [
+       {
+        "medio": "transferencia",
+        "porcentaje": 50.0,
+        "monto": 75150,
+        "descuento": 8350
+       },
+       {
+        "medio": "Mastercard",
+        "porcentaje": 50.0,
+        "monto": 83500,
+        "descuento": 0
+       }
+      ],
+      "total_a_pagar": 158650
+     }
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 3 Genius DX-110, 2 a Rosario, 1 a Neuquén y 2 Genius KB-110X, 1 a Rosario, 1 a Neuquén y 1 Redragon Zeus X y 1 Genius FaceCam 2000X?",
+   "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nWebcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.\n\nPago anotado: transferencia 50 por ciento, Mastercard 50 por ciento.\n\nCuentas: Rosario: productos $74.000, envío $6.000; Neuquén: productos $78.000, envío $9.000. Total de productos: $152.000. Total con envío: $167.000. Entra en tu tope. Pago: transferencia $75.150; Mastercard $83.500.\n\n¿Te sumo al pedido 3 Genius DX-110, 2 a Rosario, 1 a Neuquén y 2 Genius KB-110X, 1 a Rosario, 1 a Neuquén y 1 Redragon Zeus X y 1 Genius FaceCam 2000X?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 3 Genius DX-110, 2 a Rosario, 1 a Neuquén y 2 Genius KB-110X, 1 a Rosario, 1 a Neuquén y 1 Redragon Zeus X y 1 Genius FaceCam 2000X?",
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25565,
+     "salida": 1006,
+     "seg": 2.8,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25565,
+     "salida": 983,
+     "seg": 4.4,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25565,
+     "salida": 805,
+     "seg": 7.2,
+     "modo": "json"
+    }
+   ]
+  },
+  {
+   "caso": "D017|0",
+   "turno": 1,
+   "cliente": "mi viejo tiene 78 años y quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar y una funda con soporte para que la pueda dejar parada en la mesa y unos auriculares con cable comunes porque los bluetooth no los sabe conectar todo lo mas economico posible",
+   "memoria": "",
+   "luna_ra1": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Sobre \"pantalla grande\", \"facil de usar\": la ficha no lo dice.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"comunes\": la ficha no lo dice.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "quiere una tablet para hacer videollamadas con los nietos y ver youtube nada mas que tenga pantalla grande y que sea facil de usar",
+       "que": "una tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "para hacer videollamadas con los nietos y ver youtube",
+        "pantalla grande",
+        "facil de usar"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "una funda con soporte para que la pueda dejar parada en la mesa",
+       "que": "funda con soporte",
+       "accion": "pedir",
+       "rubro": "fuera",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "funda con soporte"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "unos auriculares con cable comunes porque los bluetooth no los sabe conectar",
+       "que": "auriculares con cable comunes",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false,
+         "dicho": "auriculares con cable"
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false,
+         "dicho": "los bluetooth no los sabe conectar"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "comunes"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "una tablet",
+       "que": "tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "uso",
+         "valor": "Multimedia y estudio",
+         "niega": false,
+         "dicho": "para hacer videollamadas con los nietos y ver youtube"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "pantalla grande",
+        "facil de usar"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "una funda con soporte para que la pueda dejar parada en la mesa",
+       "que": "funda con soporte",
+       "accion": "pedir",
+       "rubro": "fuera",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "funda con soporte para dejar parada"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "unos auriculares con cable comunes",
+       "que": "auriculares con cable",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false,
+         "dicho": "con cable"
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false,
+         "dicho": "los bluetooth no los sabe conectar"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "comunes"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [
+      "No vendemos fundas ni accesorios, por lo que no podemos incluir la funda con soporte que solicitó."
+     ],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "una tablet para hacer videollamadas con los nietos y ver youtube",
+       "que": "tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "pantalla grande",
+        "facil de usar"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "una funda con soporte para que la pueda dejar parada en la mesa",
+       "que": "funda con soporte",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "funda con soporte para que la pueda dejar parada en la mesa"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "unos auriculares con cable comunes",
+       "que": "auriculares con cable",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false,
+         "dicho": "con cable"
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false,
+         "dicho": "porque los bluetooth no los sabe conectar"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "comunes"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [
+     "numero: 78"
+    ],
+    [
+     "numero: 78"
+    ],
+    [
+     "numero: 78"
+    ]
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "una tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "para hacer videollamadas con los nietos y ver youtube",
+        "pantalla grande",
+        "facil de usar"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "funda con soporte",
+       "accion": "pedir",
+       "rubro": "fuera",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "funda con soporte"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "auriculares con cable comunes",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "comunes"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "uso",
+         "valor": "Multimedia y estudio",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "pantalla grande",
+        "facil de usar"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "funda con soporte",
+       "accion": "pedir",
+       "rubro": "fuera",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "funda con soporte para dejar parada"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "auriculares con cable",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "comunes"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [
+      "No vendemos fundas ni accesorios, por lo que no podemos incluir la funda con soporte que solicitó."
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "tablet",
+       "accion": "pedir",
+       "rubro": "tablet",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "pantalla grande",
+        "facil de usar"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "funda con soporte",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "funda con soporte para que la pueda dejar parada en la mesa"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "auriculares con cable",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "conexion",
+         "valor": "con cable",
+         "niega": false
+        },
+        {
+         "campo": "bluetooth",
+         "valor": "no",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "comunes"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "una tablet",
+      "accion": "pedir",
+      "rubro": "tablet",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "para hacer videollamadas con los nietos y ver youtube",
+       "pantalla grande",
+       "facil de usar"
+      ],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     },
+     {
+      "que": "funda con soporte",
+      "accion": "pedir",
+      "rubro": "fuera",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "funda con soporte"
+      ],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     },
+     {
+      "que": "auriculares con cable comunes",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [
+       {
+        "campo": "conexion",
+        "valor": "con cable",
+        "niega": false
+       },
+       {
+        "campo": "bluetooth",
+        "valor": "no",
+        "niega": false
+       }
+      ],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "comunes"
+      ],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     }
+    ],
+    "tienda": [],
+    "tope": null,
+    "pago": [],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "tablet",
+     "n": 1,
+     "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "tablet | Samsung | Galaxy Tab A9"
+     ]
+    },
+    {
+     "tipo": "no_vendemos",
+     "texto": "funda con soporte: no lo vendemos."
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 3,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "tablet | Samsung | Galaxy Tab A9",
+        "cantidad": 1,
+        "subtotal": 211500,
+        "destino": ""
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": ""
+       }
+      ],
+      "subtotal_por_destino": {
+       "": 269000
+      },
+      "envio_por_destino": {
+       "": "sin destino: no se cotiza envio"
+      },
+      "total_productos": 269000,
+      "total_con_envios_fijos": 269000,
+      "errores": []
+     },
+     "texto": "Total: $269.000. El envío te lo cotizo cuando me digas la localidad."
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+   "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.\n\nFunda con soporte: no lo vendemos.\n\nAuriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nTotal: $269.000. El envío te lo cotizo cuando me digas la localidad.\n\n¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Redragon Zeus X?",
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25571,
+     "salida": 540,
+     "seg": 2.1,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25571,
+     "salida": 741,
+     "seg": 4.7,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25571,
+     "salida": 705,
+     "seg": 5.0,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25654,
+     "salida": 783,
+     "seg": 4.2,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25654,
+     "salida": 767,
+     "seg": 2.3,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25654,
+     "salida": 785,
+     "seg": 6.8,
+     "modo": "json"
+    }
+   ]
+  },
+  {
+   "caso": "D035|0",
+   "turno": 1,
+   "cliente": "hola queria saber si los auriculares sony wh1000xm5 tienen cancelacion de ruido de verdad para el avion y si tienen tambien los xm4 que son mas baratos y la diferencia entre los dos y un estuche rigido si no viene y un adaptador para el avion de dos pines",
+   "memoria": "",
+   "luna_ra1": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\": la ficha no lo dice.\n\nAuriculares: xm4: ese modelo no lo tengo. De lo que hay: Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\n¿El estuche rígido lo querés para los XM5, los XM4 o para ambos?",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "auriculares sony wh1000xm5",
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "Sony WH-1000XM5",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "xm4",
+       "que": "xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "Sony WH-1000XM4",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [
+      {
+       "tema": "especificaciones",
+       "puntual": "diferencia entre xm5 y xm4"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "auriculares sony wh1000xm5",
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "WH-1000XM5",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "los xm4",
+       "que": "auriculares sony xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "WH-1000XM4",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "precio",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "diferencia entre los dos"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "estuche rigido si no viene",
+       "que": "estuche rigido",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "estuche rigido"
+       ]
+      },
+      {
+       "g": 4,
+       "pedazo": "adaptador para el avion de dos pines",
+       "que": "adaptador para el avion de dos pines",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "adaptador para el avion de dos pines"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "auriculares sony wh1000xm5",
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "wh 1000xm5",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "de verdad para el avion"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "los xm4",
+       "que": "los xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "xm4",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false,
+         "dicho": "sony"
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "un estuche rigido si no viene y un adaptador para el avion de dos pines",
+       "que": "un estuche rigido y un adaptador para el avion",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": "estuche rigido y adaptador de dos pines",
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [],
+     "tienda": [
+      {
+       "tema": "especificaciones",
+       "puntual": "diferencia entre los dos modelos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    [
+     "numero: 4"
+    ]
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "Sony WH-1000XM5",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "Sony WH-1000XM4",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "especificaciones",
+       "puntual": "diferencia entre xm5 y xm4"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "WH-1000XM5",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "auriculares sony xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "WH-1000XM4",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "precio",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "cancelacion de ruido de verdad para el avion",
+        "diferencia entre los dos"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "estuche rigido",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "estuche rigido"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "adaptador para el avion de dos pines",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": ""
+       },
+       "consulta": [
+        "otra"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "adaptador para el avion de dos pines"
+       ],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "auriculares sony wh1000xm5",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "wh 1000xm5",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "de verdad para el avion"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "los xm4",
+       "accion": "consultar",
+       "rubro": "auriculares",
+       "nombrado": "xm4",
+       "condiciones": [
+        {
+         "campo": "marca",
+         "valor": "Sony",
+         "niega": false
+        }
+       ],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [
+        "cancelacion_ruido",
+        "contenido_caja"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "un estuche rigido y un adaptador para el avion",
+       "accion": "consultar",
+       "rubro": "fuera",
+       "nombrado": "estuche rigido y adaptador de dos pines",
+       "condiciones": [],
+       "orden": {
+        "campo": "precio",
+        "sentido": "asc"
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "estuche rigido si no viene",
+        "adaptador para el avion de dos pines"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      }
+     ],
+     "tienda": [
+      {
+       "tema": "especificaciones",
+       "puntual": "diferencia entre los dos modelos"
+      }
+     ],
+     "tope": null,
+     "pago": [],
+     "dudas": [],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": true,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "auriculares sony wh1000xm5",
+      "accion": "consultar",
+      "rubro": "auriculares",
+      "nombrado": "Sony WH-1000XM5",
+      "condiciones": [
+       {
+        "campo": "marca",
+        "valor": "Sony",
+        "niega": false
+       }
+      ],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "cancelacion_ruido",
+       "contenido_caja"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "cancelacion de ruido de verdad para el avion",
+       "estuche rigido si no viene",
+       "adaptador para el avion de dos pines"
+      ],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     },
+     {
+      "que": "xm4",
+      "accion": "consultar",
+      "rubro": "auriculares",
+      "nombrado": "Sony WH-1000XM4",
+      "condiciones": [
+       {
+        "campo": "marca",
+        "valor": "Sony",
+        "niega": false
+       }
+      ],
+      "orden": {
+       "campo": "precio",
+       "sentido": "asc"
+      },
+      "consulta": [
+       "cancelacion_ruido",
+       "contenido_caja"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "cancelacion de ruido de verdad para el avion",
+       "estuche rigido si no viene",
+       "adaptador para el avion de dos pines"
+      ],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     },
+     {
+      "que": "estuche rigido",
+      "accion": "consultar",
+      "rubro": "fuera",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": ""
+      },
+      "consulta": [
+       "otra"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "estuche rigido"
+      ],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     },
+     {
+      "que": "adaptador para el avion de dos pines",
+      "accion": "consultar",
+      "rubro": "fuera",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "precio",
+       "sentido": ""
+      },
+      "consulta": [
+       "otra"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "adaptador para el avion de dos pines"
+      ],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": null
+     }
+    ],
+    "tienda": [
+     {
+      "tema": "especificaciones",
+      "puntual": "diferencia entre xm5 y xm4"
+     }
+    ],
+    "tope": null,
+    "pago": [],
+    "dudas": [],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 1,
+     "texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "auriculares | Sony | WH-1000XM5"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 2,
+     "texto": "Auriculares: Todas vienen con contenido caja Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha.",
+     "elegidos": []
+    },
+    {
+     "tipo": "no_vendemos",
+     "texto": "estuche rigido: no lo vendemos."
+    },
+    {
+     "tipo": "no_vendemos",
+     "texto": "adaptador para el avion de dos pines: no lo vendemos."
+    },
+    {
+     "tipo": "faq",
+     "tema": "especificaciones",
+     "texto": "Las especificaciones tecnicas completas figuran en la ficha de cada producto. Decime que modelo te interesa y que dato necesitas y te paso lo que esta publicado. Si un dato no figura, te lo confirmo en el momento."
+    }
+   ],
+   "pregunta": "De Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
+   "texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha.\n\nAuriculares: Todas vienen con contenido caja Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nLas especificaciones tecnicas completas figuran en la ficha de cada producto. Decime que modelo te interesa y que dato necesitas y te paso lo que esta publicado. Si un dato no figura, te lo confirmo en el momento.\n\nDe Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
+   "pedido": [],
+   "pendiente": "De Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
+   "llamadas": [
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25562,
+     "salida": 961,
+     "seg": 2.8,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25562,
+     "salida": 953,
+     "seg": 2.8,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25562,
+     "salida": 662,
+     "seg": 4.2,
+     "modo": "json"
+    },
+    {
+     "proveedor": "gemini",
+     "modelo": "gemini-3.1-flash-lite",
+     "entrada": 25644,
+     "salida": 800,
+     "seg": 6.1,
+     "modo": "json"
+    }
+   ]
+  }
+ ]
+}
