@@ -1,0 +1,368 @@
+proveedor gemini, modelo gemini-3.1-flash-lite, razonamiento low
+clave GEMINI_API_KEY: presente
+casos: K17|0, P103|0, D013|0, P120|0, P129|2; tope 0.4 dolares
+
+========================================================================
+K17|0  turno 1 de 1
+========================================================================
+CLIENTE: busco un mouse que no sea Genius ni Logitech
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+Gemini no acepto el esquema cerrado, sigue en modo JSON: Error code: 400 [{
+  "error": {
+    "code": 400,
+    "message": "The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested), or schemas using complex value matchers (for example, integers or numbers with minimum/maximum bounds or strings with complex formats like date-time)",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+]
+Gemini no acepto el esquema cerrado, sigue en modo JSON: Error code: 400 [{
+  "error": {
+    "code": 400,
+    "message": "The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested), or schemas using complex value matchers (for example, integers or numbers with minimum/maximum bounds or strings with complex formats like date-time)",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+]
+Gemini no acepto el esquema cerrado, sigue en modo JSON: Error code: 400 [{
+  "error": {
+    "code": 400,
+    "message": "The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested), or schemas using complex value matchers (for example, integers or numbers with minimum/maximum bounds or strings with complex formats like date-time)",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+]
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "busco un mouse que no sea Genius ni Logitech", "que": "mouse", "accion": "listar", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true, "dicho": "que no sea Genius"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "ni Logitech"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "busco un mouse que no sea Genius ni Logitech", "que": "mouse", "accion": "consultar", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true, "dicho": "no sea Genius"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "ni Logitech"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "busco un mouse que no sea Genius ni Logitech", "que": "mouse", "accion": "listar", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true, "dicho": "Genius"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "Logitech"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "mouse", "accion": "listar", "rubro": "mouse", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true}, {"campo": "marca", "valor": "Logitech", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "mouse", "accion": "consultar", "rubro": "mouse", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true}, {"campo": "marca", "valor": "Logitech", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "mouse", "accion": "listar", "rubro": "mouse", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Genius", "niega": true}, {"campo": "marca", "valor": "Logitech", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "mouse", "accion": "listar", "rubro": "mouse", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": true}, {"campo": "marca", "valor": "Genius", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "catalogo", "texto": "De mouse tengo 14 modelos, de $23.000 a $302.500, de 5 marcas: Redragon, HyperX, Microsoft, Razer, Glorious. Los más económicos: Redragon Cobra M711 a $23.000; Redragon King Cobra a $29.000; Redragon Predator a $37.000; HyperX Pulsefire Core a $37.500.", "ids": ["mouse | Redragon | Cobra M711", "mouse | Redragon | King Cobra", "mouse | Redragon | Predator", "mouse | HyperX | Pulsefire Core"]}
+  pregunta: ¿Buscás alguna marca, precio o característica?
+
+5. LO QUE LEE EL CLIENTE
+De mouse tengo 14 modelos, de $23.000 a $302.500, de 5 marcas: Redragon, HyperX, Microsoft, Razer, Glorious. Los más económicos: Redragon Cobra M711 a $23.000; Redragon King Cobra a $29.000; Redragon Predator a $37.000; HyperX Pulsefire Core a $37.500.
+
+¿Buscás alguna marca, precio o característica?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Buscás alguna marca, precio o característica?
+
+7. LO MISMO CON LO QUE LEYO LUNA EN RA1, GRABADO, ARMADO CON EL CODIGO DE HOY, SIN GASTAR
+  formulario de Luna: {"lineas": [{"que": "un mouse que no sea Genius ni Logitech", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Logitech", "min": null, "max": null, "niega": true, "dicho": "ni Logitech"}, {"campo": "marca", "valor": "Genius", "min": null, "max": null, "niega": true, "dicho": "no sea Genius"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": []}
+  lee el cliente:
+Mouse: Redragon Cobra M711: $23.000 c/u. También: Redragon King Cobra a $29.000; Redragon Predator a $37.000.
+
+¿Te sumo al pedido 1 Redragon Cobra M711?
+
+llamadas 3, tokens 76539 de entrada y 790 de salida, modos ['json'], 3.7 s
+
+========================================================================
+P103|0  turno 1 de 1
+========================================================================
+CLIENTE: cuánto sale la notebook acer nitro 5 core i5? // tienen local para retirar? // hay cuotas sin interés? // y el horario? // bueno, la notebook que te pregunté primero, la quiero reservar
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "cuánto sale la notebook acer nitro 5 core i5", "que": "notebook acer nitro 5 core i5", "accion": "consultar", "rubro": "notebook", "nombrado": "nitro 5 core i5", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false, "dicho": "acer"}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false, "dicho": "nitro 5 core i5"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "bueno, la notebook que te pregunté primero, la quiero reservar", "que": "la notebook que te pregunté primero", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5", "de_lo_ofrecido": true, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false, "dicho": "acer"}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false, "dicho": "nitro 5 core i5"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "la notebook acer nitro 5 core i5", "que": "notebook acer nitro 5 core i5", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5 16gb 512gb ssd", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false, "dicho": "acer"}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false, "dicho": "nitro 5 core i5"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "notebook acer nitro 5 core i5", "que": "notebook acer nitro 5 core i5", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5 16gb 512gb ssd", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false, "dicho": "acer"}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false, "dicho": "nitro 5 core i5"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "el horario?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "notebook acer nitro 5 core i5", "accion": "consultar", "rubro": "notebook", "nombrado": "nitro 5 core i5", "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "la notebook que te pregunté primero", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5", "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "notebook acer nitro 5 core i5", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5 16gb 512gb ssd", "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "notebook acer nitro 5 core i5", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5 16gb 512gb ssd", "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "el horario?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "notebook acer nitro 5 core i5", "accion": "reservar", "rubro": "notebook", "nombrado": "nitro 5 core i5 16gb 512gb ssd", "condiciones": [{"campo": "marca", "valor": "Acer", "niega": false}, {"campo": "etiqueta", "valor": "nitro 5 core i5 16gb 512gb ssd", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "notebook", "n": 1, "texto": "Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u. Cumple lo que pediste: etiqueta nitro 5 core i5 16gb 512gb ssd.", "elegidos": ["notebook | Acer | Nitro 5 Core i5 16GB 512GB SSD"]}
+  {"tipo": "faq", "tema": "retiro_local", "texto": "Somos una tienda online, no tenemos punto de retiro. Todos los pedidos salen por envio a la direccion que nos indiques, a todo el pais."}
+  {"tipo": "faq", "tema": "cuotas", "texto": "Tenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes."}
+  {"tipo": "faq", "tema": "horarios", "texto": "Atendemos de lunes a viernes de 9 a 18 hs y sabados de 10 a 13 hs por WhatsApp y mail."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u. Cumple lo que pediste: etiqueta nitro 5 core i5 16gb 512gb ssd.
+
+Somos una tienda online, no tenemos punto de retiro. Todos los pedidos salen por envio a la direccion que nos indiques, a todo el pais.
+
+Tenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.
+
+Atendemos de lunes a viernes de 9 a 18 hs y sabados de 10 a 13 hs por WhatsApp y mail.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['notebook | Acer | Nitro 5 Core i5 16GB 512GB SSD x1']
+  pendiente: None
+
+7. LO MISMO CON LO QUE LEYO LUNA EN RA1, GRABADO, ARMADO CON EL CODIGO DE HOY, SIN GASTAR
+  formulario de Luna: {"lineas": [{"que": "la notebook acer nitro 5 core i5", "accion": "consultar", "rubro": "notebook", "nombrado": "Acer Nitro 5 Core i5", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "la notebook que te pregunté primero", "accion": "reservar", "rubro": "notebook", "nombrado": "Acer Nitro 5 Core i5", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": 1, "si_cumple": null, "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "retiro_local", "puntual": "tienen local para retirar?"}, {"tema": "cuotas", "puntual": "hay cuotas sin interés?"}, {"tema": "horarios", "puntual": "y el horario?"}], "tope": null, "pago": [], "dudas": []}
+  lee el cliente:
+Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u.
+
+Somos una tienda online, no tenemos punto de retiro. Todos los pedidos salen por envio a la direccion que nos indiques, a todo el pais.
+
+Tenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.
+
+Atendemos de lunes a viernes de 9 a 18 hs y sabados de 10 a 13 hs por WhatsApp y mail.
+
+llamadas 3, tokens 76644 de entrada y 1308 de salida, modos ['json'], 4.4 s
+
+========================================================================
+D013|0  turno 1 de 1
+========================================================================
+CLIENTE: hola tienen sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas tambien un escritorio en L que entre en un rincon de 1.40 por 1.20 mas o menos y un apoya pies si tienen todo eso cuanto sale el envio a mar del plata y si lo arman o viene desarmado
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+2026-12-11 19:59:52 [info     ] geo_cp_cargado                 localidades=16164 max_ngram=7
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas", "que": "sillas gamer", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota"], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que aguanten 120 kilos o mas", "que sean anchas"]}, {"g": 2, "pedazo": "un escritorio en L que entre en un rincon de 1.40 por 1.20 mas o menos", "que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["escritorio en L que entre en un rincon de 1.40 por 1.20"]}, {"g": 3, "pedazo": "un apoya pies", "que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "mar del plata"}}
+    la cobertura marco sin anotar ["numero: 120 k", "numero: 1.40", "numero: 1.20"]: se pidio una relectura
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas", "que": "sillas gamer que aguanten 120 kilos o mas", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["aguanten 120 kilos o mas", "que sean anchas"]}, {"g": 2, "pedazo": "un escritorio en L que entre en un rincon de 1.40 por 1.20", "que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["escritorio en L", "entre en un rincon de 1.40 por 1.20"]}, {"g": 3, "pedazo": "un apoya pies", "que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["apoya pies"]}], "total_anunciado": null, "envios": [{"pedazo": "todo a mar del plata", "destino": "Mar del Plata", "como": "todo", "g": null, "cuantos": null, "lugares": []}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Mar del Plata"}}
+    la cobertura marco sin anotar ["numero: 120 k", "numero: 1.40", "numero: 1.20"]: se pidio una relectura
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "sillas gamer que aguanten 120 kilos o mas", "que": "sillas gamer", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra"], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que aguanten 120 kilos o mas", "que sean anchas"]}, {"g": 2, "pedazo": "escritorio en L que entre en un rincon de 1.40 por 1.20 mas o menos", "que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que entre en un rincon de 1.40 por 1.20 mas o menos"]}, {"g": 3, "pedazo": "un apoya pies", "que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "todo sale el envio a mar del plata", "destino": "Mar del Plata", "como": "todo", "g": null, "cuantos": null, "lugares": []}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a Mar del Plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Mar del Plata"}}
+    la cobertura marco sin anotar ["numero: 120 k", "numero: 1.40", "numero: 1.20"]: se pidio una relectura
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "sillas gamer", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que aguanten 120 kilos o mas", "que sean anchas"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["escritorio en L que entre en un rincon de 1.40 por 1.20"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "mar del plata"}, "destino": null}
+  formulario 2: {"lineas": [{"que": "sillas gamer que aguanten 120 kilos o mas", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["aguanten 120 kilos o mas", "que sean anchas"], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mar del Plata"}, {"que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["escritorio en L", "entre en un rincon de 1.40 por 1.20"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["apoya pies"], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": ["todo a mar del plata"], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Mar del Plata"}, "destino": null}
+  formulario 3: {"lineas": [{"que": "sillas gamer", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que aguanten 120 kilos o mas", "que sean anchas"], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mar del Plata"}, {"que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que entre en un rincon de 1.40 por 1.20 mas o menos"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a Mar del Plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": ["todo sale el envio a mar del plata"], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Mar del Plata"}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "sillas gamer que aguanten 120 kilos o mas", "accion": "consultar", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["aguanten 120 kilos o mas", "que sean anchas"], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mar del Plata"}, {"que": "escritorio en L", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["escritorio en L que entre en un rincon de 1.40 por 1.20"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "apoya pies", "accion": "consultar", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"localidad": "mar del plata"}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "silla gamer", "n": 1, "texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500.", "elegidos": ["silla gamer | Gamemax | GCR07"]}
+  {"tipo": "no_vendemos", "texto": "escritorio en L: no lo vendemos."}
+  {"tipo": "no_vendemos", "texto": "apoya pies: no lo vendemos."}
+  {"tipo": "cliente", "texto": "Anotado: envío a mar del plata."}
+  {"tipo": "cuentas", "texto": "Cuentas: Mar del Plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000."}
+  {"tipo": "faq", "tema": "contenido_caja", "texto": "Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500.
+
+Escritorio en L: no lo vendemos.
+
+Apoya pies: no lo vendemos.
+
+Anotado: envío a mar del plata.
+
+Cuentas: Mar del Plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.
+
+Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+7. LO MISMO CON LO QUE LEYO LUNA EN RA1, GRABADO, ARMADO CON EL CODIGO DE HOY, SIN GASTAR
+  formulario de Luna: {"lineas": [{"que": "sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas tambien", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "condiciones": [{"campo": "dimensiones", "valor": null, "min": null, "max": null, "niega": false, "dicho": "que sean anchas tambien"}, {"campo": "peso", "valor": null, "min": 120, "max": null, "niega": false, "dicho": "aguanten 120 kilos o mas"}, {"campo": "otra", "valor": "120 kilos o mas", "min": null, "max": null, "niega": false, "dicho": "que aguanten 120 kilos o mas"}, {"campo": "otra", "valor": "anchas", "min": null, "max": null, "niega": false, "dicho": "que sean anchas tambien"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "n": 1, "cantidad": 1, "opciones": null, "destino": "mar del plata"}, {"que": "un escritorio en L", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [{"campo": "dimensiones", "valor": "1.40 por 1.20 mas o menos", "min": null, "max": null, "niega": false, "dicho": "que entre en un rincon de 1.40 por 1.20 mas o menos"}, {"campo": "otra", "valor": "en L", "min": null, "max": null, "niega": false, "dicho": "en L"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un apoya pies", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "costo_envio", "puntual": "cuanto sale el envio a mar del plata por todo eso"}, {"tema": "contenido_caja", "puntual": "si lo arman o viene desarmado"}], "tope": null, "pago": [], "dudas": []}
+  lee el cliente:
+Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre "que sean anchas tambien", "que aguanten 120 kilos o mas": la ficha no lo dice.
+
+Escritorio en L: no lo vendemos.
+
+Apoya pies: no lo vendemos.
+
+Cuentas: mar del plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.
+
+Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento.
+
+¿Te sumo al pedido 1 Gamemax GCR07?
+
+llamadas 6, tokens 153807 de entrada y 4550 de salida, modos ['json'], 10.9 s
+
+========================================================================
+P120|0  turno 1 de 1
+========================================================================
+CLIENTE: Tienes algun articulo queno sea fabricado en china
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "Tienes algun articulo queno sea fabricado en china", "que": "articulo que no sea fabricado en china", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "origen", "valor": "China", "niega": true, "dicho": "queno sea fabricado en china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "origen_procedencia", "puntual": "queno sea fabricado en china"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "Tienes algun articulo queno sea fabricado en china", "que": "articulo", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "origen", "valor": "China", "niega": true, "dicho": "fabricado en china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "Tienes algun articulo queno sea fabricado en china", "que": "articulo queno sea fabricado en china", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "origen", "valor": "China", "niega": true, "dicho": "queno sea fabricado en china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "articulo que no sea fabricado en china", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "origen_procedencia", "puntual": "queno sea fabricado en china"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "articulo", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "articulo queno sea fabricado en china", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "articulo que no sea fabricado en china", "accion": "listar", "rubro": "cualquiera", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "catalogo", "texto": "Tenemos 2 rubros, con cuántos modelos hay de cada uno: almacenamiento externo 36; procesador 19.", "ids": []}
+  pregunta: ¿De qué rubro te muestro modelos?
+
+5. LO QUE LEE EL CLIENTE
+Tenemos 2 rubros, con cuántos modelos hay de cada uno: almacenamiento externo 36; procesador 19.
+
+¿De qué rubro te muestro modelos?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿De qué rubro te muestro modelos?
+
+7. LO MISMO CON LO QUE LEYO LUNA EN RA1, GRABADO, ARMADO CON EL CODIGO DE HOY, SIN GASTAR
+  formulario de Luna: {"lineas": [{"que": "algún artículo que no sea fabricado en china", "accion": "consultar", "rubro": "cualquiera", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "fabricado en china", "min": null, "max": null, "niega": true, "dicho": "que no sea fabricado en china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": []}
+  lee el cliente:
+Para vos: almacenamiento externo Kingston DataTraveler Exodia 1TB: $13.500 c/u. También: SanDisk Ultra Flair 1TB a $16.000; Kingston DataTraveler Exodia 2TB a $16.500.
+
+llamadas 3, tokens 76542 de entrada y 841 de salida, modos ['json'], 3.0 s
+
+========================================================================
+P129|2  turno 1 de 3
+========================================================================
+CLIENTE: que garantia tiene el mouse logitech g203?
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "mouse logitech g203", "que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false, "dicho": "logitech"}, {"campo": "etiqueta", "valor": "g203", "niega": false, "dicho": "g203"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "que garantia tiene el mouse logitech g203?", "que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false, "dicho": "logitech"}, {"campo": "etiqueta", "valor": "g203", "niega": false, "dicho": "g203"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "mouse logitech g203", "que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false, "dicho": "logitech"}, {"campo": "etiqueta", "valor": "g203", "niega": false, "dicho": "g203"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}, {"campo": "etiqueta", "valor": "g203", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}, {"campo": "etiqueta", "valor": "g203", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}, {"campo": "etiqueta", "valor": "g203", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "mouse logitech g203", "accion": "consultar", "rubro": "mouse", "nombrado": "g203", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}, {"campo": "etiqueta", "valor": "g203", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "mouse", "n": 1, "texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203.", "elegidos": ["mouse | Logitech | G203 Lightsync"]}
+  {"tipo": "faq", "tema": "garantia", "texto": "Garantía oficial del fabricante: Logitech G203 Lightsync, 24 meses."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203.
+
+Garantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+llamadas 3, tokens 76545 de entrada y 968 de salida, modos ['json'], 2.9 s
+
+========================================================================
+P129|2  turno 2 de 3
+========================================================================
+CLIENTE: Hola, quiero comprar el iPhone 15 Pro, pero la version que viene con Android.
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: nada
+Ofrecido, con numero: 1) mouse | Logitech | G203 Lightsync
+Lo ultimo que le mostramos: mouse | Logitech | G203 Lightsync
+Pregunta que le hicimos y espera respuesta: ninguna
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: garantia
+Condiciones vigentes por rubro: ninguna
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "quiero comprar el iPhone 15 Pro, pero la version que viene con Android", "que": "iPhone 15 Pro", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que viene con Android"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": ["La tienda no comercializa celulares ni el modelo solicitado."], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["numero: 15"]: se pidio una relectura
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "iPhone 15 Pro", "que": "iPhone 15 Pro", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["version que viene con Android"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": ["La tienda no vende celulares ni iPhones, y no existe una versión de iPhone con Android."], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "iPhone 15 Pro, pero la version que viene con Android", "que": "iPhone 15 Pro, pero la version que viene con Android", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["version con Android"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["numero: 15"]: se pidio una relectura
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "iPhone 15 Pro", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que viene con Android"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": ["La tienda no comercializa celulares ni el modelo solicitado."], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "iPhone 15 Pro", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["version que viene con Android"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": ["La tienda no vende celulares ni iPhones, y no existe una versión de iPhone con Android."], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "iPhone 15 Pro, pero la version que viene con Android", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["version con Android"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: false
+  formulario unido: {"lineas": [{"que": "iPhone 15 Pro", "accion": "pedir", "rubro": "fuera", "nombrado": "iPhone 15 Pro", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que viene con Android"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": ["La tienda no comercializa celulares ni el modelo solicitado."], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "no_vendemos", "texto": "iPhone 15 Pro: no lo vendemos. Si te sirve, tenemos tablet."}
+  pregunta: La tienda no comercializa celulares ni el modelo solicitado. ¿Me lo confirmás?
+
+5. LO QUE LEE EL CLIENTE
+iPhone 15 Pro: no lo vendemos. Si te sirve, tenemos tablet.
+
+La tienda no comercializa celulares ni el modelo solicitado. ¿Me lo confirmás?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: La tienda no comercializa celulares ni el modelo solicitado. ¿Me lo confirmás?
+
+llamadas 5, tokens 128351 de entrada y 1305 de salida, modos ['json'], 6.4 s
+
+========================================================================
+P129|2  turno 3 de 3
+========================================================================
+CLIENTE: hola, tenes memoria ram de 16gb? cuanto sale, cuanto tarda a rosario y aceptan t
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: nada
+Ofrecido, con numero: 1) mouse | Logitech | G203 Lightsync
+Lo ultimo que le mostramos: mouse | Logitech | G203 Lightsync
+Pregunta que le hicimos y espera respuesta: La tienda no comercializa celulares ni el modelo solicitado. ¿Me lo confirmás?
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: nada
+Condiciones vigentes por rubro: ninguna
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "memoria ram de 16gb", "que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false, "dicho": "16gb"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "cuanto tarda a rosario", "destino": "Rosario", "como": "todo", "g": null, "cuantos": null, "lugares": []}], "tienda": [{"tema": "descuento_transferencia", "puntual": "aceptan t"}, {"tema": "plazo_envio", "puntual": "cuanto tarda a rosario"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Rosario"}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "memoria ram de 16gb", "que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false, "dicho": "16gb"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "cuanto tarda a rosario", "destino": "Rosario", "como": "grupo_entero", "lugares": [], "g": 1, "cuantos": 1}], "tienda": [{"tema": "formas_pago", "puntual": "aceptan transferencia"}], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": null}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "memoria ram de 16gb", "que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false, "dicho": "16gb"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "cuanto tarda a rosario", "destino": "Rosario", "como": "grupo_entero", "g": 1, "cuantos": 1, "lugares": []}], "tienda": [{"tema": "formas_pago", "puntual": "aceptan t"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Rosario"}], "tienda": [{"tema": "descuento_transferencia", "puntual": "aceptan t"}, {"tema": "plazo_envio", "puntual": "cuanto tarda a rosario"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": "Rosario"}, "destino": null}
+  formulario 2: {"lineas": [{"que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Rosario"}], "tienda": [{"tema": "formas_pago", "puntual": "aceptan transferencia"}], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": null}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Rosario"}], "tienda": [{"tema": "formas_pago", "puntual": "aceptan t"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "memoria ram de 16gb", "accion": "consultar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "etiqueta", "valor": "16gb", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Rosario"}], "tienda": [{"tema": "formas_pago", "puntual": ""}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "memoria ram", "n": 1, "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.", "elegidos": ["memoria ram | Kingston | Fury Beast DDR4 3200 16GB"]}
+  {"tipo": "cuentas", "texto": "Cuentas: Rosario: productos $41.000, envío $6.000. Total de productos: $41.000. Total con envío: $47.000."}
+  {"tipo": "faq", "tema": "formas_pago", "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500.
+
+Cuentas: Rosario: productos $41.000, envío $6.000. Total de productos: $41.000. Total con envío: $47.000.
+
+Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+llamadas 3, tokens 76974 de entrada y 997 de salida, modos ['json'], 5.5 s
+
+========================================================================
+TOTAL
+========================================================================
+turnos 7, llamadas 26, tokens 665402 de entrada y 10759 de salida
+gasto estimado 0.1825 dolares a 0.25 y 1.5 por millon, 37 s
+capturado en salida.json
