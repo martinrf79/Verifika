@@ -846,6 +846,8 @@ def armar(form, estado=None):
     mostrados = set()
     vistos_turno = []  # lo que se le muestra en este turno: sera "lo ofrecido" del siguiente
     toco_pedido = False
+    _huella = lambda p: (p["id"], p["cantidad"], p.get("destino") or "", bool(p.get("reservado")))
+    pedido_antes = {_huella(p) for p in estado["pedido"]}
     propuestas = []
     consultado_por_destino = []  # lo que se consulto en un mensaje que reparte por destinos: va a la cuenta igual
     previos = list(estado.get("ultimos") or [])  # lo mostrado el turno anterior: "de esos" se refiere a eso
@@ -1217,6 +1219,14 @@ def armar(form, estado=None):
             or any((x.get("cantidad") or 1) > 1 for x in cuenta) or len(cuenta) > 1
         if cuenta and hay_pedido:
             bloques.append(_bloque_cuentas(cuenta, estado, con_propuesta=bool(propuestas or not del_pedido)))
+        nuevos = [p for p in estado["pedido"] if _huella(p) not in pedido_antes]  # lo que este turno anoto o cambio
+        if toco_pedido and nuevos and not any(b.get("tipo") in ("cuentas", "resumen") for b in bloques):
+            # se anoto algo y no hay cuenta que lo diga, "la notebook, reservala": se dice que quedo anotado; si no, el
+            # cliente no sabe si se hizo. Sin montos: la cuenta va cuando la pide o cuando hay destino
+            bloques.append({"tipo": "anotado", "texto": "Quedó anotado en el pedido: " + "; ".join(
+                f"{p['cantidad']} {_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}"
+                f"{' para ' + p['destino'] if p.get('destino') else ''}{', reservado' if p.get('reservado') else ''}"
+                for p in nuevos) + "."})
         if pregunta_envio and localidad:
             if not cuenta:
                 e = _envio(localidad, 0)

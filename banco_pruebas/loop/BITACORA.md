@@ -176,3 +176,19 @@ X17 turno 4 separa lo sin anotar del total.
 En X12 apareció "Es el más caro que tengo" sobre un modelo que no era el más caro, porque el primero no tenía stock
 para tres. Lo corregí en general: el orden se dice solo si el elegido es el primero de la búsqueda por ese orden. El
 rejuego no saca ninguna otra frase, así que no había otra falsa.
+
+## Vuelta 6, 11-dic: decir lo que quedó anotado o reservado
+
+Falla de partida, en el grupo para arreglar: P103 pide reservar la notebook y la anota en el pedido, pero la respuesta
+no lo dice; la redacción terminaba en "no tengo el dato sobre cómo reservarla". Lo mismo en K10, K11, C48 y otros:
+se anota uno solo, sin destino, y no hay cuenta que lo muestre.
+
+Cambio general: si el turno anotó o cambió algo del pedido y no hay cuenta ni resumen en la respuesta, va un bloque
+"Quedó anotado en el pedido: 1 Acer Nitro 5 Core i5 16GB 512GB SSD, reservado." con lo de este turno solo y sin montos.
+La primera forma, con el resumen entero y el total, rompía los turnos congelados de test_charla_memoria, que son la vara
+y no se tocan; esta forma los respeta.
+
+Rejuego gratis: 25 turnos de 310 cambian en el grupo para arreglar, 4 de 74 en el guardado; ningún pedido cambia.
+Quedan a la vista dos fallas que ya estaban, de la lectura y la memoria, no de esta vuelta: C55 "me gusta el G305"
+anota el mouse, y K16 deja 1 Genius DX-110 cuando eran 2. Antes no se veían; ahora el cliente puede corregirlas.
+Tests del arnés: 76 pasan. Sin gasto.
