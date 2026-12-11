@@ -1,0 +1,926 @@
+proveedor openai, modelo gpt-6-luna, razonamiento low
+clave OPENAI_API_KEY: presente
+casos: X01, X02, X03, X04, X05, X06, X07, X08, X09, X10, X11, X12, X13, X14, X15, X16, X17; tope 0.35 dolares
+
+========================================================================
+X01  turno 1 de 1
+========================================================================
+CLIENTE: el logitech g502 trae 2 años de garantia verdad? y que sensor tiene
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "el logitech g502", "que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "g502", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false, "dicho": "logitech"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "el logitech g502", "que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "G502", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false, "dicho": "logitech"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "el logitech g502", "que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "Logitech G502", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "g502", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "G502", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "Logitech G502", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "el logitech g502", "accion": "consultar", "rubro": "mouse", "nombrado": "g502", "condiciones": [{"campo": "marca", "valor": "Logitech", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["garantia_meses", "extra"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "mouse", "n": 1, "texto": "Mouse: Todas vienen con extra sensor optico.", "elegidos": []}
+  {"tipo": "faq", "tema": "garantia", "texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."}
+  pregunta: De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?
+
+5. LO QUE LEE EL CLIENTE
+Mouse: Todas vienen con extra sensor optico.
+
+Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.
+
+De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?
+
+llamadas 3, tokens 60489 de entrada y 1001 de salida, modos ['esquema'], 4.9 s
+
+========================================================================
+X02  turno 1 de 1
+========================================================================
+CLIENTE: necesito cotizar 2 teclados 2 parlantes y 2 webcams, lo mas economico que tengas. un teclado y una webcam van a Mendoza, un parlante y un teclado a Salta, y lo que queda a San Luis. como puedo pagar?
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+2026-12-11 21:35:20 [info     ] geo_cp_cargado                 localidades=16164 max_ngram=7
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "2 teclados", "que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "2 parlantes", "que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "2 webcams", "que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "un teclado ... a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "una webcam van a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 3, "cuantos": 1}, {"pedazo": "un parlante ... a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "un teclado a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "lo que queda a San Luis", "destino": "San Luis", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "2 teclados", "que": "teclados, lo mas economico que tengas", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "2 parlantes", "que": "parlantes, lo mas economico que tengas", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "2 webcams", "que": "webcams, lo mas economico que tengas", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "un teclado y una webcam van a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "un teclado y una webcam van a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 3, "cuantos": 1}, {"pedazo": "un parlante y un teclado a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "un parlante y un teclado a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "lo que queda a San Luis", "destino": "San Luis", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "2 teclados", "que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "2 parlantes", "que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "2 webcams", "que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "un teclado ... van a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "una webcam van a Mendoza", "destino": "Mendoza", "como": "del_grupo", "lugares": [], "g": 3, "cuantos": 1}, {"pedazo": "un parlante ... a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "un teclado a Salta", "destino": "Salta", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "lo que queda a San Luis", "destino": "San Luis", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 1, "opciones": null, "destino": "San Luis"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 5, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 6, "cantidad": 1, "opciones": null, "destino": "San Luis"}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": ["un teclado ... a Mendoza", "un parlante ... a Salta"], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "teclados, lo mas economico que tengas", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "teclados, lo mas economico que tengas", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes, lo mas economico que tengas", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes, lo mas economico que tengas", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 1, "opciones": null, "destino": "San Luis"}, {"que": "webcams, lo mas economico que tengas", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 5, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "webcams, lo mas economico que tengas", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 6, "cantidad": 1, "opciones": null, "destino": "San Luis"}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 1, "opciones": null, "destino": "San Luis"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 5, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 6, "cantidad": 1, "opciones": null, "destino": "San Luis"}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": ["un teclado ... van a Mendoza", "un parlante ... a Salta"], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "teclados", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Salta"}, {"que": "parlantes", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 1, "opciones": null, "destino": "San Luis"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 5, "cantidad": 1, "opciones": null, "destino": "Mendoza"}, {"que": "webcams", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 6, "cantidad": 1, "opciones": null, "destino": "San Luis"}], "tienda": [{"tema": "formas_pago", "puntual": "como puedo pagar?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "teclado", "n": 1, "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.", "elegidos": ["teclado | Genius | KB-110X"]}
+  {"tipo": "producto", "rubro": "parlante", "n": 3, "texto": "Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.", "elegidos": ["parlante | Genius | SP-HF180"]}
+  {"tipo": "producto", "rubro": "webcam", "n": 5, "texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.", "elegidos": ["webcam | Genius | FaceCam 2000X"]}
+  {"tipo": "cuentas", "texto": "Cuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000."}
+  {"tipo": "faq", "tema": "formas_pago", "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."}
+  pregunta: ¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?
+
+5. LO QUE LEE EL CLIENTE
+Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.
+
+Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.
+
+Webcam: Genius FaceCam 2000X: $45.000 c/u. También: AverMedia PW313 a $109.500; Razer Kiyo X a $114.500.
+
+Cuentas: Mendoza: productos $57.000, envío $9.000; Salta: productos $41.000, envío $9.000; San Luis: productos $74.000, envío $9.000. Total de productos: $172.000. Total con envío: $199.000.
+
+Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.
+
+¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 2 Genius KB-110X, 1 a Mendoza, 1 a Salta y 2 Genius SP-HF180, 1 a Salta, 1 a San Luis y 2 Genius FaceCam 2000X, 1 a Mendoza, 1 a San Luis?
+
+llamadas 3, tokens 60603 de entrada y 1835 de salida, modos ['esquema'], 4.4 s
+
+========================================================================
+X03  turno 1 de 1
+========================================================================
+CLIENTE: presupuestame 6 cosas: 3 monitores y el resto mouses. los primeros tres van a Mar del Plata, de lo que sobra uno a Tandil y los otros a Bahia Blanca. tienen descuento si llevo varios? el envio no puede tardar mas de una semana
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "3 monitores", "que": "monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el resto mouses", "que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": 6, "envios": [{"pedazo": "los primeros tres van a Mar del Plata", "destino": "Mar del Plata", "como": "los_primeros", "lugares": [], "g": null, "cuantos": 3}, {"pedazo": "de lo que sobra uno a Tandil", "destino": "Tandil", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "los otros a Bahia Blanca", "destino": "Bahia Blanca", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "3 monitores", "que": "monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el resto mouses", "que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": 6, "envios": [{"pedazo": "los primeros tres van a Mar del Plata", "destino": "Mar del Plata", "como": "los_primeros", "lugares": [], "g": null, "cuantos": 3}, {"pedazo": "de lo que sobra uno a Tandil", "destino": "Tandil", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "los otros a Bahia Blanca", "destino": "Bahia Blanca", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "3 monitores", "que": "3 monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el resto mouses", "que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": 6, "envios": [{"pedazo": "los primeros tres van a Mar del Plata", "destino": "Mar del Plata", "como": "los_primeros", "lugares": [], "g": null, "cuantos": 3}, {"pedazo": "de lo que sobra uno a Tandil", "destino": "Tandil", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "los otros a Bahia Blanca", "destino": "Bahia Blanca", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": "Mar del Plata"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Tandil"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 2, "opciones": null, "destino": "Bahia Blanca"}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": "Mar del Plata"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Tandil"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 2, "opciones": null, "destino": "Bahia Blanca"}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "3 monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": "Mar del Plata"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Tandil"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 2, "opciones": null, "destino": "Bahia Blanca"}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "monitores", "accion": "pedir", "rubro": "monitor", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": "Mar del Plata"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Tandil"}, {"que": "mouses", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 2, "opciones": null, "destino": "Bahia Blanca"}], "tienda": [{"tema": "promociones", "puntual": "tienen descuento si llevo varios?"}, {"tema": "plazo_envio", "puntual": "el envio no puede tardar mas de una semana"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "monitor", "n": 1, "texto": "Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.", "elegidos": ["monitor | Samsung | T35F 24"]}
+  {"tipo": "producto", "rubro": "mouse", "n": 2, "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.", "elegidos": ["mouse | Genius | DX-110"]}
+  {"tipo": "cuentas", "texto": "Cuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500."}
+  {"tipo": "faq", "tema": "promociones", "texto": "Tenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial."}
+  {"tipo": "faq", "tema": "plazo_envio", "texto": "Plazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles."}
+  pregunta: ¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?
+
+5. LO QUE LEE EL CLIENTE
+Monitor: Samsung T35F 24: $151.000 c/u. También: AOC 24B2XH a $163.500; LG 24MK430H a $167.500.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Cuentas: Mar del Plata: productos $453.000, envío gratis; Tandil: productos $8.500, envío $6.000; Bahia Blanca: productos $17.000, envío $6.000. Total de productos: $478.500. Total con envío: $490.500.
+
+Tenemos 10 por ciento de descuento pagando por transferencia y cuotas sin interes con tarjeta. Las promos puntuales por producto te las confirmo en el momento segun lo que estes mirando. Decime que buscas y te digo si tiene algo especial.
+
+Plazo de entrega desde el pago acreditado: a Mar del Plata, 4 a 7 días hábiles; a Tandil, 4 a 7 días hábiles; a Bahia Blanca, 4 a 7 días hábiles.
+
+¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 3 Samsung T35F 24 y 3 Genius DX-110, 1 a Tandil, 2 a Bahia Blanca?
+
+llamadas 3, tokens 60612 de entrada y 1340 de salida, modos ['esquema'], 3.6 s
+
+========================================================================
+X04  turno 1 de 1
+========================================================================
+CLIENTE: quiero dos tablets, un parlante y dos mouse, tope 400 mil todo. una tablet y el parlante a Santa Fe, lo demas a Parana. pago 70 por ciento transferencia y el resto con visa
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "dos tablets", "que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un parlante", "que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "dos mouse", "que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "del_grupo", "lugares": [], "g": 2, "cuantos": 1}, {"pedazo": "lo demas a Parana", "destino": "Parana", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": 30}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "dos tablets", "que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un parlante", "que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "dos mouse", "que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "grupo_entero", "lugares": [], "g": 2, "cuantos": null}, {"pedazo": "lo demas a Parana", "destino": "Parana", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": null}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "dos tablets", "que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un parlante", "que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 3, "pedazo": "dos mouse", "que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 1}, {"pedazo": "una tablet y el parlante a Santa Fe", "destino": "Santa Fe", "como": "grupo_entero", "lugares": [], "g": 2, "cuantos": null}, {"pedazo": "lo demas a Parana", "destino": "Parana", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": null}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Parana"}, {"que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 2, "opciones": null, "destino": "Parana"}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": 30}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Parana"}, {"que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 2, "opciones": null, "destino": "Parana"}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": null}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Parana"}, {"que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 2, "opciones": null, "destino": "Parana"}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": null}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos tablets", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Parana"}, {"que": "un parlante", "accion": "pedir", "rubro": "parlante", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": "Santa Fe"}, {"que": "dos mouse", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 4, "cantidad": 2, "opciones": null, "destino": "Parana"}], "tienda": [], "tope": 400000, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": "visa", "porcentaje": null}], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "tablet", "n": 1, "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.", "elegidos": ["tablet | Samsung | Galaxy Tab A9"]}
+  {"tipo": "producto", "rubro": "parlante", "n": 3, "texto": "Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.", "elegidos": ["parlante | Genius | SP-HF180"]}
+  {"tipo": "producto", "rubro": "mouse", "n": 4, "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.", "elegidos": ["mouse | Genius | DX-110"]}
+  {"tipo": "pago", "texto": "Pago anotado: transferencia 70 por ciento, visa."}
+  {"tipo": "cuentas", "texto": "Cuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000."}
+  pregunta: ¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?
+
+5. LO QUE LEE EL CLIENTE
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000.
+
+Parlante: Genius SP-HF180: $29.000 c/u. También: Genius SW-2.1 375 a $40.500; JBL Go 3 a $57.000.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Pago anotado: transferencia 70 por ciento, visa.
+
+Cuentas: Santa Fe: productos $240.500, envío $6.000; Parana: productos $228.500, envío $6.000. Total de productos: $469.000. Total con envío: $481.000. Se pasa de tu tope de $400.000.
+
+¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 2 Samsung Galaxy Tab A9, 1 a Santa Fe, 1 a Parana y 1 Genius SP-HF180 y 2 Genius DX-110?
+
+llamadas 3, tokens 60579 de entrada y 1299 de salida, modos ['esquema'], 4.1 s
+
+========================================================================
+X05  turno 1 de 1
+========================================================================
+CLIENTE: tienen la placa rtx 3070? y la 4070 super? que diferencia hay entre esas dos
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "la placa rtx 3070", "que": "tienen la placa rtx 3070?", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "la 4070 super", "que": "y la 4070 super?", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio", "otra"], "depende_de": 1, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "la placa rtx 3070", "que": "la placa rtx 3070", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio", "memoria_video_gb", "potencia_w", "fuente_recomendada_w", "extra"], "depende_de": 2, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "la 4070 super", "que": "la 4070 super", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio", "memoria_video_gb", "potencia_w", "fuente_recomendada_w", "extra"], "depende_de": 1, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "la placa rtx 3070", "que": "la placa rtx 3070", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "memoria_video_gb", "potencia_w", "precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "la 4070 super", "que": "la 4070 super", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "memoria_video_gb", "potencia_w", "precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "tienen la placa rtx 3070?", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "y la 4070 super?", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio", "otra"], "depende_de": 1, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "la placa rtx 3070", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio", "memoria_video_gb", "potencia_w", "fuente_recomendada_w", "extra"], "depende_de": 2, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "la 4070 super", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio", "memoria_video_gb", "potencia_w", "fuente_recomendada_w", "extra"], "depende_de": 1, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "la placa rtx 3070", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "memoria_video_gb", "potencia_w", "precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "la 4070 super", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "memoria_video_gb", "potencia_w", "precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "tienen la placa rtx 3070?", "accion": "consultar", "rubro": "placa de video", "nombrado": "rtx 3070", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "y la 4070 super?", "accion": "consultar", "rubro": "placa de video", "nombrado": "4070 super", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["extra", "precio", "otra"], "depende_de": 1, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "placa de video", "n": 1, "texto": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.", "elegidos": []}
+  pregunta: De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?
+
+5. LO QUE LEE EL CLIENTE
+Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.
+
+De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?
+
+llamadas 3, tokens 60507 de entrada y 1830 de salida, modos ['esquema'], 5.2 s
+
+========================================================================
+X06  turno 1 de 1
+========================================================================
+CLIENTE: busco una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95. tambien quiero saber si hacen envio a Ushuaia y cuanto tarda
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies", "que": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "refrigeracion", "niega": false, "dicho": "reclinable"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95"]}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["numero: 180", "numero: 1.95."]: se pidio una relectura
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "una silla gamer", "que": "una silla gamer", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "refrigeracion", "niega": false, "dicho": "reclinable"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que sea reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95"]}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["numero: 180", "numero: 1.95."]: se pidio una relectura
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "una silla gamer", "que": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "receptor usb", "niega": false, "dicho": ""}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95"]}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["numero: 180", "numero: 1.95."]: se pidio una relectura
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95", "reclinable"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "una silla gamer", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que sea reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95", "reclinable"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": ["silla gamer: etiqueta receptor usb"], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "una silla gamer que sea reclinable a 180 grados y que tenga apoyapies", "accion": "pedir", "rubro": "silla gamer", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["reclinable a 180 grados", "que tenga apoyapies", "soy alto mido 1.95", "reclinable"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "envios", "puntual": "si hacen envio a Ushuaia"}, {"tema": "plazo_envio", "puntual": "cuanto tarda"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "silla gamer", "n": 1, "texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Lo demás que pediste no figura en la ficha.", "elegidos": ["silla gamer | Gamemax | GCR07"]}
+  {"tipo": "faq", "tema": "envios", "texto": "Hacemos envios a todo el pais por Andreani y OCA."}
+  {"tipo": "faq", "tema": "plazo_envio", "texto": "CABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles."}
+  pregunta: ¿Te sumo al pedido 1 Gamemax GCR07?
+
+5. LO QUE LEE EL CLIENTE
+Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Lo demás que pediste no figura en la ficha.
+
+Hacemos envios a todo el pais por Andreani y OCA.
+
+CABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.
+
+¿Te sumo al pedido 1 Gamemax GCR07?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 1 Gamemax GCR07?
+
+llamadas 6, tokens 121383 de entrada y 2478 de salida, modos ['esquema'], 6.3 s
+
+========================================================================
+X07  turno 1 de 1
+========================================================================
+CLIENTE: es para mi mama que no sabe nada de tecnologia, una tablet con pantalla grande para leer el diario que le dure mucho la bateria y un cargador rapido que le sirva. lo mas barato posible
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "una tablet con pantalla grande para leer el diario que le dure mucho la bateria", "que": "una tablet", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria"]}, {"g": 2, "pedazo": "un cargador rapido que le sirva", "que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "sin_cubrir": ["rapido"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "una tablet con pantalla grande para leer el diario que le dure mucho la bateria", "que": "una tablet", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["bateria"], "depende_de": null, "si_cumple": null, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria", "es para mi mama que no sabe nada de tecnologia"]}, {"g": 2, "pedazo": "un cargador rapido que le sirva", "que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["otra"], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "sin_cubrir": ["rapido"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "una tablet con pantalla grande para leer el diario que le dure mucho la bateria", "que": "una tablet con pantalla grande para leer el diario que le dure mucho la bateria", "accion": "pedir", "rubro": "tablet", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria"]}, {"g": 2, "pedazo": "un cargador rapido que le sirva", "que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "sin_cubrir": ["rapido"]}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "una tablet", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "de_lo_ofrecido": false, "sin_cubrir": ["rapido"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "una tablet", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["bateria"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria", "es para mi mama que no sabe nada de tecnologia"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["otra"], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "de_lo_ofrecido": false, "sin_cubrir": ["rapido"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "una tablet con pantalla grande para leer el diario que le dure mucho la bateria", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "de_lo_ofrecido": false, "sin_cubrir": ["rapido"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "una tablet", "accion": "pedir", "rubro": "tablet", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["pantalla grande", "para leer el diario", "que le dure mucho la bateria"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un cargador rapido que le sirva", "accion": "pedir", "rubro": "cargador", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": 1, "si_cumple": "que le sirva a la tablet", "de_lo_ofrecido": false, "sin_cubrir": ["rapido"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "tablet", "n": 1, "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.", "elegidos": ["tablet | Samsung | Galaxy Tab A9"]}
+  {"tipo": "producto", "rubro": "cargador", "n": 2, "texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500. Lo demás que pediste no figura en la ficha.", "elegidos": ["cargador | Anker | 511 Nano 3"]}
+  {"tipo": "cuentas", "texto": "Total: $241.000. El envío te lo cotizo cuando me digas la localidad."}
+  pregunta: ¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?
+
+5. LO QUE LEE EL CLIENTE
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u. También: Lenovo Tab M10 a $223.000; Xiaomi Redmi Pad SE a $256.000. Lo demás que pediste no figura en la ficha.
+
+Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500.
+
+Total: $241.000. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 1 Samsung Galaxy Tab A9 y 1 Anker 511 Nano 3?
+
+llamadas 3, tokens 60558 de entrada y 1684 de salida, modos ['esquema'], 4.4 s
+
+========================================================================
+X08  turno 1 de 2
+========================================================================
+CLIENTE: cuanto esta el monitor lg 27gp850?
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "el monitor lg 27gp850", "que": "el monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "LG", "niega": false, "dicho": "lg"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "el monitor lg 27gp850", "que": "monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "LG", "niega": false, "dicho": "lg"}, {"campo": "etiqueta", "valor": "27gp850", "niega": false, "dicho": "27gp850"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "el monitor lg 27gp850", "que": "monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "marca", "valor": "LG", "niega": false, "dicho": "lg"}, {"campo": "etiqueta", "valor": "27gp850", "niega": false, "dicho": "27gp850"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "el monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "condiciones": [{"campo": "marca", "valor": "LG", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "condiciones": [{"campo": "marca", "valor": "LG", "niega": false}, {"campo": "etiqueta", "valor": "27gp850", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "condiciones": [{"campo": "marca", "valor": "LG", "niega": false}, {"campo": "etiqueta", "valor": "27gp850", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "el monitor lg 27gp850", "accion": "consultar", "rubro": "monitor", "nombrado": "27gp850", "condiciones": [{"campo": "marca", "valor": "LG", "niega": false}, {"campo": "etiqueta", "valor": "27gp850", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "monitor", "n": 1, "texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.", "elegidos": ["monitor | LG | 27GP850 UltraGear"]}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+llamadas 3, tokens 60468 de entrada y 565 de salida, modos ['esquema'], 1.7 s
+
+========================================================================
+X08  turno 2 de 2
+========================================================================
+CLIENTE: dale, apartamelo que paso el sabado a buscarlo
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: nada
+Ofrecido, con numero: 1) monitor | LG | 27GP850 UltraGear
+Lo ultimo que le mostramos: monitor | LG | 27GP850 UltraGear
+Pregunta que le hicimos y espera respuesta: ninguna
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: monitor: precio
+Condiciones vigentes por rubro: ninguna
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "apartamelo", "que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "de_lo_ofrecido": true, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "reservas", "puntual": "lo aparto"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "apartamelo", "que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "de_lo_ofrecido": true, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "reservas", "puntual": "aparto el monitor; paso el sábado a buscarlo"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "apartamelo", "que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "de_lo_ofrecido": true, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "reservas", "puntual": "apartamelo"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "reservas", "puntual": "lo aparto"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "reservas", "puntual": "aparto el monitor; paso el sábado a buscarlo"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "reservas", "puntual": "apartamelo"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "27GP850 UltraGear", "accion": "reservar", "rubro": "monitor", "nombrado": "27GP850 UltraGear", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "reservas", "puntual": "lo aparto"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "monitor", "n": 1, "texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u.", "elegidos": ["monitor | LG | 27GP850 UltraGear"]}
+  {"tipo": "faq", "tema": "reservas", "texto": "Si no tenemos stock podemos tomar reserva con sena del 20 por ciento. El plazo depende del producto y proveedor."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Monitor: LG 27GP850 UltraGear: $594.000 c/u.
+
+Si no tenemos stock podemos tomar reserva con sena del 20 por ciento. El plazo depende del producto y proveedor.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['monitor | LG | 27GP850 UltraGear x1']
+  pendiente: None
+
+llamadas 3, tokens 60795 de entrada y 487 de salida, modos ['esquema'], 2.1 s
+
+========================================================================
+X09  turno 1 de 1
+========================================================================
+CLIENTE: tenes el samsung galaxy s24 ultra? cuanto sale
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "el samsung galaxy s24 ultra", "que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "samsung galaxy s24 ultra", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "el samsung galaxy s24 ultra? cuanto sale", "que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "Samsung Galaxy S24 Ultra", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "el samsung galaxy s24 ultra", "que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "Samsung Galaxy S24 Ultra", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "stock_disponibilidad", "puntual": "tenes el samsung galaxy s24 ultra?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "samsung galaxy s24 ultra", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "Samsung Galaxy S24 Ultra", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "Samsung Galaxy S24 Ultra", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "stock_disponibilidad", "puntual": "tenes el samsung galaxy s24 ultra?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "el samsung galaxy s24 ultra", "accion": "consultar", "rubro": "fuera", "nombrado": "samsung galaxy s24 ultra", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "stock_disponibilidad", "puntual": "tenes el samsung galaxy s24 ultra?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "no_vendemos", "texto": "samsung galaxy s24 ultra: no lo vendemos."}
+  {"tipo": "faq", "tema": "stock_disponibilidad", "texto": "La disponibilidad te la confirmo al instante contra el catalogo real. Decime que producto buscas y te digo si hay stock; si esta agotado, lo podemos reservar con una sena."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Samsung galaxy s24 ultra: no lo vendemos.
+
+La disponibilidad te la confirmo al instante contra el catalogo real. Decime que producto buscas y te digo si hay stock; si esta agotado, lo podemos reservar con una sena.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+llamadas 3, tokens 60471 de entrada y 860 de salida, modos ['esquema'], 2.7 s
+
+========================================================================
+X10  turno 1 de 1
+========================================================================
+CLIENTE: quiero un teclado inalambrico que no sea logitech ni redragon
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "un teclado inalambrico que no sea logitech ni redragon", "que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false, "dicho": "inalambrico"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "no sea logitech"}, {"campo": "marca", "valor": "Redragon", "niega": true, "dicho": "ni redragon"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "un teclado inalambrico que no sea logitech ni redragon", "que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false, "dicho": "inalambrico"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "no sea logitech"}, {"campo": "marca", "valor": "Redragon", "niega": true, "dicho": "ni redragon"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "un teclado inalambrico que no sea logitech ni redragon", "que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false, "dicho": "inalambrico"}, {"campo": "marca", "valor": "Logitech", "niega": true, "dicho": "no sea logitech"}, {"campo": "marca", "valor": "Redragon", "niega": true, "dicho": "ni redragon"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false}, {"campo": "marca", "valor": "Logitech", "niega": true}, {"campo": "marca", "valor": "Redragon", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false}, {"campo": "marca", "valor": "Logitech", "niega": true}, {"campo": "marca", "valor": "Redragon", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [{"campo": "conexion", "valor": "inalambrico", "niega": false}, {"campo": "marca", "valor": "Logitech", "niega": true}, {"campo": "marca", "valor": "Redragon", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "un teclado inalambrico que no sea logitech ni redragon", "accion": "pedir", "rubro": "teclado", "nombrado": null, "condiciones": [{"campo": "marca", "valor": "Redragon", "niega": true}, {"campo": "marca", "valor": "Logitech", "niega": true}, {"campo": "conexion", "valor": "inalambrico", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "teclado", "n": 1, "texto": "Teclado: Keychron K2: $178.500 c/u.", "elegidos": ["teclado | Keychron | K2"]}
+  pregunta: ¿Te sumo al pedido 1 Keychron K2?
+
+5. LO QUE LEE EL CLIENTE
+Teclado: Keychron K2: $178.500 c/u.
+
+¿Te sumo al pedido 1 Keychron K2?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 1 Keychron K2?
+
+llamadas 3, tokens 60489 de entrada y 714 de salida, modos ['esquema'], 2.2 s
+
+========================================================================
+X11  turno 1 de 1
+========================================================================
+CLIENTE: si la tab a9 sale menos de 250 mil te llevo dos
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "la tab a9", "que": "la tab a9", "accion": "pedir", "rubro": "tablet", "nombrado": "tab a9", "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": "si la tab a9 sale menos de 250 mil", "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "si la tab a9 sale menos de 250 mil te llevo dos", "que": "la tab a9", "accion": "reservar", "rubro": "tablet", "nombrado": "tab a9", "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "la tab a9", "que": "tab a9", "accion": "reservar", "rubro": "tablet", "nombrado": "Galaxy Tab A9", "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "la tab a9", "accion": "pedir", "rubro": "tablet", "nombrado": "tab a9", "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": "si la tab a9 sale menos de 250 mil", "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "la tab a9", "accion": "reservar", "rubro": "tablet", "nombrado": "tab a9", "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "tab a9", "accion": "reservar", "rubro": "tablet", "nombrado": "Galaxy Tab A9", "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "la tab a9", "accion": "pedir", "rubro": "tablet", "nombrado": "tab a9", "condiciones": [{"campo": "precio", "min": null, "max": 250000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": "si la tab a9 sale menos de 250 mil", "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "tablet", "n": 1, "texto": "Tablet: Samsung Galaxy Tab A9: $211.500 c/u.", "elegidos": ["tablet | Samsung | Galaxy Tab A9"]}
+  {"tipo": "cuentas", "texto": "Total del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Tablet: Samsung Galaxy Tab A9: $211.500 c/u.
+
+Total del pedido: $423.000. El envío te lo cotizo cuando me digas la localidad.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['tablet | Samsung | Galaxy Tab A9 x2']
+  pendiente: None
+
+llamadas 3, tokens 60480 de entrada y 658 de salida, modos ['esquema'], 2.5 s
+
+========================================================================
+X12  turno 1 de 1
+========================================================================
+CLIENTE: pasame el precio de los tres auriculares mas baratos y el del mas caro, y decime si hacen factura A
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "los tres auriculares mas baratos", "que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el del mas caro", "que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "los tres auriculares mas baratos", "que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el del mas caro", "que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "los tres auriculares mas baratos", "que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "el del mas caro", "que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": null}, {"que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": null}, {"que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": null}, {"que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "los tres auriculares mas baratos", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "desc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 3, "opciones": null, "destino": null}, {"que": "el del mas caro", "accion": "listar", "rubro": "auriculares", "nombrado": null, "condiciones": [], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "factura", "puntual": "si hacen factura A"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "auriculares", "n": 1, "texto": "Auriculares: Sony ULT Wear: $444.000 c/u. De Sony WH-1000XM5, a $680.500, hay 1 unidades: no alcanza para las 3. También: Sennheiser HD 599 a $416.000; Sennheiser HD 560S a $317.500.", "elegidos": ["auriculares | Sony | ULT Wear"]}
+  {"tipo": "producto", "rubro": "auriculares", "n": 2, "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.", "elegidos": ["auriculares | Redragon | Zeus X"]}
+  {"tipo": "faq", "tema": "factura", "texto": "Emitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Auriculares: Sony ULT Wear: $444.000 c/u. De Sony WH-1000XM5, a $680.500, hay 1 unidades: no alcanza para las 3. También: Sennheiser HD 599 a $416.000; Sennheiser HD 560S a $317.500.
+
+Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.
+
+Emitimos factura A y factura B segun corresponda. Todos los precios incluyen IVA.
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: None
+
+llamadas 3, tokens 60510 de entrada y 1034 de salida, modos ['esquema'], 3.1 s
+
+========================================================================
+X13  turno 1 de 1
+========================================================================
+CLIENTE: cotizame tres memorias ram y dos ssd, que tengan lo menos posible de china. dos memorias van a Neuquen, el resto a Cipolletti. el pago lo divido 60 y 40 entre transferencia y tarjeta
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "tres memorias ram", "que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que tengan lo menos posible de china"]}, {"g": 2, "pedazo": "dos ssd", "que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que tengan lo menos posible de china"]}], "total_anunciado": null, "envios": [{"pedazo": "dos memorias van a Neuquen", "destino": "Neuquen", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 2}, {"pedazo": "el resto a Cipolletti", "destino": "Cipolletti", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "tres memorias ram", "que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que tengan lo menos posible de china"]}, {"g": 2, "pedazo": "dos ssd", "que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que tengan lo menos posible de china"]}], "total_anunciado": null, "envios": [{"pedazo": "dos memorias van a Neuquen", "destino": "Neuquen", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 2}, {"pedazo": "el resto a Cipolletti", "destino": "Cipolletti", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "tres memorias ram", "que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 3, "condiciones": [{"campo": "origen", "valor": "China", "niega": true, "dicho": "lo menos posible de china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "dos ssd", "que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 2, "condiciones": [{"campo": "origen", "valor": "China", "niega": true, "dicho": "lo menos posible de china"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "dos memorias van a Neuquen", "destino": "Neuquen", "como": "del_grupo", "lugares": [], "g": 1, "cuantos": 2}, {"pedazo": "el resto a Cipolletti", "destino": "Cipolletti", "como": "el_resto", "lugares": [], "g": null, "cuantos": null}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 1, "cantidad": 2, "opciones": null, "destino": "Neuquen"}, {"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 2, "cantidad": 1, "opciones": null, "destino": "Cipolletti"}, {"que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 3, "cantidad": 2, "opciones": null, "destino": "Cipolletti"}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 1, "cantidad": 2, "opciones": null, "destino": "Neuquen"}, {"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 2, "cantidad": 1, "opciones": null, "destino": "Cipolletti"}, {"que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 3, "cantidad": 2, "opciones": null, "destino": "Cipolletti"}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": "Neuquen"}, {"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 2, "cantidad": 1, "opciones": null, "destino": "Cipolletti"}, {"que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "origen", "valor": "China", "niega": true}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 2, "opciones": null, "destino": "Cipolletti"}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 1, "cantidad": 2, "opciones": null, "destino": "Neuquen"}, {"que": "tres memorias ram", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 2, "cantidad": 1, "opciones": null, "destino": "Cipolletti"}, {"que": "dos ssd", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que tengan lo menos posible de china"], "n": 3, "cantidad": 2, "opciones": null, "destino": "Cipolletti"}], "tienda": [], "tope": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "tarjeta", "porcentaje": 40}], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "memoria ram", "n": 1, "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Lo demás que pediste no figura en la ficha.", "elegidos": ["memoria ram | Kingston | Fury Beast DDR4 3200 8GB"]}
+  {"tipo": "producto", "rubro": "ssd", "n": 3, "texto": "Ssd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500. Lo demás que pediste no figura en la ficha.", "elegidos": ["ssd | Kingston | A400 SATA 500GB"]}
+  {"tipo": "pago", "texto": "Pago anotado: transferencia 60 por ciento, tarjeta 40 por ciento."}
+  {"tipo": "cuentas", "texto": "Cuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400."}
+  pregunta: ¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?
+
+5. LO QUE LEE EL CLIENTE
+Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Lo demás que pediste no figura en la ficha.
+
+Ssd: Kingston A400 SATA 500GB: $28.500 c/u. También: Western Digital Green SATA 500GB a $29.000; Kingston NV2 500GB a $32.500.
+
+Pago anotado: transferencia 60 por ciento, tarjeta 40 por ciento.
+
+Cuentas: Neuquen: productos $69.000, envío $9.000; Cipolletti: productos $91.500, envío $9.000. Total de productos: $160.500. Total con envío: $178.500. Pago: transferencia $96.390; tarjeta $71.400.
+
+¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 3 Kingston Fury Beast DDR4 3200 8GB, 2 a Neuquen, 1 a Cipolletti y 2 Kingston A400 SATA 500GB?
+
+llamadas 3, tokens 60585 de entrada y 1049 de salida, modos ['esquema'], 2.6 s
+
+========================================================================
+X14  turno 1 de 1
+========================================================================
+CLIENTE: la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram? y aparte necesito un mouse silencioso y una mochila
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "la notebook asus tuf gaming f15", "que": "la notebook asus tuf gaming f15", "accion": "consultar", "rubro": "notebook", "nombrado": "asus tuf gaming f15", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un mouse silencioso", "que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["silencioso"]}, {"g": 3, "pedazo": "una mochila", "que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["pregunta: se le puede poner mas ram?"]: se pidio una relectura
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "la notebook asus tuf gaming f15", "que": "la notebook asus tuf gaming f15", "accion": "consultar", "rubro": "notebook", "nombrado": "asus tuf gaming f15", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un mouse silencioso", "que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["silencioso"]}, {"g": 3, "pedazo": "una mochila", "que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": "mochila", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["pregunta: se le puede poner mas ram?"]: se pidio una relectura
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "la notebook asus tuf gaming f15", "que": "la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram?", "accion": "consultar", "rubro": "notebook", "nombrado": "Asus TUF Gaming F15", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}, {"g": 2, "pedazo": "un mouse silencioso", "que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["silencioso"]}, {"g": 3, "pedazo": "una mochila", "que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": "mochila", "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+    la cobertura marco sin anotar ["pregunta: se le puede poner mas ram?"]: se pidio una relectura
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "la notebook asus tuf gaming f15", "accion": "consultar", "rubro": "notebook", "nombrado": "asus tuf gaming f15", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["silencioso"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "la notebook asus tuf gaming f15", "accion": "consultar", "rubro": "notebook", "nombrado": "asus tuf gaming f15", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["silencioso"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": "mochila", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram?", "accion": "consultar", "rubro": "notebook", "nombrado": "Asus TUF Gaming F15", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["silencioso"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": "mochila", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "la notebook asus tuf gaming f15", "accion": "consultar", "rubro": "notebook", "nombrado": "asus tuf gaming f15", "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["nota", "ram_ampliable"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un mouse silencioso", "accion": "pedir", "rubro": "mouse", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["silencioso"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una mochila", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "notebook", "n": 1, "texto": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.", "elegidos": []}
+  {"tipo": "producto", "rubro": "mouse", "n": 2, "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Lo demás que pediste no figura en la ficha.", "elegidos": ["mouse | Genius | DX-110"]}
+  {"tipo": "no_vendemos", "texto": "mochila: no lo vendemos."}
+  pregunta: De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?
+
+5. LO QUE LEE EL CLIENTE
+Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Lo demás que pediste no figura en la ficha.
+
+Mochila: no lo vendemos.
+
+De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?
+
+llamadas 6, tokens 121287 de entrada y 2342 de salida, modos ['esquema'], 7.8 s
+
+========================================================================
+X15  turno 1 de 1
+========================================================================
+CLIENTE: tenes ssd de 1tb? cuanto sale, cuanto tarda a cordoba y se puede pagar con mercado pago?
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "ssd de 1tb", "que": "ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "ssd de 1tb", "que": "ssd de 1tb", "accion": "consultar", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "etiqueta", "valor": "ssd 1tb", "niega": false, "dicho": "1tb"}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [{"pedazo": "cuanto tarda a cordoba", "destino": "cordoba", "como": "todo", "lugares": [], "g": null, "cuantos": null}], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "ssd de 1tb", "que": "ssd de 1tb", "accion": "consultar", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "ssd de 1tb", "accion": "consultar", "rubro": "ssd", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["1tb"], "n": 1, "cantidad": 1, "opciones": null, "destino": "cordoba"}], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "ssd de 1tb", "accion": "consultar", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "", "sentido": ""}, "consulta": ["precio"], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [{"tema": "plazo_envio", "puntual": "cuanto tarda a cordoba"}, {"tema": "formas_pago", "puntual": "se puede pagar con mercado pago?"}], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "ssd", "n": 1, "texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.", "elegidos": ["ssd | Kingston | A400 SATA 1TB"]}
+  {"tipo": "faq", "tema": "plazo_envio", "texto": "Plazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles."}
+  {"tipo": "faq", "tema": "formas_pago", "texto": "Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento."}
+  pregunta: ¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+5. LO QUE LEE EL CLIENTE
+Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.
+
+Plazo de entrega desde el pago acreditado: al interior, 4 a 7 días hábiles.
+
+Transferencia bancaria, Mercado Pago y tarjetas Visa, Mastercard y American Express. Tarjeta de credito directa o via Mercado Pago. Transferencia con descuento.
+
+¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+llamadas 3, tokens 60510 de entrada y 1010 de salida, modos ['esquema'], 3.6 s
+
+========================================================================
+X16  turno 1 de 1
+========================================================================
+CLIENTE: quiero arrancar a grabar podcasts: un microfono que no capte ruido de fondo, una webcam buena y un brazo para el mic. tengo 300 mil, si me paso un poquito no importa
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "un microfono que no capte ruido de fondo", "que": "un microfono", "accion": "pedir", "rubro": "microfono", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "uso", "valor": "Streaming", "niega": false, "dicho": "grabar podcasts"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que no capte ruido de fondo"]}, {"g": 2, "pedazo": "una webcam buena", "que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["buena"]}, {"g": 3, "pedazo": "un brazo para el mic", "que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "un microfono que no capte ruido de fondo", "que": "un microfono", "accion": "pedir", "rubro": "microfono", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que no capte ruido de fondo"]}, {"g": 2, "pedazo": "una webcam buena", "que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["buena"]}, {"g": 3, "pedazo": "un brazo para el mic", "que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "un microfono que no capte ruido de fondo", "que": "un microfono que no capte ruido de fondo", "accion": "pedir", "rubro": "microfono", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "uso", "valor": "Streaming", "niega": false, "dicho": "grabar podcasts"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["que no capte ruido de fondo"]}, {"g": 2, "pedazo": "una webcam buena", "que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "uso", "valor": "Videoconferencias y streaming", "niega": false, "dicho": "grabar podcasts"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": ["buena"]}, {"g": 3, "pedazo": "un brazo para el mic", "que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "un microfono", "accion": "pedir", "rubro": "microfono", "nombrado": null, "condiciones": [{"campo": "uso", "valor": "Streaming", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que no capte ruido de fondo"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["buena"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "un microfono", "accion": "pedir", "rubro": "microfono", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que no capte ruido de fondo"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["buena"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "un microfono que no capte ruido de fondo", "accion": "pedir", "rubro": "microfono", "nombrado": null, "condiciones": [{"campo": "uso", "valor": "Streaming", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que no capte ruido de fondo"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [{"campo": "uso", "valor": "Videoconferencias y streaming", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["buena"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "un microfono", "accion": "pedir", "rubro": "microfono", "nombrado": null, "condiciones": [{"campo": "uso", "valor": "Streaming", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["que no capte ruido de fondo"], "n": 1, "cantidad": 1, "opciones": null, "destino": null}, {"que": "una webcam buena", "accion": "pedir", "rubro": "webcam", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": ["buena"], "n": 2, "cantidad": 1, "opciones": null, "destino": null}, {"que": "un brazo para el mic", "accion": "pedir", "rubro": "fuera", "nombrado": null, "condiciones": [], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 3, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": 300000, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "microfono", "n": 1, "texto": "Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000. Lo demás que pediste no figura en la ficha.", "elegidos": ["microfono | FIFINE | K669B"]}
+  {"tipo": "producto", "rubro": "webcam", "n": 2, "texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000. Lo demás que pediste no figura en la ficha.", "elegidos": ["webcam | Genius | FaceCam 2000X"]}
+  {"tipo": "no_vendemos", "texto": "brazo para el mic: no lo vendemos."}
+  {"tipo": "cuentas", "texto": "Cuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope."}
+  pregunta: ¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?
+
+5. LO QUE LEE EL CLIENTE
+Microfono: FIFINE K669B: $69.000 c/u. También: FIFINE T669 a $76.500; Razer Seiren V3 Mini a $81.000. Lo demás que pediste no figura en la ficha.
+
+Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000.
+
+Brazo para el mic: no lo vendemos.
+
+Cuentas: productos $114.000, el envío te lo cotizo cuando me digas la localidad. Total de productos: $114.000. Entra en tu tope.
+
+¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Te sumo al pedido 1 FIFINE K669B y 1 Genius FaceCam 2000X?
+
+llamadas 3, tokens 60564 de entrada y 1749 de salida, modos ['esquema'], 4.4 s
+
+========================================================================
+X17  turno 1 de 5
+========================================================================
+CLIENTE: mostrame memorias ram de 16
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "memorias ram de 16", "que": "memorias ram de 16", "accion": "listar", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "memorias ram de 16", "que": "memorias ram de 16", "accion": "listar", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "memorias ram de 16", "que": "memorias ram de 16", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "memorias ram de 16", "accion": "listar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "memorias ram de 16", "accion": "listar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "memorias ram de 16", "accion": "pedir", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "memorias ram de 16", "accion": "listar", "rubro": "memoria ram", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "catalogo", "texto": "De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.", "ids": ["memoria ram | Kingston | Fury Beast DDR4 3200 16GB", "memoria ram | Patriot | Viper DDR4 3200 16GB", "memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB", "memoria ram | Kingston | Fury Beast DDR4 3200 32GB"]}
+  pregunta: ¿Buscás alguna marca, precio o característica?
+
+5. LO QUE LEE EL CLIENTE
+De memoria ram tengo 32 modelos, de $41.000 a $199.500, de 7 marcas: Kingston, Patriot, G.Skill, Corsair, ADATA, Crucial, TeamGroup. Los más económicos: Kingston Fury Beast DDR4 3200 16GB a $41.000; Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500; Kingston Fury Beast DDR4 3200 32GB a $49.500.
+
+¿Buscás alguna marca, precio o característica?
+
+6. LA MEMORIA QUE SALE
+  pedido: []
+  pendiente: ¿Buscás alguna marca, precio o característica?
+
+llamadas 3, tokens 60462 de entrada y 607 de salida, modos ['esquema'], 2.8 s
+
+========================================================================
+X17  turno 2 de 5
+========================================================================
+CLIENTE: sumame la kingston fury negra, dos
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: nada
+Ofrecido, con numero: 1) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 2) memoria ram | Patriot | Viper DDR4 3200 16GB; 3) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB; 4) memoria ram | Kingston | Fury Beast DDR4 3200 32GB
+Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 16GB; memoria ram | Patriot | Viper DDR4 3200 16GB; memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB; memoria ram | Kingston | Fury Beast DDR4 3200 32GB
+Pregunta que le hicimos y espera respuesta: ¿Buscás alguna marca, precio o característica?
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: nada
+Condiciones vigentes por rubro: memoria ram: capacidad_gb 16
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "la kingston fury negra, dos", "que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "de_lo_ofrecido": true, "cantidad": 2, "condiciones": [{"campo": "color", "valor": "Negro", "niega": false, "dicho": "negra"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "la kingston fury negra, dos", "que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "de_lo_ofrecido": true, "cantidad": 2, "condiciones": [{"campo": "marca", "valor": "Kingston", "niega": false, "dicho": "kingston"}, {"campo": "color", "valor": "Negro", "niega": false, "dicho": "negra"}, {"campo": "capacidad_gb", "min": 16, "max": 16}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "la kingston fury negra, dos", "que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "de_lo_ofrecido": true, "cantidad": 2, "condiciones": [{"campo": "marca", "valor": "Kingston", "niega": false, "dicho": "kingston"}, {"campo": "color", "valor": "Negro", "niega": false, "dicho": "negra"}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "condiciones": [{"campo": "color", "valor": "Negro", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "condiciones": [{"campo": "marca", "valor": "Kingston", "niega": false}, {"campo": "color", "valor": "Negro", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": ["memoria ram: capacidad_gb"], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "condiciones": [{"campo": "marca", "valor": "Kingston", "niega": false}, {"campo": "color", "valor": "Negro", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "la kingston fury negra", "accion": "pedir", "rubro": "memoria ram", "nombrado": "Fury Beast DDR4 3200 16GB", "condiciones": [{"campo": "color", "valor": "Negro", "niega": false}, {"campo": "marca", "valor": "Kingston", "niega": false}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 2, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "memoria ram", "n": 1, "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.", "elegidos": ["memoria ram | Kingston | Fury Beast DDR4 3200 16GB"]}
+  {"tipo": "cuentas", "texto": "Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u.
+
+Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['memoria ram | Kingston | Fury Beast DDR4 3200 16GB x2']
+  pendiente: None
+
+llamadas 3, tokens 61191 de entrada y 1101 de salida, modos ['esquema'], 3.0 s
+
+========================================================================
+X17  turno 3 de 5
+========================================================================
+CLIENTE: y un ssd de 1tb, el mas barato
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: 2 memoria ram | Kingston | Fury Beast DDR4 3200 16GB
+Ofrecido, con numero: 1) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 2) memoria ram | Patriot | Viper DDR4 3200 16GB; 3) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB; 4) memoria ram | Kingston | Fury Beast DDR4 3200 32GB
+Lo ultimo que le mostramos: memoria ram | Kingston | Fury Beast DDR4 3200 16GB
+Pregunta que le hicimos y espera respuesta: ninguna
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: nada
+Condiciones vigentes por rubro: memoria ram: capacidad_gb 16
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "un ssd de 1tb, el mas barato", "que": "un ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "un ssd de 1tb, el mas barato", "que": "ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "un ssd de 1tb", "que": "un ssd de 1tb, el mas barato", "accion": "pedir", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "un ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "un ssd de 1tb, el mas barato", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "un ssd de 1tb", "accion": "pedir", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 1000, "max": 1000}], "orden": {"campo": "precio", "sentido": "asc"}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "ssd", "n": 1, "texto": "Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.", "elegidos": ["ssd | Kingston | A400 SATA 1TB"]}
+  {"tipo": "cuentas", "texto": "Total: $115.000. El envío te lo cotizo cuando me digas la localidad."}
+  pregunta: ¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+5. LO QUE LEE EL CLIENTE
+Ssd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.
+
+Total: $115.000. El envío te lo cotizo cuando me digas la localidad.
+
+¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+6. LA MEMORIA QUE SALE
+  pedido: ['memoria ram | Kingston | Fury Beast DDR4 3200 16GB x2']
+  pendiente: ¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+
+llamadas 3, tokens 61068 de entrada y 696 de salida, modos ['esquema'], 2.4 s
+
+========================================================================
+X17  turno 4 de 5
+========================================================================
+CLIENTE: cuanto va el total?
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: 2 memoria ram | Kingston | Fury Beast DDR4 3200 16GB
+Ofrecido, con numero: 1) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 2) memoria ram | Patriot | Viper DDR4 3200 16GB; 3) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB; 4) memoria ram | Kingston | Fury Beast DDR4 3200 32GB; 5) ssd | Kingston | A400 SATA 1TB; 6) ssd | Western Digital | Green SATA 1TB; 7) ssd | Kingston | NV2 1TB
+Lo ultimo que le mostramos: ssd | Kingston | A400 SATA 1TB; ssd | Western Digital | Green SATA 1TB; ssd | Kingston | NV2 1TB
+Pregunta que le hicimos y espera respuesta: ¿Te sumo al pedido 1 Kingston A400 SATA 1TB?
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: nada
+Condiciones vigentes por rubro: memoria ram: capacidad_gb 16; ssd: capacidad_gb 1000
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": true, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": true, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "resumen", "texto": "Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000.\n\nTotal del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Tu pedido hasta acá: 2 Kingston Fury Beast DDR4 3200 16GB, $82.000. Sin anotar todavía: 1 Kingston A400 SATA 1TB, $33.000. Total del pedido: $82.000. El envío te lo cotizo cuando me digas la localidad. Sumando lo sin anotar, los productos dan $115.000.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['memoria ram | Kingston | Fury Beast DDR4 3200 16GB x2']
+  pendiente: None
+
+llamadas 3, tokens 61308 de entrada y 234 de salida, modos ['esquema'], 1.8 s
+
+========================================================================
+X17  turno 5 de 5
+========================================================================
+CLIENTE: cambiame el ssd por uno de 2tb
+
+1. LA MEMORIA QUE ENTRA A LA LECTURA
+<estado_de_la_charla>
+Pedido anotado: 2 memoria ram | Kingston | Fury Beast DDR4 3200 16GB
+Ofrecido, con numero: 1) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 2) memoria ram | Patriot | Viper DDR4 3200 16GB; 3) memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB; 4) memoria ram | Kingston | Fury Beast DDR4 3200 32GB; 5) ssd | Kingston | A400 SATA 1TB; 6) ssd | Western Digital | Green SATA 1TB; 7) ssd | Kingston | NV2 1TB
+Lo ultimo que le mostramos: ssd | Kingston | A400 SATA 1TB; ssd | Western Digital | Green SATA 1TB; ssd | Kingston | NV2 1TB
+Pregunta que le hicimos y espera respuesta: ninguna
+Datos del cliente: no dio
+Lo que pregunto el cliente en el turno anterior: nada
+Condiciones vigentes por rubro: memoria ram: capacidad_gb 16; ssd: capacidad_gb 1000
+Tope: no dijo
+</estado_de_la_charla>
+
+
+2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA
+  lectura 1: {"grupos": [{"g": 1, "pedazo": "cambiame el ssd por uno de 2tb", "que": "el ssd por uno de 2tb", "accion": "cambiar", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 2: {"grupos": [{"g": 1, "pedazo": "el ssd", "que": "ssd", "accion": "cambiar", "rubro": "ssd", "nombrado": null, "de_lo_ofrecido": false, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+  lectura 3: {"grupos": [{"g": 1, "pedazo": "el ssd", "que": "ssd de 2tb", "accion": "cambiar", "rubro": "ssd", "nombrado": "A400 SATA 1TB", "de_lo_ofrecido": true, "cantidad": 1, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "sin_cubrir": []}], "total_anunciado": null, "envios": [], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}}
+
+3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA
+  formulario 1: {"lineas": [{"que": "el ssd por uno de 2tb", "accion": "cambiar", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 2: {"lineas": [{"que": "ssd", "accion": "cambiar", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  formulario 3: {"lineas": [{"que": "ssd de 2tb", "accion": "cambiar", "rubro": "ssd", "nombrado": "A400 SATA 1TB", "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": true, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "pedazos_que_no_estan": [], "condiciones_sin_respaldo": [], "resumen": false, "cliente": {"nombre": null, "direccion": null, "localidad": null}, "destino": null}
+  acuerdo: true
+  formulario unido: {"lineas": [{"que": "el ssd por uno de 2tb", "accion": "cambiar", "rubro": "ssd", "nombrado": null, "condiciones": [{"campo": "capacidad_gb", "min": 2000, "max": 2000}], "orden": {"campo": "", "sentido": ""}, "consulta": [], "depende_de": null, "si_cumple": null, "de_lo_ofrecido": false, "sin_cubrir": [], "n": 1, "cantidad": 1, "opciones": null, "destino": null}], "tienda": [], "tope": null, "pago": [], "dudas": [], "resumen": false, "cliente": {}, "destino": null}
+
+4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE
+  {"tipo": "producto", "rubro": "ssd", "n": 1, "texto": "Ssd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.", "elegidos": ["ssd | Western Digital | Green SATA 2TB"]}
+  {"tipo": "cuentas", "texto": "Total del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad."}
+  pregunta: None
+
+5. LO QUE LEE EL CLIENTE
+Ssd: Western Digital Green SATA 2TB: $42.000 c/u. También: Kingston NV2 2TB a $42.500; Samsung 980 2TB a $50.500.
+
+Total del pedido: $124.000. El envío te lo cotizo cuando me digas la localidad.
+
+6. LA MEMORIA QUE SALE
+  pedido: ['memoria ram | Kingston | Fury Beast DDR4 3200 16GB x2', 'ssd | Western Digital | Green SATA 2TB x1']
+  pendiente: None
+
+llamadas 3, tokens 61287 de entrada y 500 de salida, modos ['esquema'], 2.4 s
+
+========================================================================
+TOTAL
+========================================================================
+turnos 22, llamadas 72, tokens 1456206 de entrada y 25073 de salida
+gasto estimado 0.1582 dolares a 0.1 y 0.5 por millon, 78 s
+capturado en salida.json
