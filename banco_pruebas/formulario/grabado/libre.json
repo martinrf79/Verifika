@@ -1,0 +1,433 @@
+{
+ "auriculares|comunes": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "auriculares|que lleven las menos partes chinas posibles": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "memoria ram|16 de ram": {
+  "como": "filtrar",
+  "lecturas": [
+   "filtrar",
+   "filtrar",
+   "filtrar"
+  ],
+  "ok": [
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Kingston | Fury Beast DDR4 3200 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Kingston | Fury Beast DDR5 5600 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Corsair | Vengeance LPX DDR4 3600 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Corsair | Vengeance DDR5 6000 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | G.Skill | Ripjaws V DDR4 3200 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | G.Skill | Trident Z5 DDR5 6000 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | ADATA | XPG Lancer DDR5 5200 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Patriot | Viper DDR4 3200 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Kingston | Fury Renegade DDR5 6400 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Corsair | Vengeance RGB DDR5 6000 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Corsair | Dominator DDR5 6200 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | G.Skill | Flare X5 DDR5 6000 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Crucial | Pro DDR5 5600 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | TeamGroup | T-Force Delta RGB DDR5 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | ADATA | XPG Spectrix DDR4 3600 16GB"
+   },
+   {
+    "cita": "capacidad_gb: 16",
+    "id": "memoria ram | Patriot | Viper Steel DDR4 3600 16GB"
+   }
+  ],
+  "orden": null
+ },
+ "memoria ram|mejor si son 2 de 8": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "ninguna_ficha_lo_dice",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "memoria ram|que lleven las menos partes chinas posibles": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "memoria ram|si conviene cambiar primero la placa de video o la ram": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "microfono|que no agarre el ruido del teclado mecanico": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|2 hdmi 2.1": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|4k": {
+  "como": "ninguna_cumple",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_cumple",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [
+   {
+    "cita": "Full HD 1920x1080",
+    "id": "monitor | LG | 24MK430H"
+   }
+  ],
+  "orden": null
+ },
+ "monitor|las dos al mismo tiempo enchufadas": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "ninguna_ficha_lo_dice",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|llego con un pixel muerto": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|que tenga 2 hdmi 2.1": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|que tenga parlantes": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "monitor|que tenga parlantes porque no tengo barra de sonido": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "mouse|chiquito": {
+  "como": "ordenar",
+  "lecturas": [
+   "ordenar",
+   "ordenar",
+   "ordenar"
+  ],
+  "ok": [],
+  "orden": {
+   "dato": "dimensiones",
+   "sentido": "asc"
+  }
+ },
+ "mouse|que lleven las menos partes chinas posibles": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "mouse|que no haga ruido al hacer click": {
+  "como": "filtrar",
+  "lecturas": [
+   "filtrar",
+   "filtrar",
+   "filtrar"
+  ],
+  "ok": [
+   {
+    "cita": "modelo: M220 Silent",
+    "id": "mouse | Logitech | M220 Silent"
+   }
+  ],
+  "orden": null
+ },
+ "placa de video|1080p": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "placa de video|144 fps": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "placa de video|144 fps minimo": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "placa de video|que le de para 1080p a 144 fps minimo": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "no_es_del_producto",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "procesador|algo parecido de intel": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "procesador|con envio gratis": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "procesador|partes de aluminio para mas durabilidad": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "procesador|que no sea muy viejo": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "silla gamer|que aguanten 120 kilos o mas": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "silla gamer|que aguanten 120 kilos o mas porque las comunes se me rompen": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "silla gamer|que sean anchas": {
+  "como": "ordenar",
+  "lecturas": [
+   "ordenar",
+   "ordenar",
+   "ordenar"
+  ],
+  "ok": [],
+  "orden": {
+   "dato": "dimensiones",
+   "sentido": "desc"
+  }
+ },
+ "tablet|facil de usar": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "tablet|pantalla grande": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "tablet|para hacer videollamadas con los nietos y ver youtube": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "tablet|que sea facil de usar": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "tablet|que tenga pantalla grande": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "webcam|basicas": {
+  "como": "no_es_del_producto",
+  "lecturas": [
+   "no_es_del_producto",
+   "no_es_del_producto",
+   "no_es_del_producto"
+  ],
+  "ok": [],
+  "orden": null
+ },
+ "webcam|que se vea bien con poca luz": {
+  "como": "ninguna_ficha_lo_dice",
+  "lecturas": [
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice",
+   "ninguna_ficha_lo_dice"
+  ],
+  "ok": [],
+  "orden": null
+ }
+}

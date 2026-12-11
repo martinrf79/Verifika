@@ -529,6 +529,58 @@ def _choca(id_, con):
     return None
 
 
+_ORDEN_LIBRE = {"peso": "peso", "precio": "precio", "pulgadas": "pulgadas"}
+
+
+def _libre(linea, filas, out):
+    """Lo que no es columna, `libre.py`: el modelo lee las fichas del rubro y cada producto que cumple trae la cita de
+    su ficha. Filtra o ordena las filas y deja en out["libre"] lo que se le dice al cliente de cada pedido."""
+    import libre
+    out["libre"] = []
+    for pedido in linea["sin_cubrir"]:
+        d = libre.resolver(linea["rubro"], pedido)
+        if not d:
+            continue
+        citas = {c["id"]: c["cita"] for c in d["ok"]}
+        if d["como"] == "filtrar":
+            quedan = [f for f in filas if f["id"] in citas]
+            if quedan:
+                filas = quedan
+            else:  # lo tiene otro que no cumple lo demas, o no esta entre los que se buscaron: se dice cual
+                d = {**d, "como": "otro_lo_tiene"}
+        elif d["como"] == "ordenar" and (d.get("orden") or {}).get("dato") in _ORDEN_LIBRE:
+            campo = _ORDEN_LIBRE[d["orden"]["dato"]]
+            con = [f for f in filas if B.FUENTE[_clave(f["id"])].get(campo) is not None]
+            con.sort(key=lambda f: B.FUENTE[_clave(f["id"])][campo], reverse=d["orden"]["sentido"] == "desc")
+            filas = con + [f for f in filas if f not in con]
+        out["libre"].append((pedido, d, citas))
+    return filas
+
+
+def _libre_texto(r):
+    """Lo que se le dice de cada condicion libre: la cita de la ficha, nunca palabras del modelo."""
+    partes, sin_dato = [], []
+    for pedido, d, citas in r.get("libre") or []:
+        elegidos = [i for i in r["elegidos"] if i in citas]
+        if d["como"] in ("filtrar", "todas") and (elegidos or citas):
+            i = elegidos[0] if elegidos else next(iter(citas))
+            f = _fila(i)
+            partes.append(f"Sobre \"{pedido}\": la ficha de {f['marca']} {f['modelo']} dice \"{citas[i]}\".")
+        elif d["como"] == "otro_lo_tiene":  # lo cumple uno que no quedo entre los mostrados: se ofrece, con su precio
+            i = next(iter(citas))
+            f = _fila(i)
+            partes.append(f"Por \"{pedido}\": {f['marca']} {f['modelo']} a {_pesos(f['precio'])}.")
+        elif d["como"] == "ninguna_cumple" and citas:
+            partes.append(f"Sobre \"{pedido}\": ninguno, las fichas dicen \"{next(iter(citas.values()))}\".")
+        elif d["como"] in ("ordenar", "no_es_del_producto"):
+            continue  # ordenar: ya va primero el que mas lo cumple; lo que no es del producto lo contesta otra parte
+        else:
+            sin_dato.append(f"\"{pedido}\"")
+    if sin_dato:  # lo que ninguna ficha dice: la misma frase de antes; el techo de "no lo dice" de test_recorrido no sube
+        partes.append("Lo demás que pediste no figura en la ficha.")
+    return partes
+
+
 def resolver_linea(linea, para=None, unidades=1):
     """para: los productos de la linea de la que esta depende; lo que no va con ellos no se elige ni se ofrece.
     unidades: cuantas pide el mensaje entero de esto mismo, sumando los destinos; se elige un modelo que las tenga."""
@@ -617,6 +669,8 @@ def resolver_linea(linea, para=None, unidades=1):
         filas = sorted(filas, key=lambda f: f["precio"])  # sin orden pedido, la opcion mas barata que cumple
     if evita:
         filas = sorted(filas, key=lambda f: "fabricado en china" in B.n(B.FUENTE[_clave(f["id"])].get("origen") or ""))
+    if linea.get("sin_cubrir") and rubro not in ("cualquiera", "fuera", None) and filas:
+        filas = _libre(linea, filas, out)
     if usos:
         # el uso no excluye, ordena: "mouse gamer Logitech" muestra primero los Logitech para gaming
         filas = sorted(filas, key=lambda f: not any(B._contiene(B.FUENTE[_clave(f["id"])].get("uso") or "", u)
@@ -955,8 +1009,10 @@ def armar(form, estado=None):
                 sin_dato.append(f"\"{a}\"")
         if sin_dato:
             partes.append(f"Sobre {', '.join(sin_dato)}: la ficha no lo dice.")
-        if linea.get("sin_cubrir") and (r["elegidos"] or r["opciones"]):
-            # lo que no entra en ninguna columna ni etiqueta no filtra; no se repiten las palabras de la lectura
+        if r.get("libre") and (r["elegidos"] or r["opciones"]):
+            partes += _libre_texto(r)
+        elif linea.get("sin_cubrir") and (r["elegidos"] or r["opciones"]):
+            # sin decision de `libre.py`, sin grabado ni clave: lo que no entra en ninguna columna no filtra
             partes.append("Lo demás que pediste no figura en la ficha.")
         if r["elegidos"] and set(r["elegidos"]) <= mostrados and not linea.get("consulta"):
             partes = []  # ya se mostro: "cuanto sale la Nitro" y despues "la Nitro, reservala"
