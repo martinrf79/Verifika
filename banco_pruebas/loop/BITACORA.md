@@ -26,6 +26,8 @@ millón de tokens de Luna:
 | 48883501188 | Vuelta 1, forma b: la FAQ general opcional | 0,10 | 0,026 | 0,211 |
 | 48884505452 | Vuelta 1, forma c: tres veces los mismos 181 turnos | 0,15 | 0,077 | 0,288 |
 | 48888209723 | Guardado rearmado sobre sus lecturas, con condición libre y redacción | 0,15 | 0,003 | 0,291 |
+| 48890804051 | Guardado rearmado tras las vueltas 2 y 3 | 0,05 | 0,004 | 0,295 |
+| 48892872534 | Guardado rearmado tras la vuelta 5 | 0,05 | 0,004 | 0,299 |
 
 ## Las vueltas
 
@@ -160,3 +162,17 @@ como cumplido. El peso por color se dice por color.
 Rejuego gratis: 43 turnos de 310 cambian en el grupo para arreglar, ninguno cambia el pedido; 15 de 74 en el guardado.
 Revisé las frases nuevas: 36 "Es el más barato que tengo", 13 "el más caro", 18 "color Negro", 10 "conexión
 inalámbrico"; la de origen china salió mal en C08 y la corregí antes de cerrar. Tests del arnés: 76 pasan. Sin gasto.
+
+## Medida del guardado tras la vuelta 5, 11-dic
+
+Corrida 48892872534, 0,004 dólares. Bien 11 de 17, antes 9 y al principio 8: X01, X02, X03, X06, X07, X09, X10, X11,
+X14, X15, X16. Suben X01, garantía de cada G502 y sin "Todas vienen con extra"; X10, dice que es inalámbrico; X14, sin
+"con nota" y con el mouse silencioso.
+
+Siguen mal: X04 no propone nada ante el tope; X05 ofrece la Ti Super entre las 4070 Super; X08 turno 2 no aparta;
+X12 lee "los tres más baratos y el más caro" como tres unidades; X13 dice que no tiene el origen y la ficha lo tiene;
+X17 turno 4 separa lo sin anotar del total.
+
+En X12 apareció "Es el más caro que tengo" sobre un modelo que no era el más caro, porque el primero no tenía stock
+para tres. Lo corregí en general: el orden se dice solo si el elegido es el primero de la búsqueda por ese orden. El
+rejuego no saca ninguna otra frase, así que no había otra falsa.

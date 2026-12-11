@@ -8735,14 +8735,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "busco una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95. tambien quiero saber si hacen envio a Ushuaia y cuanto tarda",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha.\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"reclinable\". Lo demás que pediste no figura en la ficha.\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
 "pregunta": "¿Te sumo al pedido 1 Gamemax GCR07?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Gamemax GCR07?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha."
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"reclinable\". Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "faq",

@@ -766,7 +766,9 @@ def resolver_linea(linea, para=None, unidades=1):
         evitar = {c.get("campo") for c in evita}
         out["cumple"] = [(c, x) for c, x in B.normalizar(filtros) if not c.endswith("_no") and c not in evitar]
         out["con_filtros"] = bool(filtros)
-        out["por_orden"] = bool(_orden(linea))
+        # se dice solo si el elegido es el primero de la busqueda por ese orden: si las unidades, el uso, lo que va con
+        # otro producto o lo libre lo cambiaron, ya no es "el mas caro" y no se dice
+        out["por_orden"] = bool(_orden(linea)) and bool(r["filas"]) and out["elegidos"][0] == r["filas"][0]["id"]
         out["opciones"] = [f["id"] for f in filas[n_el:n_el + OPCIONES - 1]]
     else:
         out["no_hay"] = r.get("ningun_producto_tiene") or []
