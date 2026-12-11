@@ -778,6 +778,8 @@ def armar(form, estado=None):
         """Lo que se pide entra a la cuenta, por destino; lo que solo se consulta, no. Un producto que ya esta en el
         pedido no se suma dos veces: se actualiza su cantidad."""
         nonlocal toco_pedido
+        if linea.get("en_duda"):
+            return  # las lecturas no coincidieron en cuantos o a donde: se muestra, se pregunta y no se cotiza
         if linea.get("accion") not in ("pedir", "cambiar", "reservar", None) and not linea.get("destino") \
                 and not por_destinos:
             # una consulta sin destino no se cotiza; "precio de dos mouse a Rosario" si. Si el mensaje reparte por
@@ -817,7 +819,8 @@ def armar(form, estado=None):
     nombradas = {(x.get("rubro"), x.get("destino")) for x in form.get("lineas") or [] if x.get("nombrado")}
     por_destinos = any(x.get("destino") for x in form.get("lineas") or [] if x.get("rubro") != "fuera")
     if por_destinos and any(not x.get("destino") for x in form.get("lineas") or []
-                            if x.get("rubro") not in ("fuera", None) and x.get("accion") not in ("quitar", "listar")):
+                            if x.get("rubro") not in ("fuera", None) and x.get("accion") not in ("quitar", "listar")
+                            and not x.get("en_duda")):
         form = {**form, "dudas": [*(form.get("dudas") or []), "hay cosas sin destino"]}
     unidades = {}  # lo mismo pedido a varios destinos: el stock tiene que alcanzar para todos juntos
     for x in form.get("lineas") or []:
@@ -1091,8 +1094,13 @@ def armar(form, estado=None):
     pregunta_envio = bool(temas & {"costo_envio", "envios"})
     consultados = [{"id": i, "cantidad": (b.get("cantidad") or 1), "destino": localidad}
                    for b in bloques if b.get("tipo") == "producto" for i in b.get("elegidos") or []]
+    # con cantidades o destinos en duda no hay cuenta: un total sin esa parte, o con la parte adivinada, seria un dato
+    # falso; se cotiza cuando el cliente lo confirma
+    en_duda = any(x.get("en_duda") for x in form.get("lineas") or [])
     if form.get("resumen"):
         bloques.append(resumen(estado, estado["propuesta"]))
+    elif en_duda:
+        pass
     elif toco_pedido or renglones or propuestas or pagos or form.get("tope") or (pregunta_envio and localidad):
         # la cuenta va sobre el pedido entero, con lo que se le propone, o si no hay pedido, sobre lo consultado
         cuenta = del_pedido + [{"id": p["id"], "cantidad": p["cantidad"], "destino": p["destino"]} for p in propuestas]
@@ -1330,12 +1338,13 @@ def _pregunta(duda, form):
     """Las dudas del codigo, dichas para el cliente; las del modelo ya vienen como pregunta."""
     d = duda.strip()
     if d == "hay cosas sin destino":
-        sin = sorted({x["rubro"] for x in form.get("lineas") or [] if x.get("rubro") != "fuera" and not x.get("destino")})
+        sin = sorted({x["rubro"] for x in form.get("lineas") or [] if x.get("rubro") != "fuera" and not x.get("destino")
+                      and not x.get("en_duda")})
         return f"¿A dónde mando {', '.join(sin)}?" if sin else None
     if d.startswith("dijo "):
         return f"Me dijiste {d.split()[1]} artículos y conté {d.split()[-1]}: ¿me confirmás cuáles son?"
     if d.startswith("no hay acuerdo en cantidad o destino de "):
-        return f"¿Me confirmás cuántos {d.rsplit(' ', 1)[-1]} y a dónde van?"
+        return f"Para pasarte el total, ¿me confirmás cuántas unidades de {d.split(' destino de ', 1)[1]} van a cada destino?"
     if d.startswith("no hay acuerdo en el tope"):
         return "¿Cuál es el máximo que querés gastar?"
     if d.startswith("no hay acuerdo en el pago"):

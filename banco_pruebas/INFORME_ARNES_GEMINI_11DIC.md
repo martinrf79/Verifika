@@ -65,3 +65,22 @@ relectura en las tres lecturas. Ese turno cuesta el doble sin cambiar nada.
 - La memoria se vio en una sola charla de tres turnos. No se rompió, pero es poco.
 - Una sola corrida por caso, y CLAUDE.md pide tres por cambio. Esto es diagnóstico, no la vara de un cambio.
 - Luna no se corrió: la comparación es contra lo grabado en RA1.
+
+## La causa 2, arreglada el 11-dic
+
+El consenso ya no anota como dato lo que no tiene mayoría. Si las lecturas no coinciden en cuántos van o a dónde, ese
+rubro queda como consulta, sin destino ni cuenta, y el cliente ve los productos y una sola pregunta antes del total. El
+tope y el pago sin mayoría tampoco se anotan; si dos lecturas dicen la misma proporción, sigue la proporción y se pregunta
+el medio de cada parte. Una pregunta a la tienda que vio una sola lectura ahora se contesta, salvo que su frase ya la
+contesta un tema de la mayoría o que otra lectura le puso otro tema a la misma frase.
+
+Medido sin gastar, sobre lo grabado: las 13 lecturas de Gemini de arriba y las tres corridas de Luna, RA1 a RA3, con los
+30 mensajes, 103 turnos en total, con la misma semilla antes y después.
+
+- Gemini: P067 pasa de cotizar un reparto adivinado a preguntarlo, y P129 t3 contesta el plazo a Rosario. Quedan 9 de 13
+  bien o con repregunta, y 4 mal por las causas 1 y 3.
+- Luna: ningún total ni pedido cambia. Seis respuestas contestan una pregunta que antes se perdía: el stock en D015 y D013,
+  el envío gratis en P133, la reventa en P136, el estuche en D035 y el stock en P129. En cinco, D006, D010 dos veces, D035
+  y D015, se suma un párrafo general de la FAQ que vuelve a preguntar qué producto mira. No inventa ni pierde nada, pero
+  alarga: es la causa 3, el texto fijo de stock, compatibilidad y asesoramiento cuando no hay un producto que mirar.
+- Los tests del formulario, la memoria, el recorrido, la vara, el esqueleto, la charla y el libre pasan: 71.

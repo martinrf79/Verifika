@@ -70,6 +70,12 @@ def _tiene_columna(rubro, campo):
     return any(B.tiene_dato(B.FUENTE[k], campo) for k in B.TODAS if B.n(k[0]) == B.n(rubro))
 
 
+def _misma_frase(a, b):
+    """Dos lecturas anotaron la misma frase del cliente, aunque una la copie con un error de tipeo o mas larga."""
+    sa, sb = set(V.n(a).split()), set(V.n(b).split())
+    return bool(sa and sb) and len(sa & sb) / min(len(sa), len(sb)) >= 0.6
+
+
 def _mayoria(valores):
     for v in valores:
         if sum(1 for w in valores if w == v) >= 2:
@@ -79,11 +85,13 @@ def _mayoria(valores):
 
 def unir_casilla(forms):
     """Casilla por casilla: cada dato sigue si lo vieron al menos dos lecturas. Solo se pregunta cuando no hay mayoria
-    en lo que cuesta plata o se manda: cantidades, destinos, tope y pago."""
+    en lo que cuesta plata o se manda: cantidades, destinos, tope y pago, y eso sin mayoria nunca se anota como dato.
+    Las preguntas a la tienda siguen aunque las vea una sola lectura."""
     validos = [f for f in forms if f]
     if len(validos) < 2:
         return (validos[0] if validos else None), False
     dudas = []
+    en_duda = []
     rubros = {}
     for i, f in enumerate(validos):
         for x in f.get("lineas") or []:
@@ -98,8 +106,14 @@ def unir_casilla(forms):
             continue
         reparto, ok = _mayoria([_reparto(ls) for ls in presentes])
         if not ok:
-            dudas.append(f"no hay acuerdo en cantidad o destino de {r}")
+            en_duda.append(r)
         base = next(ls for ls in presentes if _reparto(ls) == reparto)
+        if not ok:
+            # cantidades o destinos sin mayoria: lo que no cierra es duda y nunca dato. Queda una sola linea que se
+            # consulta, sin destino, con la cantidad solo si todas las lecturas suman lo mismo, y no entra a la cuenta
+            totales = {sum(1 if x.get("cantidad") is None else x["cantidad"] for x in ls) for ls in presentes}
+            base = [{**base[0], "cantidad": totales.pop() if len(totales) == 1 else None, "destino": None,
+                     "accion": "consultar", "en_duda": True}]
         cuenta = {}
         for ls in presentes:
             for k in {_cond_clave(c) for x in ls for c in (x.get("condiciones") or []) if c.get("campo") != "otra"}:
@@ -140,21 +154,44 @@ def unir_casilla(forms):
         for j, x in enumerate(base):
             o = orden_ok[j % len(orden_ok)] if orden_ok else ":"
             lineas.append({**x, "condiciones": conds, "orden": {"campo": o.split(":")[0], "sentido": o.split(":")[1]}})
+    if en_duda:
+        dudas.append("no hay acuerdo en cantidad o destino de " + " y de ".join(en_duda))
+    # una pregunta a la tienda que vieron dos lecturas sigue. La que vio una sola tambien, porque perderla deja al
+    # cliente sin respuesta, salvo que su frase ya la contesta otro tema o que otra lectura le puso otro tema a la misma
+    # frase: ahi las lecturas no coinciden en que pregunto, y contestar el tema de una sola es adivinar
     cuenta_t = {}
     for f in validos:
         for t in {x.get("tema") for x in f.get("tienda") or []}:
             cuenta_t[t] = cuenta_t.get(t, 0) + 1
-    tienda = [x for x in (validos[0].get("tienda") or []) if cuenta_t.get(x.get("tema"), 0) >= 2]
-    tienda += [{"tema": t, "puntual": ""} for t, n in cuenta_t.items() if n >= 2 and t not in {x["tema"] for x in tienda}]
+    tienda = []
+    for f in validos:
+        for x in f.get("tienda") or []:
+            if cuenta_t.get(x.get("tema"), 0) >= 2 and x["tema"] not in {t["tema"] for t in tienda}:
+                tienda.append(x)
+    solos = [(i, x) for i, f in enumerate(validos) for x in f.get("tienda") or []
+             if x.get("tema") and cuenta_t.get(x["tema"], 0) < 2]
+    frases = [y.get("puntual") for f in validos for y in f.get("tienda") or [] if cuenta_t.get(y.get("tema"), 0) >= 2]
+    for i, x in solos:
+        if any(_misma_frase(x.get("puntual"), y) for y in frases):
+            continue
+        if any(j != i and y["tema"] != x["tema"] and _misma_frase(x.get("puntual"), y.get("puntual")) for j, y in solos):
+            continue
+        tienda.append(x)
+    # el tope y el pago sin mayoria no se anotan: se pregunta
     tope, ok = _mayoria([f.get("tope") for f in validos])
     if not ok:
         dudas.append("no hay acuerdo en el tope")
+        tope = None
     pago, ok = _mayoria([tuple(sorted((_raiz(p.get("medio")), p.get("porcentaje")) for p in f.get("pago") or []))
                          for f in validos])
-    if not ok:
+    if ok:
+        pago_f = next(f.get("pago") or [] for f in validos
+                      if tuple(sorted((_raiz(p.get("medio")), p.get("porcentaje")) for p in f.get("pago") or [])) == pago)
+    else:
         dudas.append("no hay acuerdo en el pago")
-    pago_f = next(f.get("pago") or [] for f in validos
-                  if tuple(sorted((_raiz(p.get("medio")), p.get("porcentaje")) for p in f.get("pago") or [])) == pago)
+        # si dos lecturas dicen la misma proporcion, la proporcion sigue sin los medios: se pregunta el medio de cada parte
+        pcts, ok = _mayoria([tuple(p.get("porcentaje") or 0 for p in f.get("pago") or []) for f in validos])
+        pago_f = [{"medio": None, "porcentaje": p} for p in pcts] if ok else []
     con_duda = [f for f in validos if f.get("dudas")]
     if len(con_duda) >= 2:
         dudas += list(con_duda[0]["dudas"])
