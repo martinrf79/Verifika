@@ -36,6 +36,13 @@ with contextlib.redirect_stdout(io.StringIO()):
     import lectura  # noqa: E402
     import respuesta as R  # noqa: E402
 
+    import libre  # noqa: E402
+
+# las decisiones de la condicion libre que tomaron las corridas del issue 31: el rejuego las usa sin llamar a nadie
+libre._CACHE = json.load(open(libre.GRABADO, encoding="utf-8")) if os.path.exists(libre.GRABADO) else {}
+for _r in sorted(glob.glob(os.path.join(SALIDAS, "arnes_*.json"))):
+    libre._CACHE.update(json.load(open(_r, encoding="utf-8")).get("libre_nuevo") or {})
+
 G = json.load(open(os.path.join(AQUI, "guardado.json"), encoding="utf-8"))
 GUARDADOS = set(G["originales_guardados"]) | set(G["casos"])
 

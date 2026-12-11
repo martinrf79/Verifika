@@ -84,6 +84,9 @@ def main():
         if k.startswith("rejugar-"):
             rejuego.append(k.split("-")[1:])
             continue
+        if k.startswith("rearmar-"):  # las lecturas grabadas de una corrida, con el armado y la redaccion de hoy
+            rejuego.append(["rearmar", k.split("-", 1)[1]])
+            continue
         if k in con_charla:
             casos.append((k, con_charla[k]))
         elif k in reales:
@@ -182,7 +185,8 @@ def main():
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "esfuerzo": F.ESFUERZO, "dolares": round(dol, 4),
-                       "turnos": registro}, f, ensure_ascii=False, indent=1, default=str)
+                       "turnos": registro, "libre_nuevo": _libre_nuevo()}, f, ensure_ascii=False, indent=1,
+                      default=str)
         print("capturado en " + a.json)
 
 
@@ -192,6 +196,8 @@ def _rejugar(pedidos, a, F):
     import redaccion
     os.environ["FORMULARIO_REDACCION"] = "luna"
     filas = []
+    if pedidos and pedidos[0][0] == "rearmar":
+        return _rearmar([p[1] for p in pedidos], a, F)
     for foto, fuente in pedidos:
         ruta = os.path.join(AQUI, "..", "loop", "fotos", foto + ".json")
         todo = json.load(open(ruta, encoding="utf-8"))
@@ -224,6 +230,63 @@ def _rejugar(pedidos, a, F):
         with open(a.json, "w", encoding="utf-8") as fh:
             json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "dolares": round(dol, 4), "redaccion": out}, fh,
                       ensure_ascii=False, indent=1, default=str)
+
+
+_LIBRE_ANTES = set(json.load(open(os.path.join(AQUI, "grabado", "libre.json"), encoding="utf-8"))) if os.path.exists(
+    os.path.join(AQUI, "grabado", "libre.json")) else set()
+
+
+def _libre_nuevo():
+    """Las decisiones de la condicion libre que tomo esta corrida, para que el rejuego gratis las tenga."""
+    import libre
+    return {k: v for k, v in (libre._CACHE or {}).items() if k not in _LIBRE_ANTES}
+
+
+def _rearmar(ids, a, F):
+    """Las lecturas que Luna ya hizo en otra corrida, sin volver a leer: resolver, consenso, armado, la condicion
+    libre si esta prendida y la redaccion si esta prendida. Lo que cuesta es solo lo libre y la redaccion."""
+    import consenso
+    import lectura
+    import libre
+    import respuesta as R
+    viejo = dict(json.load(open(libre.GRABADO, encoding="utf-8"))) if os.path.exists(libre.GRABADO) else {}
+    registro = []
+    for id_ in ids:
+        d = json.load(open(os.path.join(AQUI, "..", "salidas", f"arnes_{id_}.json"), encoding="utf-8"))
+        caso, estado, charla = None, None, []
+        for t in d.get("turnos") or []:
+            gastado = sum(x["entrada"] * F.PRECIO[0] + x["salida"] * F.PRECIO[1] for x in F.LLAMADAS) / 1e6
+            if gastado > a.tope:
+                print(f"CORTE: lo gastado, {gastado:.3f} dolares, paso el tope de {a.tope}.")
+                break
+            if t["caso"] != caso:
+                caso, estado, charla = t["caso"], R.estado_vacio(), []
+            if not t.get("lecturas"):
+                continue
+            lecs = t["lecturas"]
+
+            def leer(mensaje, memoria="", lecs=lecs):
+                forms = [lectura.resolver(json.loads(json.dumps(x)), mensaje) if x else None for x in lecs]
+                unido, acuerdo = consenso.unir_casilla(forms)
+                return unido, {"lecturas": lecs, "formularios": forms, "acuerdo": acuerdo}, 0, 0
+            res = R.turno(t["cliente"], estado, leer=leer, charla=charla[-6:])
+            estado = res["estado"]
+            charla += [("cliente", t["cliente"]), ("vendedor", res["texto"])]
+            _titulo(f"{id_} {t['caso']} turno {t['turno']}")
+            print("CLIENTE: " + t["cliente"] + "\n\nLEE EL CLIENTE:\n" + res["texto"])
+            registro.append({"caso": t["caso"], "turno": t["turno"], "cliente": t["cliente"], "texto": res["texto"],
+                             "texto_armado": res.get("texto_armado"), "redaccion": res.get("redaccion"),
+                             "bloques": res.get("bloques"), "pedido": R.pedido_legible(estado)})
+    e = sum(x["entrada"] for x in F.LLAMADAS)
+    s = sum(x["salida"] for x in F.LLAMADAS)
+    dol = (e * F.PRECIO[0] + s * F.PRECIO[1]) / 1e6
+    _titulo("TOTAL")
+    print(f"turnos {len(registro)}, llamadas {len(F.LLAMADAS)}, gasto estimado {dol:.4f}")
+    nuevo = {k: v for k, v in (libre._CACHE or {}).items() if k not in viejo}
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "dolares": round(dol, 4), "rearmado": registro,
+                       "libre_nuevo": nuevo}, fh, ensure_ascii=False, indent=1, default=str)
 
 
 if __name__ == "__main__":
