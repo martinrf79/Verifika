@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""LA SONDA DEL ARNES, 11-dic-2026, por orden de Martin: un turno del arnes por dentro, con el modelo enchufable.
+
+Corre `respuesta.turno`, el arnes de `arquitectura/ARNES.md`, y muestra cada paso como pide la forma de medir del
+11-dic: que recibio el modelo, que devolvio en cada una de las tres lecturas, que hizo el codigo y que leyo el cliente.
+Los mensajes con charla anterior se juegan turno por turno, con la memoria como estado.
+
+El proveedor es un parametro: gemini, el default, con GEMINI_API_KEY; openai, la Luna, con OPENAI_API_KEY; u
+openrouter. No toca produccion ni Firestore: lee la tienda de data/clientes/verifika_prod y escribe solo la salida.
+
+    python3 banco_pruebas/formulario/sonda_arnes.py --casos K07|0,P129|2
+    python3 banco_pruebas/formulario/sonda_arnes.py --proveedor openai "hola, tenes mouse inalambrico?"
+    python3 banco_pruebas/formulario/sonda_arnes.py --lista       # las claves de los 30 mensajes reales, sin gastar
+
+Corta sola cuando lo gastado pasa el tope, --tope en dolares, 0,50 por defecto.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import traceback
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+
+
+def _corto(v, tope):
+    t = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, default=str)
+    return t if len(t) <= tope else t[:tope] + f" ... [cortado, largo real {len(t)}]"
+
+
+def _titulo(t):
+    print("\n" + "=" * 72 + "\n" + t + "\n" + "=" * 72)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--proveedor", default="gemini")
+    ap.add_argument("--modelo", default="")
+    ap.add_argument("--casos", default="")
+    ap.add_argument("--tope", type=float, default=0.50)
+    ap.add_argument("--largo", type=int, default=3000, help="caracteres por valor impreso")
+    ap.add_argument("--json", default="")
+    ap.add_argument("--lista", action="store_true")
+    ap.add_argument("mensaje", nargs="*")
+    a = ap.parse_args()
+
+    os.environ["FORMULARIO_PROVEEDOR"] = a.proveedor
+    if a.modelo:
+        os.environ["FORMULARIO_MODELO"] = a.modelo
+    import charlas as C
+    import formulario as F
+    import respuesta as R
+    # por si formulario ya estaba importado: el proveedor y el modelo de esta corrida
+    F.PROVEEDOR = a.proveedor
+    F.MODELO = a.modelo or os.environ.get("FORMULARIO_MODELO") or (
+        "gemini-3.1-flash-lite" if a.proveedor == "gemini" else "gpt-6-luna")
+    F.PRECIO = (0.25, 1.50) if a.proveedor == "gemini" else (0.10, 0.50)
+
+    reales = F.mensajes()
+    con_charla = C.charlas()
+    if a.lista:
+        for k, m in reales.items():
+            print(k, "|", ("charla de " + str(len(con_charla[k])) + " turnos") if k in con_charla else "un turno", "|",
+                  m.split("AHORA ESCRIBE:")[-1].strip()[:120].replace("\n", " "))
+        return
+
+    casos = []
+    for k in [x.strip() for x in a.casos.split(",") if x.strip()]:
+        if k in con_charla:
+            casos.append((k, con_charla[k]))
+        elif k in reales:
+            casos.append((k, [reales[k].split("AHORA ESCRIBE:")[-1].strip()]))
+        else:
+            print("AVISO: no existe el caso " + k + "; las claves salen con --lista")
+    if a.mensaje:
+        casos.append(("libre", [" ".join(a.mensaje)]))
+    if not casos:
+        raise SystemExit("Sin casos ni mensaje. Las claves salen con --lista.")
+
+    clave_env = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+    env = clave_env.get(a.proveedor, "")
+    print(f"proveedor {a.proveedor}, modelo {F.MODELO}, razonamiento {F.ESFUERZO}")
+    print(f"clave {env}: {'presente' if env and os.environ.get(env) else 'NO ESTA, la corrida no mide nada'}")
+    print(f"casos: {', '.join(k for k, _ in casos)}; tope {a.tope} dolares")
+
+    registro = []
+    t_total = time.time()
+    for clave, turnos in casos:
+        estado = R.estado_vacio()
+        for i, msg in enumerate(turnos):
+            gastado = sum(x["entrada"] * F.PRECIO[0] + x["salida"] * F.PRECIO[1] for x in F.LLAMADAS) / 1e6
+            if gastado > a.tope:
+                print(f"\nCORTE: lo gastado, {gastado:.3f} dolares, paso el tope de {a.tope}.")
+                break
+            _titulo(f"{clave}  turno {i + 1} de {len(turnos)}")
+            print("CLIENTE: " + msg)
+            memoria = R.estado_para_lectura(estado)
+            print("\n1. LA MEMORIA QUE ENTRA A LA LECTURA\n" + _corto(memoria, a.largo))
+            n0, t0 = len(F.LLAMADAS), time.time()
+            fila = {"caso": clave, "turno": i + 1, "cliente": msg, "memoria": memoria}
+            try:
+                res = R.turno(msg, estado)
+            except Exception as e:  # noqa: BLE001
+                print("\nEL TURNO SE ROMPIO: " + type(e).__name__ + ": " + str(e)[:800])
+                traceback.print_exc()
+                fila["error"] = type(e).__name__ + ": " + str(e)[:800]
+                registro.append(fila)
+                break
+            det = res.get("detalle") or {}
+            print("\n2. LO QUE DEVOLVIO EL MODELO, LECTURA POR LECTURA")
+            for j, lec in enumerate(det.get("lecturas") or []):
+                falt = (det.get("cobertura") or [None] * 3)[j]
+                print(f"  lectura {j + 1}: " + _corto(lec, a.largo))
+                if falt:
+                    print(f"    la cobertura marco sin anotar {_corto(falt, 400)}: se pidio una relectura")
+            print("\n3. LO QUE ARMO EL CODIGO CON CADA LECTURA, Y LA MAYORIA")
+            for j, fo in enumerate(det.get("formularios") or []):
+                print(f"  formulario {j + 1}: " + _corto(fo, a.largo))
+            print("  acuerdo: " + _corto(det.get("acuerdo"), 600))
+            print("  formulario unido: " + _corto(res.get("formulario"), a.largo))
+            print("\n4. LO QUE HIZO EL CODIGO CONTRA LA TIENDA, BLOQUE POR BLOQUE")
+            for b in res.get("bloques") or []:
+                print("  " + _corto({k: v for k, v in b.items() if k != "cuentas"}, 800))
+            print("  pregunta: " + str(res.get("pregunta")))
+            print("\n5. LO QUE LEE EL CLIENTE\n" + res.get("texto", ""))
+            estado = res["estado"]
+            ped = [p.get("id", "?") + " x" + str(p.get("cantidad")) for p in estado.get("pedido") or []]
+            print("\n6. LA MEMORIA QUE SALE\n  pedido: " + str(ped) + "\n  pendiente: " + str(estado.get("pendiente")))
+            ll = F.LLAMADAS[n0:]
+            print(f"\nllamadas {len(ll)}, tokens {sum(x['entrada'] for x in ll)} de entrada y "
+                  f"{sum(x['salida'] for x in ll)} de salida, modos {sorted({x['modo'] for x in ll})}, "
+                  f"{round(time.time() - t0, 1)} s")
+            fila.update({"lecturas": det.get("lecturas"), "cobertura": det.get("cobertura"),
+                         "formularios": det.get("formularios"), "acuerdo": det.get("acuerdo"),
+                         "formulario": res.get("formulario"), "bloques": res.get("bloques"),
+                         "pregunta": res.get("pregunta"), "texto": res.get("texto"), "pedido": ped,
+                         "pendiente": estado.get("pendiente"), "llamadas": ll})
+            registro.append(fila)
+
+    e = sum(x["entrada"] for x in F.LLAMADAS)
+    s = sum(x["salida"] for x in F.LLAMADAS)
+    dol = (e * F.PRECIO[0] + s * F.PRECIO[1]) / 1e6
+    _titulo("TOTAL")
+    print(f"turnos {len(registro)}, llamadas {len(F.LLAMADAS)}, tokens {e} de entrada y {s} de salida")
+    print(f"gasto estimado {dol:.4f} dolares a {F.PRECIO[0]} y {F.PRECIO[1]} por millon, "
+          f"{round(time.time() - t_total)} s")
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump({"proveedor": a.proveedor, "modelo": F.MODELO, "esfuerzo": F.ESFUERZO, "dolares": round(dol, 4),
+                       "turnos": registro}, f, ensure_ascii=False, indent=1, default=str)
+        print("capturado en " + a.json)
+
+
+if __name__ == "__main__":
+    main()

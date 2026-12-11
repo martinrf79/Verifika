@@ -16,7 +16,9 @@ No toca el bot de produccion ni a la Luna con herramientas. No usa embeddings.
     python3 banco_pruebas/formulario/formulario.py --correr G1A1 --casos G1 --v3   # el arnes de la lectura: 3 lecturas,
                                                                                     # relectura y mayoria
 
-La clave: OPENAI_API_KEY, la misma de la Luna del banco; si no esta, OPENROUTER_API_KEY. La paga de Gemini no se usa.
+La clave: OPENAI_API_KEY, la misma de la Luna del banco; si no esta, OPENROUTER_API_KEY. El proveedor es enchufable,
+Martin, 11-dic: FORMULARIO_PROVEEDOR=gemini lee con Gemini por su puerta compatible con OpenAI y GEMINI_API_KEY. Se usa
+desde el workflow de la sonda, `/arnes` en el issue 31, con el saldo que Martin autorizo; el resto del arnes no cambia.
 """
 import json
 import os
@@ -32,11 +34,17 @@ sys.path.insert(0, HERR)
 import agente as A  # noqa: E402  el indice, el glosario y los temas de la tienda, los mismos que ve Luna
 import buscador as B  # noqa: E402
 
-MODELO = os.environ.get("FORMULARIO_MODELO", "gpt-6-luna")
+# El proveedor: gemini, openai u openrouter. Vacio, como hasta el 11-dic: la clave de Luna que haya.
+PROVEEDOR = os.environ.get("FORMULARIO_PROVEEDOR", "").lower()
+MODELO = os.environ.get("FORMULARIO_MODELO") or ("gemini-3.1-flash-lite" if PROVEEDOR == "gemini" else "gpt-6-luna")
 ESFUERZO = os.environ.get("FORMULARIO_ESFUERZO", "low")
 GRABADO = os.path.join(AQUI, "grabado")
 TOPE_DOLARES = 0.60  # por corrida: 300 casos del generador cuestan unos 35 centavos
-PRECIO = (0.10, 0.50)  # dolares por millon, entrada y salida, el de gpt-6-luna en llamada0_modelos.py
+# dolares por millon, entrada y salida, los de llamada0_modelos.py
+PRECIO = (0.25, 1.50) if PROVEEDOR == "gemini" else (0.10, 0.50)
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+LLAMADAS = []  # cada llamada: modelo, tokens, segundos y si el esquema entro. La lee sonda_arnes.py
+_SIN_ESQUEMA = set()  # los esquemas que Gemini no acepto: se piden en modo JSON, con el esquema escrito
 
 RUBROS = list(A.RUBROS) + ["cualquiera", "fuera"]
 CAMPOS = list(A.COLUMNAS) + ["otra"]
@@ -146,15 +154,21 @@ def entrada(texto):
 def _llamar(texto, sistema=None, esquema=None):
     sistema = sistema or SISTEMA
     esquema = esquema or ESQUEMA
-    from openai import OpenAI
-    if os.environ.get("OPENAI_API_KEY"):
+    prov = PROVEEDOR or ("openai" if os.environ.get("OPENAI_API_KEY") else
+                         "openrouter" if os.environ.get("OPENROUTER_API_KEY") else "")
+    t0 = time.time()
+    if prov == "gemini":
+        crudo, ent, sal, modo = _llamar_gemini(texto, sistema, esquema)
+    elif prov == "openai":
+        from openai import OpenAI
         cli = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=180, max_retries=2)
         r = cli.responses.create(model=MODELO, instructions=sistema, input=entrada(texto),
                                  reasoning={"effort": ESFUERZO},
                                  text={"format": {"type": "json_schema", "name": "formulario", "schema": esquema,
                                                   "strict": True}})
-        return r.output_text, r.usage.input_tokens, r.usage.output_tokens
-    if os.environ.get("OPENROUTER_API_KEY"):
+        crudo, ent, sal, modo = r.output_text, r.usage.input_tokens, r.usage.output_tokens, "esquema"
+    elif prov == "openrouter":
+        from openai import OpenAI
         cli = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1", timeout=180)
         r = cli.chat.completions.create(
             model="openai/" + MODELO, messages=[{"role": "system", "content": sistema},
@@ -162,8 +176,40 @@ def _llamar(texto, sistema=None, esquema=None):
             response_format={"type": "json_schema", "json_schema": {"name": "formulario", "schema": esquema,
                                                                     "strict": True}},
             extra_body={"reasoning": {"effort": ESFUERZO}})
-        return r.choices[0].message.content, r.usage.prompt_tokens, r.usage.completion_tokens
-    raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY. La paga de Gemini no se usa aca.")
+        crudo, ent, sal, modo = r.choices[0].message.content, r.usage.prompt_tokens, r.usage.completion_tokens, "esquema"
+    else:
+        raise SystemExit("Falta la clave: OPENAI_API_KEY u OPENROUTER_API_KEY, o FORMULARIO_PROVEEDOR=gemini con "
+                         "GEMINI_API_KEY.")
+    LLAMADAS.append({"proveedor": prov, "modelo": MODELO, "entrada": ent, "salida": sal,
+                     "seg": round(time.time() - t0, 1), "modo": modo})
+    return crudo, ent, sal
+
+
+def _llamar_gemini(texto, sistema, esquema):
+    """Gemini por su puerta compatible con OpenAI, como en `banco_pruebas/flujo/llamada0_modelos.py`. Si no acepta el
+    esquema cerrado, se pide en modo JSON con el esquema escrito, y el control de la lectura lo revisa igual."""
+    import re as _re
+    from openai import BadRequestError, OpenAI
+    cli = OpenAI(api_key=os.environ["GEMINI_API_KEY"], base_url=GEMINI_URL, timeout=180, max_retries=2)
+    k = {"model": MODELO, "reasoning_effort": ESFUERZO,
+         "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": entrada(texto)}]}
+    modo = "esquema"
+    r = None
+    if id(esquema) not in _SIN_ESQUEMA:
+        try:
+            r = cli.chat.completions.create(**k, response_format={
+                "type": "json_schema", "json_schema": {"name": "formulario", "schema": esquema, "strict": True}})
+        except BadRequestError as e:
+            _SIN_ESQUEMA.add(id(esquema))
+            print("Gemini no acepto el esquema cerrado, sigue en modo JSON:", str(e)[:300])
+    if r is None:
+        modo = "json"
+        k["messages"][0]["content"] = sistema + "\n\nDevolve solo el JSON, con este esquema:\n" + json.dumps(
+            esquema, ensure_ascii=False)
+        r = cli.chat.completions.create(**k, response_format={"type": "json_object"})
+    crudo = (r.choices[0].message.content or "").strip()
+    crudo = _re.sub(r"^```(?:json)?|```$", "", crudo, flags=_re.M).strip()
+    return crudo, int(r.usage.prompt_tokens or 0), int(r.usage.completion_tokens or 0), modo
 
 
 def leer_completo(texto, memoria=""):
