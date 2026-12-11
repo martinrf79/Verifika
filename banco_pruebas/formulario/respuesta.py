@@ -50,6 +50,72 @@ _FAQ_COLUMNA = {"garantia": ("garantia_meses", "Garantía oficial del fabricante
                 "material_composicion": ("material", "Material según la ficha", "")}
 
 
+# como se le dice al cliente cada columna de la ficha, y su unidad: un dato del esquema, no una regla por frase. Sin
+# rotulo, el valor se dice solo, porque ya es una frase: "sensor optico", "Viene con Windows".
+ROTULOS = {
+    "color": ("color", ""), "conecta_por": ("conexión", ""), "plataformas": ("plataformas", ""),
+    "requiere": ("requiere", ""), "provee": ("provee", ""), "no_compatible": ("no es compatible con", ""),
+    "retroiluminacion": ("retroiluminación", ""), "bluetooth": ("Bluetooth", ""),
+    "resistencia_agua": ("resistencia al agua", ""), "thunderbolt": ("Thunderbolt", ""),
+    "tactil": ("pantalla táctil", ""), "ram_ampliable": ("RAM ampliable", ""), "lector_huella": ("lector de huella", ""),
+    "lector_tarjetas": ("lector de tarjetas", ""), "camara": ("cámara", ""), "microfono": ("micrófono", ""),
+    "cancelacion_ruido": ("cancelación de ruido", ""), "marca": ("marca", ""), "uso": ("pensado para", ""),
+    "extra": (None, ""), "nota": (None, ""), "bateria": ("batería", ""), "conexion": ("conexión", ""),
+    "puertos": ("puertos", ""), "resolucion": ("resolución", ""), "panel": ("panel", ""), "ram": ("RAM", ""),
+    "procesador": ("procesador", ""), "formato": ("formato", ""), "wifi": ("WiFi", ""),
+    "switch_teclado": ("switches", ""), "material": ("material", ""), "dimensiones": ("medidas", ""),
+    "origen": ("origen", ""), "contenido_caja": ("en la caja", ""), "garantia_detalle": ("garantía", ""),
+    "precio": ("precio", ""), "peso": ("peso", " g"), "hz": ("frecuencia", " Hz"), "pulgadas": ("pantalla", " pulgadas"),
+    "capacidad_gb": ("capacidad", " GB"), "ram_gb": ("ram", " GB"), "disco_gb": ("disco", " GB"),
+    "nucleos": ("núcleos", ""), "potencia_w": ("potencia", " W"), "memoria_video_gb": ("memoria de video", " GB"),
+    "fuente_recomendada_w": ("fuente recomendada", " W"), "garantia_meses": ("garantía", " meses"),
+}
+_ROTULO_FRASE = {"en la caja", "pensado para", "no es compatible con", "requiere", "provee", "plataformas"}
+_IDENTIDAD = {"etiqueta", "modelo", "nombre", "marca", "precio", "rubro"}
+
+
+def _rotulo(campo):
+    return ROTULOS.get(campo, (campo.replace("_", " "), ""))[0]
+
+
+def _con_unidad(campo, v):
+    """El valor como se dice: el booleano, si o no; el numero, con su unidad."""
+    if isinstance(v, bool):
+        return "sí" if v else "no"
+    t = _valor_legible(v)
+    return t + ROTULOS.get(campo, ("", ""))[1] if t != "la ficha no lo dice" else t
+
+
+def _frase_dato(campo, v, sujeto=""):
+    """ "Garantía: 24 meses." "En todas, garantía: 24 meses." Sin rotulo, el valor solo: "Sensor optico." """
+    rot, val = _rotulo(campo), _con_unidad(campo, v)
+    if rot is None:
+        return _mayuscula(f"{sujeto + ': ' if sujeto else ''}{val}") + "."
+    return _mayuscula(f"{sujeto + ', ' if sujeto else ''}{rot}: {val}") + "."
+
+
+def _frase_todas(campo, v):
+    """Lo que es igual en todas las opciones: "Todas vienen con ram 16 GB." "Ninguna viene con Bluetooth." Sin rotulo,
+    lo que dice la ficha: "La ficha de todas dice: Viene con Windows." """
+    rot = _rotulo(campo)
+    if rot is None:
+        return f"La ficha de todas dice: {_valor_legible(v)}."
+    if isinstance(v, bool):
+        return f"Todas vienen con {rot}." if v else f"Ninguna viene con {rot}."
+    if rot in _ROTULO_FRASE:  # "en la caja", "pensado para": no se dice "vienen con en la caja"
+        return f"En todas, {rot}: {_con_unidad(campo, v)}."
+    return f"Todas vienen con {rot} {_con_unidad(campo, v)}."
+
+
+def _en_nombre(id_, campo):
+    """El dato ya esta en el nombre del modelo: "Samsung 980 1TB" dice la capacidad, listarla aparte es repetirla."""
+    v, nom = _dato(id_, campo), B.n(f"{_fila(id_)['marca']} {_fila(id_)['modelo']}")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        x = int(v)
+        return any(t in nom.split() for t in ({f"{x}gb", str(x)} | ({f"{x // 1000}tb"} if x >= 1000 and x % 1000 == 0 else set())))
+    return isinstance(v, str) and bool(v) and B.n(v) in nom
+
+
 def _valor_legible(v):
     """24.0 se dice 24; una lista, separada por comas; sin dato, que la ficha no lo dice."""
     if v in (None, "", []):
@@ -58,7 +124,7 @@ def _valor_legible(v):
         return str(int(v))
     if isinstance(v, list):
         return ", ".join(str(x).replace("_", " ") for x in v)
-    return str(v).rstrip(".")
+    return str(v).replace("_", " ").rstrip(".")
 
 
 def _legible(filtro):
@@ -909,8 +975,8 @@ def armar(form, estado=None):
             # "si es la de 8, otra memoria igual" y las tres son de 16: la condicion no se cumple y la linea no va
             campo, v = falla
             bloques.append({"tipo": "condicion", "texto": f"Como {'todas vienen' if len(para) > 1 else 'viene'} con "
-                            f"{_valor_legible(v)}{' GB' if campo.endswith('_gb') else ''} de "
-                            f"{campo.replace('_gb', '').replace('_', ' ')}, {'la' if B.n(rubro) in FEMENINOS else 'el'} "
+                            f"{_con_unidad(campo, v)} de "
+                            f"{_rotulo(campo)}, {'la' if B.n(rubro) in FEMENINOS else 'el'} "
                             f"{rubro} que pedías para el caso «{linea['si_cumple'].strip()}» no hace falta."})
             continue
         r = r or resolver_linea(linea, para, unidades.get(clave, 1))
@@ -933,9 +999,13 @@ def armar(form, estado=None):
                 if len(vals) == 1 and _dato(r["opciones"][0], campo) not in (None, "", []):
                     # lo que pidio de esa columna ya quedo contestado: no va despues "la ficha no lo dice"
                     contestados |= {x.get("dicho") for x in linea.get("condiciones") or [] if x.get("campo") == campo}
-                    partes.append(f"Todas vienen con {campo.replace('_gb', '').replace('_', ' ')} "
-                                  f"{_valor_legible(_dato(r['opciones'][0], campo))}"
-                                  f"{' GB' if campo.endswith('_gb') else ''}.")
+                    partes.append(_frase_todas(campo, _dato(r["opciones"][0], campo)))
+                elif (any(_dato(i, campo) not in (None, "", []) for i in r["opciones"])
+                      and not all(_en_nombre(i, campo) for i in r["opciones"])):
+                    # distinto en cada opcion: el dato de cada una, asi elige sabiendo lo que pregunto
+                    partes.append(_mayuscula(_rotulo(campo) or "según la ficha") + ": " + "; ".join(
+                        f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_con_unidad(campo, _dato(i, campo))}"
+                        for i in r["opciones"]) + ".")
         elif r["veredicto"] == "not_found" and not r["elegidos"]:
             t = f"{que}: ese modelo no lo tengo."
             if r["opciones"]:
@@ -956,19 +1026,23 @@ def armar(form, estado=None):
                 # el stock es de la fuente: se dice cuantas hay y se pregunta, no se cotiza lo que no hay
                 partes.append(f"De ese modelo hay {hay} unidad{'es' if hay != 1 else ''}.")
                 preguntas.append(f"¿Te {'sirve' if hay == 1 else 'sirven'} {hay} {f['marca']} {f['modelo']} o lo completo con otro modelo?")
-            ok = [f"{c.replace('_', ' ')} {('sí' if x else 'no') if isinstance(x, bool) else _valor_legible(x)}"
-                  for c, x in r.get("cumple") or [] if c not in ("precio", "marca") and not isinstance(x, dict)]
+            # lo que pidio y cumple, sin lo que ya dice el nombre ni lo que se contesta abajo por la consulta
+            ok = [(_rotulo(c) or "") + (f" {_con_unidad(c, x)}" if not isinstance(x, bool) else
+                                        ("" if x else ": no"))
+                  for c, x in r.get("cumple") or [] if c not in _IDENTIDAD and c not in consultas
+                  and not isinstance(x, dict)]
+            ok = [x.strip() for x in ok if x.strip()]
             # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
             if ok and linea.get("nombrado"):
                 partes.append(f"Cumple lo que pediste: {', '.join(ok)}.")
             for campo, v in r.get("no_cumple") or []:
-                partes.append(f"Lo que pediste de {campo.replace('_', ' ')}: "
-                              f"{'la ficha dice ' + _valor_legible(v) if v not in (None, '', []) else 'la ficha no lo dice'}.")
+                partes.append(f"Lo que pediste de {_rotulo(campo) or 'eso'}: "
+                              f"{'la ficha dice ' + _con_unidad(campo, v) if v not in (None, '', []) else 'la ficha no lo dice'}.")
             if linea.get("nombrado") or not r["opciones"]:
                 for campo in consultas:
                     if campo in ("marca", "modelo"):
                         continue  # ya va en el renglon del producto
-                    partes.append(f"{campo.replace('_', ' ')}: {_valor_legible(_dato(i, campo))}.")
+                    partes.append(_frase_dato(campo, _dato(i, campo)))
         if r["no_hay"] or (not r["elegidos"] and r["veredicto"] != "ambiguous" and not partes):
             condicion = ", ".join(_legible(x) for x in r["no_hay"]) or "lo que pediste"
             t = f"No tengo {rubro if rubro != 'cualquiera' else 'productos'} con {condicion}."
@@ -989,8 +1063,8 @@ def armar(form, estado=None):
             partes.append("También: " + "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']} a "
                                                   f"{_pesos(_fila(i)['precio'])}" for i in r["opciones"]) + ".")
             for campo in consultas:  # "de las memorias, el origen": el dato de cada una de las que se muestran
-                partes.append(f"{campo.replace('_', ' ')}: " + "; ".join(
-                    f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_valor_legible(_dato(i, campo))}"
+                partes.append(_mayuscula(_rotulo(campo) or "según la ficha") + ": " + "; ".join(
+                    f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_con_unidad(campo, _dato(i, campo))}"
                     for i in r["elegidos"] + r["opciones"]) + ".")
         sin_dato = []
         for a in (r["aparte"] if r["elegidos"] or r["opciones"] else []):
@@ -1008,7 +1082,7 @@ def armar(form, estado=None):
             if campo and r["elegidos"] and any(_dato(i, campo) for i in r["elegidos"] + r["opciones"]):
                 datos = "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_dato(i, campo) or 'la ficha no lo dice'}"
                                   for i in r["elegidos"] + r["opciones"])
-                partes.append(f"Sobre \"{a}\", lo que dice la ficha de {campo}: {datos}.")
+                partes.append(f"Sobre \"{a}\", lo que dice la ficha de {_rotulo(campo) or campo}: {datos}.")
             elif r["elegidos"] and all(B._contiene(B.n(f"{_fila(i)['marca']} {_fila(i)['modelo']}"), a)
                                        for i in r["elegidos"]):
                 if linea.get("consulta"):  # "¿es DDR4?": el si va; pedido como condicion, el nombre ya lo muestra

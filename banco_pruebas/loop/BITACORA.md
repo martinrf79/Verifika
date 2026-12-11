@@ -126,3 +126,17 @@ X05, que pasa a ofrecer solo la Asus Dual RTX 4070 Super.
 Lo deshice porque la idea salió de mirar X05, que es del grupo guardado, y el grupo para arreglar no tiene ningún caso
 que lo pida. Aplicarlo ensuciaría la medida del guardado. Queda en vuelta4_tira.patch para cuando aparezca un caso del
 grupo para arreglar con el mismo problema, o para aplicarlo sacando X05 de la cuenta.
+
+## Vuelta 2 rehecha, 11-dic: rótulos legibles sin tocar el test
+
+La vuelta 2 rompía tests/test_recorrido.py::test_d015, que pide "Todas vienen con ram 16 GB". En vez de cambiar el
+test, la frase de lo común a todas las opciones conserva esa forma: "Todas vienen con" más el rótulo y el valor con su
+unidad. Con rótulo que no entra ahí, "En todas, en la caja: ...". Sin rótulo, extra o nota, "La ficha de todas dice:".
+Los valores con guion bajo se dicen con espacio. La lista por opción no se repite cuando el dato ya está en el nombre
+del modelo, como la capacidad del Samsung 980 1TB.
+
+Rejuego gratis: 28 turnos de 310 cambian en el grupo para arreglar, ninguno cambia el pedido. Se van "Cumple lo que
+pediste: etiqueta g203", "capacidad gb: 8", "potencia w: 600", "nota: Viene con Windows"; quedan "Capacidad: 8 GB",
+"Potencia: 600 W", "Viene con Windows". Guardado: 8 de 74 cambian; X01 "La ficha de todas dice: sensor optico", X05
+muestra la memoria de video de cada placa, X08 pierde el "Cumple lo que pediste: etiqueta", X14 pierde "con nota".
+Tests del arnés: 76 pasan, sin tocar ninguno. Sin gasto. fotos/base.json queda con el código de hoy.

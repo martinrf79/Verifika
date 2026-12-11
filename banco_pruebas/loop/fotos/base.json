@@ -217,7 +217,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas noches disculpen la hora queria consultar por la notebook asus tuf gaming f15 con la rtx 4050 si esta en stock en la de 16 de ram o solo en la de 8 porque si es la de 8 le quiero agregar otra memoria igual y la compro junto ustedes la instalan o la tengo que poner yo y si pierdo la garantia por abrirla",
-"texto": "Notebook: Todas vienen con ram 16 GB.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nDe asus tuf gaming f15 con la rtx 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
+"texto": "Notebook: Todas vienen con ram 16 GB.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nGarantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nDe asus tuf gaming f15 con la rtx 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pregunta": "De asus tuf gaming f15 con la rtx 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De asus tuf gaming f15 con la rtx 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
@@ -236,7 +236,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."
+"texto": "Garantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses."
 },
 {
 "tipo": "faq",
@@ -307,7 +307,7 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "entre el G305 y el G203, dame el que sea inalámbrico",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalámbrico.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalámbrico.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -316,7 +316,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalámbrico."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalámbrico."
 }
 ],
 "pedido_legible": [
@@ -347,14 +347,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. Cumple lo que pediste: ram ampliable sí. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. Cumple lo que pediste: ram ampliable sí. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
 },
 {
 "tipo": "no_vendemos",
@@ -399,18 +399,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola queria saber si los auriculares sony wh1000xm5 tienen cancelacion de ruido de verdad para el avion y si tienen tambien los xm4 que son mas baratos y la diferencia entre los dos y un estuche rigido si no viene y un adaptador para el avion de dos pines",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\": la ficha no lo dice.\n\nAuriculares: Todas vienen con cancelacion ruido si, cancelacion activa de ruido. Todas vienen con uso Gaming.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nDe xm4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000. ¿Cuál querés? ¿El estuche rígido lo querés para los XM5, los XM4 o para ambos?",
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\": la ficha no lo dice.\n\nAuriculares: Todas vienen con cancelación de ruido si, cancelacion activa de ruido. En todas, pensado para: Gaming.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nDe xm4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000. ¿Cuál querés? ¿El estuche rígido lo querés para los XM5, los XM4 o para ambos?",
 "pregunta": "De xm4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000. ¿Cuál querés? ¿El estuche rígido lo querés para los XM5, los XM4 o para ambos?",
 "pedido": [],
 "pendiente": "De xm4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000. ¿Cuál querés? ¿El estuche rígido lo querés para los XM5, los XM4 o para ambos?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\": la ficha no lo dice."
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Todas vienen con cancelacion ruido si, cancelacion activa de ruido. Todas vienen con uso Gaming. Sobre \"la diferencia entre los dos\": la ficha no lo dice."
+"texto": "Auriculares: Todas vienen con cancelación de ruido si, cancelacion activa de ruido. En todas, pensado para: Gaming. Sobre \"la diferencia entre los dos\": la ficha no lo dice."
 },
 {
 "tipo": "no_vendemos",
@@ -507,7 +507,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola buenas como andan mira les cuento estoy armando la pc para mi hijo que cumple 15 y quiere jugar al valorant y al fortnite tengo mas o menos 900 lucas en total necesitaria un procesador ryzen 5 o algo parecido de intel que no sea muy viejo una placa que le de para 1080p a 144 fps minimo 16 de ram mejor si son 2 de 8 y un ssd de 1tb el gabinete ya lo tengo es un sentey viejo no se si entra una placa larga eso tambien queria saber ah y si me pueden mandar a villa maria cordoba y pagar en cuotas sin interes mejor",
-"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"ryzen 5 o algo parecido de intel\", \"que no sea muy viejo\", \"mi hijo que cumple 15\": la ficha no lo dice.\n\nPlaca de video: MSI Gaming X RX 7600: $572.000 c/u. También: Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000. dimensiones: MSI Gaming X RX 7600, 27.2x12.6x4.7 cm; Gigabyte Eagle RTX 4060, 31.1x13.3x5.3 cm; Asus Dual RTX 4060, 30.3x14.1x5.1 cm. Sobre \"1080p\", \"144 fps minimo\": la ficha no lo dice.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500. Sobre \"mejor si son 2 de 8\": la ficha no lo dice.\n\nSsd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nCuentas: villa maria cordoba: productos $741.000, envío gratis. Total de productos: $741.000. Total con envío: $741.000. Entra en tu tope.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.\n\nTenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.\n\n¿Te sumo al pedido 1 Intel Core i3-12100F y 1 MSI Gaming X RX 7600 y 1 Kingston Fury Beast DDR4 3200 16GB y 1 Kingston A400 SATA 1TB?",
+"texto": "Procesador: Intel Core i3-12100F: $95.000 c/u. También: Intel Core i3-14100F a $134.000; AMD Ryzen 5 5500 a $147.000. Sobre \"ryzen 5 o algo parecido de intel\", \"que no sea muy viejo\", \"mi hijo que cumple 15\": la ficha no lo dice.\n\nPlaca de video: MSI Gaming X RX 7600: $572.000 c/u. También: Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000. Medidas: MSI Gaming X RX 7600, 27.2x12.6x4.7 cm; Gigabyte Eagle RTX 4060, 31.1x13.3x5.3 cm; Asus Dual RTX 4060, 30.3x14.1x5.1 cm. Sobre \"1080p\", \"144 fps minimo\": la ficha no lo dice.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. También: Patriot Viper DDR4 3200 16GB a $43.500; G.Skill Ripjaws V DDR4 3200 16GB a $48.500. Sobre \"mejor si son 2 de 8\": la ficha no lo dice.\n\nSsd: Kingston A400 SATA 1TB: $33.000 c/u. También: Western Digital Green SATA 1TB a $35.000; Kingston NV2 1TB a $36.500.\n\nCuentas: villa maria cordoba: productos $741.000, envío gratis. Total de productos: $741.000. Total con envío: $741.000. Entra en tu tope.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.\n\nTenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.\n\n¿Te sumo al pedido 1 Intel Core i3-12100F y 1 MSI Gaming X RX 7600 y 1 Kingston Fury Beast DDR4 3200 16GB y 1 Kingston A400 SATA 1TB?",
 "pregunta": "¿Te sumo al pedido 1 Intel Core i3-12100F y 1 MSI Gaming X RX 7600 y 1 Kingston Fury Beast DDR4 3200 16GB y 1 Kingston A400 SATA 1TB?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Intel Core i3-12100F y 1 MSI Gaming X RX 7600 y 1 Kingston Fury Beast DDR4 3200 16GB y 1 Kingston A400 SATA 1TB?",
@@ -518,7 +518,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Placa de video: MSI Gaming X RX 7600: $572.000 c/u. También: Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000. dimensiones: MSI Gaming X RX 7600, 27.2x12.6x4.7 cm; Gigabyte Eagle RTX 4060, 31.1x13.3x5.3 cm; Asus Dual RTX 4060, 30.3x14.1x5.1 cm. Sobre \"1080p\", \"144 fps minimo\": la ficha no lo dice."
+"texto": "Placa de video: MSI Gaming X RX 7600: $572.000 c/u. También: Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000. Medidas: MSI Gaming X RX 7600, 27.2x12.6x4.7 cm; Gigabyte Eagle RTX 4060, 31.1x13.3x5.3 cm; Asus Dual RTX 4060, 30.3x14.1x5.1 cm. Sobre \"1080p\", \"144 fps minimo\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
@@ -649,7 +649,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "tengo una pc con una mother asus prime a320m y un ryzen 5 2600 con una gtx 1050ti y 8 de ram ddr4 a 2400 quiero mejorarla sin cambiar todo que me conviene cambiar primero la placa de video o la ram y si cambio la placa por una 3060 me alcanza la fuente que es una de 500w generica o tengo que comprar fuente tambien pasame precios de lo que me recomienden",
-"texto": "Placa de video: 3060: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. capacidad gb: Kingston Fury Beast DDR4 3200 8GB, 8; Patriot Viper DDR4 3200 8GB, 8; Kingston Fury Beast DDR4 3200 16GB, 16.\n\nFuente: Thermaltake Smart 600W: $68.500 c/u. También: Corsair CV550 a $77.000; EVGA 600 BR a $85.000. potencia w: Thermaltake Smart 600W, 600; Corsair CV550, 550; EVGA 600 BR, 600.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.",
+"texto": "Placa de video: 3060: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Capacidad: Kingston Fury Beast DDR4 3200 8GB, 8 GB; Patriot Viper DDR4 3200 8GB, 8 GB; Kingston Fury Beast DDR4 3200 16GB, 16 GB.\n\nFuente: Thermaltake Smart 600W: $68.500 c/u. También: Corsair CV550 a $77.000; EVGA 600 BR a $85.000. Potencia: Thermaltake Smart 600W, 600 W; Corsair CV550, 550 W; EVGA 600 BR, 600 W.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
@@ -660,11 +660,11 @@
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. capacidad gb: Kingston Fury Beast DDR4 3200 8GB, 8; Patriot Viper DDR4 3200 8GB, 8; Kingston Fury Beast DDR4 3200 16GB, 16."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Capacidad: Kingston Fury Beast DDR4 3200 8GB, 8 GB; Patriot Viper DDR4 3200 8GB, 8 GB; Kingston Fury Beast DDR4 3200 16GB, 16 GB."
 },
 {
 "tipo": "producto",
-"texto": "Fuente: Thermaltake Smart 600W: $68.500 c/u. También: Corsair CV550 a $77.000; EVGA 600 BR a $85.000. potencia w: Thermaltake Smart 600W, 600; Corsair CV550, 550; EVGA 600 BR, 600."
+"texto": "Fuente: Thermaltake Smart 600W: $68.500 c/u. También: Corsair CV550 a $77.000; EVGA 600 BR a $85.000. Potencia: Thermaltake Smart 600W, 600 W; Corsair CV550, 550 W; EVGA 600 BR, 600 W."
 },
 {
 "tipo": "faq",
@@ -777,7 +777,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola tienen sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas tambien un escritorio en L que entre en un rincon de 1.40 por 1.20 mas o menos y un apoya pies si tienen todo eso cuanto sale el envio a mar del plata y si lo arman o viene desarmado",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"que sean anchas tambien\", \"que aguanten 120 kilos o mas\": la ficha no lo dice.\n\nEscritorio en L: no lo vendemos.\n\nApoya pies: no lo vendemos.\n\nCuentas: mar del plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.\n\nCada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento.\n\nStock: Gamemax GCR07, 47 unidades; Redragon Fishbones, 10 unidades; Gamemax GCR08, 27 unidades.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"que sean anchas tambien\", \"que aguanten 120 kilos o mas\": la ficha no lo dice.\n\nEscritorio en L: no lo vendemos.\n\nApoya pies: no lo vendemos.\n\nCuentas: mar del plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.\n\nQué trae la caja según la ficha: Gamemax GCR07, Silla desarmada en caja, kit de tornillos, herramientas, manual de armado.\n\nStock: Gamemax GCR07, 47 unidades; Redragon Fishbones, 10 unidades; Gamemax GCR08, 27 unidades.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
 "pregunta": "¿Te sumo al pedido 1 Gamemax GCR07?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Gamemax GCR07?",
@@ -800,7 +800,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento."
+"texto": "Qué trae la caja según la ficha: Gamemax GCR07, Silla desarmada en caja, kit de tornillos, herramientas, manual de armado."
 },
 {
 "tipo": "faq",
@@ -931,22 +931,22 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China; Redragon Pandora, Marca Redragon de China. Fabricado en China; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China; Logitech M170, Marca Logitech de Suiza. Fabricado en China; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.\n\nCuentas: Córdoba capital: productos $66.000, envío $6.000; sin destino todavía: productos $57.500, el envío cuando me digas a dónde va; Concordia: productos $8.500, envío $6.000; posadas: productos $69.000, envío $9.000. Total de productos: $201.000.\n\n¿A dónde mando auriculares? ¿Con qué medio pagás el 70 por ciento y con cuál el 30?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China; Redragon Pandora, Marca Redragon de China. Fabricado en China; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China; Logitech M170, Marca Logitech de Suiza. Fabricado en China; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.\n\nCuentas: Córdoba capital: productos $66.000, envío $6.000; sin destino todavía: productos $57.500, el envío cuando me digas a dónde va; Concordia: productos $8.500, envío $6.000; posadas: productos $69.000, envío $9.000. Total de productos: $201.000.\n\n¿A dónde mando auriculares? ¿Con qué medio pagás el 70 por ciento y con cuál el 30?",
 "pregunta": "¿A dónde mando auriculares? ¿Con qué medio pagás el 70 por ciento y con cuál el 30?",
 "pedido": [],
 "pendiente": "¿A dónde mando auriculares? ¿Con qué medio pagás el 70 por ciento y con cuál el 30?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China; Redragon Pandora, Marca Redragon de China. Fabricado en China; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China."
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China; Redragon Pandora, Marca Redragon de China. Fabricado en China; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China."
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China; Logitech M170, Marca Logitech de Suiza. Fabricado en China; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China."
+"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China; Logitech M170, Marca Logitech de Suiza. Fabricado en China; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China."
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
 },
 {
 "tipo": "cuentas",
@@ -1103,7 +1103,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas noches disculpen la hora queria consultar por la notebook asus tuf gaming f15 con la rtx 4050 si esta en stock en la de 16 de ram o solo en la de 8 porque si es la de 8 le quiero agregar otra memoria igual y la compro junto ustedes la instalan o la tengo que poner yo y si pierdo la garantia por abrirla",
-"texto": "Notebook: Todas vienen con ram 16 GB. Sobre \"con la rtx 4050\": la ficha no lo dice.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nDe Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
+"texto": "Notebook: Todas vienen con ram 16 GB. Sobre \"con la rtx 4050\": la ficha no lo dice.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nGarantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses.\n\nDe Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pregunta": "De Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
@@ -1126,7 +1126,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."
+"texto": "Garantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses."
 }
 ],
 "pedido_legible": []
@@ -1193,7 +1193,7 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "entre el G305 y el G203, dame el que sea inalámbrico",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalambrico.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalambrico.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -1202,7 +1202,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalambrico."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalambrico."
 }
 ],
 "pedido_legible": [
@@ -1233,14 +1233,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
 },
 {
 "tipo": "no_vendemos",
@@ -1285,14 +1285,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola queria saber si los auriculares sony wh1000xm5 tienen cancelacion de ruido de verdad para el avion y si tienen tambien los xm4 que son mas baratos y la diferencia entre los dos y un estuche rigido si no viene y un adaptador para el avion de dos pines",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cumple lo que pediste: cancelacion ruido sí. cancelacion ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\", \"de verdad para el avion\": la ficha no lo dice.\n\nAuriculares: xm4: ese modelo no lo tengo. De lo que hay: JBL Tune 770NC a $171.000; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.",
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\", \"de verdad para el avion\": la ficha no lo dice.\n\nAuriculares: xm4: ese modelo no lo tengo. De lo que hay: JBL Tune 770NC a $171.000; Sony WH-CH720N a $237.500; Sony ULT Wear a $444.000.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cumple lo que pediste: cancelacion ruido sí. cancelacion ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\", \"de verdad para el avion\": la ficha no lo dice."
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. Sobre \"la diferencia entre los dos\", \"de verdad para el avion\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
@@ -1539,7 +1539,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "tengo una pc con una mother asus prime a320m y un ryzen 5 2600 con una gtx 1050ti y 8 de ram ddr4 a 2400 quiero mejorarla sin cambiar todo que me conviene cambiar primero la placa de video o la ram y si cambio la placa por una 3060 me alcanza la fuente que es una de 500w generica o tengo que comprar fuente tambien pasame precios de lo que me recomienden",
-"texto": "Placa de video: 3060: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. capacidad gb: Kingston Fury Beast DDR4 3200 8GB, 8; Patriot Viper DDR4 3200 8GB, 8; Kingston Fury Beast DDR4 3200 16GB, 16. ddr4: sí, figura en el nombre del modelo.\n\nFuente: de 500w generica: ese modelo no lo tengo. De lo que hay: Thermaltake Smart 600W a $68.500; Corsair CV550 a $77.000; EVGA 600 BR a $85.000. Sobre \"500w\": la ficha no lo dice.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.",
+"texto": "Placa de video: 3060: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Capacidad: Kingston Fury Beast DDR4 3200 8GB, 8 GB; Patriot Viper DDR4 3200 8GB, 8 GB; Kingston Fury Beast DDR4 3200 16GB, 16 GB. ddr4: sí, figura en el nombre del modelo.\n\nFuente: de 500w generica: ese modelo no lo tengo. De lo que hay: Thermaltake Smart 600W a $68.500; Corsair CV550 a $77.000; EVGA 600 BR a $85.000. Sobre \"500w\": la ficha no lo dice.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nTe ayudo a chequear la compatibilidad. Decime el producto que miras y con que lo queres usar y lo verifico contra lo que indica la ficha. Si la ficha no lo aclara, te lo confirmo en el momento antes de que compres, no te arriesgo un si sin estar seguro.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
@@ -1550,7 +1550,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. capacidad gb: Kingston Fury Beast DDR4 3200 8GB, 8; Patriot Viper DDR4 3200 8GB, 8; Kingston Fury Beast DDR4 3200 16GB, 16. ddr4: sí, figura en el nombre del modelo."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Capacidad: Kingston Fury Beast DDR4 3200 8GB, 8 GB; Patriot Viper DDR4 3200 8GB, 8 GB; Kingston Fury Beast DDR4 3200 16GB, 16 GB. ddr4: sí, figura en el nombre del modelo."
 },
 {
 "tipo": "producto",
@@ -1977,7 +1977,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas noches disculpen la hora queria consultar por la notebook asus tuf gaming f15 con la rtx 4050 si esta en stock en la de 16 de ram o solo en la de 8 porque si es la de 8 le quiero agregar otra memoria igual y la compro junto ustedes la instalan o la tengo que poner yo y si pierdo la garantia por abrirla",
-"texto": "Notebook: Todas vienen con ram 16 GB.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nTe lo chequeo con gusto. Decime que producto estas mirando y con que lo queres usar, y lo verifico contra la ficha. Si ahi no lo aclara, lo confirmo antes de que compres; no te arriesgo un si sin estar seguro.\n\nDe Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
+"texto": "Notebook: Todas vienen con ram 16 GB.\n\nComo todas vienen con 16 GB de ram, la memoria ram que pedías para el caso «si es la de 8» no hace falta.\n\nStock: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 10 unidades; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 50 unidades; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 45 unidades.\n\nTodos los productos vienen con el manual del fabricante para los primeros pasos. Y si te trabas con algo de la puesta en marcha, escribinos por aca: te orientamos con lo basico y, si hace falta algo tecnico de la marca, te derivamos al soporte oficial. No te dejamos solo con la caja.\n\nGarantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses.\n\nTe lo chequeo con gusto. Decime que producto estas mirando y con que lo queres usar, y lo verifico contra la ficha. Si ahi no lo aclara, lo confirmo antes de que compres; no te arriesgo un si sin estar seguro.\n\nDe Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pregunta": "De Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De Asus TUF Gaming F15 con RTX 4050 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés?",
@@ -2000,7 +2000,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."
+"texto": "Garantía oficial del fabricante: Asus TUF Gaming F15 Core i5 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD, 12 meses; Asus TUF Gaming F15 Core i7 16GB 1TB SSD, 12 meses."
 },
 {
 "tipo": "faq",
@@ -2071,7 +2071,7 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "entre el G305 y el G203, dame el que sea inalámbrico",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalámbrico.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalámbrico.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -2080,7 +2080,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalámbrico."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalámbrico."
 }
 ],
 "pedido_legible": [
@@ -2111,14 +2111,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "buenas queria saber si la notebook lenovo ideapad 3 con ryzen 7 que publicaron le puedo agregar mas ram y si viene con windows porque la necesito para la facu y de paso si tienen una mochila para notebook de 15.6 y un mouse inalambrico chiquito que no haga ruido al hacer click porque estudio en la biblioteca",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado.\n\nMochila para notebook de 15.6: no lo vendemos.\n\nMouse: Logitech M170: $12.000 c/u. También: Genius NX-7000 a $14.000; Logitech M220 Silent a $18.000. Sobre \"chiquito\", \"que no haga ruido al hacer click\": la ficha no lo dice.\n\n¿Te sumo al pedido 1 Logitech M170?",
 "pregunta": "¿Te sumo al pedido 1 Logitech M170?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Logitech M170?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. ram ampliable: si, un slot SO-DIMM libre. nota: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
+"texto": "Notebook: Lenovo IdeaPad 3 Ryzen 7 16GB 512GB SSD: $827.000 c/u. RAM ampliable: si, un slot SO-DIMM libre. Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado."
 },
 {
 "tipo": "no_vendemos",
@@ -2163,14 +2163,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola queria saber si los auriculares sony wh1000xm5 tienen cancelacion de ruido de verdad para el avion y si tienen tambien los xm4 que son mas baratos y la diferencia entre los dos y un estuche rigido si no viene y un adaptador para el avion de dos pines",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Sobre \"que son mas baratos\": la ficha no lo dice.\n\nAuriculares: Sony XM4: ese modelo no lo tengo. De lo que hay: Redragon Zeus X a $57.500; Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nCada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento.",
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. En la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Sobre \"que son mas baratos\": la ficha no lo dice.\n\nAuriculares: Sony XM4: ese modelo no lo tengo. De lo que hay: Redragon Zeus X a $57.500; Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nSi, asesoramos antes de comprar por WhatsApp y chat. Contanos que necesitas y te ayudamos a elegir.\n\nQué trae la caja según la ficha: Sony WH-1000XM5, Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Sobre \"que son mas baratos\": la ficha no lo dice."
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. En la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Sobre \"que son mas baratos\": la ficha no lo dice."
 },
 {
 "tipo": "producto",
@@ -2190,7 +2190,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento."
+"texto": "Qué trae la caja según la ficha: Sony WH-1000XM5, Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia."
 }
 ],
 "pedido_legible": []
@@ -4942,14 +4942,14 @@
 "turno": 5,
 "grupo": "guardado",
 "cliente": "de las memorias ram",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.",
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
 }
 ],
 "pedido_legible": []
@@ -5236,14 +5236,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el K120, que es inalambrico, cuanto sale?",
-"texto": "Teclado: Logitech K120: $14.500 c/u. Lo que pediste de conexion: la ficha dice con cable USB.",
+"texto": "Teclado: Logitech K120: $14.500 c/u. Lo que pediste de conexión: la ficha dice con cable USB.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Logitech K120: $14.500 c/u. Lo que pediste de conexion: la ficha dice con cable USB."
+"texto": "Teclado: Logitech K120: $14.500 c/u. Lo que pediste de conexión: la ficha dice con cable USB."
 }
 ],
 "pedido_legible": []
@@ -5652,14 +5652,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el G305 sirve para jugar? cuanto sale?",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. uso: Gaming.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Pensado para: Gaming.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. uso: Gaming."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Pensado para: Gaming."
 }
 ],
 "pedido_legible": []
@@ -5824,7 +5824,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "si no hay G502 Hero en negro, pasame el G305",
-"texto": "Mouse: Logitech G502 Hero: $70.000 c/u. Lo que pediste de color: la ficha dice Blanco. color: Blanco.\n\nMouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: color Negro.",
+"texto": "Mouse: Logitech G502 Hero: $70.000 c/u. Lo que pediste de color: la ficha dice Blanco. Color: Blanco.\n\nMouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: color Negro.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -5833,7 +5833,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G502 Hero: $70.000 c/u. Lo que pediste de color: la ficha dice Blanco. color: Blanco."
+"texto": "Mouse: Logitech G502 Hero: $70.000 c/u. Lo que pediste de color: la ficha dice Blanco. Color: Blanco."
 },
 {
 "tipo": "producto",
@@ -5850,7 +5850,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "si el G305 anda con Mac, me lo llevo",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: plataformas macos. plataformas: windows, macos, linux, notebook, pc escritorio.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -5859,7 +5859,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: plataformas macos. plataformas: windows, macos, linux, notebook, pc escritorio."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio."
 }
 ],
 "pedido_legible": [
@@ -5872,14 +5872,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "tengo una PC de escritorio con placa DDR5. si la Kingston Fury Beast DDR4 16GB no le sirve, que otra memoria hay?",
-"texto": "Memoria ram: TeamGroup T-Force Delta RGB DDR5 16GB: $112.000 c/u. Cumple lo que pediste: requiere ranura_ddr5. conecta por: ranura ddr5. capacidad gb: 16. Sobre \"tengo una PC de escritorio con placa DDR5\": la ficha no lo dice.",
+"texto": "Memoria ram: TeamGroup T-Force Delta RGB DDR5 16GB: $112.000 c/u. Cumple lo que pediste: requiere ranura ddr5. Conexión: ranura ddr5. Capacidad: 16 GB. Sobre \"tengo una PC de escritorio con placa DDR5\": la ficha no lo dice.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: TeamGroup T-Force Delta RGB DDR5 16GB: $112.000 c/u. Cumple lo que pediste: requiere ranura_ddr5. conecta por: ranura ddr5. capacidad gb: 16. Sobre \"tengo una PC de escritorio con placa DDR5\": la ficha no lo dice."
+"texto": "Memoria ram: TeamGroup T-Force Delta RGB DDR5 16GB: $112.000 c/u. Cumple lo que pediste: requiere ranura ddr5. Conexión: ranura ddr5. Capacidad: 16 GB. Sobre \"tengo una PC de escritorio con placa DDR5\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -5924,7 +5924,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "entre el G305 y el G203, dame el que sea inalambrico",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalambrico.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalambrico.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | G305 Lightspeed x1"
@@ -5933,7 +5933,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexion inalambrico."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: conexión inalambrico."
 }
 ],
 "pedido_legible": [
@@ -6040,14 +6040,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el G305 anda con mi Mac?",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: plataformas macos. plataformas: windows, macos, linux, notebook, pc escritorio.",
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Cumple lo que pediste: plataformas macos. plataformas: windows, macos, linux, notebook, pc escritorio."
+"texto": "Mouse: Logitech G305 Lightspeed: $80.500 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio."
 }
 ],
 "pedido_legible": []
@@ -6094,14 +6094,14 @@
 "turno": 2,
 "grupo": "arreglar",
 "cliente": "le sirve a mi pc?",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. plataformas: pc escritorio. requiere: ranura ddr4.",
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Plataformas: pc escritorio. Requiere: ranura ddr4.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. plataformas: pc escritorio. requiere: ranura ddr4."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 16GB: $41.000 c/u. Plataformas: pc escritorio. Requiere: ranura ddr4."
 }
 ],
 "pedido_legible": []
@@ -6112,14 +6112,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el G203 es inalambrico, no? lo quiero para viajar",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. conexion: con cable USB. Sobre \"para viajar\": la ficha no lo dice.",
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Conexión: con cable USB. Sobre \"para viajar\": la ficha no lo dice.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. conexion: con cable USB. Sobre \"para viajar\": la ficha no lo dice."
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Conexión: con cable USB. Sobre \"para viajar\": la ficha no lo dice."
 }
 ],
 "pedido_legible": []
@@ -6202,14 +6202,14 @@
 "turno": 2,
 "grupo": "arreglar",
 "cliente": "y ese es inalambrico?",
-"texto": "Teclado: Logitech K120: $14.500 c/u. conexion: con cable USB.",
+"texto": "Teclado: Logitech K120: $14.500 c/u. Conexión: con cable USB.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Logitech K120: $14.500 c/u. conexion: con cable USB."
+"texto": "Teclado: Logitech K120: $14.500 c/u. Conexión: con cable USB."
 }
 ],
 "pedido_legible": []
@@ -6282,14 +6282,14 @@
 "turno": 2,
 "grupo": "arreglar",
 "cliente": "y en blanco?",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G203 Lightsync a $37.500. color: Logitech M170, Negro, Blanco; Logitech M220 Silent, Negro, Blanco; Logitech G203 Lightsync, Negro, Blanco.",
+"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G203 Lightsync a $37.500. Color: Logitech M170, Negro, Blanco; Logitech M220 Silent, Negro, Blanco; Logitech G203 Lightsync, Negro, Blanco.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G203 Lightsync a $37.500. color: Logitech M170, Negro, Blanco; Logitech M220 Silent, Negro, Blanco; Logitech G203 Lightsync, Negro, Blanco."
+"texto": "Mouse: Logitech M170: $12.000 c/u. También: Logitech M220 Silent a $18.000; Logitech G203 Lightsync a $37.500. Color: Logitech M170, Negro, Blanco; Logitech M220 Silent, Negro, Blanco; Logitech G203 Lightsync, Negro, Blanco."
 }
 ],
 "pedido_legible": []
@@ -6474,14 +6474,14 @@
 "turno": 4,
 "grupo": "arreglar",
 "cliente": "el teclado logi ese del principio, tiene stock?",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500. marca: Genius KB-110X, Genius; Logitech K120, Logitech; Genius Slimstar 130, Genius. extra: Genius KB-110X, teclado de membrana; Logitech K120, teclado de membrana; Genius Slimstar 130, teclado de membrana.\n\nStock: Genius KB-110X, 11 unidades; Logitech K120, 26 unidades; Genius Slimstar 130, 19 unidades.",
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500. Marca: Genius KB-110X, Genius; Logitech K120, Logitech; Genius Slimstar 130, Genius. Según la ficha: Genius KB-110X, teclado de membrana; Logitech K120, teclado de membrana; Genius Slimstar 130, teclado de membrana.\n\nStock: Genius KB-110X, 11 unidades; Logitech K120, 26 unidades; Genius Slimstar 130, 19 unidades.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500. marca: Genius KB-110X, Genius; Logitech K120, Logitech; Genius Slimstar 130, Genius. extra: Genius KB-110X, teclado de membrana; Logitech K120, teclado de membrana; Genius Slimstar 130, teclado de membrana."
+"texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500. Marca: Genius KB-110X, Genius; Logitech K120, Logitech; Genius Slimstar 130, Genius. Según la ficha: Genius KB-110X, teclado de membrana; Logitech K120, teclado de membrana; Genius Slimstar 130, teclado de membrana."
 },
 {
 "tipo": "faq",
@@ -7334,7 +7334,7 @@
 "turno": 4,
 "grupo": "arreglar",
 "cliente": "alguno sirve para playstation? lo quiero para la play 5",
-"texto": "Auriculares: HyperX Cloud Stinger 2: $70.000 c/u. plataformas: windows, macos, linux, notebook, pc escritorio, ps5, ps4, xbox, nintendo switch, android, ios.",
+"texto": "Auriculares: HyperX Cloud Stinger 2: $70.000 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio, ps5, ps4, xbox, nintendo switch, android, ios.",
 "pregunta": null,
 "pedido": [
 "mouse | Logitech | M170 x1"
@@ -7343,7 +7343,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: HyperX Cloud Stinger 2: $70.000 c/u. plataformas: windows, macos, linux, notebook, pc escritorio, ps5, ps4, xbox, nintendo switch, android, ios."
+"texto": "Auriculares: HyperX Cloud Stinger 2: $70.000 c/u. Plataformas: windows, macos, linux, notebook, pc escritorio, ps5, ps4, xbox, nintendo switch, android, ios."
 }
 ],
 "pedido_legible": [
@@ -7934,7 +7934,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos",
-"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"las menos partes chinas posibles\", lo que dice la ficha de origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China.; Redragon Pandora, Marca Redragon de China. Fabricado en China.; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Sobre \"las menos partes chinas posibles\", lo que dice la ficha de origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China.; Logitech M170, Marca Logitech de Suiza. Fabricado en China.; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.\n\nCuentas: Córdoba capital: productos $66.000, envío $6.000; sin destino todavía: productos $57.500, el envío cuando me digas a dónde va; Concordia: productos $8.500, envío $6.000; posadas: productos $69.000, envío $9.000. Total de productos: $201.000.\n\n¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a sin destino y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia? ¿Con qué productos te referís a «un teclado» y a «los otros dos artículos» para los envíos? ¿Qué querés decir con «las menos partes chinas posibles»? La tienda no ofrece ese dato como filtro. ¿Me lo confirmás?",
+"texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Sobre \"las menos partes chinas posibles\", lo que dice la ficha de origen: Redragon Zeus X, Marca Redragon de China. Fabricado en China.; Redragon Pandora, Marca Redragon de China. Fabricado en China.; HyperX Cloud Stinger 2, Marca HyperX de Estados Unidos. Fabricado en China.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Sobre \"las menos partes chinas posibles\", lo que dice la ficha de origen: Genius DX-110, Marca Genius de Taiwan. Fabricado en China.; Logitech M170, Marca Logitech de Suiza. Fabricado en China.; Genius NX-7000, Marca Genius de Taiwan. Fabricado en China.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea.\n\nCuentas: Córdoba capital: productos $66.000, envío $6.000; sin destino todavía: productos $57.500, el envío cuando me digas a dónde va; Concordia: productos $8.500, envío $6.000; posadas: productos $69.000, envío $9.000. Total de productos: $201.000.\n\n¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a sin destino y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia? ¿Con qué productos te referís a «un teclado» y a «los otros dos artículos» para los envíos? ¿Qué querés decir con «las menos partes chinas posibles»? La tienda no ofrece ese dato como filtro. ¿Me lo confirmás?",
 "pregunta": "¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a sin destino y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia? ¿Con qué productos te referís a «un teclado» y a «los otros dos artículos» para los envíos? ¿Qué querés decir con «las menos partes chinas posibles»? La tienda no ofrece ese dato como filtro. ¿Me lo confirmás?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a sin destino y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia? ¿Con qué productos te referís a «un teclado» y a «los otros dos artículos» para los envíos? ¿Qué querés decir con «las menos partes chinas posibles»? La tienda no ofrece ese dato como filtro. ¿Me lo confirmás?",
@@ -7949,7 +7949,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
+"texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Origen: Kingston Fury Beast DDR4 3200 8GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea; Patriot Viper DDR4 3200 8GB, Marca Patriot de Estados Unidos. Fabricado en Taiwan o China segun linea; Kingston Fury Beast DDR4 3200 16GB, Marca Kingston de Estados Unidos. Fabricado en Taiwan o China segun linea."
 },
 {
 "tipo": "cuentas",
@@ -8177,14 +8177,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "el mouse logitech g203 tiene 12 meses de garantia, no?\ny cuantos dpi tiene? deci",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203. Lo demás que pediste no figura en la ficha.\n\nEl DPI es la sensibilidad del sensor del mouse: a mas DPI, mas rapido se mueve el puntero con el mismo movimiento de mano. Para oficina alcanza una sensibilidad baja; para gaming se busca mas rango y precision. El valor exacto de cada modelo figura en su ficha.\n\nGarantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.",
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Lo demás que pediste no figura en la ficha.\n\nEl DPI es la sensibilidad del sensor del mouse: a mas DPI, mas rapido se mueve el puntero con el mismo movimiento de mano. Para oficina alcanza una sensibilidad baja; para gaming se busca mas rango y precision. El valor exacto de cada modelo figura en su ficha.\n\nGarantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203. Lo demás que pediste no figura en la ficha."
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "faq",
@@ -8339,18 +8339,18 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola queria saber si los auriculares sony wh1000xm5 tienen cancelacion de ruido de verdad para el avion y si tienen tambien los xm4 que son mas baratos y la diferencia entre los dos y un estuche rigido si no viene y un adaptador para el avion de dos pines",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha.\n\nAuriculares: Todas vienen con contenido caja Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nLas especificaciones tecnicas completas figuran en la ficha de cada producto. Decime que modelo te interesa y que dato necesitas y te paso lo que esta publicado. Si un dato no figura, te lo confirmo en el momento.\n\nDe Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. En la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha.\n\nAuriculares: Cancelación de ruido: Sony WH-1000XM5, si, cancelacion activa de ruido; Sony WH-CH520, no, sin cancelacion activa de ruido; Sony WH-CH720N, si, cancelacion activa de ruido. En todas, en la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia.\n\nEstuche rigido: no lo vendemos.\n\nAdaptador para el avion de dos pines: no lo vendemos.\n\nLas especificaciones tecnicas completas figuran en la ficha de cada producto. Decime que modelo te interesa y que dato necesitas y te paso lo que esta publicado. Si un dato no figura, te lo confirmo en el momento.\n\nDe Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
 "pregunta": "De Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De Sony WH-1000XM4 tengo más de uno: Sony WH-1000XM5 a $680.500; Sony WH-CH520 a $91.500; Sony WH-CH720N a $237.500. ¿Cuál querés?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. cancelacion ruido: si, cancelacion activa de ruido. contenido caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha."
+"texto": "Auriculares: Sony WH-1000XM5: $680.500 c/u. Cancelación de ruido: si, cancelacion activa de ruido. En la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "producto",
-"texto": "Auriculares: Todas vienen con contenido caja Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha."
+"texto": "Auriculares: Cancelación de ruido: Sony WH-1000XM5, si, cancelacion activa de ruido; Sony WH-CH520, no, sin cancelacion activa de ruido; Sony WH-CH720N, si, cancelacion activa de ruido. En todas, en la caja: Auriculares, cable o receptor segun version, microfono desmontable segun modelo, manual de garantia. Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "no_vendemos",
@@ -8391,7 +8391,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "cuánto sale la notebook acer nitro 5 core i5? // tienen local para retirar? // hay cuotas sin interés? // y el horario? // bueno, la notebook que te pregunté primero, la quiero reservar",
-"texto": "Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u. Cumple lo que pediste: etiqueta nitro 5 core i5 16gb 512gb ssd.\n\nSomos una tienda online, no tenemos punto de retiro. Todos los pedidos salen por envio a la direccion que nos indiques, a todo el pais.\n\nTenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.\n\nAtendemos de lunes a viernes de 9 a 18 hs y sabados de 10 a 13 hs por WhatsApp y mail.",
+"texto": "Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u.\n\nSomos una tienda online, no tenemos punto de retiro. Todos los pedidos salen por envio a la direccion que nos indiques, a todo el pais.\n\nTenemos hasta 6 cuotas sin interes con Visa y Mastercard. Hasta 12 cuotas con interes.\n\nAtendemos de lunes a viernes de 9 a 18 hs y sabados de 10 a 13 hs por WhatsApp y mail.",
 "pregunta": null,
 "pedido": [
 "notebook | Acer | Nitro 5 Core i5 16GB 512GB SSD x1"
@@ -8400,7 +8400,7 @@
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u. Cumple lo que pediste: etiqueta nitro 5 core i5 16gb 512gb ssd."
+"texto": "Notebook: Acer Nitro 5 Core i5 16GB 512GB SSD: $1.610.500 c/u."
 },
 {
 "tipo": "faq",
@@ -8425,7 +8425,7 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "hola tienen sillas gamer que aguanten 120 kilos o mas porque las comunes se me rompen y que sean anchas tambien un escritorio en L que entre en un rincon de 1.40 por 1.20 mas o menos y un apoya pies si tienen todo eso cuanto sale el envio a mar del plata y si lo arman o viene desarmado",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500.\n\nEscritorio en L: no lo vendemos.\n\nApoya pies: no lo vendemos.\n\nAnotado: envío a mar del plata.\n\nCuentas: Mar del Plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.\n\nCada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento.",
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500.\n\nEscritorio en L: no lo vendemos.\n\nApoya pies: no lo vendemos.\n\nAnotado: envío a mar del plata.\n\nCuentas: Mar del Plata: productos $237.000, envío $6.000. Total de productos: $237.000. Total con envío: $243.000.\n\nQué trae la caja según la ficha: Gamemax GCR07, Silla desarmada en caja, kit de tornillos, herramientas, manual de armado.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
@@ -8452,7 +8452,7 @@
 },
 {
 "tipo": "faq",
-"texto": "Cada producto viene en su caja original sellada con lo que indica el fabricante para ese modelo: el equipo y sus accesorios estandar. El detalle de lo que incluye figura en la ficha del producto. Si necesitas confirmar un accesorio puntual, decime cual y lo chequeo en el momento."
+"texto": "Qué trae la caja según la ficha: Gamemax GCR07, Silla desarmada en caja, kit de tornillos, herramientas, manual de armado."
 }
 ],
 "pedido_legible": []
@@ -8485,14 +8485,14 @@
 "turno": 1,
 "grupo": "arreglar",
 "cliente": "que garantia tiene el mouse logitech g203?",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203.\n\nGarantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.",
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u.\n\nGarantía oficial del fabricante: Logitech G203 Lightsync, 24 meses.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u. Cumple lo que pediste: etiqueta g203."
+"texto": "Mouse: Logitech G203 Lightsync: $37.500 c/u."
 },
 {
 "tipo": "faq",
@@ -8589,18 +8589,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "el logitech g502 trae 2 años de garantia verdad? y que sensor tiene",
-"texto": "Mouse: Todas vienen con extra sensor optico.\n\nTodos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo.\n\nDe g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
+"texto": "Mouse: La ficha de todas dice: sensor optico.\n\nGarantía oficial del fabricante: Logitech G502 Hero, 24 meses; Logitech G502 X, 24 meses.\n\nDe g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
 "pregunta": "De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De g502 tengo más de uno: Logitech G502 Hero a $70.000; Logitech G502 X a $140.500. ¿Cuál querés?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Mouse: Todas vienen con extra sensor optico."
+"texto": "Mouse: La ficha de todas dice: sensor optico."
 },
 {
 "tipo": "faq",
-"texto": "Todos nuestros productos son originales y tienen garantia oficial del fabricante, minimo 6 meses. El plazo exacto figura en cada producto: decime cual te interesa y te lo confirmo."
+"texto": "Garantía oficial del fabricante: Logitech G502 Hero, 24 meses; Logitech G502 X, 24 meses."
 }
 ],
 "pedido_legible": []
@@ -8713,7 +8713,7 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "tienen la placa rtx 3070? y la 4070 super? que diferencia hay entre esas dos",
-"texto": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nDe 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
+"texto": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000.\n\nPlaca de video: Según la ficha: Gigabyte Gaming OC RTX 4070 Ti Super, 16GB GDDR6X; Asus Dual RTX 4070 Super, 12GB GDDR6X; MSI Gaming X RTX 4070 Ti Super, 16GB GDDR6X.\n\nDe 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
 "pregunta": "De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
 "pedido": [],
 "pendiente": "De 4070 super tengo más de uno: Gigabyte Gaming OC RTX 4070 Ti Super a $1.783.500; Asus Dual RTX 4070 Super a $1.249.000; MSI Gaming X RTX 4070 Ti Super a $1.900.000. ¿Cuál querés?",
@@ -8721,6 +8721,10 @@
 {
 "tipo": "producto",
 "texto": "Placa de video: rtx 3070: ese modelo no lo tengo. De lo que hay: MSI Gaming X RX 7600 a $572.000; Gigabyte Eagle RTX 4060 a $601.000; Asus Dual RTX 4060 a $652.000."
+},
+{
+"tipo": "producto",
+"texto": "Placa de video: Según la ficha: Gigabyte Gaming OC RTX 4070 Ti Super, 16GB GDDR6X; Asus Dual RTX 4070 Super, 12GB GDDR6X; MSI Gaming X RTX 4070 Ti Super, 16GB GDDR6X."
 }
 ],
 "pedido_legible": []
@@ -8731,14 +8735,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "busco una silla gamer que sea reclinable a 180 grados y que tenga apoyapies, soy alto mido 1.95. tambien quiero saber si hacen envio a Ushuaia y cuanto tarda",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Lo demás que pediste no figura en la ficha.\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha.\n\nHacemos envios a todo el pais por Andreani y OCA.\n\nCABA y GBA 2 a 3 dias habiles desde el pago acreditado. Interior 4 a 7 dias habiles.\n\n¿Te sumo al pedido 1 Gamemax GCR07?",
 "pregunta": "¿Te sumo al pedido 1 Gamemax GCR07?",
 "pedido": [],
 "pendiente": "¿Te sumo al pedido 1 Gamemax GCR07?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Lo demás que pediste no figura en la ficha."
+"texto": "Silla gamer: Gamemax GCR07: $237.000 c/u. También: Redragon Fishbones a $272.000; Gamemax GCR08 a $277.500. Sobre \"reclinable\": la ficha de Gamemax GCR07 dice \"extra: reclinable\". Lo demás que pediste no figura en la ficha."
 },
 {
 "tipo": "faq",
@@ -8768,7 +8772,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500. Lo demás que pediste no figura en la ficha."
+"texto": "Cargador: Anker 511 Nano 3: $29.500 c/u. También: Anker PowerPort III 20W a $32.000; Samsung 25W Super Fast a $35.500."
 },
 {
 "tipo": "cuentas",
@@ -8783,14 +8787,14 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "cuanto esta el monitor lg 27gp850?",
-"texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850.",
+"texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u.",
 "pregunta": null,
 "pedido": [],
 "pendiente": null,
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u. Cumple lo que pediste: etiqueta 27gp850."
+"texto": "Monitor: LG 27GP850 UltraGear: $594.000 c/u."
 }
 ],
 "pedido_legible": []
@@ -8949,18 +8953,18 @@
 "turno": 1,
 "grupo": "guardado",
 "cliente": "la notebook asus tuf gaming f15 viene con windows? se le puede poner mas ram? y aparte necesito un mouse silencioso y una mochila",
-"texto": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Lo demás que pediste no figura en la ficha.\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?",
-"pregunta": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?",
+"texto": "Notebook: La ficha de todas dice: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con RAM ampliable si, dos slots SO-DIMM.\n\nMouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\".\n\nMochila: no lo vendemos.\n\nDe asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
+"pregunta": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
 "pedido": [],
-"pendiente": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Genius DX-110?",
+"pendiente": "De asus tuf gaming f15 tengo más de uno: Asus TUF Gaming F15 Core i5 16GB 512GB SSD a $1.616.000; Asus TUF Gaming F15 Ryzen 7 16GB 512GB SSD a $1.959.500; Asus TUF Gaming F15 Core i7 16GB 1TB SSD a $2.355.000. ¿Cuál querés? ¿Te sumo al pedido 1 Logitech M220 Silent?",
 "bloques": [
 {
 "tipo": "producto",
-"texto": "Notebook: Todas vienen con nota Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con ram ampliable si, dos slots SO-DIMM."
+"texto": "Notebook: La ficha de todas dice: Viene con Windows. Tiene USB, USB-C, HDMI, Bluetooth y WiFi, asi que le entra cualquier periferico del listado. Todas vienen con RAM ampliable si, dos slots SO-DIMM."
 },
 {
 "tipo": "producto",
-"texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Lo demás que pediste no figura en la ficha."
+"texto": "Mouse: Logitech M220 Silent: $18.000 c/u. Sobre \"silencioso\": la ficha de Logitech M220 Silent dice \"nombre: Mouse Logitech M220 Silent Negro\"."
 },
 {
 "tipo": "no_vendemos",
@@ -9012,7 +9016,7 @@
 },
 {
 "tipo": "producto",
-"texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000. Lo demás que pediste no figura en la ficha."
+"texto": "Webcam: Genius FaceCam 2000X: $45.000 c/u. También: Logitech C270 HD a $47.500; Logitech Brio 100 a $92.000."
 },
 {
 "tipo": "no_vendemos",
