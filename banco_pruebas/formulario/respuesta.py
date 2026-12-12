@@ -781,6 +781,25 @@ def resolver_linea(linea, para=None, unidades=1):
         # not_found: lo que hay del rubro va como alternativa, nunca como si fuera lo nombrado
         r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, _orden(linea), cuantos=OPCIONES)
         out["opciones"] = [f["id"] for f in r["filas"][:OPCIONES]]
+        if not out["opciones"]:
+            # con lo que pidio no hay nada, "el 990 PRO de 4TB": lo mas cercano es el mismo modelo en lo que si hay, sin
+            # la capacidad ni las condiciones, primero la capacidad mas parecida a la que pidio. Va como alternativa,
+            # "ese modelo no lo tengo", nunca como si fuera el
+            sin_cap = " ".join(w for w in B.n(linea["nombrado"]).split()
+                               if not _CAPACIDAD.match(w) and w not in ("de", "del", "con"))
+            ver3, ks3 = identidad(sin_cap, rubro, {}, sin_cap)
+            if ver3 in ("exists", "ambiguous") and ks3:
+                pedida = next((float(c.get("min") or c.get("valor") or 0) for c in linea.get("condiciones") or []
+                               if "capacidad" in str(c.get("campo")) and str(c.get("min") or c.get("valor") or "")
+                               .replace(".", "", 1).isdigit()), None)
+                if pedida:
+                    ks3 = sorted(ks3, key=lambda k: abs(float(B.FUENTE[k].get("capacidad_gb") or 0) - pedida))
+                out["opciones"] = [B.ident(k) for k in ks3[:OPCIONES]]
+            else:
+                # ni el modelo: lo del rubro con la marca que dijo, si dijo una
+                marca = {c: x for c, x in filtros.items() if c == "marca"}
+                r = B.buscar("", "" if rubro == "cualquiera" else rubro, marca, _orden(linea), cuantos=OPCIONES)
+                out["opciones"] = [f["id"] for f in r["filas"][:OPCIONES]]
         return out
     usos = [B.n(_valor_de_la_tienda("uso", c.get("valor"))).split()[0] for c in linea.get("condiciones") or []
             if c.get("campo") == "uso" and B.n(c.get("valor"))]

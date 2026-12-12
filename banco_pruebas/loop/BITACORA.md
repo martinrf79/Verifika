@@ -413,3 +413,14 @@ Arreglo general en respuesta.py, dos partes:
 
 Rejuego de 508 turnos: 3 cambios. Z03 bien. P131 "samsung 980 de 1tb" ya no ofrece el 980 PRO. D035 agrega "Sobre
 Sony WH-1000XM4," a una comparación que ya estaba. 109 tests pasan.
+
+## Vuelta 19, 12-dic: un modelo que no está ofrece lo más cercano
+
+Falla Z07: "el samsung 990 pro de 4tb" decía "ese modelo no lo tengo" y nada más, porque la alternativa se buscaba con
+las mismas condiciones, marca y 4 TB, y no hay ningún SSD de 4 TB.
+
+Arreglo general en respuesta.py: cuando no está y con lo que pidió no hay nada, se busca el mismo modelo sin la capacidad
+ni las condiciones, con la capacidad más parecida primero. Si ni el modelo está, lo del rubro con la marca que dijo.
+Sigue diciendo "ese modelo no lo tengo", así nunca pasa por el mismo.
+
+Rejuego de 508 turnos: 1 cambio, Z07, que ahora ofrece el 990 PRO de 2 TB, 1 TB y 500 GB. 109 tests pasan.
