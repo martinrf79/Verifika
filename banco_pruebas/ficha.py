@@ -128,13 +128,18 @@ En cada turno lees la charla ENTERA y devolves la FICHA COMPLETA del pedido como
   ordenar, pasa a elegido_por cliente.
 - Si el cliente nombra algo que no estaba en lo que pidio antes, como un teclado que no estaba en la lista, anotalo y
   pregunta si es correcto. Si dice cuantos articulos son en total, ponelo en total_anunciado.
-- Destinos: reparti como lo dijo el cliente. Si una parte no se puede repartir con certeza, deja destino null en esa
-  linea y pregunta. No adivines.
+- Destinos: reparti como lo dijo el cliente. Lo que queda sin destino despues de repartir lo nombrado va al destino
+  que el cliente dio para "los otros", "el resto" o "lo demas", aunque la cuenta no cierre exacta. Solo si no hay
+  ninguna pista deja destino null y pregunta.
+- Un destino ya anotado cambia solo para lo que el cliente nombra en el mensaje nuevo. "Mas el teclado envio a Posadas"
+  cambia solo el teclado; lo demas queda donde estaba.
+- Si el cliente puso una condicion de origen, como menos partes chinas, elegi el mas barato entre los que no se fabrican
+  en ese pais, y si no hay, el mas barato y avisalo en una pregunta. Si pide los mas baratos, el mas barato del rubro.
 - quitados: solo si el cliente pidio sacar o cambiar algo, con su frase literal. Nada se saca sin que lo pida.
 - pago: los porcentajes y medios que dijo. Si dijo un porcentaje sin medio, medio null.
 - preguntas: a lo sumo dos, solo lo que falta de verdad. Si el cliente pidio ordenar y todo esta claro, ninguna.
-- texto: corto, en voseo argentino (vos, tenes, queres, decime, confirmame). Escribi {PEDIDO} donde va el pedido y
-  {CUENTAS} donde van las cuentas. No escribas numeros, precios, cantidades ni nombres de producto: los pone el sistema.
+- texto: corto, en voseo argentino (vos, tenes, queres, decime, confirmame). Una frase de entrada, despues {PEDIDO} y
+  {CUENTAS}, cada uno solo en su renglon, y al final las preguntas. No escribas numeros, precios, cantidades ni nombres de producto: los pone el sistema.
   Las preguntas van al final del texto, con las mismas palabras que en preguntas."""
 
 
@@ -186,12 +191,55 @@ def controlar(ficha, anterior, mensaje):
         if sigue < antes and not pedidos_sacar:
             lineas.append(dict(viejo))
             extra.append(f"Mantengo {viejo['que']} como estaba. Si querés sacarlo, decime.")
+    lineas = _cuidar_destinos(lineas, anterior, msg, extra)
     ficha["lineas"] = lineas
     total = sum(int(l.get("cantidad") or 0) for l in lineas)
     if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
         extra.append(f"Me dijiste {_cuantos(ficha['total_anunciado'])} artículos y tengo anotados "
                      f"{_cuantos(total)}. ¿Me decís cuál falta o sobra?")
     return ficha, extra
+
+
+def _raiz(rubro):
+    return n(rubro)[:5]
+
+
+def _cuidar_destinos(lineas, anterior, msg, extra):
+    """Un destino ya anotado no cambia si el cliente no nombro ese rubro en el mensaje nuevo."""
+    viejas = [v for v in (anterior or {}).get("lineas") or [] if v.get("producto")]
+    cuidados = []
+    for r in sorted({_raiz(v.get("rubro")) for v in viejas}):
+        if not r or r in msg:
+            continue
+        de_r = [l for l in lineas if _raiz(l.get("rubro")) == r]
+        antes, ahora = {}, {}
+        for v in viejas:
+            if _raiz(v.get("rubro")) == r and v.get("destino"):
+                antes[n(v["destino"])] = antes.get(n(v["destino"]), 0) + int(v.get("cantidad") or 0)
+        for l in de_r:
+            if l.get("destino"):
+                ahora[n(l["destino"])] = ahora.get(n(l["destino"]), 0) + int(l.get("cantidad") or 0)
+        if all(ahora.get(d, 0) >= c for d, c in antes.items()):
+            continue
+        sobra = {d: c - antes.get(d, 0) for d, c in ahora.items() if c > antes.get(d, 0)}
+        nombres = {n(l["destino"]): l["destino"] for l in de_r if l.get("destino")}
+        cliente = any(l.get("elegido_por") == "cliente" for l in de_r)
+        repuestas = []
+        for v in viejas:
+            if _raiz(v.get("rubro")) != r:
+                continue
+            v = dict(v, elegido_por="cliente" if cliente else v.get("elegido_por"))
+            if not v.get("destino"):
+                d = next((d for d, c in sobra.items() if c > 0), None)
+                if d:
+                    sobra[d] -= 1
+                    v["destino"] = nombres[d]
+            repuestas.append(v)
+        lineas = [l for l in lineas if _raiz(l.get("rubro")) != r] + repuestas
+        cuidados.append(repuestas[0]["que"])
+    if cuidados:
+        extra.append(f"Dejo {' y '.join(cuidados)} con el destino que ya tenían. Si querés cambiarlo, decime.")
+    return lineas
 
 
 def _cuantos(x):
@@ -283,9 +331,13 @@ def redactar(ficha, extra):
                  and not _NO_VOSEO.search(p)][:2] + extra
     t = ficha.get("texto") or ""
     if texto_valido(t):
-        texto = t.replace("{PEDIDO}", pedido).replace("{CUENTAS}", cuentas)
-        for p in extra:
-            texto += "\n\n" + p
+        marcas = [m for m in ("{PEDIDO}", "{CUENTAS}") if m in t]
+        i = min(t.index(m) for m in marcas)
+        j = max(t.rindex(m) + len(m) for m in marcas)
+        entrada_ = re.sub(r"[\s,:;.]*\b(y|con|las cuentas)?[\s,:;.]*$", "", t[:i], flags=re.I).strip()
+        resto = re.sub(r"^[\s,:;.]+", "", t[j:]).strip()
+        partes = [entrada_ + ":" if entrada_ else "", pedido, cuentas, resto] + extra
+        texto = "\n\n".join(x for x in partes if x)
     else:
         cab = "Listo, te anoto el pedido." if ficha.get("quiere_cerrar") else "Te paso cómo queda el pedido."
         texto = "\n\n".join(x for x in [cab, pedido, cuentas] + preguntas if x)
