@@ -178,7 +178,7 @@ jobs:
           # El arnes con otro proveedor no recibe la de Gemini, y la de OpenAI
           # entra solo para el arnes con proveedor=openai.
           GEMINI_API_KEY: ${{ (steps.pedido.outputs.modo != 'arnes' || steps.pedido.outputs.proveedor == 'gemini') && secrets.GEMINI_API_KEY_PROD || '' }}
-          OPENAI_API_KEY: ${{ (steps.pedido.outputs.modo == 'arnes' && steps.pedido.outputs.proveedor == 'openai') && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ steps.pedido.outputs.proveedor == 'openai' && secrets.OPENAI_API_KEY || '' }}
           PROVEEDOR: ${{ steps.pedido.outputs.proveedor }}
           MODELO: ${{ steps.pedido.outputs.modelo }}
           CASOS: ${{ steps.pedido.outputs.casos }}
