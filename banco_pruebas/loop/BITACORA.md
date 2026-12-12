@@ -30,6 +30,7 @@ millón de tokens de Luna:
 | 48892872534 | Guardado rearmado tras la vuelta 5 | 0,05 | 0,004 | 0,299 |
 | 48895658619 | Guardado rearmado tras la vuelta 6 | 0,05 | 0,003 | 0,302 |
 | 48899102747 | Punto de partida del guardado ampliado: Y01 a Y30 y los 10 originales, 80 turnos, lectura y armado | 0,62 | 0,584 | 0,886 |
+| 48922281748 | Casos nuevos Z01 a Z36, 44 turnos, con libre y redacción, tope de Luna subido a 2 dólares | 0,45 | 0,335 | 1,221 |
 
 ## Las vueltas
 
@@ -349,3 +350,36 @@ se vuelve filtro, sigue su camino de siempre, como en C08 "una tablet, lo menos 
 
 Rejuego: 0 cambios en los 464 turnos. En el simulado arregla X13: cotiza las memorias y los ssd con su origen, por
 destino y con el pago. Pasan los 109 tests del banco. Con el modelo simulado, 56 de 57.
+
+
+## Medida con Luna sobre casos nuevos, 12-dic, corrida 48922281748
+
+Martín subió el tope de Luna a 2 dólares. 36 casos nuevos, Z01 a Z36, 44 turnos, escritos con lo esperado antes de
+correrlos, con libre y redacción. Gasto 0,335 dólares, acumulado de Luna 1,221. Revisado a mano: 23 de 36 bien, 3 a
+medias, 10 mal. No se compara directo con el 68 por ciento del guardado: son otras preguntas.
+
+Bien: Z01, Z02, Z05, Z08, Z09, Z11, Z12, Z13, Z14, Z15, Z17, Z18, Z19, Z20, Z22, Z23, Z24, Z25, Z26, Z28, Z30, Z31, Z32.
+
+A medias, del código:
+- Z04 elige bien el monitor de 24, pero entre las otras opciones muestra uno de 27, porque las pulgadas se buscan como
+  ese número o más.
+- Z10 la garantía de las fuentes sale solo para una.
+- Z27 el presupuesto anota el procesador como pedido y propone el resto; "una b650" no elige la más barata.
+
+Mal, del código:
+- Z03 "RTX 4060" toma también las 4060 Ti, y "Todas vienen con potencia 160 W" cuando dos tienen 115.
+- Z07 un modelo que no está, "990 PRO de 4TB", no ofrece lo más cercano.
+- Z21 "uno JBL y el otro el que quieras pero más barato" junta las dos líneas en 2 JBL Go 3.
+- Z29 t1 "full hd" como etiqueta que no existe no pasa a la condición libre, y la redacción dice que no tiene el dato;
+  en t2 la libre encuentra "Full HD 1080p".
+- Z34 "efectivo y tarjeta en 6 cuotas" dice que nada de eso figura, cuando las cuotas sí.
+- Z35 micrófono que no sea chino: todos son fabricados en China y solo dice "no tengo", sin mostrar el origen.
+- Z36 "sacame el router" sin pedido contesta el saludo genérico, no que no hay pedido.
+
+Mal, del modelo:
+- Z16 lee solo la 4060 y deja afuera la 4070, que sí hay.
+- Z33 anota wifi "WiFi 6 AX1800" en vez de "WiFi 6" y salen 2 routers de 5.
+- Z06 "que imprima a color" queda sin cubrir y sale la Brother láser monocromática; la redacción además saca la frase
+  de que lo demás no figura.
+
+De 13 que no están bien, 10 son del código y se pueden trabajar sin gastar.
