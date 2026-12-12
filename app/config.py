@@ -52,6 +52,8 @@ class Settings(BaseModel):
     # elegido el 16-nov, FICHA 100, por la clave de OpenAI; razonamiento bajo por la demora.
     FLUJO_MODELO: str = os.getenv("FLUJO_MODELO", "gpt-6-luna")
     FLUJO_RAZONAMIENTO: str = os.getenv("FLUJO_RAZONAMIENTO", "low")
+    # EL FORMULARIO, 12-dic: los clientes que contesta, separados por coma, "*" todos. Vacio, la llave apagada.
+    FORMULARIO_USUARIOS: str = os.getenv("FORMULARIO_USUARIOS", "")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
     # DEEPSEEK, el otro proveedor que se mide (27-sep-2026).
     DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")

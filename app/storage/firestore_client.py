@@ -293,6 +293,8 @@ def save_conversation(user_id: str, history: list[dict], summary: str = "",
                       reparto_pago: list | None = None,
                       # La memoria del agente, FICHA 83: el pedido anotado, lo ultimo mostrado, el pago y el tope.
                       memoria_agente: dict | None = None,
+                      # El estado de la charla del formulario, texto JSON, 12-dic: ver `flujo/formulario_turno.py`.
+                      formulario_estado: str | None = None,
                       **extras):
     """None no pisa lo guardado. Los campos que escribian los caminos viejos se sacaron el 16-oct: nadie los
     pasaba."""

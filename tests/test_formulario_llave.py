@@ -1,0 +1,91 @@
+"""LA LLAVE DEL FORMULARIO Y EL CERROJO POR CLIENTE, 12-dic-2026, pedido de Martin.
+
+  apagada    con `FORMULARIO_USUARIOS` vacio el turno va por el flujo nuevo, el de siempre.
+  prendida   para un cliente de la lista contesta el formulario y su estado vuelve en el turno siguiente.
+  respaldo   si el formulario falla, el cliente recibe la respuesta del flujo nuevo.
+  cerrojo    dos mensajes del mismo cliente casi juntos van uno detras del otro: el segundo lee lo que guardo el primero.
+"""
+import asyncio
+import json
+import time
+
+import pytest
+
+from app.config import get_settings
+from app.core.flujo import formulario_turno as FT
+from app.core.flujo import turno as T
+
+
+@pytest.fixture
+def mundo(monkeypatch):
+    docs, llamados = {}, []
+
+    def get_conversation(user_id, tienda_id=None):
+        return dict(docs.get(user_id) or {})
+
+    def save_conversation(user_id, history, summary, tienda_id=None, **campos):
+        docs[user_id] = {**docs.get(user_id, {}), "history": history,
+                         **{k: v for k, v in campos.items() if v is not None}}
+
+    async def responder(raw, history, memoria, user_id, canal, tienda_id, trace_id):
+        llamados.append(raw)
+        return {"respuesta": "del flujo nuevo"}
+    monkeypatch.setattr(T.fc, "get_conversation", get_conversation)
+    monkeypatch.setattr(T.fc, "save_conversation", save_conversation)
+    monkeypatch.setattr(FT.fc, "save_conversation", save_conversation)
+    monkeypatch.setattr(T.flujo, "responder", responder)
+    monkeypatch.setattr(T.gs, "con_saludo_inicial", lambda texto, nombre: texto)
+    return docs, llamados
+
+
+def _turno(user, msg):
+    return T.procesar_turno(user, msg, "tienda_test", "telegram", "t1")
+
+
+def test_apagada_va_por_el_flujo_nuevo(mundo, monkeypatch):
+    from app.core.formulario import respuesta as R
+    monkeypatch.setattr(get_settings(), "FORMULARIO_USUARIOS", "")
+    monkeypatch.setattr(R, "turno", lambda *a: pytest.fail("con la llave apagada el formulario no contesta"))
+    assert asyncio.run(_turno("u1", "hola")) == "del flujo nuevo"
+    assert "formulario_estado" not in mundo[0]["u1"]
+
+
+def test_prendida_contesta_el_formulario_y_guarda_su_estado(mundo, monkeypatch):
+    from app.core.formulario import respuesta as R
+    monkeypatch.setattr(get_settings(), "FORMULARIO_USUARIOS", "u1")
+    vistos = []
+
+    def turno(mensaje, estado, leer, charla):
+        vistos.append(estado)
+        return {"texto": "del formulario", "estado": {**(estado or {}), "pedido": ["x"] * (len(vistos))}}
+    monkeypatch.setattr(R, "turno", turno)
+    assert asyncio.run(_turno("u1", "hola")) == "del formulario"
+    asyncio.run(_turno("u1", "y algo mas"))
+    assert vistos[0] is None and vistos[1] == {"pedido": ["x"]}
+    assert mundo[1] == [] and asyncio.run(_turno("u2", "hola")) == "del flujo nuevo"
+
+
+def test_si_el_formulario_falla_contesta_el_respaldo(mundo, monkeypatch):
+    from app.core.formulario import respuesta as R
+    monkeypatch.setattr(get_settings(), "FORMULARIO_USUARIOS", "*")
+
+    def turno(*a):
+        raise RuntimeError("sin red")
+    monkeypatch.setattr(R, "turno", turno)
+    assert asyncio.run(_turno("u1", "hola")) == "del flujo nuevo"
+
+
+def test_el_cerrojo_pone_en_fila_los_mensajes_del_mismo_cliente(mundo, monkeypatch):
+    from app.core.formulario import respuesta as R
+    monkeypatch.setattr(get_settings(), "FORMULARIO_USUARIOS", "u1")
+
+    def turno(mensaje, estado, leer, charla):
+        time.sleep(0.2)  # el modelo tardando: sin cerrojo el segundo leeria el estado de antes del primero
+        return {"texto": mensaje, "estado": {"pedido": list((estado or {}).get("pedido") or []) + [mensaje]}}
+    monkeypatch.setattr(R, "turno", turno)
+
+    async def dos():
+        await asyncio.gather(_turno("u1", "uno"), _turno("u1", "dos"))
+    asyncio.run(dos())
+    assert json.loads(mundo[0]["u1"]["formulario_estado"])["pedido"] == ["uno", "dos"]
+    assert FT._CERROJOS == {}

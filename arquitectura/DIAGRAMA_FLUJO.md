@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 533. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 671. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -12,13 +12,13 @@ Funciones y clases de nivel superior: 533. Entradas: `process_message`, `_declar
 flowchart LR
   C1["1 CANAL<br/>17 funciones"]
   C2["2 PUERTA<br/>3 funciones"]
-  C3["3 MEMORIA<br/>34 funciones"]
+  C3["3 MEMORIA<br/>41 funciones"]
   C4["4 CONTEXTO<br/>41 funciones"]
-  C5["5 DOS LLAMADAS<br/>19 funciones"]
-  C6["6 BUSCAR<br/>191 funciones"]
+  C5["5 DOS LLAMADAS<br/>56 funciones"]
+  C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
-  C9["9 RESPUESTA Y CONTROL<br/>16 funciones"]
+  C9["9 RESPUESTA Y CONTROL<br/>60 funciones"]
   C10["10 TEXTOS Y GUARDAS<br/>17 funciones"]
   C1 --> C2 --> C3 --> C4 --> C5
   C5 --> C6
@@ -51,13 +51,13 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **0** INFRA | · |  |  | 11 |  |  | 2 |  | 2 |  | 1 |
 | **1** CANAL |  | · | 2 | 3 |  |  |  |  |  |  | 2 |
 | **2** PUERTA |  |  | · | 2 |  |  |  |  | 1 |  | 1 |
-| **3** MEMORIA |  |  |  | · |  | 1 | 3 | 1 |  |  | 3 |
+| **3** MEMORIA | 1 |  |  | · |  | 1 | 3 | 1 |  | 1 | 3 |
 | **4** CONTEXTO | 2 |  |  | 9 | · |  | 19 | 10 |  |  | 3 |
-| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 13 | 5 | 1 | 1 |  |
-| **6** BUSCAR | 1 |  |  | 21 | 6 |  | · | 6 |  |  | 6 |
+| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 16 | 5 | 1 | 2 |  |
+| **6** BUSCAR | 2 |  |  | 21 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
-| **9** RESPUESTA Y CONTROL |  |  |  |  | 4 |  | 25 | 3 |  | · |  |
+| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 4 | 66 | 7 |  | · |  |
 | **10** TEXTOS Y GUARDAS |  |  |  | 2 |  |  |  |  |  |  | · |
 
 ## Nivel 2 — cada caja
@@ -98,7 +98,7 @@ Antes del turno: anti-jailbreak y la palabra de reset. 3 funciones, 66 lineas.
 
 ### 3 MEMORIA
 
-Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 34 funciones, 390 lineas.
+Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 41 funciones, 438 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -115,7 +115,14 @@ Cargar y guardar la charla: historial, memoria del agente, estado del pedido, fi
 | core.flujo.estado | `leer` | 6 | 7 | si |
 | core.flujo.estado | `_de_antes` | 8 | · | si |
 | core.flujo.estado | `mostrar` | 7 | 7 | si |
-| core.flujo.turno | `procesar_turno` | 22 | 2 | si |
+| core.flujo.formulario_turno | `activo_para` | 3 | · | si |
+| core.flujo.formulario_turno | `cerrojo` | 11 | · | si |
+| core.flujo.formulario_turno | `_charla` | 2 | · | si |
+| core.flujo.formulario_turno | `responder` | 10 | · | si |
+| core.flujo.formulario_turno | `guardar` | 6 | · | si |
+| core.flujo.turno | `procesar_turno` | 6 | 2 | si |
+| core.flujo.turno | `_turno` | 23 | · | si |
+| core.flujo.turno | `_con_historia` | 7 | · | si |
 | storage.firestore_client | `_get_db` | 5 | · | si |
 | storage.firestore_client | `_tienda_ref` | 4 | 8 | si |
 | storage.firestore_client | `get_tienda_by_phone_id` | 24 | 1 | si |
@@ -131,7 +138,7 @@ Cargar y guardar la charla: historial, memoria del agente, estado del pedido, fi
 | storage.firestore_client | `get_all_faq` | 22 | 0,4,6,7 | si |
 | storage.firestore_client | `upsert_faq` | 5 | 0 | si |
 | storage.firestore_client | `get_conversation` | 6 | · | si |
-| storage.firestore_client | `save_conversation` | 31 | · | si |
+| storage.firestore_client | `save_conversation` | 33 | · | si |
 | storage.firestore_client | `reset_conversation` | 13 | 2 | si |
 | storage.firestore_client | `already_processed` | 15 | 1 | si |
 | storage.firestore_client | `get_config` | 5 | 4,7,8,10 | si |
@@ -187,7 +194,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 19 funciones, 302 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 966 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -201,6 +208,43 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.flujo.nuevo.segunda | `llamar` | 16 | · | si |
 | core.flujo.nuevo.turno | `Vivo` (clase) | 78 | · | si |
 | core.flujo.nuevo.turno | `responder` | 71 | 3 | si |
+| core.formulario.consenso | `_n` | 4 | · | si |
+| core.formulario.consenso | `_raiz` | 2 | · | si |
+| core.formulario.consenso | `_cond_clave` | 4 | · | si |
+| core.formulario.consenso | `_reparto` | 7 | · | si |
+| core.formulario.consenso | `_tiene_columna` | 3 | · | si |
+| core.formulario.consenso | `_misma_frase` | 4 | · | si |
+| core.formulario.consenso | `_mayoria` | 5 | · | si |
+| core.formulario.consenso | `_votar` | 40 | · | si |
+| core.formulario.consenso | `unir_casilla` | 103 | · | si |
+| core.formulario.formulario | `entrada` | 2 | · | si |
+| core.formulario.formulario | `_llamar` | 32 | · | si |
+| core.formulario.formulario | `_llamar_gemini` | 27 | · | si |
+| core.formulario.formulario | `leer_completo` | 33 | 9 | si |
+| core.formulario.lectura | `_paises` | 8 | · | si |
+| core.formulario.lectura | `_cond` | 8 | · | si |
+| core.formulario.lectura | `entrada` | 11 | · | si |
+| core.formulario.lectura | `F_n` | 4 | · | si |
+| core.formulario.lectura | `actual` | 3 | · | si |
+| core.formulario.lectura | `respaldada` | 28 | · | si |
+| core.formulario.lectura | `_numero_dicho` | 10 | · | si |
+| core.formulario.lectura | `control_de_lectura` | 35 | · | si |
+| core.formulario.lectura | `es_preferencia` | 3 | 9 | si |
+| core.formulario.lectura | `resolver` | 106 | · | si |
+| core.formulario.lectura | `_valor` | 12 | · | si |
+| core.formulario.lectura | `cobertura` | 41 | · | si |
+| core.formulario.lectura | `revisar` | 6 | · | si |
+| core.formulario.redaccion | `_n` | 3 | · | si |
+| core.formulario.redaccion | `_marcas_de_la_tienda` | 5 | · | si |
+| core.formulario.redaccion | `piezas` | 19 | · | si |
+| core.formulario.redaccion | `ficha` | 13 | · | si |
+| core.formulario.redaccion | `control` | 37 | · | si |
+| core.formulario.redaccion | `usadas_set` | 2 | · | si |
+| core.formulario.redaccion | `_palabras` | 3 | · | si |
+| core.formulario.redaccion | `llenar` | 5 | · | si |
+| core.formulario.redaccion | `_llamar` | 11 | · | si |
+| core.formulario.redaccion | `activa` | 2 | 9 | si |
+| core.formulario.redaccion | `redactar` | 23 | 9 | si |
 | core.llm_reintento | `anotar_llamada_negada` | 4 | · | ? |
 | core.llm_reintento | `sin_cupo` | 3 | · | - |
 | core.llm_reintento | `reiniciar_cupo` | 2 | · | - |
@@ -213,7 +257,7 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 
 ### 6 BUSCAR
 
-Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los filtros y la compatibilidad. 191 funciones, 3699 lineas.
+Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los filtros y la compatibilidad. 241 funciones, 4236 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -254,9 +298,9 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.compatibilidad | `etiqueta_plataforma` | 3 | 7,9 | si |
 | core.compatibilidad | `etiqueta_conector` | 3 | · | si |
 | core.compatibilidad | `evaluar` | 22 | 9 | si |
-| core.compatibilidad | `evaluar_par` | 58 | · | si |
+| core.compatibilidad | `evaluar_par` | 58 | 9 | si |
 | core.curadas | `_fmt_valor` | 22 | · | si |
-| core.curadas | `estampar_valores` | 21 | 4 | si |
+| core.curadas | `estampar_valores` | 21 | 4,9 | si |
 | core.filtros_catalogo | `_norm` | 3 | 7 | si |
 | core.filtros_catalogo | `_derivado` | 7 | · | si |
 | core.filtros_catalogo | `_valor_crudo` | 7 | 7 | si |
@@ -373,6 +417,56 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.flujo.tabla | `_columnas` | 20 | · | si |
 | core.flujo.tabla | `tabla` | 14 | · | si |
 | core.flujo.tabla | `ficha` | 5 | 5 | si |
+| core.formulario.buscador | `n` | 3 | 5,9 | si |
+| core.formulario.buscador | `ident` | 2 | 9 | ? |
+| core.formulario.buscador | `_columnas` | 18 | · | si |
+| core.formulario.buscador | `_vista` | 26 | · | si |
+| core.formulario.buscador | `vocabulario` | 5 | · | si |
+| core.formulario.buscador | `tiene_dato` | 2 | 5,9 | si |
+| core.formulario.buscador | `_contiene` | 2 | 9 | ? |
+| core.formulario.buscador | `_cumple` | 34 | · | ? |
+| core.formulario.buscador | `cumple` | 5 | 9 | ? |
+| core.formulario.buscador | `_atajo` | 8 | · | ? |
+| core.formulario.buscador | `normalizar` | 3 | 9 | ? |
+| core.formulario.buscador | `filtrar` | 7 | 9 | ? |
+| core.formulario.buscador | `_tokens` | 2 | · | si |
+| core.formulario.buscador | `por_palabras` | 16 | 9 | ? |
+| core.formulario.buscador | `consultas` | 15 | · | ? |
+| core.formulario.buscador | `_vector` | 3 | · | ? |
+| core.formulario.buscador | `precargar` | 16 | · | ? |
+| core.formulario.buscador | `_guardar` | 9 | · | ? |
+| core.formulario.buscador | `_coseno` | 4 | · | ? |
+| core.formulario.buscador | `por_embeddings` | 3 | · | ? |
+| core.formulario.buscador | `nombra` | 9 | 9 | ? |
+| core.formulario.buscador | `_rangos` | 2 | · | ? |
+| core.formulario.buscador | `fila` | 14 | 9 | ? |
+| core.formulario.buscador | `_ordenar` | 18 | · | ? |
+| core.formulario.buscador | `_nombre_filtro` | 6 | · | ? |
+| core.formulario.buscador | `buscar` | 41 | 9 | ? |
+| core.formulario.buscador | `_prod` | 2 | · | - |
+| core.formulario.fuente | `nrm` | 3 | · | ? |
+| core.formulario.fuente | `_leer` | 2 | · | si |
+| core.formulario.fuente | `_gb` | 7 | · | si |
+| core.formulario.fuente | `_num` | 3 | · | si |
+| core.formulario.fuente | `_lista` | 2 | · | si |
+| core.formulario.fuente | `vista` | 35 | · | si |
+| core.formulario.indice | `_indice` | 21 | · | si |
+| core.formulario.indice | `_listable` | 4 | · | si |
+| core.formulario.indice | `_num` | 2 | · | si |
+| core.formulario.indice | `indice_texto` | 21 | · | si |
+| core.formulario.indice | `_frases` | 15 | · | si |
+| core.formulario.indice | `glosario` | 16 | · | si |
+| core.formulario.libre | `n` | 2 | · | si |
+| core.formulario.libre | `ficha_de` | 5 | · | ? |
+| core.formulario.libre | `texto_csv` | 3 | · | - |
+| core.formulario.libre | `del_rubro` | 2 | · | ? |
+| core.formulario.libre | `texto` | 2 | · | ? |
+| core.formulario.libre | `decidir` | 22 | · | ? |
+| core.formulario.libre | `decidir3` | 22 | · | ? |
+| core.formulario.libre | `resolver` | 15 | 9 | ? |
+| core.formulario.otras | `_valores` | 4 | 9 | si |
+| core.formulario.otras | `_envio_faq` | 2 | 9 | si |
+| core.formulario.otras | `cuentas` | 52 | 9 | si |
 | core.fuente_producto | `_norm` | 3 | · | si |
 | core.fuente_producto | `_patron_clave` | 7 | · | si |
 | core.fuente_producto | `_ruta_config` | 15 | · | si |
@@ -430,8 +524,8 @@ El pedido que vive en el codigo, la cuenta, el envio, el reparto del pago y el e
 | core.envio | `_zona_por_provincia` | 12 | · | si |
 | core.envio | `_zona_por_nombre` | 41 | · | si |
 | core.envio | `_provincia_por_cp4` | 8 | · | si |
-| core.envio | `clasificar_provincia` | 52 | · | si |
-| core.envio | `clasificar_zona` | 61 | · | si |
+| core.envio | `clasificar_provincia` | 52 | 9 | si |
+| core.envio | `clasificar_zona` | 61 | 6,9 | si |
 | core.flujo.agenda | `palabras` | 3 | · | si |
 | core.flujo.agenda | `preguntas` | 3 | · | si |
 | core.flujo.agente | `_visto` | 6 | · | si |
@@ -569,7 +663,7 @@ El pedido que vive en el codigo, la cuenta, el envio, el reparto del pago y el e
 | core.pago_split | `lleva_descuento` | 3 | · | si |
 | core.pago_split | `_money` | 2 | · | si |
 | core.pago_split | `descuento_de` | 13 | · | si |
-| core.pago_split | `calcular_split` | 48 | · | si |
+| core.pago_split | `calcular_split` | 48 | 6,9 | si |
 | core.pago_split | `render_split` | 16 | · | si |
 
 ### 8 COBRO
@@ -601,7 +695,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 16 funciones, 211 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 60 funciones, 1761 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -621,6 +715,50 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 1
 | core.flujo.verificador | `_medios` | 18 | · | si |
 | core.flujo.verificador | `_de_todos` | 12 | · | si |
 | core.flujo.verificador | `verificar` | 62 | 5 | si |
+| core.formulario.linea | `_rotulo` | 2 | · | ? |
+| core.formulario.linea | `_con_unidad` | 8 | · | ? |
+| core.formulario.linea | `_frase_dato` | 6 | · | ? |
+| core.formulario.linea | `_frase_todas` | 11 | · | ? |
+| core.formulario.linea | `_en_nombre` | 7 | · | ? |
+| core.formulario.linea | `_valor_legible` | 9 | · | ? |
+| core.formulario.linea | `_legible` | 7 | · | ? |
+| core.formulario.linea | `_pesos` | 2 | · | ? |
+| core.formulario.linea | `estado_vacio` | 5 | · | ? |
+| core.formulario.linea | `_completar` | 5 | · | ? |
+| core.formulario.linea | `_columnas_del_rubro` | 5 | · | ? |
+| core.formulario.linea | `filtros_de` | 71 | · | ? |
+| core.formulario.linea | `_ya_dicho` | 6 | · | ? |
+| core.formulario.linea | `_lo_dice_la_ficha` | 20 | · | ? |
+| core.formulario.linea | `_valor_de_la_tienda` | 32 | · | ? |
+| core.formulario.linea | `_raiz` | 6 | · | ? |
+| core.formulario.linea | `_orden` | 3 | · | ? |
+| core.formulario.linea | `_clave` | 2 | · | ? |
+| core.formulario.linea | `_es_listar` | 9 | · | ? |
+| core.formulario.linea | `catalogo` | 41 | · | ? |
+| core.formulario.linea | `de_lo_ofrecido` | 63 | · | ? |
+| core.formulario.linea | `lo_tiene` | 14 | · | ? |
+| core.formulario.linea | `identidad` | 102 | · | ? |
+| core.formulario.linea | `_capacidades_dichas` | 16 | · | ? |
+| core.formulario.linea | `nombrado_real` | 22 | · | ? |
+| core.formulario.linea | `_choca` | 15 | · | ? |
+| core.formulario.linea | `_libre` | 23 | · | ? |
+| core.formulario.linea | `_libre_texto` | 22 | · | ? |
+| core.formulario.linea | `resolver_linea` | 167 | · | ? |
+| core.formulario.linea | `_no_se_cumple` | 31 | · | ? |
+| core.formulario.linea | `_fila` | 2 | · | ? |
+| core.formulario.linea | `_dato` | 6 | · | ? |
+| core.formulario.linea | `_alternativa` | 6 | · | ? |
+| core.formulario.linea | `_mayuscula` | 4 | · | ? |
+| core.formulario.respuesta | `armar` | 608 | · | si |
+| core.formulario.respuesta | `redactar` | 16 | 5 | si |
+| core.formulario.respuesta | `_bloque_cuentas` | 42 | · | si |
+| core.formulario.respuesta | `_envio` | 19 | · | si |
+| core.formulario.respuesta | `resumen` | 26 | · | si |
+| core.formulario.respuesta | `faq_texto` | 7 | · | si |
+| core.formulario.respuesta | `_pregunta` | 28 | · | si |
+| core.formulario.respuesta | `estado_para_lectura` | 19 | · | si |
+| core.formulario.respuesta | `pedido_legible` | 11 | · | si |
+| core.formulario.respuesta | `turno` | 24 | 3 | si |
 
 ### 10 TEXTOS Y GUARDAS
 
@@ -648,13 +786,13 @@ La prosa fija de la casa y las guardas de salida. 17 funciones, 208 lineas.
 
 ### 0 INFRA
 
-Configuracion, logs, administracion de la tienda y arranque. 19 funciones, 538 lineas.
+Configuracion, logs, administracion de la tienda y arranque. 19 funciones, 540 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
 | config | `_mensaje_de_la_fuente` | 7 | · | si |
-| config | `Settings` (clase) | 154 | · | si |
-| config | `get_settings` | 2 | 4,5,6,8 | si |
+| config | `Settings` (clase) | 156 | · | si |
+| config | `get_settings` | 2 | 3,4,5,6,8,9 | si |
 | logger | `_gcp_fields` | 10 | · | si |
 | logger | `setup_logging` | 16 | · | si |
 | logger | `get_logger` | 2 | 7 | si |
@@ -690,7 +828,7 @@ Los campos de la variable `memoria` que tocan las funciones de `app/`, leidos de
 | `tope` | agente.presupuesto | - |
 | `vistos` | segunda.vistos_texto, turno.responder | turno.responder |
 
-## Sin alcance desde las entradas: 19 (9 con `-`, 10 con `?`)
+## Sin alcance desde las entradas: 82 (11 con `-`, 71 con `?`)
 
 Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revisan una por una antes de borrar.
 
@@ -699,6 +837,69 @@ Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revi
 | - | 3 | core.estado_venta | `set_current_estado` | 7 |
 | ? | 7 | core.flujo.agente | `calcular` | 10 |
 | ? | 7 | core.flujo.interprete | `datos` | 10 |
+| ? | 6 | core.formulario.buscador | `ident` | 2 |
+| ? | 6 | core.formulario.buscador | `_contiene` | 2 |
+| ? | 6 | core.formulario.buscador | `_cumple` | 34 |
+| ? | 6 | core.formulario.buscador | `cumple` | 5 |
+| ? | 6 | core.formulario.buscador | `_atajo` | 8 |
+| ? | 6 | core.formulario.buscador | `normalizar` | 3 |
+| ? | 6 | core.formulario.buscador | `filtrar` | 7 |
+| ? | 6 | core.formulario.buscador | `por_palabras` | 16 |
+| ? | 6 | core.formulario.buscador | `consultas` | 15 |
+| ? | 6 | core.formulario.buscador | `_vector` | 3 |
+| ? | 6 | core.formulario.buscador | `precargar` | 16 |
+| ? | 6 | core.formulario.buscador | `_guardar` | 9 |
+| ? | 6 | core.formulario.buscador | `_coseno` | 4 |
+| ? | 6 | core.formulario.buscador | `por_embeddings` | 3 |
+| ? | 6 | core.formulario.buscador | `nombra` | 9 |
+| ? | 6 | core.formulario.buscador | `_rangos` | 2 |
+| ? | 6 | core.formulario.buscador | `fila` | 14 |
+| ? | 6 | core.formulario.buscador | `_ordenar` | 18 |
+| ? | 6 | core.formulario.buscador | `_nombre_filtro` | 6 |
+| ? | 6 | core.formulario.buscador | `buscar` | 41 |
+| - | 6 | core.formulario.buscador | `_prod` | 2 |
+| ? | 6 | core.formulario.fuente | `nrm` | 3 |
+| ? | 6 | core.formulario.libre | `ficha_de` | 5 |
+| - | 6 | core.formulario.libre | `texto_csv` | 3 |
+| ? | 6 | core.formulario.libre | `del_rubro` | 2 |
+| ? | 6 | core.formulario.libre | `texto` | 2 |
+| ? | 6 | core.formulario.libre | `decidir` | 22 |
+| ? | 6 | core.formulario.libre | `decidir3` | 22 |
+| ? | 6 | core.formulario.libre | `resolver` | 15 |
+| ? | 9 | core.formulario.linea | `_rotulo` | 2 |
+| ? | 9 | core.formulario.linea | `_con_unidad` | 8 |
+| ? | 9 | core.formulario.linea | `_frase_dato` | 6 |
+| ? | 9 | core.formulario.linea | `_frase_todas` | 11 |
+| ? | 9 | core.formulario.linea | `_en_nombre` | 7 |
+| ? | 9 | core.formulario.linea | `_valor_legible` | 9 |
+| ? | 9 | core.formulario.linea | `_legible` | 7 |
+| ? | 9 | core.formulario.linea | `_pesos` | 2 |
+| ? | 9 | core.formulario.linea | `estado_vacio` | 5 |
+| ? | 9 | core.formulario.linea | `_completar` | 5 |
+| ? | 9 | core.formulario.linea | `_columnas_del_rubro` | 5 |
+| ? | 9 | core.formulario.linea | `filtros_de` | 71 |
+| ? | 9 | core.formulario.linea | `_ya_dicho` | 6 |
+| ? | 9 | core.formulario.linea | `_lo_dice_la_ficha` | 20 |
+| ? | 9 | core.formulario.linea | `_valor_de_la_tienda` | 32 |
+| ? | 9 | core.formulario.linea | `_raiz` | 6 |
+| ? | 9 | core.formulario.linea | `_orden` | 3 |
+| ? | 9 | core.formulario.linea | `_clave` | 2 |
+| ? | 9 | core.formulario.linea | `_es_listar` | 9 |
+| ? | 9 | core.formulario.linea | `catalogo` | 41 |
+| ? | 9 | core.formulario.linea | `de_lo_ofrecido` | 63 |
+| ? | 9 | core.formulario.linea | `lo_tiene` | 14 |
+| ? | 9 | core.formulario.linea | `identidad` | 102 |
+| ? | 9 | core.formulario.linea | `_capacidades_dichas` | 16 |
+| ? | 9 | core.formulario.linea | `nombrado_real` | 22 |
+| ? | 9 | core.formulario.linea | `_choca` | 15 |
+| ? | 9 | core.formulario.linea | `_libre` | 23 |
+| ? | 9 | core.formulario.linea | `_libre_texto` | 22 |
+| ? | 9 | core.formulario.linea | `resolver_linea` | 167 |
+| ? | 9 | core.formulario.linea | `_no_se_cumple` | 31 |
+| ? | 9 | core.formulario.linea | `_fila` | 2 |
+| ? | 9 | core.formulario.linea | `_dato` | 6 |
+| ? | 9 | core.formulario.linea | `_alternativa` | 6 |
+| ? | 9 | core.formulario.linea | `_mayuscula` | 4 |
 | ? | 4 | core.fuente | `inventario` | 8 |
 | ? | 10 | core.guardas_salida | `_norm` | 3 |
 | ? | 10 | core.guia_venta_prosa | `identidad` | 6 |

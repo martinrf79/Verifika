@@ -86,9 +86,3 @@ def vista(k):
 
 
 VISTA = {k: vista(k) for k in MOD}
-
-if __name__ == "__main__":
-    import collections
-    llenos = collections.Counter(f for v in VISTA.values() for f, x in v.items() if x not in (None, "", []))
-    print("campos con dato, por modelos:", dict(llenos))
-    print("monitores sin pulgadas:", [k[2] for k, v in VISTA.items() if k[0] == "monitor" and not v["pulgadas"]])

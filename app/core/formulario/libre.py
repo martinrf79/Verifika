@@ -13,16 +13,13 @@ Las decisiones se graban en `grabado/libre.json`: la bateria offline las lee y n
 LIBRE_CON_MODELO=1 se llama. Sin grabado devuelve None y la respuesta sigue como antes. Razonamiento medio: con bajo,
 "que no haga ruido al hacer click" salia sin el M220 Silent en una de cada tres lecturas; con medio, tres de tres.
 """
-import csv, json, os, re, sys, unicodedata
-AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(AQUI, '..', '..'))
-sys.path.insert(0, AQUI)
-import formulario as F
+import csv, json, os, unicodedata
+from . import formulario as F
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 FILAS = list(csv.DictReader(open(os.path.join(REPO, 'data', 'clientes', 'verifika_prod', 'productos.csv'), encoding='utf-8')))
 def n(s):
     s = unicodedata.normalize("NFD", str(s or "").lower()); return " ".join("".join(c for c in s if unicodedata.category(c) != "Mn").split())
-sys.path.insert(0, os.path.join(REPO, 'banco_pruebas', 'flujo', 'herramientas'))
-import buscador as B
+from . import buscador as B
 _FUERA = {"stock", "sin_stock_color", "rubro"}
 _DESC = {}
 for _r in FILAS:
@@ -110,7 +107,7 @@ def decidir3(rubro, pedido, veces=3):
     return {"como": "ninguna_ficha_lo_dice", "ok": [], "orden": None, "lecturas": [r["como"] for r in rs], "rechazadas": []}
 
 
-GRABADO = os.path.join(AQUI, "grabado", "libre.json")
+GRABADO = None  # el archivo de las decisiones grabadas; en el banco lo pone su archivo vecino, en produccion no hay
 _CACHE = None
 
 
@@ -118,7 +115,7 @@ def resolver(rubro, pedido):
     """La decision para una condicion libre, del grabado si esta; si no, con el modelo, y se graba."""
     global _CACHE
     if _CACHE is None:
-        _CACHE = json.load(open(GRABADO, encoding="utf-8")) if os.path.exists(GRABADO) else {}
+        _CACHE = json.load(open(GRABADO, encoding="utf-8")) if GRABADO and os.path.exists(GRABADO) else {}
     clave = f"{n(rubro)}|{n(pedido)}"
     if clave in _CACHE:
         return _CACHE[clave]
@@ -126,5 +123,6 @@ def resolver(rubro, pedido):
         return None  # la bateria offline nunca llama al modelo: sin grabado, la respuesta sigue como antes
     d = decidir3(rubro, pedido)
     _CACHE[clave] = {"como": d["como"], "ok": d["ok"], "orden": d["orden"], "lecturas": d["lecturas"]}
-    json.dump(_CACHE, open(GRABADO, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    if GRABADO:
+        json.dump(_CACHE, open(GRABADO, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     return _CACHE[clave]

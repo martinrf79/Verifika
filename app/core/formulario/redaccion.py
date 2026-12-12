@@ -12,16 +12,12 @@ del armado, `respuesta.redactar`. Sin clave, o con FORMULARIO_REDACCION distinto
 import json
 import os
 import re
-import sys
 import time
 import unicodedata
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(AQUI, "..", ".."))
-if AQUI not in sys.path:
-    sys.path.insert(0, AQUI)
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
-import formulario as F  # noqa: E402
+from . import formulario as F
 
 VUELTAS = 2  # reintentos con el motivo, despues el texto del armado
 
@@ -78,7 +74,7 @@ def piezas(bloques, pregunta=None):
     """Los bloques como los escribe `redactar`, uno por uno, sin la frase ya dicha en uno anterior. La pregunta, al
     final, es un bloque mas. Las frases de "la ficha no lo dice" salen del bloque a una lista aparte, para que Luna
     lo diga una vez con sus palabras. Devuelve las piezas y esa lista."""
-    import respuesta as R
+    from . import respuesta as R
     dichas, out, sin_dato = set(), [], []
     for b in bloques:
         t = b["texto"]

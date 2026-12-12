@@ -9,8 +9,8 @@ La salida de `resolver` tiene la forma del formulario de la version 1, asi la va
 
     python3 banco_pruebas/formulario/formulario.py --correr G1L1 --casos G1 --v2
 """
-import formulario as F
-import buscador as _B
+from . import buscador as _B
+from . import formulario as F
 import re as _re_mod
 
 # LA TRADUCCION, 7-dic: en las columnas de valores cerrados el modelo solo puede escribir un valor que la tienda tiene.

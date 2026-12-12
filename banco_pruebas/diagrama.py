@@ -60,6 +60,11 @@ REGLAS = [
     (7, r"^app\.core\.flujo\.(agenda|borrador|ejecutor|normal|interprete|redaccion)$", None),
     (7, r"^app\.core\.(calculadora|calc_defensiva|envio|geo_cp|pago_split)$", None),
     (10, r"^app\.core\.(guardas_salida|guia_venta_prosa)$", None),
+    # el formulario, 12-dic, detras de la llave FORMULARIO_USUARIOS
+    (3, r"^app\.core\.flujo\.formulario_turno$", None),
+    (5, r"^app\.core\.formulario\.(formulario|lectura|consenso|redaccion)$", None),
+    (6, r"^app\.core\.formulario\.(buscador|otras|fuente|indice|libre)$", None),
+    (9, r"^app\.core\.formulario\.(linea|respuesta)$", None),
 ]
 
 

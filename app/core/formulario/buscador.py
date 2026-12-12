@@ -14,17 +14,17 @@ resultado no cambia entre corridas.
     python3 banco_pruebas/flujo/herramientas/buscador.py "auriculares sony wh1000xm5"
     python3 banco_pruebas/flujo/herramientas/buscador.py "" --rubro router --filtros '{"precio": {"max": 100000}}'
 """
-import gzip, json, math, os, re, sys, unicodedata
+import gzip, json, math, os, re, unicodedata
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(AQUI, "..", "..", ".."))
-sys.path[:0] = [REPO, os.path.join(AQUI, "..", "conceptos")]
-import fuente as F  # noqa: E402
-from app.core.flujo.nuevo import rubro as NR  # noqa: E402
-from app.core.flujo.nuevo import vectores as V  # noqa: E402
+from app.core.flujo.nuevo import rubro as NR
+from app.core.flujo.nuevo import vectores as V
+
+from . import fuente as F
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
 TIENDA = F.TIENDA
-CACHE = os.path.join(AQUI, "consultas.json.gz")
+CACHE = None  # los vectores ya pedidos; en el banco lo pone su archivo vecino, en produccion quedan en memoria
 RRF = 60  # la constante usual de la fusion por rango reciproco
 
 
@@ -285,7 +285,7 @@ def precargar(textos):
     """Los vectores de varias busquedas en un solo pedido, guardados. FICHA 122: las busquedas de una vuelta piden sus
     vectores juntos, no uno detras de otro. Se escribe a un archivo temporal y se renombra, y antes se vuelve a leer lo
     que haya: dos corridas a la vez no se pisan ni rompen el archivo, como paso el 30-nov."""
-    if not _CACHE and os.path.exists(CACHE):
+    if not _CACHE and CACHE and os.path.exists(CACHE):
         _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
     faltan = list(dict.fromkeys(t for t in textos if t and t not in _CACHE))
     if faltan:
@@ -293,7 +293,7 @@ def precargar(textos):
         for i in range(0, len(faltan), 100):  # la API de embeddings acepta hasta cien textos por pedido
             vs.update(consultas(faltan[i:i + 100]))
         _CACHE.update({t: [round(x, 5) for x in vs[t]] for t in faltan})
-        if not _NUEVOS:
+        if not _NUEVOS and CACHE:
             import atexit
             atexit.register(_guardar)
         _NUEVOS.update(faltan)
@@ -311,18 +311,6 @@ def _guardar():
     with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=1) as f:
         json.dump(disco, f, separators=(",", ":"))
     os.replace(tmp, CACHE)
-
-
-def cache_del_arnes():
-    """Los arneses de `probar_catalogo` piden miles de vectores, cada modelo escrito de cuatro formas y cada palabra clave
-    de la FAQ: van a su propio archivo, fuera de git, y no engordan el de las corridas de Luna. Se regeneran solos."""
-    global CACHE
-    if CACHE.endswith("consultas_arnes.json.gz"):
-        return
-    precargar([])  # lo de las corridas, que el arnes tambien puede usar, queda en memoria
-    CACHE = os.path.join(AQUI, "consultas_arnes.json.gz")
-    if os.path.exists(CACHE):
-        _CACHE.update(json.load(gzip.open(CACHE, "rt", encoding="utf-8")))
 
 
 def _coseno(q, doc):
@@ -454,38 +442,3 @@ def buscar(texto="", rubro="", filtros=None, orden=None, cuantos=10):
 
 def _prod(k):
     return {"marca": k[1], "modelo": k[2], "categoria": k[0], "nombre": FUENTE[k]["nombre"]}
-
-
-def compatibles(id_, rubro, cuantos=10):
-    """Lo del rubro que va con un producto ya elegido: la fuente para esa placa, la memoria para esa notebook. Usa la
-    compatibilidad del bot vivo, `app/core/compatibilidad.evaluar_par`, que cruza lo que uno requiere contra lo que el
-    otro provee, por familia de conector, y el no compatible explicito. Tres grupos: compatibles, incompatibles con el
-    motivo, y sin dato, cuando ninguno de los dos declara la familia que hace falta: eso no es un si ni un no."""
-    from app.core import compatibilidad as C
-    k = tuple(str(id_).split(" | "))
-    if k not in FUENTE:
-        return {"error": f"no existe el producto {id_}"}
-    out = {"compatibles": [], "incompatibles": [], "sin_dato": 0}
-    for j in _ordenar([j for j in CLAVES if n(j[0]) == n(rubro) and j != k], "", None):
-        v, motivo = C.evaluar_par(_prod(k), _prod(j), TIENDA)
-        if v == "compatible":
-            out["compatibles"].append(fila(j))
-        elif v == "incompatible":
-            out["incompatibles"].append({"id": ident(j), "motivo": motivo})
-        else:
-            out["sin_dato"] += 1
-    out["total_compatibles"] = len(out["compatibles"])
-    out["compatibles"] = out["compatibles"][:cuantos]
-    out["incompatibles"] = out["incompatibles"][:3]
-    return out
-
-
-if __name__ == "__main__":
-    a = sys.argv[1:]
-    def opt(x, d=None):
-        return a[a.index(x) + 1] if x in a else d
-    r = buscar(a[0] if a else "", opt("--rubro", ""), json.loads(opt("--filtros", "{}")),
-               json.loads(opt("--orden", "null")), int(opt("--cuantos", 10)))
-    print(f"total {r['total']}, no vende {r['no_vende']}")
-    for f in r["filas"]:
-        print(f"  {f['id']}  ${f['precio']}")
