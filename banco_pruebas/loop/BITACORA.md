@@ -424,3 +424,14 @@ ni las condiciones, con la capacidad más parecida primero. Si ni el modelo est�
 Sigue diciendo "ese modelo no lo tengo", así nunca pasa por el mismo.
 
 Rejuego de 508 turnos: 1 cambio, Z07, que ahora ofrece el 990 PRO de 2 TB, 1 TB y 500 GB. 109 tests pasan.
+
+## Vuelta 20, 12-dic: dos líneas del mismo rubro son dos productos
+
+Falla Z21: "2 parlantes bluetooth, uno jbl y el otro el que quieras pero mas barato" proponía 2 JBL Go 3, porque el Go 3
+es a la vez el JBL más barato y el parlante más barato.
+
+Arreglo general en respuesta.py: en un mismo mensaje, una línea de pedido abierta, sin modelo nombrado, del mismo rubro
+que otra ya elegida, no repite el producto: toma el siguiente que cumple y dice de cuál es distinto. Si el orden era
+el más barato, lo explica: "Distinto del JBL Go 3, que ya es el más barato, es el que sigue."
+
+Rejuego de 508 turnos: 1 cambio, Z21, que ahora propone 1 JBL Go 3 y 1 Logitech Z207. 109 tests pasan.

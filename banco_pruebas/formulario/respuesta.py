@@ -928,6 +928,7 @@ def armar(form, estado=None):
     vistas = {}
     por_n = {}  # lo resuelto de cada linea, por su numero: la que depende de otra mira lo de esa
     mostrados = set()
+    elegidos_turno = {}  # lo elegido en este mensaje por rubro: otra linea del mismo rubro es otro producto
     vistos_turno = []  # lo que se le muestra en este turno: sera "lo ofrecido" del siguiente
     toco_pedido = False
     _huella = lambda p: (p["id"], p["cantidad"], p.get("destino") or "", bool(p.get("reservado")))
@@ -1108,6 +1109,18 @@ def armar(form, estado=None):
             continue
         r = r or resolver_linea(linea, para, unidades.get(clave, 1))
         linea = r.get("linea") or linea  # lo nombrado que era solo una marca ya es una condicion
+        otro_de = None
+        antes_rubro = [i for i in elegidos_turno.get(rubro, []) if i in r["elegidos"]]
+        if (antes_rubro and linea.get("accion") == "pedir" and not linea.get("nombrado")
+                and not linea.get("de_lo_ofrecido") and not linea.get("depende_de")):
+            # dos lineas del mismo rubro en un mensaje son dos productos: "uno JBL y el otro el mas barato" no son dos
+            # JBL Go 3 aunque el Go 3 sea el mas barato. Se elige el siguiente que cumple y se dice de cual es distinto
+            libres = [i for i in r["opciones"] if i not in elegidos_turno.get(rubro, [])]
+            if libres:
+                otro_de = antes_rubro
+                r = {**r, "elegidos": libres[:len(r["elegidos"])],
+                     "opciones": [i for i in r["opciones"] if i not in libres[:len(r["elegidos"])]
+                                  and i not in elegidos_turno.get(rubro, [])]}
         if linea.get("n") is not None:
             por_n[linea["n"]] = r
         vistas[clave] = r
@@ -1180,7 +1193,11 @@ def armar(form, estado=None):
                         partes.append(f"Pediste {_con_unidad(cm, c['min'])} de {_rotulo(cm)}: este tiene "
                                       f"{_con_unidad(cm, v)}; con {_con_unidad(cm, c['min'])} no lo tengo.")
             o = _orden(linea)
-            if r.get("por_orden") and o and o["sentido"] in ("asc", "desc") and i == r["elegidos"][0]:
+            if otro_de and i == r["elegidos"][0]:
+                partes.append("Distinto del " + ", ".join(f"{_fila(j)['marca']} {_fila(j)['modelo']}" for j in otro_de)
+                              + (", que ya es el más barato, es el que sigue." if o and o.get("campo") == "precio"
+                                 and o.get("sentido") == "asc" else "."))
+            elif r.get("por_orden") and o and o["sentido"] in ("asc", "desc") and i == r["elegidos"][0]:
                 # por que es este y no otro: "el mas liviano" se elige por el peso, y se dice
                 if o["campo"] == "precio":
                     partes.append(f"Es {'el más barato' if o['sentido'] == 'asc' else 'el más caro'} "
@@ -1255,6 +1272,7 @@ def armar(form, estado=None):
         if r["elegidos"] and set(r["elegidos"]) <= mostrados and not linea.get("consulta"):
             partes = []  # ya se mostro: "cuanto sale la Nitro" y despues "la Nitro, reservala"
         mostrados.update(r["elegidos"])
+        elegidos_turno.setdefault(rubro, []).extend(i for i in r["elegidos"] if i not in elegidos_turno.get(rubro, []))
         if partes and not any(b.get("texto", "").endswith(" ".join(partes)) for b in bloques):
             titulo = "Para vos" if rubro == "cualquiera" else rubro.capitalize()
             if partes[0].startswith("No tengo"):
