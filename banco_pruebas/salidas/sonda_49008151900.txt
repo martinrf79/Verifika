@@ -1,0 +1,43 @@
+no pude leer la configuracion de Cloud Run: Expecting value: line 1 column 1 (char 0)
+configuracion de Cloud Run copiada: 
+
+============================================================
+R01, vuelta 1
+{"trace_id": "c9523b98", "tienda_id": "verifika_prod", "user_id": "flujo_1797098997_R01_1", "msg_preview": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no ser\u00eda tan importante. Lo que s\u00ed que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse ser\u00e1 env\u00edo a C\u00f3rdoba capital. Un teclado y un mouse ser\u00e1 env\u00edo a Concordia. Los otros dos art\u00edculos ser\u00e1n con env\u00edo a posadas. Divide el presupuesto en setenta treinta, ya que ver\u00e9 en la fase siguiente c\u00f3mo seguimos", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T18:09:57.856607Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+{"tienda_id": "verifika_prod", "count": 880, "event": "catalog_loaded_from_firestore", "trace_id": "c9523b98", "level": "info", "severity": "INFO", "message": "catalog_loaded_from_firestore", "timestamp": "2026-12-12T18:10:10.167603Z"}
+{"trace_id": "c9523b98", "error": "403 Missing or insufficient permissions.", "event": "formulario_guardar_error", "tienda_id": "verifika_prod", "level": "error", "severity": "ERROR", "message": "formulario_guardar_error", "timestamp": "2026-12-12T18:10:11.106396Z"}
+{"user_id": "flujo_1797098997_R01_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T18:10:11.106541Z"}
+
+CLIENTE: Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos
+BOT, 13.3 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Lo demás que pediste no figura en la ficha.
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.
+Para pasarte el total, ¿me confirmás cuántas unidades de memoria ram van a cada destino? Mencionas un teclado para el envío a Concordia, pero no lo incluiste entre los productos pedidos. ¿Quieres agregarlo? No queda claro cuáles son los «otros dos artículos» para Posadas, ya que el pedido incluye seis unidades y las instrucciones de envío no especifican destinos para todas. ¿Me lo confirmás?
+{"trace_id": "43bd06b5", "tienda_id": "verifika_prod", "user_id": "flujo_1797098997_R01_1", "msg_preview": "El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia.", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T18:10:11.106622Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+{"trace_id": "43bd06b5", "error": "403 Missing or insufficient permissions.", "event": "formulario_guardar_error", "tienda_id": "verifika_prod", "level": "error", "severity": "ERROR", "message": "formulario_guardar_error", "timestamp": "2026-12-12T18:10:14.893088Z"}
+
+CLIENTE: El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia.
+BOT, 3.8 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Pago anotado: transferencia 70 por ciento.
+
+Me dijiste 7 artículos y conté 1: ¿me confirmás cuáles son?
+no pude borrar la charla de prueba: 403 Missing or insufficient permissions.
+PEDIDO ANOTADO: {}
+PAGO: []
+RESULTADO: MAL
+
+============================================================
+TOTAL: 0 bien de 1 charlas, gasto 0.037 dolares
+R01 vuelta 1: mal, segundos [13.3, 3.8]

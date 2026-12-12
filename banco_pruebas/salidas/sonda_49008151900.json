@@ -1,0 +1,15 @@
+{
+ "resultados": [
+  {
+   "caso": "R01",
+   "vuelta": 1,
+   "bien": false,
+   "anotado": {},
+   "segundos": [
+    13.3,
+    3.8
+   ]
+  }
+ ],
+ "gasto": 0.03707025
+}
