@@ -51,6 +51,16 @@ CHARLAS = [
              "Cipolletti"],
      {"auricular|neuquen": 1, "auricular|cipolletti": 1, "memoria|neuquen": 1, "memoria|cipolletti": 2}),
 ]
+# K20 y K21 de la vara de 58, con sus turnos tal cual: el teclado que era una memoria, y la charla de Julio hasta el pago
+_VARA = {c["id"]: [t["texto"] for t in c["turnos"]]
+         for c in json.load(open(os.path.join(REPO, "banco_pruebas", "vara_58.json"), encoding="utf-8"))["charlas"]
+         if c.get("id") in ("K20", "K21")}
+CHARLAS += [
+    ("K20", _VARA["K20"], {"auricular|cordoba": 1, "auricular|posadas": 1, "mouse|cordoba": 1, "mouse|concordia": 1,
+                           "memoria|concordia": 1, "memoria|posadas": 1}),
+    ("K21", _VARA["K21"], {"auricular|cordoba": 1, "auricular|posadas": 1, "mouse|cordoba": 1, "mouse|concordia": 1,
+                           "teclado|concordia": 1, "memoria|posadas": 2}),
+]
 
 
 def n(t):
