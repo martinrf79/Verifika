@@ -226,6 +226,11 @@ def main():
                     help="archivo donde volcar todo lo capturado")
     args = ap.parse_args()
     TOPE = args.tope
+    if args.pregunta.strip().upper().startswith("FLUJO_ENTERO"):
+        import flujo_entero
+        os.environ["PREGUNTA"] = args.pregunta
+        flujo_entero.main()
+        return
     if args.pregunta.strip().upper().startswith("ULTIMA_CHARLA"):
         # 12-dic: la charla mas reciente de produccion, solo lectura; ver `ultima_charla.py`
         import ultima_charla
