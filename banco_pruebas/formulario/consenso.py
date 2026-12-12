@@ -83,6 +83,48 @@ def _mayoria(valores):
     return valores[0] if valores else None, False
 
 
+def _votar(r, presentes):
+    """Las condiciones y el orden que vieron al menos dos lecturas, de las lineas que se le pasan."""
+    cuenta = {}
+    for ls in presentes:
+        for k in {_cond_clave(c) for x in ls for c in (x.get("condiciones") or []) if c.get("campo") != "otra"}:
+            cuenta[k] = cuenta.get(k, 0) + 1
+    todas = {}
+    for ls in presentes:  # la primera version que aparece de cada condicion, con numero si alguna lo tiene
+        for x in ls:
+            for c in x.get("condiciones") or []:
+                k = _cond_clave(c)
+                if k not in todas or (todas[k].get("min") is None and todas[k].get("max") is None
+                                      and (c.get("min") is not None or c.get("max") is not None)):
+                    todas[k] = c
+    conds = [todas[k] for k, n in cuenta.items() if n >= 2]
+    # la misma frase del cliente anotada en columnas distintas, "de 16" en capacidad_gb y en ram_gb, no se pierde:
+    # si dos lecturas la anotaron, sigue la columna que tiene el rubro
+    por_dicho = {}
+    for ls in presentes:
+        for c in {id(c): c for x in ls for c in (x.get("condiciones") or [])
+                  if c.get("campo") != "otra" and cuenta.get(_cond_clave(c), 0) < 2}.values():
+            por_dicho.setdefault(V.n(c.get("dicho"))[:10], []).append(c)
+    for vs in por_dicho.values():
+        if len(vs) >= 2 and not any(_cond_clave(v) in {_cond_clave(x) for x in conds} for v in vs):
+            del_rubro = [v for v in vs if _tiene_columna(r, v.get("campo"))]
+            if del_rubro:
+                conds.append(del_rubro[0])
+    otras = {}  # lo que no es columna son palabras del cliente: se junta de todas las lecturas, sin repetir
+    for ls in presentes:
+        for x in ls:
+            for c in x.get("condiciones") or []:
+                if c.get("campo") == "otra" and V.n(c.get("dicho")):
+                    otras.setdefault(V.n(c.get("dicho"))[:12], c)
+    conds += list(otras.values())
+    ordenes = {}
+    for ls in presentes:
+        for o in {f"{(x.get('orden') or {}).get('campo')}:{(x.get('orden') or {}).get('sentido')}" for x in ls}:
+            ordenes[o] = ordenes.get(o, 0) + 1
+    orden_ok = [o for o, n in ordenes.items() if n >= 2 and not o.startswith(":") and not o.startswith("None")]
+    return conds, orden_ok
+
+
 def unir_casilla(forms):
     """Casilla por casilla: cada dato sigue si lo vieron al menos dos lecturas. Solo se pregunta cuando no hay mayoria
     en lo que cuesta plata o se manda: cantidades, destinos, tope y pago, y eso sin mayoria nunca se anota como dato.
@@ -114,43 +156,22 @@ def unir_casilla(forms):
             totales = {sum(1 if x.get("cantidad") is None else x["cantidad"] for x in ls) for ls in presentes}
             base = [{**base[0], "cantidad": totales.pop() if len(totales) == 1 else None, "destino": None,
                      "accion": "consultar", "en_duda": True}]
-        cuenta = {}
-        for ls in presentes:
-            for k in {_cond_clave(c) for x in ls for c in (x.get("condiciones") or []) if c.get("campo") != "otra"}:
-                cuenta[k] = cuenta.get(k, 0) + 1
-        todas = {}
-        for ls in presentes:  # la primera version que aparece de cada condicion, con numero si alguna lo tiene
-            for x in ls:
-                for c in x.get("condiciones") or []:
-                    k = _cond_clave(c)
-                    if k not in todas or (todas[k].get("min") is None and todas[k].get("max") is None
-                                          and (c.get("min") is not None or c.get("max") is not None)):
-                        todas[k] = c
-        conds = [todas[k] for k, n in cuenta.items() if n >= 2]
-        # la misma frase del cliente anotada en columnas distintas, "de 16" en capacidad_gb y en ram_gb, no se pierde:
-        # si dos lecturas la anotaron, sigue la columna que tiene el rubro
-        por_dicho = {}
-        for ls in presentes:
-            for c in {id(c): c for x in ls for c in (x.get("condiciones") or [])
-                      if c.get("campo") != "otra" and cuenta.get(_cond_clave(c), 0) < 2}.values():
-                por_dicho.setdefault(V.n(c.get("dicho"))[:10], []).append(c)
-        for vs in por_dicho.values():
-            if len(vs) >= 2 and not any(_cond_clave(v) in {_cond_clave(x) for x in conds} for v in vs):
-                del_rubro = [v for v in vs if _tiene_columna(r, v.get("campo"))]
-                if del_rubro:
-                    conds.append(del_rubro[0])
-        otras = {}  # lo que no es columna son palabras del cliente: se junta de todas las lecturas, sin repetir
-        for ls in presentes:
-            for x in ls:
-                for c in x.get("condiciones") or []:
-                    if c.get("campo") == "otra" and V.n(c.get("dicho")):
-                        otras.setdefault(V.n(c.get("dicho"))[:12], c)
-        conds += list(otras.values())
-        ordenes = {}
-        for ls in presentes:
-            for o in {f"{(x.get('orden') or {}).get('campo')}:{(x.get('orden') or {}).get('sentido')}" for x in ls}:
-                ordenes[o] = ordenes.get(o, 0) + 1
-        orden_ok = [o for o, n in ordenes.items() if n >= 2 and not o.startswith(":") and not o.startswith("None")]
+        def _propias(ls):
+            """Cada linea trae lo suyo, condiciones u orden, y no son lo mismo: no es una linea que se apoya en otra."""
+            firmas = [(tuple(sorted(str(_cond_clave(c)) for c in x.get("condiciones") or [])),
+                       (x.get("orden") or {}).get("campo") or "") for x in ls]
+            return len(set(firmas)) == len(firmas) and all(a or b for a, b in firmas)
+        if ok and len(base) > 1 and all(len(ls) == len(base) for ls in presentes) \
+                and sum(1 for ls in presentes if _propias(ls)) >= 2:
+            # dos lineas del mismo rubro, "el mio gamer y el de ella blanco": cada una vota sus condiciones y su orden
+            # con la linea de la misma posicion de las otras lecturas; juntarlas le ponia a las dos lo de las dos. Si
+            # una linea no trae nada propio, "la que te pregunte primero", hereda las del rubro como antes
+            for j, x in enumerate(base):
+                conds, orden_ok = _votar(r, [[ls[j]] for ls in presentes])
+                o = orden_ok[0] if orden_ok else ":"
+                lineas.append({**x, "condiciones": conds, "orden": {"campo": o.split(":")[0], "sentido": o.split(":")[1]}})
+            continue
+        conds, orden_ok = _votar(r, presentes)
         for j, x in enumerate(base):
             o = orden_ok[j % len(orden_ok)] if orden_ok else ":"
             lineas.append({**x, "condiciones": conds, "orden": {"campo": o.split(":")[0], "sentido": o.split(":")[1]}})

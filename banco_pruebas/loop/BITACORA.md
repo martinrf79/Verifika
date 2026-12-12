@@ -233,3 +233,41 @@ Las fallas de los Y, por clase, sin mirar cómo arreglarlas:
 - dice que no tiene un dato que la ficha tiene: Y16 origen, Y22 gaming, P120;
 - pedidos vagos o charla: Y09 regateo sin respuesta, Y10 regalo con presupuesto, Y17 4K, P136 "cuál es tu nombre".
 La memoria que pierde cantidad y el dato que se niega ya se vieron en el grupo para arreglar, K16, K04 y C27; las otras clases hay que buscarlas ahí antes de tocarlas.
+
+## 12-dic: el código con el modelo simulado, por pedido de Martín
+
+Martín pidió no subir el tope todavía y probar primero la parte que no es del modelo. `loop/simulado.py` pasa los 57
+casos del guardado por el código de hoy, sin redacción, con la lectura grabada de cada turno; donde la lectura de Luna
+estaba mal, la reemplaza la lectura correcta escrita a mano en `loop/lectura_correcta.json`. Si con la lectura correcta
+el turno sale mal, la falla es del código. Gasto cero.
+
+Con las lecturas grabadas, sin corregir nada, el código solo ya da mejor que la corrida real en varios casos donde la
+falla era de la redacción: P120, Y16, Y22, X17, P136 t3 en parte. Lecturas corregidas a mano, 13 turnos: X13 t1, Y05
+t1 a t3, Y06 t2 y t3, Y09 t2, Y10 t1 y t2, Y14 t2, Y17 t1, P136 t3, D040 t1.
+
+Con la lectura correcta pasan 48 de 57. Fallas que quedan, todas del código: Y01 t4 cambiar sin cantidad vuelve a 1;
+Y04 t2 al aceptar lo propuesto se pierden los destinos; X05 y Y13 t2 identidad de modelos parecidos; Y18 t1 lo nombrado
+no cumple las pulgadas y no lo dice; Y06 t3 dos mouse con condiciones distintas se juntan; Y10 t1 algo de toda la tienda
+para jugar dice que no figura; X13 lo menos posible de China da que no hay nada; Y17 sin dato en la ficha propone el
+más barato.
+
+Aviso de método: desde acá el guardado se usa para arreglar el código, así que deja de ser un grupo limpio. La próxima
+medida con Luna tiene que ser sobre casos nuevos o paráfrasis que no se miraron.
+
+## Vuelta 8, 12-dic: aceptar lo propuesto conserva destinos y cantidades, pendiente del ok de Martín
+
+Si el cliente acepta lo que se le propuso repartido por destinos, se anota como se propuso, cada parte a su destino,
+solo si la cantidad que acepta es la propuesta. Arregla Y04 t2. En el grupo para arreglar cambia K21, que mejora: el
+teclado que el cliente mandó a Concordia queda con ese destino. Pero K21 t5 es un turno congelado y su huella cambia,
+y la huella solo se regenera con el ok de Martín. Queda en `vuelta8_aceptar_propuesta.patch`, sin aplicar.
+
+## Vuelta 9, 12-dic: dos líneas del mismo rubro con lo suyo no se juntan
+
+En el consenso, las condiciones se votaban por rubro y se le ponían a todas las líneas del rubro. "El mío que sea gamer,
+el de ella barato y blanco" quedaba como dos mouse blancos. Ahora, si las lecturas coinciden en cuántas líneas hay y
+cada línea trae sus propias condiciones u orden, cada una vota las suyas con la línea de la misma posición. Si una
+línea no trae nada propio, "la notebook que te pregunté primero", hereda las del rubro como antes.
+
+Rejuego: en el grupo para arreglar cambia D035 en las tres corridas. RA1 mejora: ya no dice que el XM5 es el XM4, dice
+que el XM4 no lo tiene. RA2 y RA3 quedan iguales en lo que afirman; en RA2 las alternativas al XM4 pasan a ser las más
+baratas en vez de las que cancelan ruido. En el simulado arregla Y06. 76 tests pasan.

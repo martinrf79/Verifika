@@ -1,0 +1,625 @@
+{
+ "X13|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "tres memorias ram",
+    "que": "tres memorias ram",
+    "accion": "pedir",
+    "rubro": "memoria ram",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 3,
+    "condiciones": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "niega": true,
+      "dicho": "lo menos posible de china"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   },
+   {
+    "g": 2,
+    "pedazo": "dos ssd",
+    "que": "dos ssd",
+    "accion": "pedir",
+    "rubro": "ssd",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 2,
+    "condiciones": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "niega": true,
+      "dicho": "lo menos posible de china"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [
+   {
+    "pedazo": "dos memorias van a Neuquen",
+    "destino": "Neuquen",
+    "como": "del_grupo",
+    "lugares": [],
+    "g": 1,
+    "cuantos": 2
+   },
+   {
+    "pedazo": "el resto a Cipolletti",
+    "destino": "Cipolletti",
+    "como": "el_resto",
+    "lugares": [],
+    "g": null,
+    "cuantos": null
+   }
+  ],
+  "tienda": [],
+  "tope": null,
+  "pago": [
+   {
+    "medio": "transferencia",
+    "porcentaje": 60
+   },
+   {
+    "medio": "tarjeta",
+    "porcentaje": 40
+   }
+  ],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y05|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "tenes el g pro x?",
+    "que": "tenes el g pro x?",
+    "accion": "consultar",
+    "rubro": "cualquiera",
+    "nombrado": "G Pro X",
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [
+   {
+    "tema": "stock_disponibilidad",
+    "puntual": "tenes el g pro x?"
+   }
+  ],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y05|2": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "el g pro x, cuanto sale",
+    "que": "el g pro x, cuanto sale",
+    "accion": "consultar",
+    "rubro": "cualquiera",
+    "nombrado": "G Pro X",
+    "de_lo_ofrecido": true,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [
+     "precio"
+    ],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y05|3": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "el que usan los profesionales",
+    "que": "el que usan los profesionales",
+    "accion": "consultar",
+    "rubro": "cualquiera",
+    "nombrado": "G Pro X",
+    "de_lo_ofrecido": true,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": [
+     "el que usan los profesionales"
+    ]
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y06|2": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "uno para mi",
+    "que": "uno para mi",
+    "accion": "pedir",
+    "rubro": "mouse",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   },
+   {
+    "g": 2,
+    "pedazo": "uno para mi hermana",
+    "que": "uno para mi hermana",
+    "accion": "pedir",
+    "rubro": "mouse",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y06|3": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "el mio que sea gamer",
+    "que": "el mio que sea gamer",
+    "accion": "pedir",
+    "rubro": "mouse",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "uso",
+      "valor": "Gaming",
+      "niega": false,
+      "dicho": "gamer"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   },
+   {
+    "g": 2,
+    "pedazo": "el de ella que sea barato y blanco",
+    "que": "el de ella que sea barato y blanco",
+    "accion": "pedir",
+    "rubro": "mouse",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "color",
+      "valor": "Blanco",
+      "niega": false,
+      "dicho": "blanco"
+     }
+    ],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y09|2": {
+  "grupos": [],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [
+   {
+    "tema": "promociones",
+    "puntual": "en otro lado lo vi mas barato"
+   }
+  ],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y10|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "busco algo para mi hijo de 12 que arranca con los jueguitos",
+    "que": "algo para mi hijo de 12 que arranca con los jueguitos",
+    "accion": "pedir",
+    "rubro": "cualquiera",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "uso",
+      "valor": "Gaming",
+      "niega": false,
+      "dicho": "arranca con los jueguitos"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": [
+     "para mi hijo de 12"
+    ]
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y10|2": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "que me alcanza?",
+    "que": "que me alcanza?",
+    "accion": "listar",
+    "rubro": "cualquiera",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "uso",
+      "valor": "Gaming",
+      "niega": false,
+      "dicho": "jueguitos"
+     },
+     {
+      "campo": "precio",
+      "min": null,
+      "max": 60000
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": 60000,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y14|2": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "todas las que tengas",
+    "que": "teclado Logitech K120 negro",
+    "accion": "pedir",
+    "rubro": "teclado",
+    "nombrado": "K120",
+    "de_lo_ofrecido": true,
+    "cantidad": 26,
+    "condiciones": [
+     {
+      "campo": "marca",
+      "valor": "Logitech",
+      "niega": false,
+      "dicho": "Logitech"
+     },
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "niega": false,
+      "dicho": "negro"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Y17|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "una notebook",
+    "que": "una notebook que me sirva para edición de video pesado, algo en 4K",
+    "accion": "pedir",
+    "rubro": "notebook",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": [
+     "edición de video pesado",
+     "algo en 4K"
+    ]
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "P136|6|3": {
+  "grupos": [],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [
+   {
+    "tema": "otra",
+    "puntual": "Cual es tu nombre"
+   }
+  ],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "D040|0|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "un mouse logitech g305 negro",
+    "que": "un mouse logitech g305 negro",
+    "accion": "pedir",
+    "rubro": "mouse",
+    "nombrado": "G305",
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "marca",
+      "valor": "Logitech",
+      "niega": false,
+      "dicho": "logitech"
+     },
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "niega": false,
+      "dicho": "negro"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   },
+   {
+    "g": 2,
+    "pedazo": "un cable hdmi de 3 metros",
+    "que": "un cable hdmi de 3 metros",
+    "accion": "pedir",
+    "rubro": "fuera",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": [
+     "cable hdmi de 3 metros"
+    ]
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [
+   {
+    "tema": "defectuoso",
+    "puntual": "compre hace dos semanas un monitor y llego con un pixel muerto quiero cambiarlo"
+   }
+  ],
+  "tope": null,
+  "pago": [],
+  "dudas": [
+   "¿Qué modelo de monitor compraste?"
+  ],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ }
+}
