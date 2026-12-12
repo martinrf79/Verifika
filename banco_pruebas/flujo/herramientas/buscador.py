@@ -142,7 +142,10 @@ def _cumple(v, campo, x):
     que pide ni el que excluye."""
     if campo == "etiqueta":
         quiere = x if isinstance(x, list) else [x]
-        return bool(set(_ETIQUETAS_DE.get(v.get("nombre")) or []) & {n(q) for q in quiere})
+        # la etiqueta la tiene el producto, o la dice su nombre: "b650" esta en "TUF B650-Plus WiFi" aunque a esa
+        # placa la tienda no le puso la etiqueta
+        return bool(set(_ETIQUETAS_DE.get(v.get("nombre")) or []) & {n(q) for q in quiere}) or any(
+            _contiene(f"{v.get('marca') or ''} {v.get('modelo') or ''}", q) for q in quiere if n(q))
     if campo not in LISTAS + SI_NO + TEXTOS + NUMEROS:
         raise ValueError(f"campo desconocido: {campo}")
     if not tiene_dato(v, campo):

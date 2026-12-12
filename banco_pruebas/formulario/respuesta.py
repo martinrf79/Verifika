@@ -826,6 +826,19 @@ def resolver_linea(linea, para=None, unidades=1):
         cumplen = {f["id"] for f in B.buscar("", "" if rubro == "cualquiera" else rubro, {**filtros, **fp}, None,
                                              cuantos=1000)["filas"]}
         filas = sorted(filas, key=lambda f: f["id"] not in cumplen)
+    justos = [(c["campo"], float(c["min"])) for c in linea.get("condiciones") or []
+              if c.get("campo") in _JUSTOS and c.get("min") is not None and c.get("min") == c.get("max")]
+    if justos and filas:
+        # "de 24 pulgadas" se busca como 24 o mas; si hay de 24, las otras opciones tambien son de 24: uno de 27 es otro
+        # producto. Si no hay ninguno de 24, quedan los mas grandes y se dice abajo
+        def _justo(f):
+            try:
+                return all(abs(float(_dato(f["id"], cm) or 0) - v) < 1 for cm, v in justos)
+            except (TypeError, ValueError):
+                return False
+        exactas = [f for f in filas if _justo(f)]
+        if exactas:
+            filas = exactas
     if linea.get("sin_cubrir") and rubro not in ("cualquiera", "fuera", None) and filas:
         filas = _libre(linea, filas, out)
     if usos:
@@ -961,7 +974,10 @@ def armar(form, estado=None):
         # lo eligio el cliente si lo nombro, si lo eligio de lo que le mostramos o si pidio cambiar; si lo eligio el
         # codigo, aunque sea con su criterio, "el mas barato", o no cumple algo que pidio, se le propone y se pregunta:
         # "cual es el mas caro" es una pregunta, no una compra
-        eligio = bool(linea.get("nombrado") or r.get("de_ofrecido") or linea.get("accion") == "cambiar")
+        # si en el mismo mensaje hay algo que elige el codigo, "ryzen 5 7600, una b650 y 32gb", lo nombrado tambien se
+        # propone: una sola pregunta por todo, y nada queda anotado sin decirlo al lado de lo que se pregunta
+        eligio = bool((linea.get("nombrado") and not elige_el_codigo) or r.get("de_ofrecido")
+                      or linea.get("accion") == "cambiar")
         varios = linea.get("rubro") == "cualquiera" or r.get("de_ofrecido")
         for i in (r["elegidos"] if varios else r["elegidos"][:1]):
             cant = (r.get("cantidades") or {}).get(i) or (1 if linea.get("rubro") == "cualquiera" else None) \
@@ -1006,6 +1022,8 @@ def armar(form, estado=None):
                                          "reservado": linea.get("accion") == "reservar"})
 
     nombradas = {(x.get("rubro"), x.get("destino")) for x in form.get("lineas") or [] if x.get("nombrado")}
+    elige_el_codigo = any(x.get("accion") in ("pedir", None) and not x.get("nombrado") and not x.get("de_lo_ofrecido")
+                          and x.get("rubro") not in ("fuera", "cualquiera", None) for x in form.get("lineas") or [])
     por_destinos = any(x.get("destino") for x in form.get("lineas") or [] if x.get("rubro") != "fuera")
     if por_destinos and any(not x.get("destino") for x in form.get("lineas") or []
                             if x.get("rubro") not in ("fuera", None) and x.get("accion") not in ("quitar", "listar")
@@ -1446,6 +1464,11 @@ def armar(form, estado=None):
         # la FAQ que remite a "la ficha de cada producto" se contesta con la ficha de lo que se muestra: lo elegido, o
         # si no hay elegido, las opciones a la vista ("el g502": la Hero y la X). Sin el dato en ninguna, la frase general
         de_ficha = list(dict.fromkeys(con_productos or vistos_turno[:OPCIONES + 1]))
+        if con_productos and not any(x.get("nombrado") for x in form.get("lineas") or []) and any(
+                x.get("accion") == "consultar" for x in form.get("lineas") or []):
+            # "tienen garantia las fuentes?": pregunta por el rubro, no por la primera; va el dato de todas las que se
+            # muestran, asi no se generaliza lo de una
+            de_ficha = list(dict.fromkeys(con_productos + vistos_turno))[:OPCIONES + 1]
         col = _FAQ_COLUMNA.get(t["tema"])
         if col and de_ficha and any(_dato(i, col[0]) not in (None, "", []) for i in de_ficha):
             campo, titulo, unidad = col
@@ -1453,6 +1476,13 @@ def armar(form, estado=None):
                 v = _dato(i, campo)
                 return (f"{_fila(i)['marca']} {_fila(i)['modelo']}, "
                         + (f"{_valor_legible(v)}".rstrip(".") + unidad if v not in (None, "", []) else "la ficha no lo dice"))
+            vals = {json.dumps(_dato(i, campo), ensure_ascii=False, default=str) for i in de_ficha}
+            if len(de_ficha) > 1 and len(vals) == 1:
+                # el mismo dato en todas las que se muestran: una vez, diciendo de cuantas, no repetido por producto
+                v = _dato(de_ficha[0], campo)
+                bloques.append({"tipo": "faq", "tema": t["tema"], "texto": f"{titulo}, en las {len(de_ficha)} que te "
+                                f"muestro: " + f"{_valor_legible(v)}".rstrip(".") + unidad + "."})
+                continue
             bloques.append({"tipo": "faq", "tema": t["tema"], "texto": f"{titulo}: " + "; ".join(
                 _uno(i) for i in de_ficha).rstrip(".") + "."})
             continue

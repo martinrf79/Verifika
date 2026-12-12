@@ -475,3 +475,19 @@ caso, y el guardián lo frenó. Con solo la condición que faltó pasa.
 
 Rejuego de 508 turnos: 2 cambios. Z35. C37 "tengo una notebook, que memoria ram le sirve?" agrega que todas las memorias
 que hay son para pc de escritorio. 109 tests pasan.
+
+## Vuelta 24, 12-dic: los tres a medias, Z04, Z10 y Z27
+
+Se midieron juntos en un rejuego, pero son cuatro cambios separados, cada uno general:
+- Z04, "monitor de 24 pulgadas": las pulgadas se piden justas. Si hay de 24, las otras opciones también son de 24; antes
+  aparecía uno de 27. Si no hay ninguno de 24, queda como estaba.
+- Z10, "tienen garantía las fuentes?": la pregunta es por el rubro, así que la garantía va de todas las que se muestran,
+  no solo de la primera. Si el dato es igual en todas, se dice una vez: "en las 3 que te muestro: 60 meses".
+- Z27, presupuesto de una pc: si en el mismo mensaje el código elige alguna pieza, lo nombrado también se propone, así
+  hay una sola pregunta y nada queda anotado sin decirlo. Antes el procesador quedaba anotado en silencio.
+- Z27, "una b650": la etiqueta pedida también vale si la dice el nombre del modelo. La tienda no le puso la etiqueta b650
+  a las Asus B650-Plus, y solo salía la Tomahawk; ahora sale la más barata, la Asus Prime B650-Plus. Este cambio es en
+  buscador.py del banco.
+
+Rejuego de 508 turnos: 8 cambios. Los cuatro de arriba. D013, D015 y X01 ahora dicen la garantía o lo que trae la caja
+una sola vez cuando es igual en todas, en vez de repetirlo por producto. 109 tests pasan.
