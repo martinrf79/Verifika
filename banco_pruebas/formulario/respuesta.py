@@ -521,6 +521,24 @@ def identidad(nombrado, rubro, filtros, nombrado_solo=None, capacidades=()):
         if len(mas) == 1:
             modelos = mas
     if len(modelos) > 1:
+        # las palabras dichas en el orden del nombre: "4070 super" es la 4070 Super, no la 4070 Ti Super, donde el Ti las
+        # separa. Gana el que tiene la tira mas larga de palabras seguidas del cliente, si no son todos
+        dicho = B.n(nombrado_solo or nombrado).split()
+        def _tira(k):
+            nom = B.n(f"{k[1]} {k[2]}").split()
+            mejor = 0
+            for i in range(len(dicho)):
+                for j in range(len(nom)):
+                    m = 0
+                    while i + m < len(dicho) and j + m < len(nom) and dicho[i + m] == nom[j + m]:
+                        m += 1
+                    mejor = max(mejor, m)
+            return mejor
+        tira = {k: _tira(k) for k in modelos}
+        tope = max(tira.values())
+        if tope >= 2 and 0 < sum(v == tope for v in tira.values()) < len(modelos):
+            modelos = [k for k in modelos if tira[k] == tope]
+    if len(modelos) > 1:
         # la palabra del modelo que dijo el cliente manda sobre las que coinciden por las condiciones: "Lenovo Legion 5"
         # con 16GB y 1TB es la Legion, no la IdeaPad Slim 5 que tambien tiene 16GB y 1TB
         propias = [w for w in B.n(nombrado_solo or "").split() if len(w) > 2 and not w.isdigit()

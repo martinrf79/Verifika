@@ -271,3 +271,10 @@ línea no trae nada propio, "la notebook que te pregunté primero", hereda las d
 Rejuego: en el grupo para arreglar cambia D035 en las tres corridas. RA1 mejora: ya no dice que el XM5 es el XM4, dice
 que el XM4 no lo tiene. RA2 y RA3 quedan iguales en lo que afirman; en RA2 las alternativas al XM4 pasan a ser las más
 baratas en vez de las que cancelan ruido. En el simulado arregla Y06. 76 tests pasan.
+
+## Vuelta 10, 12-dic: la vuelta 4 aplicada, modelos parecidos
+
+La vuelta 4 se había deshecho para no ensuciar el guardado. Con el pedido de Martín de probar el código sobre los 57
+casos, se aplica: entre varios modelos que nombra el cliente, gana el que tiene seguidas las palabras que dijo. Rejuego:
+0 turnos cambian en el grupo para arreglar; en el simulado, X05 pasa a decir que la 3070 no la tiene y a dar la Asus
+Dual RTX 4070 Super, sin las Ti Super. 76 tests pasan.
