@@ -412,7 +412,7 @@ def de_lo_ofrecido(linea, estado, filtros):
         # "si, sumalo": lo que le propusimos, con su cantidad
         return linea, {"linea": linea, "filtros": filtros, "aparte": [], "elegidos": [p["id"] for p in prop],
                        "opciones": [], "veredicto": None, "no_hay": [], "casi": [], "no_cumple": [], "de_ofrecido": True,
-                       "cantidades": {p["id"]: p["cantidad"] for p in prop}}
+                       "cantidades": {i: sum(p["cantidad"] for p in prop if p["id"] == i) for i in {p["id"] for p in prop}}}
     cands = [i for i in (estado.get("ultimos") or estado.get("ofrecidos") or []) if _clave(i) in B.FUENTE]
     if rubro not in ("cualquiera", None):
         cands = [i for i in cands if B.n(_clave(i)[0]) == B.n(rubro)]
@@ -923,25 +923,34 @@ def armar(form, estado=None):
                 if antes > 1:
                     cant = antes
             destino = linea.get("destino") or localidad
+            tramos = [(cant, destino)]
+            # "dale" a lo que le propusimos repartido por destinos: se anota como se propuso, cada parte a su destino;
+            # solo si la cantidad que acepta es la propuesta, si no, manda lo que dice ahora
+            prev = [p for p in propuesta_antes if p["id"] == i and p.get("destino")]
+            if pide and linea.get("de_lo_ofrecido") and not linea.get("destino") and prev \
+                    and cant == sum(p["cantidad"] for p in prev if p["id"] == i):
+                tramos = [(p["cantidad"], p["destino"]) for p in prev]
             if pide and (not eligio or r.get("no_cumple")):
-                propuestas.append({"id": i, "rubro": rub, "cantidad": cant, "destino": destino})
+                propuestas.extend([{"id": i, "rubro": rub, "cantidad": c, "destino": d} for c, d in tramos])
                 continue
-            renglones.append({"id": i, "cantidad": cant, "destino": destino})
+            renglones.extend([{"id": i, "cantidad": c, "destino": d} for c, d in tramos])
             if not pide:
-                consultado_por_destino.append({"id": i, "cantidad": cant, "destino": destino})
+                consultado_por_destino.extend([{"id": i, "cantidad": c, "destino": d} for c, d in tramos])
                 continue
             toco_pedido = True
             if linea.get("accion") == "cambiar":
                 estado["pedido"] = [p for p in estado["pedido"] if B.n(p["rubro"]) != B.n(rub)
                                     and B.n(p["rubro"]) != B.n(linea.get("rubro"))]
-            ya = next((p for p in estado["pedido"] if p["id"] == i and (p.get("destino") or "") in ("", destino)), None)
-            if ya:
-                ya["cantidad"] = cant
-                ya["destino"] = destino or ya.get("destino") or ""
-                ya["reservado"] = ya.get("reservado") or linea.get("accion") == "reservar"
-                continue
-            estado["pedido"].append({"id": i, "rubro": rub, "cantidad": cant, "destino": destino,
-                                     "reservado": linea.get("accion") == "reservar"})
+            for cant, destino in tramos:
+                ya = next((p for p in estado["pedido"] if p["id"] == i and (p.get("destino") or "") in ("", destino)),
+                          None)
+                if ya:
+                    ya["cantidad"] = cant
+                    ya["destino"] = destino or ya.get("destino") or ""
+                    ya["reservado"] = ya.get("reservado") or linea.get("accion") == "reservar"
+                    continue
+                estado["pedido"].append({"id": i, "rubro": rub, "cantidad": cant, "destino": destino,
+                                         "reservado": linea.get("accion") == "reservar"})
 
     nombradas = {(x.get("rubro"), x.get("destino")) for x in form.get("lineas") or [] if x.get("nombrado")}
     por_destinos = any(x.get("destino") for x in form.get("lineas") or [] if x.get("rubro") != "fuera")

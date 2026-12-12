@@ -314,3 +314,11 @@ simulado arregla Y10 t1. Pasan los 106 tests del banco, con 2 xfail que ya estab
 Queda abierto Y10 t2: el uso que vino de la memoria se cae porque la palabra "jueguitos" no está en el mensaje actual, y
 respaldada saca toda condición que no se ve en el mensaje. Tocar eso es cambiar una regla de la lectura que protege de
 inventos, así que queda para consultar.
+
+## Vuelta 8 aplicada, 12-dic: aceptar lo propuesto lo anota como se propuso
+
+Con el ok de Martín se aplicó el arreglo guardado de la vuelta 8: cuando el cliente dice que sí a lo que le propusimos
+repartido por destinos, se anota cada parte a su destino. Se regeneró solo el congelado V1 K21 t5, con su ok: el teclado
+ahora queda anotado a Concordia, como se le había propuesto. Rejuego: 5 turnos cambian, todos de K21 y por esa misma
+razón, ahora las cuentas separan Concordia de lo que no tiene destino. En el simulado arregla Y04: "dale, confirmame el
+total" deja el pedido por destinos con el envío. Pasan los 106 tests del banco. Con el modelo simulado, 54 de 57.
