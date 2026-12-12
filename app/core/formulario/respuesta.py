@@ -45,6 +45,15 @@ def armar(form, estado=None):
     previos = list(estado.get("ultimos") or [])  # lo mostrado el turno anterior: "de esos" se refiere a eso
     ofrecidos_antes = list(estado.get("ofrecidos") or [])
     propuesta_antes = list(estado.get("propuesta") or [])
+    # el mismo lugar escrito distinto, "concordia" y "Concordia", es un destino: una cuenta y un envio
+    canon = {}
+
+    def _canon(d):
+        if d and (B.n(d) not in canon or canon[B.n(d)].islower()):
+            canon[B.n(d)] = d
+        return canon[B.n(d)] if d else d
+    for x in estado["pedido"] + propuesta_antes:
+        _canon(x.get("destino"))
     # el destino suelto, "el envio va a Rosario", y si no, la localidad que dio el cliente
     localidad = form.get("destino") or (estado.get("cliente") or {}).get("localidad") or ""
     if form.get("destino"):
@@ -85,14 +94,14 @@ def armar(form, estado=None):
                             if B.n(p["rubro"]) in (B.n(rub), B.n(linea.get("rubro"))))
                 if antes > 1:
                     cant = antes
-            destino = linea.get("destino") or localidad
+            destino = _canon(linea.get("destino") or localidad)
             tramos = [(cant, destino)]
             # "dale" a lo que le propusimos repartido por destinos: se anota como se propuso, cada parte a su destino;
             # solo si la cantidad que acepta es la propuesta, si no, manda lo que dice ahora
             prev = [p for p in propuesta_antes if p["id"] == i and p.get("destino")]
             if pide and linea.get("de_lo_ofrecido") and not linea.get("destino") and prev \
                     and cant == sum(p["cantidad"] for p in prev if p["id"] == i):
-                tramos = [(p["cantidad"], p["destino"]) for p in prev]
+                tramos = [(p["cantidad"], _canon(p["destino"])) for p in prev]
             if pide and (not eligio or r.get("no_cumple")):
                 propuestas.extend([{"id": i, "rubro": rub, "cantidad": c, "destino": d} for c, d in tramos])
                 continue
@@ -425,6 +434,13 @@ def armar(form, estado=None):
     # la propuesta sigue hasta que el cliente la contesta o pide otra cosa: "y con mitad y mitad?" se calcula sobre lo
     # cotizado, y "mi nombre es Julio" o "total actualizado" no la borran
     sigue = not toco_pedido and (bool(form.get("pago") or form.get("tope")) or not form.get("lineas"))
+    # lo propuesto y no contestado sigue si el cliente suma cosas al mismo pedido, "el teclado va a Concordia" con
+    # destinos, pago o el total que anuncio: se agrega a la propuesta, no la reemplaza. Lo del mismo rubro, si
+    if (propuestas and propuesta_antes and not toco_pedido
+            and not any(x.get("accion") in ("quitar", "cambiar") for x in form.get("lineas") or [])
+            and (por_destinos or form.get("pago") or any(d.startswith("dijo ") for d in form.get("dudas") or []))):
+        rubros_turno = {B.n(p["rubro"]) for p in propuestas} | {B.n(x.get("rubro") or "") for x in form.get("lineas") or []}
+        propuestas = propuestas + [p for p in propuesta_antes if B.n(p["rubro"]) not in rubros_turno]
     estado["propuesta"] = propuestas or (propuesta_antes if sigue else [])
     for x in form.get("lineas") or []:  # lo que busco por rubro sigue valiendo: "que no sea Redragon" y "y mecanico?"
         if x.get("rubro") not in ("cualquiera", "fuera", None) and not x.get("nombrado") and x.get("accion") != "quitar":
@@ -434,11 +450,15 @@ def armar(form, estado=None):
         juntos = {}
         for p in propuestas:
             juntos.setdefault(p["id"], []).append(p)
+        varios_destinos = len({p.get("destino") or "" for p in propuestas}) > 1
+
         def _dicho(ps):
             f = _fila(ps[0]["id"])
             total = sum(p["cantidad"] for p in ps)
             if len({p.get("destino") or "" for p in ps}) < 2:
-                return f"{total} {f['marca']} {f['modelo']}"
+                # con varios destinos, cada cosa dice el suyo: sin el, el si del cliente no dice a donde va
+                d = ps[0].get("destino")
+                return f"{total} {f['marca']} {f['modelo']}" + (f" a {d}" if varios_destinos and d else "")
             return f"{total} {f['marca']} {f['modelo']}, " + ", ".join(
                 f"{p['cantidad']} a {p['destino'] or 'sin destino'}" for p in ps)
         preguntas.append("¿Te sumo al pedido " + " y ".join(_dicho(ps) for ps in juntos.values()) + "?")
@@ -482,13 +502,46 @@ def armar(form, estado=None):
                 f"el {p['porcentaje']} por ciento que ibas a pagar con {p['medio']}" for p in rechazados
                 if p.get("porcentaje")) + "?")
         elif pagos:
+            # "el 70 por transferencia" despues de "setenta treinta": completa el reparto que ya dijo, no lo reemplaza
+            falta, pct = [], [p.get("porcentaje") for p in pagos]
+            if all(pct) and sum(pct) < 100:
+                resto_viejo = [p for p in estado["pago"] if p.get("porcentaje") and p.get("medio") and p["porcentaje"]
+                               not in pct and B.n(p["medio"]) not in {B.n(q["medio"]) for q in pagos}]
+                resto_plan = list(estado.get("reparto") or [])
+                [resto_plan.remove(x) for x in pct if x in resto_plan]
+                if sum(pct) + sum(p["porcentaje"] for p in resto_viejo) == 100:
+                    pagos = pagos + resto_viejo
+                elif len(resto_plan) < len(estado.get("reparto") or []) and sum(pct) + sum(resto_plan) == 100:
+                    falta = resto_plan
             estado["pago"] = pagos
             partes_pago.append("Pago anotado: " + ", ".join(
-                f"{p['medio']}{' ' + str(p['porcentaje']) + ' por ciento' if p.get('porcentaje') else ''}" for p in pagos) + ".")
+                f"{p['medio']}{' ' + str(p['porcentaje']) + ' por ciento' if p.get('porcentaje') else ''}" for p in pagos) + "."
+                + (" " + _mayuscula(" y ".join(f"el {x} por ciento" for x in falta)) + " queda para cuando me digas con "
+                   "qué medio." if falta else ""))
         if no_acepta:
             partes_pago.append(f"{_mayuscula(', '.join(no_acepta))} no figura entre nuestros medios de pago.")
             form = {**form, "tienda": [*(form.get("tienda") or []), {"tema": "formas_pago", "puntual": ""}]}
         bloques.append({"tipo": "pago", "texto": " ".join(partes_pago)})
+    else:
+        pct = [p.get("porcentaje") for p in form.get("pago") or []]
+        if len(pct) > 1 and all(pct) and sum(pct) == 100:
+            estado["reparto"] = pct  # "setenta treinta" sin medios: el plan, para completarlo cuando diga con que
+    for p in estado["pedido"] + propuestas:
+        if p.get("destino"):
+            p["destino"] = _canon(p["destino"])
+    anotado = estado["pedido"] + estado["propuesta"]
+
+    def _duda_final(d):
+        """Las dudas que dependen del pedido entero, no solo de este mensaje: el total que anuncio y lo sin destino."""
+        m = re.match(r"dijo (\d+) cosas y nombro (\d+)$", d)
+        if m:
+            en_pedido = sum(p["cantidad"] for p in anotado)
+            if en_pedido > int(m.group(2)):
+                return None if en_pedido == int(m.group(1)) else f"dijo {m.group(1)} cosas y nombro {en_pedido}"
+        return d
+    form = {**form, "dudas": [x for x in (_duda_final(d) for d in form.get("dudas") or []) if x],
+            "_con_destino": sorted({B.n(p["rubro"]) for p in anotado if p.get("destino")}
+                                   - {B.n(p["rubro"]) for p in anotado if not p.get("destino")})}
     # las cuentas, con la misma funcion del banco: si el pedido cambio, sobre el pedido entero de la memoria
     del_pedido = [{"id": p["id"], "cantidad": p["cantidad"], "destino": p.get("destino") or ""} for p in estado["pedido"]]
     temas = {t.get("tema") for t in form.get("tienda") or []}
@@ -761,7 +814,7 @@ def _pregunta(duda, form):
     d = duda.strip()
     if d == "hay cosas sin destino":
         sin = sorted({x["rubro"] for x in form.get("lineas") or [] if x.get("rubro") != "fuera" and not x.get("destino")
-                      and not x.get("en_duda")})
+                      and not x.get("en_duda") and B.n(x["rubro"] or "") not in form.get("_con_destino", [])})
         return f"¿A dónde mando {', '.join(sin)}?" if sin else None
     if d.startswith("dijo "):
         return f"Me dijiste {d.split()[1]} artículos y conté {d.split()[-1]}: ¿me confirmás cuáles son?"
