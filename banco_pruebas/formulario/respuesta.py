@@ -1229,6 +1229,28 @@ def armar(form, estado=None):
             if r["casi"] and numerico:
                 t += " Lo más cercano: " + "; ".join(f"{_fila(i)['marca']} {_fila(i)['modelo']} a "
                                                      f"{_pesos(_fila(i)['precio'])}" for i in r["casi"]) + "."
+            elif not numerico and rubro not in ("cualquiera", None):
+                # un valor que no hay, "que no sea chino": lo que la ficha dice de esa columna en lo que si hay, para
+                # que vea por que no y decida; "no tengo" solo no le deja nada
+                del_rubro = [k for k in B.TODAS if B.n(k[0]) == B.n(rubro) and int(B.FUENTE[k].get("stock") or 0) > 0]
+                for c in linea.get("condiciones") or []:
+                    cm = c.get("campo")
+                    if cm in B.NUMEROS or cm not in COLUMNAS or cm in _IDENTIDAD or not del_rubro:
+                        continue
+                    if not any(B.n(x).startswith(B.n(cm).replace("_", " ")) or B.n(x).startswith(B.n(_rotulo(cm) or cm))
+                               for x in r["no_hay"]):
+                        continue  # solo la condicion que falto: "4k" no falto por las plataformas
+                    vals = list(dict.fromkeys(json.dumps(B.FUENTE[k].get(cm), ensure_ascii=False, default=str)
+                                              for k in del_rubro if B.FUENTE[k].get(cm) not in (None, "", [])))
+                    pedido_v = B.n(str(c.get("valor") or ""))
+                    if pedido_v and len(vals) > 1 and all(pedido_v in B.n(json.loads(v)) for v in vals):
+                        # "que no sea chino" y todos dicen China, cada uno con su texto: se dice eso, no los doce textos
+                        t += f" En todos los que tengo, la ficha de {_rotulo(cm) or cm} dice {c.get('valor')}."
+                    elif len(vals) == 1:
+                        t += f" En todos los que tengo, la ficha de {_rotulo(cm) or cm} dice: {_valor_legible(json.loads(vals[0]))}."
+                    elif 1 < len(vals) <= 4:
+                        t += (f" En lo que tengo, la ficha de {_rotulo(cm) or cm} dice: "
+                              + ", ".join(_valor_legible(json.loads(v)) for v in vals) + ".")
             partes.append(t)
         for i in r.get("no_alcanza") or []:
             partes.append(f"De {_fila(i)['marca']} {_fila(i)['modelo']}, a {_pesos(_fila(i)['precio'])}, hay "

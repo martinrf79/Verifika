@@ -460,3 +460,18 @@ Arreglo general en respuesta.py, dos partes:
 
 Rejuego de 508 turnos: 1 cambio, Z34, que dice "Tarjeta en 6 cuotas sí se puede. Efectivo no figura entre nuestros
 medios de pago." y pregunta con qué paga el 50 por ciento del efectivo. 109 tests pasan.
+
+## Vuelta 23, 12-dic: cuando un valor no está, qué dice la ficha de lo que sí hay
+
+Falla Z35: "un micrófono usb que no sea chino" contestaba solo "No tengo micrófono con origen que no sea china", sin
+decir que todos los que hay son fabricados en China.
+
+Arreglo general en respuesta.py: cuando falta un valor, no un número, se dice qué tiene esa columna en lo que hay del
+rubro con stock, solo para la condición que faltó. Si todos dicen lo pedido, "En todos los que tengo, la ficha de origen
+dice China." Si todos tienen el mismo valor, ese valor. Si hay hasta cuatro valores distintos, la lista.
+
+La primera versión miraba todas las condiciones y en D037, que no tenía 4K, agregaba las plataformas, que no venían al
+caso, y el guardián lo frenó. Con solo la condición que faltó pasa.
+
+Rejuego de 508 turnos: 2 cambios. Z35. C37 "tengo una notebook, que memoria ram le sirve?" agrega que todas las memorias
+que hay son para pc de escritorio. 109 tests pasan.
