@@ -38,6 +38,7 @@ def comparar(tienda="verifika_prod", muestras=5):
     print(f"  solo en el repo {len(solo_repo)}: {solo_repo[:muestras]}")
     print(f"  solo en Firestore {len(solo_fs)}: {solo_fs[:muestras]}")
     crudo, norm, ej = collections.Counter(), collections.Counter(), collections.defaultdict(list)
+    ids_norm = collections.defaultdict(list)
     faltan_campo = collections.Counter()
     for i in sorted(set(filas) & set(fs)):
         r, f = filas[i], fs[i]
@@ -53,10 +54,13 @@ def comparar(tienda="verifika_prod", muestras=5):
             if not _igual(n.get(c), f[c]):
                 norm[c] += 1
                 if len(ej[c]) < 2:
-                    ej[c].append((i, str(r[c])[:80], str(f[c])[:80]))
+                    ej[c].append((i, str(r[c])[-80:], str(f[c])[-80:]))
+                ids_norm[c].append(i)
     print(f"  columnas del csv que Firestore no tiene: {dict(faltan_campo)}")
     print(f"  campos distintos contra la fila cruda: {dict(crudo)}")
     print(f"  campos distintos contra la fila normalizada: {dict(norm)}")
+    for c, xs in ids_norm.items():
+        print(f"    {c}: {' '.join(xs)}")
     for c, xs in ej.items():
         for i, a, b in xs:
             print(f"    {c} {i}: repo {a!r} Firestore {b!r}")
