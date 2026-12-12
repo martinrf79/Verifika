@@ -640,6 +640,14 @@
     "sacame el router del pedido"
    ],
    "espero": "si no hay pedido, lo dice y no inventa uno"
+  },
+  "R01": {
+   "de": "charla real de Martín por WhatsApp, 12-dic 16:16 UTC, respondida por el flujo nuevo con la llave apagada; para comparar con el formulario, no para arreglar",
+   "turnos": [
+    "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos",
+    "El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia."
+   ],
+   "espero": "anota 7 artículos: Córdoba un auricular y un mouse; Concordia un teclado y un mouse; Posadas un auricular y dos memorias; el teclado de Concordia no se duplica; pago 70 por transferencia y 30 por otro medio; dice que la tienda no informa origen de las partes"
   }
  },
  "ampliado": "11-dic-2026, a pedido de Martin: los casos Y salen de preguntas complejas que ya estaban en el repo y que el loop no usa para arreglar: casetes de sonda del 25-ago, vara de guiones, guiones y charlas reales del examen. Se corto cada charla a sus primeros turnos para no pasar el tope de Luna.",
