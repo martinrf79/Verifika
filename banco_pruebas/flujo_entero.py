@@ -164,7 +164,7 @@ def main():
     import app.core.notificador as N
     from app.storage import firestore_client as fc
     from app.core.formulario import formulario as F
-    import ficha as FI
+    from app.core.formulario import ficha as FI
     import costo
 
     def gastado():

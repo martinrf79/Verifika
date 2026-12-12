@@ -36,6 +36,7 @@ def mundo(monkeypatch):
     monkeypatch.setattr(FT.fc, "save_conversation", save_conversation)
     monkeypatch.setattr(T.flujo, "responder", responder)
     monkeypatch.setattr(T.gs, "con_saludo_inicial", lambda texto, nombre: texto)
+    monkeypatch.setattr(get_settings(), "FORMULARIO_MOTOR", "viejo")  # estas pruebas son del formulario de antes
     return docs, llamados
 
 
@@ -90,6 +91,22 @@ def test_el_cerrojo_pone_en_fila_los_mensajes_del_mismo_cliente(mundo, monkeypat
     asyncio.run(dos())
     assert json.loads(mundo[0]["u1"]["formulario_estado"])["pedido"] == ["uno", "dos"]
     assert FT._CERROJOS == {}
+
+
+def test_con_la_ficha_la_charla_entera_queda_en_el_estado(mundo, monkeypatch):
+    from app.core.formulario import ficha as FI
+    monkeypatch.setattr(get_settings(), "FORMULARIO_USUARIOS", "*")
+    monkeypatch.setattr(get_settings(), "FORMULARIO_MOTOR", "ficha")
+    vistos = []
+
+    def turno(mensaje, estado):
+        vistos.append(estado)
+        charla = estado["charla"] + [["Cliente", mensaje], ["Tienda", "de la ficha"]]
+        return {"texto": "de la ficha", "estado": {"charla": charla, "ficha": {"lineas": []}}, "ficha": {"lineas": []}}
+    monkeypatch.setattr(FI, "turno", turno)
+    assert asyncio.run(_turno("u1", "hola")) == "de la ficha"
+    asyncio.run(_turno("u1", "y algo mas"))
+    assert vistos[0]["charla"] == [] and vistos[1]["charla"][:2] == [["Cliente", "hola"], ["Tienda", "de la ficha"]]
 
 
 def test_firestore_con_la_carga_del_repo_da_la_misma_tienda_que_el_banco(monkeypatch):

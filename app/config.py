@@ -54,6 +54,8 @@ class Settings(BaseModel):
     FLUJO_RAZONAMIENTO: str = os.getenv("FLUJO_RAZONAMIENTO", "low")
     # EL FORMULARIO, 12-dic: los clientes que contesta, separados por coma, "*" todos. Vacio, la llave apagada.
     FORMULARIO_USUARIOS: str = os.getenv("FORMULARIO_USUARIOS", "")
+    # 12-dic: quien contesta el turno del formulario. ficha, la ficha completa; viejo, la lectura y el armado de antes
+    FORMULARIO_MOTOR: str = os.getenv("FORMULARIO_MOTOR", "ficha")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
     # DEEPSEEK, el otro proveedor que se mide (27-sep-2026).
     DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")

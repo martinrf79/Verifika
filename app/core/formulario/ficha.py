@@ -13,8 +13,9 @@ El codigo hace tres cosas:
    huecos {PEDIDO} y {CUENTAS}. Si el texto del modelo trae un numero, un producto o no esta en voseo, se descarta y
    sale un texto armado por el codigo.
 
-Vive en el banco hasta que se pruebe por el flujo entero. Si anda, reemplaza a la lectura y el armado del formulario
-en app/, y lo viejo sale: el techo de lineas no sube. Se prueba con `/sonda FLUJO_ENTERO 1 FICHA proveedor=openai`.
+Probada por el flujo entero el 12-dic: 24 de 27 charlas en 3 vueltas antes del control de cantidades. Contesta el turno
+del formulario desde el 12-dic, con FORMULARIO_MOTOR=ficha; si falla, contesta la lectura vieja del formulario. Cuando
+ande en WhatsApp, la lectura y el armado viejos salen y el techo de lineas vuelve a bajar.
 """
 import json
 import os
@@ -102,6 +103,10 @@ ESQUEMA = {"type": "object", "additionalProperties": False, "properties": {
         "required": ["que", "palabras_del_cliente"]},
         "description": "lo que estaba en la ficha anterior y el cliente pidio sacar o cambiar, con su frase literal"},
     "total_anunciado": {"type": ["integer", "null"], "description": "si el cliente dijo cuantos articulos son en total"},
+    "cantidades_pedidas": {"type": "array", "items": {"type": "object", "additionalProperties": False, "properties": {
+        "rubro": {"type": "string"}, "cantidad": {"type": "integer"}}, "required": ["rubro", "cantidad"]},
+        "description": "cuantas unidades de cada rubro quiere el cliente en total, contadas de sus palabras y sus "
+                       "correcciones, una entrada por rubro"},
     "pago": {"type": "array", "items": {"type": "object", "additionalProperties": False, "properties": {
         "medio": {"type": ["string", "null"], "description": "transferencia, tarjeta, efectivo, mercado pago; null si "
                                                              "dijo el porcentaje pero no el medio"},
@@ -114,7 +119,7 @@ ESQUEMA = {"type": "object", "additionalProperties": False, "properties": {
     "texto": {"type": "string",
               "description": "la respuesta al cliente, corta, en voseo argentino, con los huecos {PEDIDO} y {CUENTAS} "
                              "donde van el pedido y las cuentas; sin numeros, sin precios, sin nombres de producto"}},
-    "required": ["lineas", "quitados", "total_anunciado", "pago", "nombre_cliente", "quiere_cerrar", "preguntas",
+    "required": ["lineas", "quitados", "total_anunciado", "cantidades_pedidas", "pago", "nombre_cliente", "quiere_cerrar", "preguntas",
                  "texto"]}
 
 SISTEMA = """Sos el vendedor de una tienda de tecnologia de Argentina que atiende por WhatsApp.
@@ -135,6 +140,8 @@ En cada turno lees la charla ENTERA y devolves la FICHA COMPLETA del pedido como
   cambia solo el teclado; lo demas queda donde estaba.
 - Si el cliente puso una condicion de origen, como menos partes chinas, elegi el mas barato entre los que no se fabrican
   en ese pais, y si no hay, el mas barato y avisalo en una pregunta. Si pide los mas baratos, el mas barato del rubro.
+- cantidades_pedidas: contá de las palabras del cliente cuantas unidades quiere de cada rubro. Las lineas de cada rubro
+  tienen que sumar exactamente eso: repartir en destinos nunca agrega unidades.
 - quitados: solo si el cliente pidio sacar o cambiar algo, con su frase literal. Nada se saca sin que lo pida.
 - pago: los porcentajes y medios que dijo. Si dijo un porcentaje sin medio, medio null.
 - preguntas: a lo sumo dos, solo lo que falta de verdad. Si el cliente pidio ordenar y todo esta claro, ninguna.
@@ -150,6 +157,7 @@ def _llamar(entrada):
     r = cli.responses.create(model=MODELO, instructions=SISTEMA, input=entrada, reasoning={"effort": ESFUERZO},
                              text={"format": {"type": "json_schema", "name": "ficha", "schema": ESQUEMA,
                                               "strict": True}})
+    del LLAMADAS[:-100]
     LLAMADAS.append({"modelo": MODELO, "entrada": r.usage.input_tokens, "salida": r.usage.output_tokens,
                      "seg": round(time.time() - t0, 1)})
     return json.loads(r.output_text)
@@ -165,6 +173,22 @@ def entrada(charla, ficha_anterior, mensaje):
 
 
 # ---------------------------------------------------------------- el control del codigo
+
+def descuadres(ficha):
+    """Lo que no cierra entre las lineas y lo que el cliente pidio: unidades por rubro y total anunciado."""
+    out = []
+    suma = {}
+    for l in ficha.get("lineas") or []:
+        suma[_raiz(l.get("rubro"))] = suma.get(_raiz(l.get("rubro")), 0) + int(l.get("cantidad") or 0)
+    for c in ficha.get("cantidades_pedidas") or []:
+        r = _raiz(c.get("rubro"))
+        if suma.get(r, 0) != int(c.get("cantidad") or 0):
+            out.append(f"{c['rubro']}: el cliente quiere {c['cantidad']} y las lineas suman {suma.get(r, 0)}")
+    total = sum(suma.values())
+    if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
+        out.append(f"el cliente dijo {ficha['total_anunciado']} articulos en total y las lineas suman {total}")
+    return out
+
 
 def controlar(ficha, anterior, mensaje):
     """Devuelve la ficha controlada y las preguntas que agrega el codigo."""
@@ -351,7 +375,13 @@ def turno(mensaje, estado=None, leer=None):
     estado = estado or {}
     charla = [tuple(x) for x in estado.get("charla") or []]
     anterior = estado.get("ficha") or {}
-    ficha = (leer or _llamar)(entrada(charla, anterior, mensaje))
+    pedido = entrada(charla, anterior, mensaje)
+    ficha = (leer or _llamar)(pedido)
+    malos = descuadres(ficha)
+    if malos:  # una sola revision: el modelo ve lo que no cierra y rehace la ficha
+        ficha = (leer or _llamar)(pedido + "\n<control>\nTu ficha anterior no cierra: " + "; ".join(malos)
+                                  + ". Volve a contar con las palabras del cliente y devolve la ficha completa corregida."
+                                  "\n</control>")
     ficha, extra = controlar(ficha, anterior, mensaje)
     texto = redactar(ficha, extra)
     charla = (charla + [("Cliente", mensaje), ("Tienda", texto)])[-TURNOS * 2:]

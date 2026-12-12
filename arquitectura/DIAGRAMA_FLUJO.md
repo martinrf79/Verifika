@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 671. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 692. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -12,9 +12,9 @@ Funciones y clases de nivel superior: 671. Entradas: `process_message`, `_declar
 flowchart LR
   C1["1 CANAL<br/>17 funciones"]
   C2["2 PUERTA<br/>3 funciones"]
-  C3["3 MEMORIA<br/>41 funciones"]
+  C3["3 MEMORIA<br/>43 funciones"]
   C4["4 CONTEXTO<br/>41 funciones"]
-  C5["5 DOS LLAMADAS<br/>56 funciones"]
+  C5["5 DOS LLAMADAS<br/>75 funciones"]
   C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
@@ -51,9 +51,9 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **0** INFRA | · |  |  | 11 |  |  | 2 |  | 2 |  | 1 |
 | **1** CANAL |  | · | 2 | 3 |  |  |  |  |  |  | 2 |
 | **2** PUERTA |  |  | · | 2 |  |  |  |  | 1 |  | 1 |
-| **3** MEMORIA | 1 |  |  | · |  | 1 | 3 | 1 |  | 1 | 3 |
+| **3** MEMORIA | 2 |  |  | · |  | 2 | 3 | 1 |  | 1 | 3 |
 | **4** CONTEXTO | 2 |  |  | 9 | · |  | 19 | 10 |  |  | 3 |
-| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 17 | 5 | 1 | 2 |  |
+| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 19 | 6 | 1 | 3 |  |
 | **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
@@ -98,7 +98,7 @@ Antes del turno: anti-jailbreak y la palabra de reset. 3 funciones, 66 lineas.
 
 ### 3 MEMORIA
 
-Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 41 funciones, 440 lineas.
+Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 43 funciones, 454 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -118,7 +118,9 @@ Cargar y guardar la charla: historial, memoria del agente, estado del pedido, fi
 | core.flujo.formulario_turno | `activo_para` | 3 | · | si |
 | core.flujo.formulario_turno | `cerrojo` | 11 | · | si |
 | core.flujo.formulario_turno | `_charla` | 2 | · | si |
-| core.flujo.formulario_turno | `responder` | 12 | · | si |
+| core.flujo.formulario_turno | `responder` | 14 | · | si |
+| core.flujo.formulario_turno | `_con_ficha` | 10 | · | si |
+| core.flujo.formulario_turno | `_charla_entera` | 2 | · | si |
 | core.flujo.formulario_turno | `guardar` | 6 | · | si |
 | core.flujo.turno | `procesar_turno` | 6 | 2 | si |
 | core.flujo.turno | `_turno` | 23 | · | si |
@@ -194,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 969 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 75 funciones, 1209 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -217,6 +219,25 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.consenso | `_mayoria` | 5 | · | si |
 | core.formulario.consenso | `_votar` | 40 | · | si |
 | core.formulario.consenso | `unir_casilla` | 103 | · | si |
+| core.formulario.ficha | `n` | 3 | · | si |
+| core.formulario.ficha | `_pesos` | 2 | · | si |
+| core.formulario.ficha | `_origen_corto` | 4 | · | si |
+| core.formulario.ficha | `catalogo_texto` | 17 | · | si |
+| core.formulario.ficha | `existe` | 3 | · | si |
+| core.formulario.ficha | `_nombre` | 3 | · | si |
+| core.formulario.ficha | `_precio` | 2 | · | si |
+| core.formulario.ficha | `_llamar` | 11 | · | si |
+| core.formulario.ficha | `entrada` | 7 | · | si |
+| core.formulario.ficha | `descuadres` | 14 | · | si |
+| core.formulario.ficha | `controlar` | 32 | · | si |
+| core.formulario.ficha | `_raiz` | 2 | · | si |
+| core.formulario.ficha | `_cuidar_destinos` | 36 | · | si |
+| core.formulario.ficha | `_cuantos` | 2 | · | si |
+| core.formulario.ficha | `bloque_pedido` | 16 | · | si |
+| core.formulario.ficha | `bloque_cuentas` | 41 | · | si |
+| core.formulario.ficha | `texto_valido` | 11 | · | si |
+| core.formulario.ficha | `redactar` | 18 | · | si |
+| core.formulario.ficha | `turno` | 16 | 3 | si |
 | core.formulario.formulario | `entrada` | 2 | · | si |
 | core.formulario.formulario | `_llamar` | 32 | · | si |
 | core.formulario.formulario | `_llamar_gemini` | 27 | · | si |
@@ -418,7 +439,7 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.flujo.tabla | `tabla` | 14 | · | si |
 | core.flujo.tabla | `ficha` | 5 | 5 | si |
 | core.formulario.buscador | `n` | 3 | 5,9 | si |
-| core.formulario.buscador | `ident` | 2 | 9 | ? |
+| core.formulario.buscador | `ident` | 2 | 5,9 | si |
 | core.formulario.buscador | `_columnas` | 18 | · | si |
 | core.formulario.buscador | `_vista` | 26 | · | si |
 | core.formulario.buscador | `vocabulario` | 5 | · | si |
@@ -464,7 +485,7 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.formulario.libre | `decidir` | 22 | · | ? |
 | core.formulario.libre | `decidir3` | 22 | · | ? |
 | core.formulario.libre | `resolver` | 15 | 9 | ? |
-| core.formulario.otras | `_valores` | 4 | 9 | si |
+| core.formulario.otras | `_valores` | 4 | 5,9 | si |
 | core.formulario.otras | `_envio_faq` | 2 | 9 | si |
 | core.formulario.otras | `cuentas` | 52 | 9 | si |
 | core.fuente_producto | `_norm` | 3 | · | si |
@@ -663,7 +684,7 @@ El pedido que vive en el codigo, la cuenta, el envio, el reparto del pago y el e
 | core.pago_split | `lleva_descuento` | 3 | · | si |
 | core.pago_split | `_money` | 2 | · | si |
 | core.pago_split | `descuento_de` | 13 | · | si |
-| core.pago_split | `calcular_split` | 48 | 6,9 | si |
+| core.pago_split | `calcular_split` | 48 | 5,6,9 | si |
 | core.pago_split | `render_split` | 16 | · | si |
 
 ### 8 COBRO
@@ -752,7 +773,7 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 6
 | core.formulario.respuesta | `armar` | 664 | · | si |
 | core.formulario.respuesta | `redactar` | 16 | 5 | si |
 | core.formulario.respuesta | `_bloque_cuentas` | 42 | · | si |
-| core.formulario.respuesta | `_envio` | 19 | · | si |
+| core.formulario.respuesta | `_envio` | 19 | 5 | si |
 | core.formulario.respuesta | `resumen` | 26 | · | si |
 | core.formulario.respuesta | `faq_texto` | 7 | · | si |
 | core.formulario.respuesta | `_pregunta` | 28 | · | si |
@@ -786,12 +807,12 @@ La prosa fija de la casa y las guardas de salida. 17 funciones, 208 lineas.
 
 ### 0 INFRA
 
-Configuracion, logs, administracion de la tienda y arranque. 19 funciones, 540 lineas.
+Configuracion, logs, administracion de la tienda y arranque. 19 funciones, 542 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
 | config | `_mensaje_de_la_fuente` | 7 | · | si |
-| config | `Settings` (clase) | 156 | · | si |
+| config | `Settings` (clase) | 158 | · | si |
 | config | `get_settings` | 2 | 3,4,5,6,8,9 | si |
 | logger | `_gcp_fields` | 10 | · | si |
 | logger | `setup_logging` | 16 | · | si |
@@ -828,7 +849,7 @@ Los campos de la variable `memoria` que tocan las funciones de `app/`, leidos de
 | `tope` | agente.presupuesto | - |
 | `vistos` | segunda.vistos_texto, turno.responder | turno.responder |
 
-## Sin alcance desde las entradas: 82 (11 con `-`, 71 con `?`)
+## Sin alcance desde las entradas: 81 (11 con `-`, 70 con `?`)
 
 Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revisan una por una antes de borrar.
 
@@ -837,7 +858,6 @@ Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revi
 | - | 3 | core.estado_venta | `set_current_estado` | 7 |
 | ? | 7 | core.flujo.agente | `calcular` | 10 |
 | ? | 7 | core.flujo.interprete | `datos` | 10 |
-| ? | 6 | core.formulario.buscador | `ident` | 2 |
 | ? | 6 | core.formulario.buscador | `_contiene` | 2 |
 | ? | 6 | core.formulario.buscador | `_cumple` | 34 |
 | ? | 6 | core.formulario.buscador | `cumple` | 5 |

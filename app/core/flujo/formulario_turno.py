@@ -55,13 +55,31 @@ async def responder(user_id, raw_message, tienda_id, conv, trace_id):
     try:
         from app.core.formulario import fuente
         fuente.DE_FIRESTORE = True  # los productos de Firestore; vale para la primera carga, la que arma el indice
-        from app.core.formulario import respuesta as R
         estado = json.loads(conv.get("formulario_estado") or "null")
+        if (get_settings().FORMULARIO_MOTOR or "ficha") == "ficha":
+            return await _con_ficha(raw_message, estado, conv, trace_id)
+        from app.core.formulario import respuesta as R
         res = await asyncio.to_thread(R.turno, raw_message, estado, None, _charla(conv.get("history") or []))
         return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
     except Exception as e:  # noqa: BLE001 — el cliente recibe la respuesta del flujo de respaldo
         log.error("formulario_error", trace_id=trace_id, user_id=user_id, error=str(e)[:300])
         return None
+
+
+async def _con_ficha(raw_message, estado, conv, trace_id):
+    """La ficha completa: la charla entera y el pedido entero rehecho cada turno. Una charla que venia del formulario
+    viejo arranca con su historial guardado."""
+    from app.core.formulario import ficha as FI
+    if not (estado or {}).get("charla"):
+        estado = {"charla": [list(x) for x in _charla_entera(conv.get("history") or [])], "ficha": {}}
+    res = await asyncio.to_thread(FI.turno, raw_message, estado)
+    log.info("ficha_turno", trace_id=trace_id, lineas=len(res["ficha"].get("lineas") or []),
+             llamada=FI.LLAMADAS[-1] if FI.LLAMADAS else None)
+    return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
+
+
+def _charla_entera(history):
+    return [("Cliente" if h.get("role") == "user" else "Tienda", h.get("content") or "") for h in history]
 
 
 def guardar(user_id, history, conv, tienda_id, estado, trace_id):
