@@ -398,3 +398,18 @@ condición de lo mostrado, el rejuego de los 464 turnos da 0 cambios. 109 tests 
 "Router: no está en tu pedido. Tu pedido está vacío."
 
 simulado.py suma la corrida 48922281748 de los casos Z y carga lo libre que esa corrida decidió.
+
+## Vuelta 18, 12-dic: la versión pegada al código y de cuáles habla "todas"
+
+Falla Z03: "la rtx 4060 y la 4060 ti" metía las 4060 Ti entre las 4060, y "Todas vienen con potencia 160 W" no decía
+de qué grupo hablaba.
+
+Arreglo general en respuesta.py, dos partes:
+- En identidad, lo que va después del código en el nombre del modelo es la versión: "4060 Ti", "980 PRO", "7600 XT".
+  Si el cliente no la dijo y hay modelos sin versión, se queda con esos. La línea que va antes del código, "Dual",
+  "Eagle", no cuenta, y la capacidad tampoco. No es una lista de palabras: es la posición en el nombre.
+- Cuando en el mismo mensaje hay más de un modelo nombrado con varias opciones, lo que es igual en todas empieza con
+  "Sobre RTX 4060," para que se sepa de cuáles.
+
+Rejuego de 508 turnos: 3 cambios. Z03 bien. P131 "samsung 980 de 1tb" ya no ofrece el 980 PRO. D035 agrega "Sobre
+Sony WH-1000XM4," a una comparación que ya estaba. 109 tests pasan.

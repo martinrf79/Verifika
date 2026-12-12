@@ -555,6 +555,19 @@ def identidad(nombrado, rubro, filtros, nombrado_solo=None, capacidades=()):
         if tope >= 2 and 0 < sum(v == tope for v in tira.values()) < len(modelos):
             modelos = [k for k in modelos if tira[k] == tope]
     if len(modelos) > 1:
+        # lo que va pegado despues del codigo es la version: "4060 Ti", "990 PRO", "7600 XT". Si el cliente no la dijo
+        # y hay modelos sin version, "la rtx 4060" es la 4060 y no la 4060 Ti. La linea va antes del codigo, "Dual",
+        # "Eagle", y no cuenta; la capacidad tampoco
+        dichas_v = set(B.n(nombrado_solo or nombrado).split()) | dichas
+
+        def _version(k):
+            ws = B.n(k[2]).split()
+            cods = [i for i, w in enumerate(ws) if any(ch.isdigit() for ch in w) and not _CAPACIDAD.match(w)]
+            return {w for w in ws[cods[-1] + 1:] if not _CAPACIDAD.match(w)} if cods else set()
+        sin_de_mas = [k for k in modelos if _version(k) <= dichas_v]
+        if sin_de_mas and len(sin_de_mas) < len(modelos):
+            modelos = sin_de_mas
+    if len(modelos) > 1:
         # la palabra del modelo que dijo el cliente manda sobre las que coinciden por las condiciones: "Lenovo Legion 5"
         # con 16GB y 1TB es la Legion, no la IdeaPad Slim 5 que tambien tiene 16GB y 1TB
         propias = [w for w in B.n(nombrado_solo or "").split() if len(w) > 2 and not w.isdigit()
@@ -1101,6 +1114,10 @@ def armar(form, estado=None):
                     partes.append(_mayuscula(_rotulo(campo) or "según la ficha") + ": " + "; ".join(
                         f"{_fila(i)['marca']} {_fila(i)['modelo']}, {_con_unidad(campo, _dato(i, campo))}"
                         for i in r["opciones"]) + ".")
+            varios = sum(1 for x in form.get("lineas") or [] if x.get("nombrado") and x.get("rubro") != "fuera") > 1
+            if partes and varios and linea.get("nombrado"):
+                # dos grupos de opciones en el mismo mensaje, "la 4060 y la 4060 ti": "todas" tiene que decir de cuales
+                partes[0] = f"Sobre {linea['nombrado']}, " + partes[0][:1].lower() + partes[0][1:]
         elif r["veredicto"] == "not_found" and not r["elegidos"]:
             t = f"{que}: ese modelo no lo tengo."
             if r["opciones"]:
