@@ -1,0 +1,77 @@
+charla del cliente terminado en 87, actualizada 2026-12-12 16:56:12.221000+00:00
+
+USER:
+Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos
+
+ASSISTANT:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Lo demás que pediste no figura en la ficha.
+
+Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.
+
+Eso no figura en la ficha. ¿De qué producto me preguntás?
+
+Cuentas: Córdoba capital: productos $66.000, envío $6.000; posadas: productos $57.500, envío $9.000; Concordia: productos $8.500, envío $6.000. Total de productos: $132.000. Total con envío: $153.000.
+
+¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a posadas y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia? Con «dos memorias», ¿te referís a memorias RAM o a almacenamiento externo? ¿Qué medios de pago querés usar para dividir el presupuesto 70/30?
+
+USER:
+70 transferencia, en realidad son 7 articulos el teclado va a concordia
+
+ASSISTANT:
+Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.
+
+Pago anotado: transferencia 70 por ciento.
+
+Cuentas: concordia: productos $12.000, envío $6.000. Total de productos: $12.000. Total con envío: $18.000.
+
+¿Te sumo al pedido 1 Genius KB-110X? ¿Qué teclado querés enviar a Concordia? No figura ningún teclado en el pedido ni entre los productos ofrecidos. ¿Me lo confirmás? Me dijiste 7 artículos y conté 0: ¿me confirmás cuáles son?
+
+ESTADO DEL FORMULARIO:
+{
+ "pedido": [],
+ "ofrecidos": [
+  "auriculares | Redragon | Zeus X",
+  "auriculares | Redragon | Pandora",
+  "auriculares | HyperX | Cloud Stinger 2",
+  "mouse | Genius | DX-110",
+  "mouse | Logitech | M170",
+  "mouse | Genius | NX-7000",
+  "teclado | Genius | KB-110X",
+  "teclado | Logitech | K120",
+  "teclado | Genius | Slimstar 130"
+ ],
+ "ultimos": [
+  "teclado | Genius | KB-110X",
+  "teclado | Logitech | K120",
+  "teclado | Genius | Slimstar 130"
+ ],
+ "pendiente": "¿Te sumo al pedido 1 Genius KB-110X? ¿Qué teclado querés enviar a Concordia? No figura ningún teclado en el pedido ni entre los productos ofrecidos. ¿Me lo confirmás? Me dijiste 7 artículos y conté 0: ¿me confirmás cuáles son?",
+ "tope": null,
+ "pago": [
+  {
+   "medio": "transferencia",
+   "porcentaje": 70
+  }
+ ],
+ "cliente": {},
+ "propuesta": [
+  {
+   "id": "teclado | Genius | KB-110X",
+   "rubro": "teclado",
+   "cantidad": 1,
+   "destino": "concordia"
+  }
+ ],
+ "pregunto": "",
+ "vigentes": {
+  "auriculares": [],
+  "mouse": [],
+  "teclado": []
+ },
+ "dichos": [
+  "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos",
+  "70 transferencia, en realidad son 7 articulos el teclado va a concordia"
+ ]
+}
