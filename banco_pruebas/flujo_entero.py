@@ -4,8 +4,8 @@ Cada charla entra por la misma puerta que un mensaje de WhatsApp despues de leer
 de app/main.py, con el mismo codigo, el modelo real, la Firestore real y la configuracion que tiene Cloud Run. Lo unico
 cambiado es el conector: en vez de mandar el mensaje a un telefono, lo guarda para leerlo aca. No se manda nada a nadie.
 
-Cada charla usa un cliente de prueba propio, `flujo_...`, y al terminar se borra su charla de Firestore con la misma
-palabra de reinicio del bot. Al final compara el pedido anotado con el esperado: por rubro, destino y cantidad.
+Cada charla usa un cliente de prueba propio, `flujo_...`. Los productos se leen de la Firestore real; la charla se
+guarda en memoria de la corrida, porque la cuenta de la sonda solo puede leer Firestore. Al final compara el pedido anotado con el esperado: por rubro, destino y cantidad.
 
 Corre en GitHub con la sonda: `/sonda FLUJO_ENTERO 3 proveedor=openai dolares=0.25`, el numero son las vueltas.
 """
@@ -146,6 +146,27 @@ def main():
         print("aviso al encargado: no se manda en la prueba")
         return True
     N.notificar_lead = _sin_aviso
+    # la cuenta de la sonda solo lee Firestore: las charlas de prueba se guardan aca, con la misma mezcla que set(merge)
+    charlas = {}
+
+    def _leer(user_id, tienda_id=None):
+        return json.loads(json.dumps(charlas.get(user_id, {})))
+
+    def _guardar(user_id, history, summary="", tienda_id=None, **campos):
+        d = charlas.setdefault(user_id, {})
+        d.update({"history": history, "summary": summary, **{k: v for k, v in campos.items() if v is not None}})
+    fc.get_conversation, fc.save_conversation = _leer, _guardar
+    fc.reset_conversation = lambda user_id, tienda_id=None: charlas.pop(user_id, None)
+    from app.core.formulario import respuesta as R
+    turno_real = R.turno
+
+    def _turno(*a, **k):
+        res = turno_real(*a, **k)
+        det = res.get("detalle") or {}
+        print("LECTURA: " + json.dumps({"formulario": res.get("formulario"), "cobertura": det.get("cobertura")},
+                                       ensure_ascii=False)[:3000])
+        return res
+    R.turno = _turno
     resultados = []
     for vuelta in range(1, vueltas + 1):
         for cid, turnos, esperado in CHARLAS:
