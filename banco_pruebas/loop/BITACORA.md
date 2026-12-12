@@ -447,3 +447,16 @@ que ya la diga el nombre del producto o del rubro, como "ram ddr5 32gb" en una m
 
 Rejuego de 508 turnos: 2 cambios. Z29 "Cumple lo que pediste: full hd". Z20 "Cumple lo que pediste: 750w", en una fuente
 de 750 W. 109 tests pasan.
+
+## Vuelta 22, 12-dic: un reparto de pago con una parte que no se puede
+
+Falla Z34: "mitad en efectivo y mitad con tarjeta en 6 cuotas" contestaba que ninguno de los dos figura, cuando las
+cuotas sí están, y después preguntaba con qué medio paga cada mitad, que ya lo había dicho.
+
+Arreglo general en respuesta.py, dos partes:
+- Lo que la tienda dice de pagos se lee de los dos temas, medios y cuotas, así "tarjeta en 6 cuotas" se reconoce.
+- Si en un reparto una parte no se puede, el reparto no se anota a medias: se dice qué sí y qué no, y se pregunta con
+  qué otro medio paga la parte que no va.
+
+Rejuego de 508 turnos: 1 cambio, Z34, que dice "Tarjeta en 6 cuotas sí se puede. Efectivo no figura entre nuestros
+medios de pago." y pregunta con qué paga el 50 por ciento del efectivo. 109 tests pasan.

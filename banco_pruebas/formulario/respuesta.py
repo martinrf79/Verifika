@@ -1331,18 +1331,28 @@ def armar(form, estado=None):
     if pagos:
         # un medio que la tienda no toma no se anota: se dice que no se toma y van los que si; anotarlo y decir que no
         # figura, en la misma respuesta, se contradice
-        texto_pagos = B.n(faq_texto(O._POR_TEMA["formas_pago"]))
+        # lo que la tienda dice de pagos esta en dos temas: los medios y las cuotas; "tarjeta en 6 cuotas" esta en el
+        # segundo
+        texto_pagos = B.n(" ".join(faq_texto(O._POR_TEMA[t]) for t in ("formas_pago", "cuotas") if O._POR_TEMA.get(t)))
         genericas = {"tarjeta", "credito", "debito", "pago", "pagos", "con", "por"}
         no_acepta = [p["medio"] for p in pagos
                      if not all(m in texto_pagos for m in B.n(p["medio"]).split() if len(m) > 3 and m not in genericas)]
+        rechazados = [p for p in pagos if p["medio"] in no_acepta]
         pagos = [p for p in pagos if p["medio"] not in no_acepta]
         partes_pago = []
-        if pagos:
+        if pagos and rechazados and any(p.get("porcentaje") for p in rechazados):
+            # "mitad en efectivo y mitad con tarjeta": si una parte no se puede, el reparto no se anota a medias; se dice
+            # que si y que no, y se pregunta con que paga la parte que no va
+            partes_pago.append(_mayuscula(", ".join(p["medio"] for p in pagos)) + " sí se puede.")
+            preguntas.append("¿Con qué otro medio pagás " + " y ".join(
+                f"el {p['porcentaje']} por ciento que ibas a pagar con {p['medio']}" for p in rechazados
+                if p.get("porcentaje")) + "?")
+        elif pagos:
             estado["pago"] = pagos
             partes_pago.append("Pago anotado: " + ", ".join(
                 f"{p['medio']}{' ' + str(p['porcentaje']) + ' por ciento' if p.get('porcentaje') else ''}" for p in pagos) + ".")
         if no_acepta:
-            partes_pago.append(f"{', '.join(no_acepta)} no figura entre nuestros medios de pago.")
+            partes_pago.append(f"{_mayuscula(', '.join(no_acepta))} no figura entre nuestros medios de pago.")
             form = {**form, "tienda": [*(form.get("tienda") or []), {"tema": "formas_pago", "puntual": ""}]}
         bloques.append({"tipo": "pago", "texto": " ".join(partes_pago)})
     # las cuentas, con la misma funcion del banco: si el pedido cambio, sobre el pedido entero de la memoria
