@@ -1175,6 +1175,10 @@ def armar(form, estado=None):
                                         ("" if x else ": no"))
                   for c, x in r.get("cumple") or [] if c not in _IDENTIDAD and c not in consultas
                   and not isinstance(x, dict)]
+            # la etiqueta de la tienda que pidio, "full hd", tambien se confirma: si no se dice, parece que no se sabe
+            ok += [", ".join(str(v) for v in (x if isinstance(x, list) else [x])) for c, x in r.get("cumple") or []
+                   if c == "etiqueta" and x and not all(set(B.n(str(v)).split()) <= set(B.n(f"{f['rubro']} {f['marca']} {f['modelo']}").split())
+                                                       for v in (x if isinstance(x, list) else [x]))]
             ok = [x.strip() for x in ok if x.strip()]
             # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
             if ok:

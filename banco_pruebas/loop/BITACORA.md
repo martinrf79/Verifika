@@ -435,3 +435,15 @@ que otra ya elegida, no repite el producto: toma el siguiente que cumple y dice 
 el más barato, lo explica: "Distinto del JBL Go 3, que ya es el más barato, es el que sigue."
 
 Rejuego de 508 turnos: 1 cambio, Z21, que ahora propone 1 JBL Go 3 y 1 Logitech Z207. 109 tests pasan.
+
+## Vuelta 21, 12-dic: la etiqueta pedida se confirma
+
+Falla Z29 t1: "quiero un webcam full hd". El código sí filtraba por la etiqueta "full hd", que tienen todas las webcams,
+pero no lo decía, y la redacción de Luna escribió "No tengo el dato de si alguna es Full HD". Lo que el código calla, la
+redacción lo puede contar como que no se sabe.
+
+Arreglo general en respuesta.py: la etiqueta de la tienda que el cliente pidió se suma a "Cumple lo que pediste", salvo
+que ya la diga el nombre del producto o del rubro, como "ram ddr5 32gb" en una memoria DDR5 de 32GB.
+
+Rejuego de 508 turnos: 2 cambios. Z29 "Cumple lo que pediste: full hd". Z20 "Cumple lo que pediste: 750w", en una fuente
+de 750 W. 109 tests pasan.
