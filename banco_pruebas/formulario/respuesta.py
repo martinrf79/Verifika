@@ -420,6 +420,13 @@ def de_lo_ofrecido(linea, estado, filtros):
         cands = lo_nombra(cands) or lo_nombra(estado.get("ofrecidos") or [])
         if not cands:
             return linea, None
+        if len(cands) > 1:
+            # entre lo mostrado se desempata igual que en toda la tienda: "la HP 245 G9 Core i5 16GB 512GB SSD" es la
+            # HP, no la Acer que comparte las palabras de la ficha
+            _, ids_ident = identidad(linea["nombrado"], rubro if rubro not in (None,) else "cualquiera", filtros)
+            mejor = [i for i in cands if _clave(i) in set(ids_ident or [])]
+            if mejor:
+                cands = mejor
     if not cands:
         return linea, None
     o = _orden(linea)

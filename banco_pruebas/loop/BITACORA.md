@@ -278,3 +278,10 @@ La vuelta 4 se había deshecho para no ensuciar el guardado. Con el pedido de Ma
 casos, se aplica: entre varios modelos que nombra el cliente, gana el que tiene seguidas las palabras que dijo. Rejuego:
 0 turnos cambian en el grupo para arreglar; en el simulado, X05 pasa a decir que la 3070 no la tiene y a dar la Asus
 Dual RTX 4070 Super, sin las Ti Super. 76 tests pasan.
+
+## Vuelta 11, 12-dic: lo nombrado entre lo mostrado se desempata como en toda la tienda
+
+"La HP 245 G9 gris" después de mostrar notebooks daba la HP y la Acer Aspire 5 como si fueran el mismo modelo, porque
+la elección entre lo ofrecido solo miraba si el nombre coincidía. Ahora, si coincide más de uno, se queda con los que
+elegiría la identidad en toda la tienda. Rejuego: 0 turnos cambian en el grupo para arreglar; en el simulado, Y13 t2 da
+el precio de la HP. 76 tests pasan.
