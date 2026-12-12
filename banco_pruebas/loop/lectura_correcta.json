@@ -621,5 +621,115 @@
    "direccion": null,
    "localidad": null
   }
+ },
+ "Z16|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "una 4060",
+    "que": "una 4060",
+    "accion": "consultar",
+    "rubro": "placa de video",
+    "nombrado": "4060",
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "uso",
+      "valor": "Gaming",
+      "niega": false,
+      "dicho": "para jugar al fortnite"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   },
+   {
+    "g": 2,
+    "pedazo": "una 4070",
+    "que": "una 4070",
+    "accion": "consultar",
+    "rubro": "placa de video",
+    "nombrado": "4070",
+    "de_lo_ofrecido": false,
+    "cantidad": 1,
+    "condiciones": [
+     {
+      "campo": "uso",
+      "valor": "Gaming",
+      "niega": false,
+      "dicho": "para jugar al fortnite"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
+ },
+ "Z33|1": {
+  "grupos": [
+   {
+    "g": 1,
+    "pedazo": "tres opciones de router wifi 6",
+    "que": "tres opciones de router wifi 6",
+    "accion": "listar",
+    "rubro": "router",
+    "nombrado": null,
+    "de_lo_ofrecido": false,
+    "cantidad": 3,
+    "condiciones": [
+     {
+      "campo": "wifi",
+      "valor": "WiFi 6",
+      "niega": false,
+      "dicho": "wifi 6"
+     }
+    ],
+    "orden": {
+     "campo": "",
+     "sentido": ""
+    },
+    "consulta": [],
+    "depende_de": null,
+    "si_cumple": null,
+    "sin_cubrir": []
+   }
+  ],
+  "total_anunciado": null,
+  "envios": [],
+  "tienda": [],
+  "tope": null,
+  "pago": [],
+  "dudas": [],
+  "resumen": false,
+  "cliente": {
+   "nombre": null,
+   "direccion": null,
+   "localidad": null
+  }
  }
 }

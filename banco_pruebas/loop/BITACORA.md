@@ -491,3 +491,24 @@ Se midieron juntos en un rejuego, pero son cuatro cambios separados, cada uno ge
 
 Rejuego de 508 turnos: 8 cambios. Los cuatro de arriba. D013, D015 y X01 ahora dicen la garantía o lo que trae la caja
 una sola vez cuando es igual en todas, en vez de repetirlo por producto. 109 tests pasan.
+
+## Cierre del 12-dic: las 10 fallas del código y la latencia
+
+Las 10 fallas del código de los casos Z quedaron corregidas con el modelo simulado: Z36, Z03, Z07, Z21, Z29, Z34, Z35 y
+los tres a medias Z04, Z10 y Z27, en las vueltas 17 a 24. Cada vuelta pasó el rejuego de todo lo grabado sin romper un
+caso bueno y los 109 tests.
+
+Las tres del modelo, con la lectura correcta escrita a mano en lectura_correcta.json:
+- Z33 sale bien: tres routers WiFi 6.
+- Z16 sale a medias: ahora separa la 4060 de la 4070 y elige la 4070 común, pero no compara datos para jugar.
+- Z06 no se arregla desde el código: lo libre solo puede decir qué productos cumplen con cita, no cuáles no cumplen. La
+  ficha de la Brother HL-1212W dice "laser monocromatica" y ninguna dice que imprima a color.
+
+Latencia por turno, de las tres corridas de Luna ya grabadas, sin gasto nuevo:
+- 48880586428, 22 turnos: mediana 3,1 s, 9 de cada 10 en 4,9 s o menos, máximo 7,8 s.
+- 48899102747, 80 turnos: mediana 4,1 s, 9 de cada 10 en 6,9 s o menos, máximo 11,8 s.
+- 48922281748, 44 turnos: mediana 4,5 s, 9 de cada 10 en 7 s o menos, máximo 11,9 s.
+- De eso, la lectura, la más lenta de las tres en paralelo, tiene mediana 2,8 s y la redacción 1,2 s.
+- El código solo, sin modelo, hace los 146 turnos del simulado en 2,6 s: unos 17 milisegundos por turno.
+
+Gasto: nada nuevo de Luna ni de Gemini en esta tanda. Luna sigue en 1,22 de 2 dólares.
