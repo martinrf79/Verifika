@@ -396,6 +396,11 @@ def catalogo(linea, filtros):
     return {"tipo": "catalogo", "texto": t, "ids": [B.ident(k) for k in ks[:n_ver]]}, pregunta
 
 
+# una cantidad dicha: un numero, "dos", "un par", "todas", "uno"; "el de recien" o "los mouse" no dicen cuantos
+_DICE_CANTIDAD = re.compile(r"\b(\d+|un|una|uno|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|"
+                            r"docena|par|todas|todos|ambos|ambas|ambas|cada)\b")
+
+
 def de_lo_ofrecido(linea, estado, filtros):
     """"De las que mencionaste, la mas economica": se elige entre lo que se le mostro en el ultimo turno, no en toda la
     tienda. Devuelve la linea a buscar y, si se pudo elegir, el resultado; None si no hay nada ofrecido."""
@@ -907,6 +912,14 @@ def armar(form, estado=None):
             cant = (r.get("cantidades") or {}).get(i) or (1 if linea.get("rubro") == "cualquiera" else None) \
                 or linea.get("cantidad") or 1
             rub = _clave(i)[0]
+            if linea.get("accion") == "cambiar" and not r.get("cantidades") and (linea.get("cantidad") or 1) == 1 \
+                    and not _DICE_CANTIDAD.search(B.n(linea.get("que") or "")):
+                # "el de recien que sea negro" con dos en el pedido: cambia el modelo, no la cantidad. La lectura
+                # anota 1 cuando no se dijo cuantos; si no se dijo, quedan los que habia
+                antes = sum(p["cantidad"] for p in estado["pedido"]
+                            if B.n(p["rubro"]) in (B.n(rub), B.n(linea.get("rubro"))))
+                if antes > 1:
+                    cant = antes
             destino = linea.get("destino") or localidad
             if pide and (not eligio or r.get("no_cumple")):
                 propuestas.append({"id": i, "rubro": rub, "cantidad": cant, "destino": destino})

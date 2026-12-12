@@ -285,3 +285,13 @@ Dual RTX 4070 Super, sin las Ti Super. 76 tests pasan.
 la elección entre lo ofrecido solo miraba si el nombre coincidía. Ahora, si coincide más de uno, se queda con los que
 elegiría la identidad en toda la tienda. Rejuego: 0 turnos cambian en el grupo para arreglar; en el simulado, Y13 t2 da
 el precio de la HP. 76 tests pasan.
+
+## Vuelta 12, 12-dic: cambiar sin decir cuántos conserva la cantidad
+
+La lectura anota cantidad 1 cuando el cliente no dice cuántos, y el código no podía distinguir "1" de "no dijo". "El de
+recién que sea negro" con dos mouse en el pedido dejaba uno. Ahora, en un cambio, si lo pedido no trae ninguna palabra
+de cantidad, ni número ni "dos", "un par", "todas", "uno", quedan los que había en el pedido de ese rubro. Rejuego: 0
+turnos cambian en el grupo para arreglar; en el simulado, Y01 t4 queda con dos Logitech M170. 76 tests pasan.
+
+No arregla K16 t2, "dejame solo los mouse" después de consultar dos: ahí no es un cambio y la cantidad consultada no se
+guarda en la memoria. Queda anotado como pendiente.
