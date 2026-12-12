@@ -1,0 +1,2265 @@
+{
+ "proveedor": "openai",
+ "modelo": "gpt-6-luna",
+ "esfuerzo": "low",
+ "dolares": 0.0153,
+ "turnos": [
+  {
+   "caso": "R01",
+   "turno": 1,
+   "cliente": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos",
+   "memoria": "",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos auriculares",
+       "que": "dos auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "dos mouse",
+       "que": "dos mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "dos memorias",
+       "que": "dos memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 4,
+       "pedazo": "un teclado",
+       "que": "un teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Un auricular y un mouse será envío a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un auricular y un mouse será envío a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un teclado y un mouse será envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 4,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un teclado y un mouse será envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Los otros dos artículos serán con envío a posadas",
+       "destino": "posadas",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "",
+       "porcentaje": 70
+      },
+      {
+       "medio": "",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Con «dos memorias» te referís a memorias RAM?",
+      "Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+      "¿Cuáles son los dos artículos que querés enviar a Posadas?",
+      "¿Qué medios de pago querés usar para dividir el pago en 70/30?"
+     ],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos auriculares",
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 2,
+       "pedazo": "dos mouse",
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 3,
+       "pedazo": "dos memorias",
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      },
+      {
+       "g": 4,
+       "pedazo": "un teclado",
+       "que": "un teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ]
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Un auricular",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un mouse será envío a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un teclado",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 4,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "un mouse será envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Los otros dos artículos serán con envío a posadas",
+       "destino": "posadas",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 3,
+       "cuantos": 2
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "",
+       "porcentaje": 70
+      },
+      {
+       "medio": "",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Cuando dices «los otros dos artículos» te refieres a dos memorias para Posadas, o a los artículos que quedan sin destino?",
+      "¿Qué medio de pago corresponde a cada porcentaje del 70/30?"
+     ],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "dos auriculares",
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true,
+         "dicho": "las menos partes chinas posibles"
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "dos mouse",
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true,
+         "dicho": "las menos partes chinas posibles"
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "dos memorias",
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "de_lo_ofrecido": false,
+       "cantidad": 2,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true,
+         "dicho": "las menos partes chinas posibles"
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": null,
+     "envios": [
+      {
+       "pedazo": "Un auricular y un mouse será envío a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un auricular y un mouse será envío a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Un teclado y un mouse será envío a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "Los otros dos artículos serán con envío a posadas",
+       "destino": "posadas",
+       "como": "el_resto",
+       "lugares": [],
+       "g": null,
+       "cuantos": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "no especificado",
+       "porcentaje": 70
+      },
+      {
+       "medio": "no especificado",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Con «un teclado» quisiste agregar un teclado al pedido, o solo indicar un envío?",
+      "¿A qué medios de pago corresponden los porcentajes 70 y 30?"
+     ],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "dos auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "dos auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "dos mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "dos mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "dos memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 5,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "un teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "",
+       "porcentaje": 70
+      },
+      {
+       "medio": "",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Con «dos memorias» te referís a memorias RAM?",
+      "Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+      "¿Cuáles son los dos artículos que querés enviar a Posadas?",
+      "¿Qué medios de pago querés usar para dividir el pago en 70/30?"
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 5,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "un teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": null,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [
+        "precio"
+       ],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [
+        "que lleven las menos partes chinas posibles"
+       ],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "",
+       "porcentaje": 70
+      },
+      {
+       "medio": "",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Cuando dices «los otros dos artículos» te refieres a dos memorias para Posadas, o a los artículos que quedan sin destino?",
+      "¿Qué medio de pago corresponde a cada porcentaje del 70/30?",
+      "hay cosas sin destino"
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "auriculares",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "mouse",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "memorias",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": null,
+       "condiciones": [
+        {
+         "campo": "origen",
+         "valor": "China",
+         "niega": true
+        }
+       ],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": false,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": "posadas"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "no especificado",
+       "porcentaje": 70
+      },
+      {
+       "medio": "no especificado",
+       "porcentaje": 30
+      }
+     ],
+     "dudas": [
+      "¿Con «un teclado» quisiste agregar un teclado al pedido, o solo indicar un envío?",
+      "¿A qué medios de pago corresponden los porcentajes 70 y 30?"
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": false,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "dos auriculares",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Córdoba capital"
+     },
+     {
+      "que": "dos auriculares",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "posadas"
+     },
+     {
+      "que": "dos mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Córdoba capital"
+     },
+     {
+      "que": "dos mouse",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "dos memorias",
+      "accion": "pedir",
+      "rubro": "memoria ram",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 5,
+      "cantidad": 2,
+      "opciones": null,
+      "destino": "posadas"
+     },
+     {
+      "que": "un teclado",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": null,
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [
+       "precio"
+      ],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": false,
+      "sin_cubrir": [
+       "que lleven las menos partes chinas posibles"
+      ],
+      "n": 6,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     }
+    ],
+    "tienda": [],
+    "tope": null,
+    "pago": [
+     {
+      "medio": "",
+      "porcentaje": 70
+     },
+     {
+      "medio": "",
+      "porcentaje": 30
+     }
+    ],
+    "dudas": [
+     "¿Con «dos memorias» te referís a memorias RAM?",
+     "Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+     "¿Cuáles son los dos artículos que querés enviar a Posadas?",
+     "¿Qué medios de pago querés usar para dividir el pago en 70/30?"
+    ],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 1,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 3,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "memoria ram",
+     "n": 5,
+     "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 8GB"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 6,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500. Lo demás que pediste no figura en la ficha.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: Córdoba capital: productos $66.000, envío $6.000; posadas: productos $126.500, envío $9.000; Concordia: productos $20.500, envío $6.000. Total de productos: $213.000. Total con envío: $234.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Córdoba capital"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "posadas"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Córdoba capital"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Concordia"
+       },
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 2,
+        "subtotal": 69000,
+        "destino": "posadas"
+       },
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "Concordia"
+       }
+      ],
+      "subtotal_por_destino": {
+       "Córdoba capital": 66000,
+       "posadas": 126500,
+       "Concordia": 20500
+      },
+      "envio_por_destino": {
+       "Córdoba capital": 6000,
+       "posadas": 9000,
+       "Concordia": 6000
+      },
+      "total_productos": 213000,
+      "total_con_envios_fijos": 234000,
+      "errores": []
+     }
+    }
+   ],
+   "pregunta": "¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a posadas y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia y 2 Kingston Fury Beast DDR4 3200 8GB y 1 Genius KB-110X? ¿Con «dos memorias» te referís a memorias RAM? Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+   "texto": "Auriculares: Redragon Zeus X: $57.500 c/u. También: Redragon Pandora a $62.500; HyperX Cloud Stinger 2 a $70.000. Lo demás que pediste no figura en la ficha.\n\nMouse: Genius DX-110: $8.500 c/u. También: Logitech M170 a $12.000; Genius NX-7000 a $14.000.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u. También: Patriot Viper DDR4 3200 8GB a $38.500; Kingston Fury Beast DDR4 3200 16GB a $41.000.\n\nTeclado: Genius KB-110X: $12.000 c/u. También: Logitech K120 a $14.500; Genius Slimstar 130 a $16.500.\n\nCuentas: Córdoba capital: productos $66.000, envío $6.000; posadas: productos $126.500, envío $9.000; Concordia: productos $20.500, envío $6.000. Total de productos: $213.000. Total con envío: $234.000.\n\n¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a posadas y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia y 2 Kingston Fury Beast DDR4 3200 8GB y 1 Genius KB-110X? ¿Con «dos memorias» te referís a memorias RAM? Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+   "pedido": [],
+   "pendiente": "¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a posadas y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia y 2 Kingston Fury Beast DDR4 3200 8GB y 1 Genius KB-110X? ¿Con «dos memorias» te referís a memorias RAM? Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?",
+   "llamadas": [
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20227,
+     "salida": 1111,
+     "seg": 8.7,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20227,
+     "salida": 1181,
+     "seg": 8.7,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20227,
+     "salida": 1199,
+     "seg": 9.1,
+     "modo": "esquema"
+    }
+   ],
+   "texto_armado": null,
+   "redaccion": null
+  },
+  {
+   "caso": "R01",
+   "turno": 2,
+   "cliente": "El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia.",
+   "memoria": "<estado_de_la_charla>\nPedido anotado: nada\nOfrecido, con numero: 1) mouse | Logitech | M170; 2) mouse | Genius | NX-7000; 3) memoria ram | Kingston | Fury Beast DDR4 3200 8GB; 4) memoria ram | Patriot | Viper DDR4 3200 8GB; 5) memoria ram | Kingston | Fury Beast DDR4 3200 16GB; 6) teclado | Genius | KB-110X; 7) teclado | Logitech | K120; 8) teclado | Genius | Slimstar 130\nLo ultimo que le mostramos: auriculares | Redragon | Zeus X; auriculares | Redragon | Pandora; auriculares | HyperX | Cloud Stinger 2; mouse | Genius | DX-110; mouse | Logitech | M170; mouse | Genius | NX-7000; memoria ram | Kingston | Fury Beast DDR4 3200 8GB; memoria ram | Patriot | Viper DDR4 3200 8GB; memoria ram | Kingston | Fury Beast DDR4 3200 16GB; teclado | Genius | KB-110X; teclado | Logitech | K120; teclado | Genius | Slimstar 130\nPregunta que le hicimos y espera respuesta: ¿Te sumo al pedido 2 Redragon Zeus X, 1 a Córdoba capital, 1 a posadas y 2 Genius DX-110, 1 a Córdoba capital, 1 a Concordia y 2 Kingston Fury Beast DDR4 3200 8GB y 1 Genius KB-110X? ¿Con «dos memorias» te referís a memorias RAM? Mencionás un teclado para el envío a Concordia, aunque no lo incluiste en la lista inicial. ¿Querés agregarlo?\nDatos del cliente: no dio\nLo que pregunto el cliente en el turno anterior: auriculares: precio; auriculares: precio; mouse: precio; mouse: precio; memoria ram: precio; teclado: precio\nCondiciones vigentes por rubro: ninguna\nTope: no dijo\n</estado_de_la_charla>\n",
+   "lecturas": [
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "El teclado",
+       "que": "teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "Genius KB-110X",
+       "de_lo_ofrecido": true,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "el teclado va tambien a concordia",
+       "destino": "concordia",
+       "como": "grupo_entero",
+       "lugares": [],
+       "g": 1,
+       "cuantos": null
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "2 Redragon Zeus X",
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Redragon Zeus X",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "2 Genius DX-110",
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "Genius DX-110",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "2 Kingston Fury Beast DDR4 3200 8GB",
+       "que": "Kingston Fury Beast DDR4 3200 8GB",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": "Kingston Fury Beast DDR4 3200 8GB",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 4,
+       "pedazo": "El teclado va tambien a concordia",
+       "que": "Genius KB-110X",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "Genius KB-110X",
+       "de_lo_ofrecido": true,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "1 a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a posadas",
+       "destino": "posadas",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "El teclado va tambien a concordia",
+       "destino": "concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 4,
+       "cuantos": 1
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    },
+    {
+     "grupos": [
+      {
+       "g": 1,
+       "pedazo": "El 70 transferencia",
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Zeus X",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 2,
+       "pedazo": "El 70 transferencia",
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "DX-110",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 3,
+       "pedazo": "El 70 transferencia",
+       "que": "Kingston Fury Beast DDR4 3200 8GB",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": "Fury Beast DDR4 3200 8GB",
+       "de_lo_ofrecido": true,
+       "cantidad": 2,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      },
+      {
+       "g": 4,
+       "pedazo": "el teclado va tambien a concordia",
+       "que": "el teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "KB-110X",
+       "de_lo_ofrecido": true,
+       "cantidad": 1,
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "sin_cubrir": []
+      }
+     ],
+     "total_anunciado": 7,
+     "envios": [
+      {
+       "pedazo": "1 a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a posadas",
+       "destino": "posadas",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 1,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a Córdoba capital",
+       "destino": "Córdoba capital",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 2,
+       "cuantos": 1
+      },
+      {
+       "pedazo": "1 Genius KB-110X a Concordia",
+       "destino": "Concordia",
+       "como": "del_grupo",
+       "lugares": [],
+       "g": 4,
+       "cuantos": 1
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     }
+    }
+   ],
+   "cobertura": [
+    [],
+    [],
+    []
+   ],
+   "formularios": [
+    {
+     "lineas": [
+      {
+       "que": "teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "Genius KB-110X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "concordia"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [
+      "dijo 7 cosas y nombro 1"
+     ],
+     "pedazos_que_no_estan": [],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Redragon Zeus X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Redragon Zeus X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "Genius DX-110",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "Genius DX-110",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "Kingston Fury Beast DDR4 3200 8GB",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": "Kingston Fury Beast DDR4 3200 8GB",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "capacidades": [
+        "8gb"
+       ],
+       "n": 5,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "Genius KB-110X",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "Genius KB-110X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "concordia"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [
+      "hay cosas sin destino"
+     ],
+     "pedazos_que_no_estan": [
+      "2 Redragon Zeus X",
+      "2 Genius DX-110",
+      "2 Kingston Fury Beast DDR4 3200 8GB",
+      "1 a Córdoba capital",
+      "1 a posadas",
+      "1 a Córdoba capital",
+      "1 a Concordia"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    },
+    {
+     "lineas": [
+      {
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Zeus X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 1,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "Redragon Zeus X",
+       "accion": "pedir",
+       "rubro": "auriculares",
+       "nombrado": "Zeus X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 2,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "posadas"
+      },
+      {
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "DX-110",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 3,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Córdoba capital"
+      },
+      {
+       "que": "Genius DX-110",
+       "accion": "pedir",
+       "rubro": "mouse",
+       "nombrado": "DX-110",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 4,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      },
+      {
+       "que": "Kingston Fury Beast DDR4 3200 8GB",
+       "accion": "pedir",
+       "rubro": "memoria ram",
+       "nombrado": "Fury Beast DDR4 3200 8GB",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 5,
+       "cantidad": 2,
+       "opciones": null,
+       "destino": null
+      },
+      {
+       "que": "el teclado",
+       "accion": "pedir",
+       "rubro": "teclado",
+       "nombrado": "KB-110X",
+       "condiciones": [],
+       "orden": {
+        "campo": "",
+        "sentido": ""
+       },
+       "consulta": [],
+       "depende_de": null,
+       "si_cumple": null,
+       "de_lo_ofrecido": true,
+       "sin_cubrir": [],
+       "n": 6,
+       "cantidad": 1,
+       "opciones": null,
+       "destino": "Concordia"
+      }
+     ],
+     "tienda": [],
+     "tope": null,
+     "pago": [
+      {
+       "medio": "transferencia",
+       "porcentaje": 70
+      }
+     ],
+     "dudas": [
+      "hay cosas sin destino"
+     ],
+     "pedazos_que_no_estan": [
+      "1 a Córdoba capital",
+      "1 a posadas",
+      "1 a Córdoba capital",
+      "1 a Concordia",
+      "1 Genius KB-110X a Concordia"
+     ],
+     "condiciones_sin_respaldo": [],
+     "resumen": false,
+     "cliente": {
+      "nombre": null,
+      "direccion": null,
+      "localidad": null
+     },
+     "destino": null
+    }
+   ],
+   "acuerdo": false,
+   "formulario": {
+    "lineas": [
+     {
+      "que": "teclado",
+      "accion": "pedir",
+      "rubro": "teclado",
+      "nombrado": "Genius KB-110X",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "concordia"
+     },
+     {
+      "que": "Redragon Zeus X",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": "Redragon Zeus X",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "n": 1,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Córdoba capital"
+     },
+     {
+      "que": "Redragon Zeus X",
+      "accion": "pedir",
+      "rubro": "auriculares",
+      "nombrado": "Redragon Zeus X",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "n": 2,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "posadas"
+     },
+     {
+      "que": "Genius DX-110",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": "Genius DX-110",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "n": 3,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Córdoba capital"
+     },
+     {
+      "que": "Genius DX-110",
+      "accion": "pedir",
+      "rubro": "mouse",
+      "nombrado": "Genius DX-110",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "n": 4,
+      "cantidad": 1,
+      "opciones": null,
+      "destino": "Concordia"
+     },
+     {
+      "que": "Kingston Fury Beast DDR4 3200 8GB",
+      "accion": "pedir",
+      "rubro": "memoria ram",
+      "nombrado": "Kingston Fury Beast DDR4 3200 8GB",
+      "condiciones": [],
+      "orden": {
+       "campo": "",
+       "sentido": ""
+      },
+      "consulta": [],
+      "depende_de": null,
+      "si_cumple": null,
+      "de_lo_ofrecido": true,
+      "sin_cubrir": [],
+      "capacidades": [
+       "8gb"
+      ],
+      "n": 5,
+      "cantidad": 2,
+      "opciones": null,
+      "destino": null
+     }
+    ],
+    "tienda": [],
+    "tope": null,
+    "pago": [
+     {
+      "medio": "transferencia",
+      "porcentaje": 70
+     }
+    ],
+    "dudas": [
+     "dijo 7 cosas y nombro 1"
+    ],
+    "resumen": false,
+    "cliente": {},
+    "destino": null
+   },
+   "bloques": [
+    {
+     "tipo": "producto",
+     "rubro": "teclado",
+     "n": 1,
+     "texto": "Teclado: Genius KB-110X: $12.000 c/u.",
+     "elegidos": [
+      "teclado | Genius | KB-110X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "auriculares",
+     "n": 1,
+     "texto": "Auriculares: Redragon Zeus X: $57.500 c/u.",
+     "elegidos": [
+      "auriculares | Redragon | Zeus X"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "mouse",
+     "n": 3,
+     "texto": "Mouse: Genius DX-110: $8.500 c/u.",
+     "elegidos": [
+      "mouse | Genius | DX-110"
+     ]
+    },
+    {
+     "tipo": "producto",
+     "rubro": "memoria ram",
+     "n": 5,
+     "texto": "Memoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u.",
+     "elegidos": [
+      "memoria ram | Kingston | Fury Beast DDR4 3200 8GB"
+     ]
+    },
+    {
+     "tipo": "pago",
+     "texto": "Pago anotado: transferencia 70 por ciento."
+    },
+    {
+     "tipo": "cuentas",
+     "texto": "Cuentas: concordia: productos $12.000, envío $6.000; Córdoba capital: productos $66.000, envío $6.000; posadas: productos $126.500, envío $9.000; Concordia: productos $8.500, envío $6.000. Total de productos: $213.000. Total con envío: $240.000.",
+     "cuentas": {
+      "renglones": [
+       {
+        "id": "teclado | Genius | KB-110X",
+        "cantidad": 1,
+        "subtotal": 12000,
+        "destino": "concordia"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "Córdoba capital"
+       },
+       {
+        "id": "auriculares | Redragon | Zeus X",
+        "cantidad": 1,
+        "subtotal": 57500,
+        "destino": "posadas"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Córdoba capital"
+       },
+       {
+        "id": "mouse | Genius | DX-110",
+        "cantidad": 1,
+        "subtotal": 8500,
+        "destino": "Concordia"
+       },
+       {
+        "id": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB",
+        "cantidad": 2,
+        "subtotal": 69000,
+        "destino": "posadas"
+       }
+      ],
+      "subtotal_por_destino": {
+       "concordia": 12000,
+       "Córdoba capital": 66000,
+       "posadas": 126500,
+       "Concordia": 8500
+      },
+      "envio_por_destino": {
+       "concordia": 6000,
+       "Córdoba capital": 6000,
+       "posadas": 9000,
+       "Concordia": 6000
+      },
+      "total_productos": 213000,
+      "total_con_envios_fijos": 240000,
+      "errores": [
+       "el pago no se puede repartir: los porcentajes suman 70, no 100"
+      ]
+     }
+    }
+   ],
+   "pregunta": "Me dijiste 7 artículos y conté 1: ¿me confirmás cuáles son? ¿A dónde mando memoria ram?",
+   "texto": "Teclado: Genius KB-110X: $12.000 c/u.\n\nAuriculares: Redragon Zeus X: $57.500 c/u.\n\nMouse: Genius DX-110: $8.500 c/u.\n\nMemoria ram: Kingston Fury Beast DDR4 3200 8GB: $34.500 c/u.\n\nPago anotado: transferencia 70 por ciento.\n\nCuentas: concordia: productos $12.000, envío $6.000; Córdoba capital: productos $66.000, envío $6.000; posadas: productos $126.500, envío $9.000; Concordia: productos $8.500, envío $6.000. Total de productos: $213.000. Total con envío: $240.000.\n\nMe dijiste 7 artículos y conté 1: ¿me confirmás cuáles son? ¿A dónde mando memoria ram?",
+   "pedido": [
+    "teclado | Genius | KB-110X x1",
+    "auriculares | Redragon | Zeus X x1",
+    "auriculares | Redragon | Zeus X x1",
+    "mouse | Genius | DX-110 x1",
+    "mouse | Genius | DX-110 x1",
+    "memoria ram | Kingston | Fury Beast DDR4 3200 8GB x2"
+   ],
+   "pendiente": "Me dijiste 7 artículos y conté 1: ¿me confirmás cuáles son? ¿A dónde mando memoria ram?",
+   "llamadas": [
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20612,
+     "salida": 538,
+     "seg": 3.9,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20612,
+     "salida": 963,
+     "seg": 7.1,
+     "modo": "esquema"
+    },
+    {
+     "proveedor": "openai",
+     "modelo": "gpt-6-luna",
+     "entrada": 20612,
+     "salida": 1147,
+     "seg": 7.7,
+     "modo": "esquema"
+    }
+   ],
+   "texto_armado": null,
+   "redaccion": null
+  }
+ ],
+ "libre_nuevo": {}
+}
