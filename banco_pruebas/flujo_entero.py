@@ -8,6 +8,8 @@ Cada charla usa un cliente de prueba propio, `flujo_...`. Los productos se leen 
 guarda en memoria de la corrida, porque la cuenta de la sonda solo puede leer Firestore. Al final compara el pedido anotado con el esperado: por rubro, destino y cantidad.
 
 Corre en GitHub con la sonda: `/sonda FLUJO_ENTERO 3 proveedor=openai dolares=0.25`, el numero son las vueltas.
+Con la palabra FICHA, el turno lo contesta la ficha completa, `banco_pruebas/ficha.py`, en el mismo lugar que el
+formulario: `/sonda FLUJO_ENTERO 1 FICHA proveedor=openai dolares=0.10`.
 """
 import asyncio
 import json
@@ -41,6 +43,10 @@ CHARLAS = [
     ("F05", ["quiero 2 teclados y 1 mouse a rosario, y 1 auricular a cordoba",
              "dale, pago 60 transferencia y 40 mercado pago"],
      {"teclado|rosario": 2, "mouse|rosario": 1, "auricular|cordoba": 1}),
+    ("M01", [R01[0], "Ok ordena los 6 articulos mas el teclado envio a posadas, todos los baratos de cada clase que "
+                     "tengas 70 transferencia"],
+     {"auricular|cordoba": 1, "auricular|posadas": 1, "mouse|cordoba": 1, "mouse|concordia": 1,
+      "teclado|posadas": 1, "memoria|posadas": 2}),
     ("F06", ["Pasame precio de 2 auriculares y 3 memorias. Un auricular y una memoria van a Neuquén, lo demás a "
              "Cipolletti"],
      {"auricular|neuquen": 1, "auricular|cipolletti": 1, "memoria|neuquen": 1, "memoria|cipolletti": 2}),
@@ -85,6 +91,11 @@ class Conector:
 
 def pedido_de(estado):
     tot = {}
+    if (estado or {}).get("ficha") is not None:  # la ficha completa: sus lineas
+        for l in estado["ficha"].get("lineas") or []:
+            clave = n(l.get("rubro")) + "|" + n(l.get("destino"))
+            tot[clave] = tot.get(clave, 0) + int(l.get("cantidad") or 0)
+        return tot
     for p in (estado or {}).get("pedido", []) + (estado or {}).get("propuesta", []):
         clave = n(p.get("rubro")) + "|" + n(p.get("destino"))
         tot[clave] = tot.get(clave, 0) + int(p.get("cantidad") or 0)
@@ -134,13 +145,20 @@ def main():
     tienda = os.environ.get("TIENDA_ID") or "verifika_prod"
     print("configuracion de Cloud Run copiada: " + ", ".join(entorno_de_cloud_run()))
     os.environ["FORMULARIO_USUARIOS"] = "*"
+    con_ficha = "FICHA" in [x.upper() for x in partes[1:]]
+    # la ficha completa, `banco_pruebas/ficha.py`: entra en el mismo lugar que el formulario, `formulario_turno.responder`
+    print("con la ficha completa" if con_ficha else "con el formulario")
     from app.config import get_settings
     get_settings.cache_clear() if hasattr(get_settings, "cache_clear") else None
     import app.main as M
     import app.core.notificador as N
     from app.storage import firestore_client as fc
     from app.core.formulario import formulario as F
+    import ficha as FI
     import costo
+
+    def gastado():
+        return sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in F.LLAMADAS + FI.LLAMADAS)
 
     async def _sin_aviso(*a, **k):
         print("aviso al encargado: no se manda en la prueba")
@@ -167,12 +185,24 @@ def main():
                                        ensure_ascii=False)[:3000])
         return res
     R.turno = _turno
+    if con_ficha:
+        from app.core.flujo import formulario_turno as FT
+
+        async def _responder_ficha(user_id, raw_message, tienda_id, conv, trace_id):
+            estado = json.loads(conv.get("formulario_estado") or "null") or {}
+            if not estado.get("charla"):
+                estado = {"charla": [["Cliente" if h.get("role") == "user" else "Tienda", h.get("content") or ""]
+                                     for h in conv.get("history") or []], "ficha": {}}
+            res = await asyncio.to_thread(FI.turno, raw_message, estado)
+            print("FICHA: " + json.dumps(res["ficha"], ensure_ascii=False)[:3000])
+            return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
+        FT.responder = _responder_ficha
     resultados = []
     for vuelta in range(1, vueltas + 1):
         for cid, turnos, esperado in CHARLAS:
             if solo and cid not in solo:
                 continue
-            gasto = sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in F.LLAMADAS)
+            gasto = gastado()
             if gasto >= tope:
                 print(f"\nTOPE: gastado {gasto:.3f} de {tope} dolares, corto aca")
                 break
@@ -180,10 +210,13 @@ def main():
             estado, tiempos = asyncio.run(una_charla(M, fc, cid, turnos, vuelta, tienda))
             anotado = pedido_de(estado)
             ok = coincide(esperado, anotado)
-            pagos = [(p.get("medio"), p.get("porcentaje")) for p in (estado or {}).get("pago", [])]
+            pago = (estado or {}).get("pago") or ((estado or {}).get("ficha") or {}).get("pago") or []
+            pagos = [(p.get("medio"), p.get("porcentaje")) for p in pago]
             print(f"PEDIDO ANOTADO: {anotado}\nPAGO: {pagos}\nRESULTADO: {'BIEN' if ok else 'MAL'}")
             resultados.append({"caso": cid, "vuelta": vuelta, "bien": ok, "anotado": anotado, "segundos": tiempos})
-    gasto = sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in F.LLAMADAS)
+    gasto = gastado()
+    for x in FI.LLAMADAS:
+        print(f"llamada de la ficha: entrada {x['entrada']} tokens, salida {x['salida']}, {x['seg']} s")
     bien = sum(r["bien"] for r in resultados)
     print("\n" + "=" * 60 + f"\nTOTAL: {bien} bien de {len(resultados)} charlas, gasto {gasto:.3f} dolares")
     for r in resultados:
