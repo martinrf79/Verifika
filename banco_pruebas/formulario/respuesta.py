@@ -987,8 +987,11 @@ def armar(form, estado=None):
                     f"{_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}" for p in sacar) + "."})
             continue
         filtros0, aparte0 = filtros_de(linea.get("condiciones"), rubro)
+        con_uso = any(c.get("campo") == "uso" for c in linea.get("condiciones") or [])
         if (rubro == "cualquiera" and (aparte0 or linea.get("sin_cubrir")) and not filtros0 and not linea.get("nombrado") and not _orden(linea)
-                and linea.get("accion") != "listar"):
+                and linea.get("accion") != "listar" and not (con_uso and not aparte0)):
+            # con un uso y nada mas que la ficha no tenga, "algo para mi hijo que arranca con los jueguitos", es una
+            # pregunta por el catalogo de ese uso: se le muestran los rubros, no "eso no figura"
             # "tenes alguno con partes de aluminio", sin rubro y con un dato que la ficha no tiene: se dice eso, no la
             # lista de rubros ni un producto al azar
             bloques.append({"tipo": "aparte", "texto": (f"Sobre {', '.join(chr(34) + a + chr(34) for a in aparte0)}: "

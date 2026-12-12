@@ -303,3 +303,14 @@ si el cliente dijo un número de pulgadas justo y el elegido tiene otro, se dice
 tiene 32 pulgadas; con 27 pulgadas no lo tengo." Solo pulgadas: probado con todos los números, decía que un monitor de
 165 Hz no era de 120 Hz, y ahí más es mejor. Rejuego: 0 turnos cambian en el grupo para arreglar; en el simulado
 arregla Y18 t1. 76 tests pasan.
+
+## Vuelta 14, 12-dic: algo de toda la tienda con un uso va al catálogo de ese uso
+
+"Algo para que juegue mi hijo" se leía como cualquier rubro con uso Gaming y un pedazo sin cubrir, y el código contestaba
+"Eso no figura en la ficha. ¿De qué producto me preguntás?". Ahora, si la única condición es un uso, va al catálogo de
+rubros de ese uso: "Tenemos 8 rubros... ¿De qué rubro te muestro modelos?". Rejuego: 0 turnos cambian de 310; en el
+simulado arregla Y10 t1. Pasan los 106 tests del banco, con 2 xfail que ya estaban.
+
+Queda abierto Y10 t2: el uso que vino de la memoria se cae porque la palabra "jueguitos" no está en el mensaje actual, y
+respaldada saca toda condición que no se ve en el mensaje. Tocar eso es cambiar una regla de la lectura que protege de
+inventos, así que queda para consultar.
