@@ -226,6 +226,11 @@ def main():
                     help="archivo donde volcar todo lo capturado")
     args = ap.parse_args()
     TOPE = args.tope
+    if args.pregunta.strip().upper().startswith("ULTIMA_CHARLA"):
+        # 12-dic: la charla mas reciente de produccion, solo lectura; ver `ultima_charla.py`
+        import ultima_charla
+        ultima_charla.mostrar(args.tienda or os.environ.get("TIENDA_ID") or "verifika_prod")
+        return
     if args.pregunta.strip().upper().startswith("COMPARAR_FIRESTORE"):
         # 12-dic: la tienda del repo contra la de Firestore, solo lectura; ver `comparar_firestore.py`
         import comparar_firestore
