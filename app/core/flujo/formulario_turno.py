@@ -11,6 +11,9 @@ Dos mensajes del mismo cliente casi juntos leian el mismo estado y el segundo pi
 el turno del formulario va con un cerrojo por cliente, el segundo espera al primero. Vale dentro de una instancia.
 
 Si el formulario falla, el turno sigue por el flujo nuevo, el de respaldo, y queda en el log.
+
+Los productos los lee de Firestore, los mismos que el resto del bot; el banco lee la copia del repo pasada por la misma
+carga. `banco_pruebas/comparar_firestore.py` dice si las dos son la misma tienda.
 """
 import asyncio
 import contextlib
@@ -50,6 +53,8 @@ def _charla(history):
 async def responder(user_id, raw_message, tienda_id, conv, trace_id):
     """El texto y el estado nuevo, o None si el formulario fallo y el turno tiene que seguir por el respaldo."""
     try:
+        from app.core.formulario import fuente
+        fuente.DE_FIRESTORE = True  # los productos de Firestore; vale para la primera carga, la que arma el indice
         from app.core.formulario import respuesta as R
         estado = json.loads(conv.get("formulario_estado") or "null")
         res = await asyncio.to_thread(R.turno, raw_message, estado, None, _charla(conv.get("history") or []))

@@ -28,10 +28,8 @@ def _n(s):
 
 
 def _marcas_de_la_tienda():
-    import csv
-    ruta = os.path.join(REPO, "data", "clientes", "verifika_prod", "productos.csv")
-    return sorted({_n(r["marca"]) for r in csv.DictReader(open(ruta, encoding="utf-8")) if r["marca"].strip()},
-                  key=len, reverse=True)
+    from . import fuente as FU
+    return sorted({_n(r["marca"]) for r in FU._leer("productos.csv") if r["marca"].strip()}, key=len, reverse=True)
 
 
 MARCAS = _marcas_de_la_tienda()

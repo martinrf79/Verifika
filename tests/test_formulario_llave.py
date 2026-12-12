@@ -3,6 +3,7 @@
   apagada    con `FORMULARIO_USUARIOS` vacio el turno va por el flujo nuevo, el de siempre.
   prendida   para un cliente de la lista contesta el formulario y su estado vuelve en el turno siguiente.
   respaldo   si el formulario falla, el cliente recibe la respuesta del flujo nuevo.
+  firestore  los productos de Firestore cargados desde el repo son las mismas filas que lee el banco.
   cerrojo    dos mensajes del mismo cliente casi juntos van uno detras del otro: el segundo lee lo que guardo el primero.
 """
 import asyncio
@@ -89,3 +90,20 @@ def test_el_cerrojo_pone_en_fila_los_mensajes_del_mismo_cliente(mundo, monkeypat
     asyncio.run(dos())
     assert json.loads(mundo[0]["u1"]["formulario_estado"])["pedido"] == ["uno", "dos"]
     assert FT._CERROJOS == {}
+
+
+def test_firestore_con_la_carga_del_repo_da_la_misma_tienda_que_el_banco(monkeypatch):
+    """Si Firestore tiene lo que carga `/admin/upload-catalog` desde el csv del repo, el formulario de produccion ve
+    exactamente las mismas filas que el banco."""
+    import csv
+    import os
+    from app.core.formulario import fuente as FU
+    from app.core.fuente_producto import normalizar_producto
+    from app.storage import firestore_client as fc
+    ruta = os.path.join(FU.D, "productos.csv")
+    cargados = [{**normalizar_producto(dict(r), FU.TIENDA), "id": r["id"]}
+                for r in csv.DictReader(open(ruta, encoding="utf-8"))]
+    monkeypatch.setattr(fc, "get_all_products", lambda tienda_id=None, **k: cargados[::-1])
+    banco = FU._leer("productos.csv")
+    monkeypatch.setattr(FU, "DE_FIRESTORE", True)
+    assert FU._leer("productos.csv") == banco and len(banco) == len(cargados)

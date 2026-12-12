@@ -18,8 +18,21 @@ def nrm(s):
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s)).strip()
 
 
+# 12-dic, pedido de Martin: los productos son los de Firestore, como los guarda `/admin/upload-catalog`. En produccion los
+# lee de Firestore, lo prende `flujo/formulario_turno.py`; el banco usa la copia del repo pasada por la misma
+# `normalizar_producto`, asi las dos son la misma tienda. El orden y los ids son los del repo, los del indice de embeddings.
+DE_FIRESTORE = False
+
+
 def _leer(nombre):
-    return list(csv.DictReader(open(os.path.join(D, nombre), encoding="utf-8")))
+    filas = list(csv.DictReader(open(os.path.join(D, nombre), encoding="utf-8")))
+    if nombre != "productos.csv":
+        return filas
+    from app.core.fuente_producto import normalizar_producto
+    from app.storage.firestore_client import get_all_products
+    prods = ({p["id"]: p for p in get_all_products(tienda_id=TIENDA)} if DE_FIRESTORE
+             else {f["id"]: normalizar_producto(dict(f), TIENDA) for f in filas})
+    return [{c: "" if prods[f["id"]].get(c) is None else str(prods[f["id"]][c]) for c in f} for f in filas if f["id"] in prods]
 
 
 MOD = OrderedDict()

@@ -53,8 +53,8 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **2** PUERTA |  |  | · | 2 |  |  |  |  | 1 |  | 1 |
 | **3** MEMORIA | 1 |  |  | · |  | 1 | 3 | 1 |  | 1 | 3 |
 | **4** CONTEXTO | 2 |  |  | 9 | · |  | 19 | 10 |  |  | 3 |
-| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 16 | 5 | 1 | 2 |  |
-| **6** BUSCAR | 2 |  |  | 21 | 6 |  | · | 8 |  |  | 6 |
+| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 17 | 5 | 1 | 2 |  |
+| **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
 | **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 4 | 66 | 7 |  | · |  |
@@ -98,7 +98,7 @@ Antes del turno: anti-jailbreak y la palabra de reset. 3 funciones, 66 lineas.
 
 ### 3 MEMORIA
 
-Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 41 funciones, 438 lineas.
+Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 41 funciones, 440 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ Cargar y guardar la charla: historial, memoria del agente, estado del pedido, fi
 | core.flujo.formulario_turno | `activo_para` | 3 | · | si |
 | core.flujo.formulario_turno | `cerrojo` | 11 | · | si |
 | core.flujo.formulario_turno | `_charla` | 2 | · | si |
-| core.flujo.formulario_turno | `responder` | 10 | · | si |
+| core.flujo.formulario_turno | `responder` | 12 | · | si |
 | core.flujo.formulario_turno | `guardar` | 6 | · | si |
 | core.flujo.turno | `procesar_turno` | 6 | 2 | si |
 | core.flujo.turno | `_turno` | 23 | · | si |
@@ -194,7 +194,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 966 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 964 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -235,7 +235,7 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.lectura | `cobertura` | 41 | · | si |
 | core.formulario.lectura | `revisar` | 6 | · | si |
 | core.formulario.redaccion | `_n` | 3 | · | si |
-| core.formulario.redaccion | `_marcas_de_la_tienda` | 5 | · | si |
+| core.formulario.redaccion | `_marcas_de_la_tienda` | 3 | · | si |
 | core.formulario.redaccion | `piezas` | 19 | · | si |
 | core.formulario.redaccion | `ficha` | 13 | · | si |
 | core.formulario.redaccion | `control` | 37 | · | si |
@@ -257,7 +257,7 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 
 ### 6 BUSCAR
 
-Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los filtros y la compatibilidad. 241 funciones, 4236 lineas.
+Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los filtros y la compatibilidad. 241 funciones, 4243 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -445,7 +445,7 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.formulario.buscador | `buscar` | 41 | 9 | ? |
 | core.formulario.buscador | `_prod` | 2 | · | - |
 | core.formulario.fuente | `nrm` | 3 | · | ? |
-| core.formulario.fuente | `_leer` | 2 | · | si |
+| core.formulario.fuente | `_leer` | 9 | 5 | si |
 | core.formulario.fuente | `_gb` | 7 | · | si |
 | core.formulario.fuente | `_num` | 3 | · | si |
 | core.formulario.fuente | `_lista` | 2 | · | si |

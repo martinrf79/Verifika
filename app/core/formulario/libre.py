@@ -13,10 +13,11 @@ Las decisiones se graban en `grabado/libre.json`: la bateria offline las lee y n
 LIBRE_CON_MODELO=1 se llama. Sin grabado devuelve None y la respuesta sigue como antes. Razonamiento medio: con bajo,
 "que no haga ruido al hacer click" salia sin el M220 Silent en una de cada tres lecturas; con medio, tres de tres.
 """
-import csv, json, os, unicodedata
+import json, os, unicodedata
 from . import formulario as F
+from . import fuente as FU
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-FILAS = list(csv.DictReader(open(os.path.join(REPO, 'data', 'clientes', 'verifika_prod', 'productos.csv'), encoding='utf-8')))
+FILAS = FU._leer('productos.csv')
 def n(s):
     s = unicodedata.normalize("NFD", str(s or "").lower()); return " ".join("".join(c for c in s if unicodedata.category(c) != "Mn").split())
 from . import buscador as B
