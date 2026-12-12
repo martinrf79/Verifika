@@ -464,6 +464,11 @@ def cobertura(lec, mensaje):
     usados |= {r.get("cuantos") for r in lec.get("envios") or []}
     usados |= {c.get(k) for g in grupos for c in g.get("condiciones") or [] for k in ("min", "max")}
     usados = {float(u) for u in usados if isinstance(u, (int, float))}
+    palabras = set(_re_mod.findall(r"\w+", F_n(mensaje)))
+    for r in F.RUBROS[:-2]:  # "el teclado va a Concordia": un producto nombrado tiene que quedar en un grupo
+        w = r.split()[0][:-2] if r.split()[0].endswith("es") else r.split()[0]
+        if palabras & {w, w + "s", w + "es"} and not any(F_n(g.get("rubro")) == F_n(r) for g in grupos):
+            faltan.append(f"producto: {r}")
     for m in _NUMERO.finditer(mensaje or ""):
         v = _valor(m.group(1), m.group(2))
         if v is None:
@@ -483,4 +488,4 @@ def revisar(texto, faltan):
     lista = "\n".join(f"- {f}" for f in faltan)
     return (f"{texto}\n</mensaje_del_cliente>\n<revisar>\nEn una lectura anterior de este mismo mensaje quedaron sin "
             f"anotar estas partes. Anota el mensaje entero de nuevo y ubicalas donde corresponda: una pregunta va a "
-            f"tienda o a consulta, un monto va a condiciones o a tope.\n{lista}\n</revisar>\n<mensaje_del_cliente>")
+            f"tienda o a consulta, un monto va a condiciones o a tope, un producto va a su grupo.\n{lista}\n</revisar>\n<mensaje_del_cliente>")

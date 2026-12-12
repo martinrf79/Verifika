@@ -194,7 +194,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 964 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 56 funciones, 969 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.lectura | `es_preferencia` | 3 | 9 | si |
 | core.formulario.lectura | `resolver` | 106 | · | si |
 | core.formulario.lectura | `_valor` | 12 | · | si |
-| core.formulario.lectura | `cobertura` | 41 | · | si |
+| core.formulario.lectura | `cobertura` | 46 | · | si |
 | core.formulario.lectura | `revisar` | 6 | · | si |
 | core.formulario.redaccion | `_n` | 3 | · | si |
 | core.formulario.redaccion | `_marcas_de_la_tienda` | 3 | · | si |

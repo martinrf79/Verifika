@@ -79,3 +79,12 @@ def test_el_pago_parcial_completa_el_reparto():
     form2 = {"lineas": [], "dudas": [], "tienda": [], "pago": [{"medio": "mercado pago", "porcentaje": 40}]}
     pago = R.armar(form2, res["estado"])["estado"]["pago"]
     assert sorted((p["medio"], p["porcentaje"]) for p in pago) == [("mercado pago", 40), ("transferencia", 60)]
+
+
+def test_un_producto_nombrado_sin_grupo_pide_relectura():
+    """"El teclado va a Concordia" sin grupo de teclado: la cobertura lo marca y la lectura se repite."""
+    from app.core.formulario import lectura as L
+    lec = {"grupos": [{"rubro": "mouse", "cantidad": 2, "pedazo": "dos mouse"}], "tienda": [], "pago": []}
+    assert "producto: teclado" in L.cobertura(lec, "dos mouse, y el teclado va a Concordia.")
+    lec["grupos"].append({"rubro": "teclado", "cantidad": 1, "pedazo": "el teclado"})
+    assert not [f for f in L.cobertura(lec, "dos mouse, y el teclado va a Concordia.") if f.startswith("producto")]
