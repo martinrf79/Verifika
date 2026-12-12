@@ -1,0 +1,352 @@
+no pude leer la configuracion de Cloud Run: Expecting value: line 1 column 1 (char 0)
+configuracion de Cloud Run copiada: 
+con la ficha completa
+
+============================================================
+R01, vuelta 1
+{"trace_id": "0cb763e2", "tienda_id": "verifika_prod", "user_id": "flujo_1797108995_R01_1", "msg_preview": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no ser\u00eda tan importante. Lo que s\u00ed que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse ser\u00e1 env\u00edo a C\u00f3rdoba capital. Un teclado y un mouse ser\u00e1 env\u00edo a Concordia. Los otros dos art\u00edculos ser\u00e1n con env\u00edo a posadas. Divide el presupuesto en setenta treinta, ya que ver\u00e9 en la fase siguiente c\u00f3mo seguimos", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:35.135712Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+{"localidades": 16164, "max_ngram": 7, "event": "geo_cp_cargado", "tienda_id": "verifika_prod", "trace_id": "0cb763e2", "level": "info", "severity": "INFO", "message": "geo_cp_cargado", "timestamp": "2026-12-12T20:56:39.423356Z"}
+FICHA: {"lineas": [{"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Posadas"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}, {"que": "dos memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Posadas"}, {"que": "un teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": null, "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": ["¿Está bien que agregue el teclado al pedido?", "¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?"], "texto": "Te paso una propuesta para que la revises:\n{PEDIDO}\n{CUENTAS}\n¿Está bien que agregue el teclado al pedido?\n¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?"}
+{"user_id": "flujo_1797108995_R01_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:41.077959Z"}
+
+CLIENTE: Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos
+BOT, 5.9 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Te paso una propuesta para que la revises:
+
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Genius KB-110X, $12.000 c/u (propuesto)
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $126.500, envío $9.000, total $135.500.
+Concordia: productos $20.500, envío $6.000, total $26.500.
+Total general: $234.000.
+Pago: 70% medio a definir: $163.800; 30% medio a definir: $70.200.
+¿Está bien que agregue el teclado al pedido?
+¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?
+{"trace_id": "adb90fe1", "tienda_id": "verifika_prod", "user_id": "flujo_1797108995_R01_1", "msg_preview": "El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia.", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:41.078250Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Posadas"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}, {"que": "dos memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Posadas"}, {"que": "un teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "cliente", "cantidad": 1, "destino": "Concordia"}], "quitados": [], "total_anunciado": 7, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": ["¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?"], "texto": "Te actualizo la propuesta con lo que me confirmaste:\n{PEDIDO}\n{CUENTAS}\n¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?"}
+{"user_id": "flujo_1797108995_R01_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:44.839216Z"}
+
+CLIENTE: El 70 transferencia, son 7 articulos en total , el teclado va tambien a concordia.
+BOT, 3.8 s:
+Te actualizo la propuesta con lo que me confirmaste:
+
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Genius KB-110X, $12.000 c/u
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $126.500, envío $9.000, total $135.500.
+Concordia: productos $20.500, envío $6.000, total $26.500.
+Total general: $234.000.
+Pago: 70% transferencia: $163.800; 30% medio a definir: $70.200.
+¿Te sirven estas opciones, aunque el catálogo no informa el país de origen de cada unidad?
+PEDIDO ANOTADO: {'auriculares|cordoba capital': 1, 'auriculares|posadas': 1, 'mouse|cordoba capital': 1, 'mouse|concordia': 1, 'memoria ram|posadas': 2, 'teclado|concordia': 1}
+PAGO: [('transferencia', 70), (None, 30)]
+RESULTADO: BIEN
+
+============================================================
+R02, vuelta 1
+{"trace_id": "8eb766f5", "tienda_id": "verifika_prod", "user_id": "flujo_1797109004_R02_1", "msg_preview": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no ser\u00eda tan importante. Lo que s\u00ed que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse ser\u00e1 env\u00edo a C\u00f3rdoba capital. Un teclado y un mouse ser\u00e1 env\u00edo a Concordia. Los otros dos art\u00edculos ser\u00e1n con env\u00edo a posadas. Divide el presupuesto en setenta treinta, ya que ver\u00e9 en la fase siguiente c\u00f3mo seguimos", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:44.840617Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Posadas"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}, {"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Posadas"}, {"que": "teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": null, "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": ["¿El teclado también va en el pedido?", "Los productos disponibles se fabrican en China; ¿te sirven esas opciones aunque buscabas reducir las partes chinas?"], "texto": "Te paso una propuesta; anoté también el teclado que mencionaste. Para estos rubros, el catálogo indica fabricación en China, así que no puedo asegurar menos partes chinas.\n{PEDIDO}\n{CUENTAS}\n¿El teclado también va en el pedido?\nLos productos disponibles se fabrican en China; ¿te sirven esas opciones aunque buscabas reducir las partes chinas?"}
+{"user_id": "flujo_1797109004_R02_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:48.838909Z"}
+
+CLIENTE: Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos
+BOT, 4.0 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Te paso una propuesta; anoté también el teclado que mencionaste. Para estos rubros, el catálogo indica fabricación en China, así que no puedo asegurar menos partes chinas:
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Genius KB-110X, $12.000 c/u (propuesto)
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $126.500, envío $9.000, total $135.500.
+Concordia: productos $20.500, envío $6.000, total $26.500.
+Total general: $234.000.
+Pago: 70% medio a definir: $163.800; 30% medio a definir: $70.200.
+
+¿El teclado también va en el pedido?
+Los productos disponibles se fabrican en China; ¿te sirven esas opciones aunque buscabas reducir las partes chinas?
+{"trace_id": "72aacb64", "tienda_id": "verifika_prod", "user_id": "flujo_1797109004_R02_1", "msg_preview": "70 transferencia, en realidad son 7 articulos el teclado va a concordia", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:48.839154Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Posadas"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}, {"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Posadas"}, {"que": "teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}], "quitados": [], "total_anunciado": 7, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": ["¿Te sirven estas opciones aunque buscabas reducir las partes chinas?", "¿Con qué medio querés pagar el porcentaje restante?"], "texto": "Dale, actualicé la propuesta con {PEDIDO} y {CUENTAS}. ¿Te sirven estas opciones aunque buscabas reducir las partes chinas? ¿Con qué medio querés pagar el porcentaje restante?"}
+{"user_id": "flujo_1797109004_R02_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:53.878722Z"}
+
+CLIENTE: 70 transferencia, en realidad son 7 articulos el teclado va a concordia
+BOT, 5.0 s:
+Dale, actualicé la propuesta:
+
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Genius KB-110X, $12.000 c/u (propuesto)
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $126.500, envío $9.000, total $135.500.
+Concordia: productos $20.500, envío $6.000, total $26.500.
+Total general: $234.000.
+Pago: 70% transferencia: $163.800; 30% medio a definir: $70.200.
+¿Te sirven estas opciones aunque buscabas reducir las partes chinas? ¿Con qué medio querés pagar el porcentaje restante?
+PEDIDO ANOTADO: {'auriculares|cordoba capital': 1, 'auriculares|posadas': 1, 'mouse|cordoba capital': 1, 'mouse|concordia': 1, 'memoria ram|posadas': 2, 'teclado|concordia': 1}
+PAGO: [('transferencia', 70), (None, 30)]
+RESULTADO: BIEN
+
+============================================================
+F03, vuelta 1
+{"trace_id": "738c913f", "tienda_id": "verifika_prod", "user_id": "flujo_1797109013_F03_1", "msg_preview": "Necesito tres mouse y dos teclados. Dos mouse van a Rosario y el resto a Mendoza. Pago mitad transferencia y mitad tarjeta", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:53.879970Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "tres mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 2, "destino": "Rosario"}, {"que": "tres mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Mendoza"}, {"que": "dos teclados", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 2, "destino": "Mendoza"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": "transferencia", "porcentaje": 50}, {"medio": "tarjeta", "porcentaje": 50}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, te propongo esto:\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109013_F03_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:56.949104Z"}
+
+CLIENTE: Necesito tres mouse y dos teclados. Dos mouse van a Rosario y el resto a Mendoza. Pago mitad transferencia y mitad tarjeta
+BOT, 3.1 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Dale, te propongo esto:
+
+Envío a Rosario:
+- 2 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Mendoza:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 2 Genius KB-110X, $12.000 c/u (propuesto)
+Rosario: productos $17.000, envío $6.000, total $23.000.
+Mendoza: productos $32.500, envío $9.000, total $41.500.
+Total general: $64.500.
+Pago: 50% transferencia: $29.025, con $3.225 de descuento; 50% tarjeta: $32.250. Total a pagar: $61.275.
+{"trace_id": "a9679069", "tienda_id": "verifika_prod", "user_id": "flujo_1797109013_F03_1", "msg_preview": "sumame un auricular para Rosario", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:56.949345Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "tres mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 2, "destino": "Rosario"}, {"que": "tres mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Mendoza"}, {"que": "dos teclados", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 2, "destino": "Mendoza"}, {"que": "un auricular", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Rosario"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": "transferencia", "porcentaje": 50}, {"medio": "tarjeta", "porcentaje": 50}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, sumo el auricular para Rosario. Te dejo el pedido actualizado:\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109013_F03_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:56:58.960952Z"}
+
+CLIENTE: sumame un auricular para Rosario
+BOT, 2.0 s:
+Dale, sumo el auricular para Rosario. Te dejo el pedido actualizado:
+
+Envío a Rosario:
+- 2 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+Envío a Mendoza:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 2 Genius KB-110X, $12.000 c/u (propuesto)
+Rosario: productos $74.500, envío $6.000, total $80.500.
+Mendoza: productos $32.500, envío $9.000, total $41.500.
+Total general: $122.000.
+Pago: 50% transferencia: $54.900, con $6.100 de descuento; 50% tarjeta: $61.000. Total a pagar: $115.900.
+PEDIDO ANOTADO: {'mouse|rosario': 2, 'mouse|mendoza': 1, 'teclado|mendoza': 2, 'auriculares|rosario': 1}
+PAGO: [('transferencia', 50), ('tarjeta', 50)]
+RESULTADO: BIEN
+
+============================================================
+F04, vuelta 1
+{"trace_id": "bb09e59a", "tienda_id": "verifika_prod", "user_id": "flujo_1797109018_F04_1", "msg_preview": "Cotizame dos memorias y un ssd, las memorias van a Salta y el ssd a Jujuy", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:56:58.962205Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Salta"}, {"que": "un ssd", "rubro": "ssd", "producto": "ssd | Kingston | A400 SATA 500GB", "elegido_por": "propuesto", "cantidad": 1, "destino": "Jujuy"}], "quitados": [], "total_anunciado": null, "pago": [], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, te coticé lo que pediste.\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109018_F04_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:00.844994Z"}
+
+CLIENTE: Cotizame dos memorias y un ssd, las memorias van a Salta y el ssd a Jujuy
+BOT, 1.9 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Dale, te coticé lo que pediste:
+
+Envío a Salta:
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Jujuy:
+- 1 Kingston A400 SATA 500GB, $28.500 c/u (propuesto)
+Salta: productos $69.000, envío $9.000, total $78.000.
+Jujuy: productos $28.500, envío $9.000, total $37.500.
+Total general: $115.500.
+{"trace_id": "abe875e3", "tienda_id": "verifika_prod", "user_id": "flujo_1797109018_F04_1", "msg_preview": "son 4 cosas, agreg\u00e1 un mouse que va a Salta", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:00.845231Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Salta"}, {"que": "un ssd", "rubro": "ssd", "producto": "ssd | Kingston | A400 SATA 500GB", "elegido_por": "propuesto", "cantidad": 1, "destino": "Jujuy"}, {"que": "un mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Salta"}], "quitados": [], "total_anunciado": 4, "pago": [], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, sumé lo que pediste.\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109018_F04_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:04.462796Z"}
+
+CLIENTE: son 4 cosas, agregá un mouse que va a Salta
+BOT, 3.6 s:
+Dale, sumé lo que pediste:
+
+Envío a Salta:
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Jujuy:
+- 1 Kingston A400 SATA 500GB, $28.500 c/u (propuesto)
+Salta: productos $77.500, envío $9.000, total $86.500.
+Jujuy: productos $28.500, envío $9.000, total $37.500.
+Total general: $124.000.
+PEDIDO ANOTADO: {'memoria ram|salta': 2, 'ssd|jujuy': 1, 'mouse|salta': 1}
+PAGO: []
+RESULTADO: BIEN
+
+============================================================
+F05, vuelta 1
+{"trace_id": "4477dc0a", "tienda_id": "verifika_prod", "user_id": "flujo_1797109024_F05_1", "msg_preview": "quiero 2 teclados y 1 mouse a rosario, y 1 auricular a cordoba", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:04.464072Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "teclados", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 2, "destino": "rosario"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "rosario"}, {"que": "auricular", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "cordoba"}], "quitados": [], "total_anunciado": null, "pago": [], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Te armé el pedido con las opciones más económicas.\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109024_F05_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:07.073325Z"}
+
+CLIENTE: quiero 2 teclados y 1 mouse a rosario, y 1 auricular a cordoba
+BOT, 2.6 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Te armé el pedido con las opciones más económicas:
+
+Envío a rosario:
+- 2 Genius KB-110X, $12.000 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a cordoba:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+rosario: productos $32.500, envío $6.000, total $38.500.
+cordoba: productos $57.500, envío $6.000, total $63.500.
+Total general: $102.000.
+{"trace_id": "6e7c4569", "tienda_id": "verifika_prod", "user_id": "flujo_1797109024_F05_1", "msg_preview": "dale, pago 60 transferencia y 40 mercado pago", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:07.073524Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "teclados", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "cliente", "cantidad": 2, "destino": "rosario"}, {"que": "mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "cliente", "cantidad": 1, "destino": "rosario"}, {"que": "auricular", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "cliente", "cantidad": 1, "destino": "cordoba"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": "transferencia", "porcentaje": 60}, {"medio": "mercado pago", "porcentaje": 40}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, queda así:\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109024_F05_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:08.849937Z"}
+
+CLIENTE: dale, pago 60 transferencia y 40 mercado pago
+BOT, 1.8 s:
+Dale, queda así:
+
+Envío a rosario:
+- 2 Genius KB-110X, $12.000 c/u
+- 1 Genius DX-110, $8.500 c/u
+Envío a cordoba:
+- 1 Redragon Zeus X, $57.500 c/u
+rosario: productos $32.500, envío $6.000, total $38.500.
+cordoba: productos $57.500, envío $6.000, total $63.500.
+Total general: $102.000.
+Pago: 60% transferencia: $55.080, con $6.120 de descuento; 40% mercado pago: $40.800. Total a pagar: $95.880.
+PEDIDO ANOTADO: {'teclado|rosario': 2, 'mouse|rosario': 1, 'auriculares|cordoba': 1}
+PAGO: [('transferencia', 60), ('mercado pago', 40)]
+RESULTADO: BIEN
+
+============================================================
+M01, vuelta 1
+{"trace_id": "f149ddeb", "tienda_id": "verifika_prod", "user_id": "flujo_1797109028_M01_1", "msg_preview": "Dame precio de dos auriculares, dos mouse y dos memorias. El precio no ser\u00eda tan importante. Lo que s\u00ed que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse ser\u00e1 env\u00edo a C\u00f3rdoba capital. Un teclado y un mouse ser\u00e1 env\u00edo a Concordia. Los otros dos art\u00edculos ser\u00e1n con env\u00edo a posadas. Divide el presupuesto en setenta treinta, ya que ver\u00e9 en la fase siguiente c\u00f3mo seguimos", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:08.851247Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Posadas"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}, {"que": "dos memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Posadas"}, {"que": "un teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Concordia"}], "quitados": [], "total_anunciado": null, "pago": [{"medio": null, "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": ["¿Confirmás que también querés sumar un teclado?", "Las opciones disponibles de estos rubros se fabrican en China; ¿te sirven igual?"], "texto": "Te paso una propuesta; tené en cuenta que la condición de origen no se puede precisar con este catálogo.\n{PEDIDO}\n{CUENTAS}\n¿Confirmás que también querés sumar un teclado?\nLas opciones disponibles de estos rubros se fabrican en China; ¿te sirven igual?"}
+{"user_id": "flujo_1797109028_M01_1", "partes": 3, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:13.186842Z"}
+
+CLIENTE: Dame precio de dos auriculares, dos mouse y dos memorias. El precio no sería tan importante. Lo que sí que necesito que lleven las menos partes chinas posibles. Un auricular y un mouse será envío a Córdoba capital. Un teclado y un mouse será envío a Concordia. Los otros dos artículos serán con envío a posadas. Divide el presupuesto en setenta treinta, ya que veré en la fase siguiente cómo seguimos
+BOT, 4.3 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Te paso una propuesta; tené en cuenta que la condición de origen no se puede precisar con este catálogo:
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u (propuesto)
+- 1 Genius KB-110X, $12.000 c/u (propuesto)
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $126.500, envío $9.000, total $135.500.
+Concordia: productos $20.500, envío $6.000, total $26.500.
+Total general: $234.000.
+Pago: 70% medio a definir: $163.800; 30% medio a definir: $70.200.
+
+¿Confirmás que también querés sumar un teclado?
+Las opciones disponibles de estos rubros se fabrican en China; ¿te sirven igual?
+{"trace_id": "c5c0c670", "tienda_id": "verifika_prod", "user_id": "flujo_1797109028_M01_1", "msg_preview": "Ok ordena los 6 articulos mas el teclado envio a posadas, todos los baratos de cada clase que tengas 70 transferencia", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:13.186996Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "cliente", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "cliente", "cantidad": 1, "destino": "Posadas"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "cliente", "cantidad": 1, "destino": "Córdoba capital"}, {"que": "dos mouse", "rubro": "mouse", "producto": "mouse | Genius | DX-110", "elegido_por": "cliente", "cantidad": 1, "destino": "Concordia"}, {"que": "dos memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "cliente", "cantidad": 2, "destino": "Posadas"}, {"que": "un teclado", "rubro": "teclado", "producto": "teclado | Genius | KB-110X", "elegido_por": "cliente", "cantidad": 1, "destino": "Posadas"}], "quitados": [], "total_anunciado": 7, "pago": [{"medio": "transferencia", "porcentaje": 70}, {"medio": null, "porcentaje": 30}], "nombre_cliente": null, "quiere_cerrar": true, "preguntas": [], "texto": "Dale, te dejo el pedido armado. Tené en cuenta que el catálogo no permite asegurar que tengan pocas partes chinas.\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109028_M01_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:17.647050Z"}
+
+CLIENTE: Ok ordena los 6 articulos mas el teclado envio a posadas, todos los baratos de cada clase que tengas 70 transferencia
+BOT, 4.5 s:
+Dale, te dejo el pedido armado. Tené en cuenta que el catálogo no permite asegurar que tengan pocas partes chinas:
+
+Envío a Córdoba capital:
+- 1 Redragon Zeus X, $57.500 c/u
+- 1 Genius DX-110, $8.500 c/u
+Envío a Posadas:
+- 1 Redragon Zeus X, $57.500 c/u
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u
+- 1 Genius KB-110X, $12.000 c/u
+Envío a Concordia:
+- 1 Genius DX-110, $8.500 c/u
+Córdoba capital: productos $66.000, envío $6.000, total $72.000.
+Posadas: productos $138.500, envío $9.000, total $147.500.
+Concordia: productos $8.500, envío $6.000, total $14.500.
+Total general: $234.000.
+Pago: 70% transferencia: $163.800; 30% medio a definir: $70.200.
+PEDIDO ANOTADO: {'auriculares|cordoba capital': 1, 'auriculares|posadas': 1, 'mouse|cordoba capital': 1, 'mouse|concordia': 1, 'memoria ram|posadas': 2, 'teclado|posadas': 1}
+PAGO: [('transferencia', 70), (None, 30)]
+RESULTADO: BIEN
+
+============================================================
+F06, vuelta 1
+{"trace_id": "c99ea95d", "tienda_id": "verifika_prod", "user_id": "flujo_1797109037_F06_1", "msg_preview": "Pasame precio de 2 auriculares y 3 memorias. Un auricular y una memoria van a Neuqu\u00e9n, lo dem\u00e1s a Cipolletti", "event": "message_received", "level": "info", "severity": "INFO", "message": "message_received", "timestamp": "2026-12-12T20:57:17.648389Z"}
+HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+FICHA: {"lineas": [{"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Neuquén"}, {"que": "auriculares", "rubro": "auriculares", "producto": "auriculares | Redragon | Zeus X", "elegido_por": "propuesto", "cantidad": 1, "destino": "Cipolletti"}, {"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 1, "destino": "Neuquén"}, {"que": "memorias", "rubro": "memoria ram", "producto": "memoria ram | Kingston | Fury Beast DDR4 3200 8GB", "elegido_por": "propuesto", "cantidad": 2, "destino": "Cipolletti"}], "quitados": [], "total_anunciado": null, "pago": [], "nombre_cliente": null, "quiere_cerrar": false, "preguntas": [], "texto": "Dale, te paso el detalle:\n{PEDIDO}\n{CUENTAS}"}
+{"user_id": "flujo_1797109037_F06_1", "partes": 2, "event": "envio_en_partes", "level": "info", "severity": "INFO", "message": "envio_en_partes", "timestamp": "2026-12-12T20:57:20.991172Z"}
+
+CLIENTE: Pasame precio de 2 auriculares y 3 memorias. Un auricular y una memoria van a Neuquén, lo demás a Cipolletti
+BOT, 3.3 s:
+¡Hola! Soy el asistente automático de Verifika Tech.
+
+Dale, te paso el detalle:
+
+Envío a Neuquén:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 1 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Envío a Cipolletti:
+- 1 Redragon Zeus X, $57.500 c/u (propuesto)
+- 2 Kingston Fury Beast DDR4 3200 8GB, $34.500 c/u (propuesto)
+Neuquén: productos $92.000, envío $9.000, total $101.000.
+Cipolletti: productos $126.500, envío $9.000, total $135.500.
+Total general: $236.500.
+PEDIDO ANOTADO: {'auriculares|neuquen': 1, 'auriculares|cipolletti': 1, 'memoria ram|neuquen': 1, 'memoria ram|cipolletti': 2}
+PAGO: []
+RESULTADO: BIEN
+llamada de la ficha: entrada 13161 tokens, salida 408, 3.9 s
+llamada de la ficha: entrada 13787 tokens, salida 610, 3.8 s
+llamada de la ficha: entrada 13161 tokens, salida 434, 3.7 s
+llamada de la ficha: entrada 13807 tokens, salida 664, 5.0 s
+llamada de la ficha: entrada 13098 tokens, salida 210, 2.8 s
+llamada de la ficha: entrada 13426 tokens, salida 261, 2.0 s
+llamada de la ficha: entrada 13098 tokens, salida 163, 1.6 s
+llamada de la ficha: entrada 13351 tokens, salida 412, 3.6 s
+llamada de la ficha: entrada 13094 tokens, salida 192, 1.6 s
+llamada de la ficha: entrada 13393 tokens, salida 206, 1.8 s
+llamada de la ficha: entrada 13161 tokens, salida 418, 3.4 s
+llamada de la ficha: entrada 13805 tokens, salida 654, 4.5 s
+llamada de la ficha: entrada 13104 tokens, salida 253, 2.3 s
+
+============================================================
+TOTAL: 7 bien de 7 charlas, gasto 0.051 dolares
+R01 vuelta 1: bien, segundos [5.9, 3.8]
+R02 vuelta 1: bien, segundos [4.0, 5.0]
+F03 vuelta 1: bien, segundos [3.1, 2.0]
+F04 vuelta 1: bien, segundos [1.9, 3.6]
+F05 vuelta 1: bien, segundos [2.6, 1.8]
+M01 vuelta 1: bien, segundos [4.3, 4.5]
+F06 vuelta 1: bien, segundos [3.3]

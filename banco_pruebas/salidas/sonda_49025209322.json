@@ -1,0 +1,113 @@
+{
+ "resultados": [
+  {
+   "caso": "R01",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|posadas": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|concordia": 1
+   },
+   "segundos": [
+    5.9,
+    3.8
+   ]
+  },
+  {
+   "caso": "R02",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|posadas": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|concordia": 1
+   },
+   "segundos": [
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "caso": "F03",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "mouse|rosario": 2,
+    "mouse|mendoza": 1,
+    "teclado|mendoza": 2,
+    "auriculares|rosario": 1
+   },
+   "segundos": [
+    3.1,
+    2.0
+   ]
+  },
+  {
+   "caso": "F04",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "memoria ram|salta": 2,
+    "ssd|jujuy": 1,
+    "mouse|salta": 1
+   },
+   "segundos": [
+    1.9,
+    3.6
+   ]
+  },
+  {
+   "caso": "F05",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "teclado|rosario": 2,
+    "mouse|rosario": 1,
+    "auriculares|cordoba": 1
+   },
+   "segundos": [
+    2.6,
+    1.8
+   ]
+  },
+  {
+   "caso": "M01",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|posadas": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|posadas": 1
+   },
+   "segundos": [
+    4.3,
+    4.5
+   ]
+  },
+  {
+   "caso": "F06",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|neuquen": 1,
+    "auriculares|cipolletti": 1,
+    "memoria ram|neuquen": 1,
+    "memoria ram|cipolletti": 2
+   },
+   "segundos": [
+    3.3
+   ]
+  }
+ ],
+ "gasto": 0.050689
+}
