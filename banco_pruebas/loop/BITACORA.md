@@ -383,3 +383,18 @@ Mal, del modelo:
   de que lo demás no figura.
 
 De 13 que no están bien, 10 son del código y se pueden trabajar sin gastar.
+
+## Vuelta 17, 12-dic: sacar algo que no está en el pedido
+
+Falla Z36: "sacame el router del pedido" con el pedido vacío contestaba el saludo genérico, porque la línea de quitar no
+dejaba nada cuando no encontraba qué sacar.
+
+Arreglo general en respuesta.py: si lo que se pide sacar no está en el pedido ni se le mostró antes, se dice que no
+está y qué hay en el pedido, o que está vacío. Si se le mostró, "el teclado sacalo" descarta una opción y no se dice
+nada, como antes.
+
+La primera versión no miraba lo mostrado y cambió C44 y K16, donde el cliente descarta una opción ofrecida; con la
+condición de lo mostrado, el rejuego de los 464 turnos da 0 cambios. 109 tests pasan. El simulado de Z36 dice
+"Router: no está en tu pedido. Tu pedido está vacío."
+
+simulado.py suma la corrida 48922281748 de los casos Z y carga lo libre que esa corrida decidió.

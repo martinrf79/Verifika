@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rejugar as J  # noqa: E402
 
 AQUI = J.AQUI
-CORRIDAS = ["48880586428", "48899102747"]  # X01 a X17; Y01 a Y30 y los 10 originales
+CORRIDAS = ["48880586428", "48899102747", "48922281748"]  # X01 a X17; Y01 a Y30 y los 10 originales; Z01 a Z36
 RUTA_OK = os.path.join(AQUI, "lectura_correcta.json")
 
 
@@ -35,6 +35,8 @@ def correr(solo=None):
     filas = []
     for id_ in CORRIDAS:
         d = json.load(open(os.path.join(J.SALIDAS, f"arnes_{id_}.json"), encoding="utf-8"))
+        for k, v in (d.get("libre_nuevo") or {}).items():
+            J.libre._CACHE.setdefault(k, v)
         caso, estado = None, None
         for t in d["turnos"]:
             if solo and t["caso"] != solo:

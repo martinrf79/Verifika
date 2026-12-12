@@ -1014,6 +1014,16 @@ def armar(form, estado=None):
                 toco_pedido = True
                 bloques.append({"tipo": "quitado", "texto": "Saqué del pedido: " + ", ".join(
                     f"{_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}" for p in sacar) + "."})
+            elif not any(b.get("tipo") in ("quitado", "no_estaba") for b in bloques) and not any(
+                    (B.nombra(nom, _clave(i)) if nom else B.n(_clave(i)[0]) == B.n(rubro))
+                    for i in ofrecidos_antes + [p["id"] for p in propuesta_antes] if _clave(i) in B.FUENTE):
+                # "sacame el router" y el router no esta en el pedido ni se le mostro: se dice eso, con lo que si hay, y no
+                # se toca nada. Si se le mostro, "el teclado sacalo", descarta una opcion y no hace falta decir nada; si
+                # otra linea del mismo mensaje ya saco algo, era la misma cosa dicha dos veces y no se repite
+                hay = [f"{p.get('cantidad') or 1} {_fila(p['id'])['marca']} {_fila(p['id'])['modelo']}"
+                       for p in estado["pedido"]]
+                bloques.append({"tipo": "no_estaba", "texto": f"{que[:1].upper() + que[1:]}: no está en tu pedido. "
+                                + ("En el pedido tenés: " + ", ".join(hay) + "." if hay else "Tu pedido está vacío.")})
             continue
         filtros0, aparte0 = filtros_de(linea.get("condiciones"), rubro)
         con_uso = any(c.get("campo") == "uso" for c in linea.get("condiciones") or [])
