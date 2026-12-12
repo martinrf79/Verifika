@@ -297,6 +297,15 @@ def control_de_lectura(grupos):
     return preguntas[:1]  # una sola pregunta
 
 
+_PREFIERE = _re_mod.compile(r"\b(lo menos|menos posible|lo mas que se pueda|preferentemente|de preferencia|"
+                            r"si se puede|si es posible|en lo posible|ojala)\b")
+
+
+def es_preferencia(dicho):
+    """"lo menos posible de China", "si se puede negro": lo pide como preferencia, no como condicion que saca productos."""
+    return bool(_PREFIERE.search(F_n(dicho)))
+
+
 def resolver(lec, mensaje=""):
     """Del anotado del modelo al formulario: el codigo reparte unidad por unidad, descarta las condiciones sin respaldo
     en el mensaje y anota lo que no cierra."""
@@ -332,7 +341,8 @@ def resolver(lec, mensaje=""):
                 if c.get("campo") == "etiqueta" and not any(_B.n(c.get("valor")) in _B.ETIQUETAS[k] for k in del_rubro):
                     x["sin_cubrir"] = list(x.get("sin_cubrir") or []) + [c.get("dicho") or c.get("valor")]
                     continue
-                quedan.append({k: v for k, v in c.items() if k != "dicho"})
+                quedan.append({**{k: v for k, v in c.items() if k != "dicho"},
+                               **({"prefiere": True} if es_preferencia(c.get("dicho")) else {})})
             x["condiciones"] = quedan
     msg = F_n(mensaje)
     falsos = [x["pedazo"] for x in grupos + (lec.get("envios") or []) if msg and x.get("pedazo")

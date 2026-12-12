@@ -337,3 +337,15 @@ Pasan los 108 tests del banco. Con el modelo simulado, 55 de 57.
 
 Visto de paso, sin tocar: en el mensaje actual, "para" sí cuenta como respaldo; un "para jugar" del modelo se respalda con
 el "para" de "para mi hijo". Es la misma regla de antes y no rompió nada medido, queda anotado.
+
+## Vuelta 16, 12-dic: lo que se pide como preferencia ordena y no saca productos
+
+"Tres memorias y dos ssd, que tengan lo menos posible de China" se leía como origen que no sea China, y como todas las
+memorias tienen algo de China el código contestaba "No tengo memoria ram con origen que no sea china", sin cotizar nada.
+Ahora una condición dicha como preferencia, con "lo menos", "menos posible", "si se puede", "preferentemente", "en lo
+posible" u "ojalá", no saca productos: ordena, primero los que cumplen, y si el elegido no cumple se dice qué dice la
+ficha. La lectura marca la condición como preferencia antes de sacarle el dicho. Solo con valor y fuera de "otra": si no
+se vuelve filtro, sigue su camino de siempre, como en C08 "una tablet, lo menos china posible". Un test nuevo.
+
+Rejuego: 0 cambios en los 464 turnos. En el simulado arregla X13: cotiza las memorias y los ssd con su origen, por
+destino y con el pago. Pasan los 109 tests del banco. Con el modelo simulado, 56 de 57.

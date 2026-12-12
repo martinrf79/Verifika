@@ -17,6 +17,8 @@ Cambiar, quitar y reservar se aplican sobre ese estado. El estado se le pasa a l
 import json
 import os
 import re
+
+import lectura as _lectura
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -694,6 +696,16 @@ def resolver_linea(linea, para=None, unidades=1):
     unidades: cuantas pide el mensaje entero de esto mismo, sumando los destinos; se elige un modelo que las tenga."""
     linea = nombrado_real(linea)
     rubro = linea.get("rubro")
+    # lo que pide como preferencia, "lo menos posible de China", "si se puede negro", no saca productos: ordena, primero
+    # los que cumplen, y si el elegido no cumple se dice que dice la ficha. Como filtro, "no tengo" cuando si hay
+    prefiere = [] if linea.get("nombrado") else \
+        [c for c in linea.get("condiciones") or [] if c.get("campo") != "otra" and c.get("valor")
+         and (c.get("prefiere") or _lectura.es_preferencia(c.get("dicho")))]
+    fp = filtros_de(prefiere, rubro)[0] if prefiere else {}
+    if fp:
+        linea = dict(linea, condiciones=[c for c in linea.get("condiciones") or [] if c not in prefiere])
+    else:
+        prefiere = []  # lo que no se vuelve filtro sigue su camino de siempre: se contesta con lo que dice la ficha
     filtros, aparte = filtros_de(linea.get("condiciones"), rubro)
     out = {"linea": linea, "filtros": filtros, "aparte": aparte, "elegidos": [], "opciones": [], "veredicto": None,
            "no_hay": [], "casi": [], "no_cumple": [], "cumple": []}
@@ -764,7 +776,7 @@ def resolver_linea(linea, para=None, unidades=1):
              if "chin" in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}")
              and any(w in B.n(f"{c.get('valor') or ''} {c.get('dicho') or ''}").split() for w in ("menos", "no", "sin", "nada"))]
     r = B.buscar("", "" if rubro == "cualquiera" else rubro, filtros, _orden(linea),
-                 cuantos=500 if usos or para or evita or (unidades or 1) > 1 else OPCIONES + 2)
+                 cuantos=500 if usos or para or evita or prefiere or (unidades or 1) > 1 else OPCIONES + 2)
     filas = r["filas"]
     if para and filas:
         filas = [f for f in filas if not _choca(f["id"], para)]
@@ -777,6 +789,11 @@ def resolver_linea(linea, para=None, unidades=1):
         filas = sorted(filas, key=lambda f: f["precio"])  # sin orden pedido, la opcion mas barata que cumple
     if evita:
         filas = sorted(filas, key=lambda f: "fabricado en china" in B.n(B.FUENTE[_clave(f["id"])].get("origen") or ""))
+    cumplen = None
+    if prefiere and filas:
+        cumplen = {f["id"] for f in B.buscar("", "" if rubro == "cualquiera" else rubro, {**filtros, **fp}, None,
+                                             cuantos=1000)["filas"]}
+        filas = sorted(filas, key=lambda f: f["id"] not in cumplen)
     if linea.get("sin_cubrir") and rubro not in ("cualquiera", "fuera", None) and filas:
         filas = _libre(linea, filas, out)
     if usos:
@@ -802,6 +819,9 @@ def resolver_linea(linea, para=None, unidades=1):
         # otro producto o lo libre lo cambiaron, ya no es "el mas caro" y no se dice
         out["por_orden"] = bool(_orden(linea)) and bool(r["filas"]) and out["elegidos"][0] == r["filas"][0]["id"]
         out["opciones"] = [f["id"] for f in filas[n_el:n_el + OPCIONES - 1]]
+        if cumplen is not None and out["elegidos"][0] not in cumplen:
+            for c in prefiere:
+                out["no_cumple"].append((c.get("campo"), B.FUENTE[_clave(out["elegidos"][0])].get(c.get("campo"))))
     else:
         out["no_hay"] = r.get("ningun_producto_tiene") or []
         out["casi"] = [f["id"] for f in (r.get("casi") or [])[:2]]

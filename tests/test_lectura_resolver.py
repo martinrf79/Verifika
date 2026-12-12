@@ -115,3 +115,15 @@ def test_lo_que_nadie_dijo_sigue_sin_respaldo():
     form = L.resolver(_con_uso("para jugar"), msg)
     campos = {c["campo"] for li in form["lineas"] for c in li.get("condiciones") or []}
     assert "uso" not in campos
+
+
+def test_lo_menos_posible_de_china_ordena_y_no_saca():
+    """12-dic: "lo menos posible de China" es una preferencia: si todas las memorias tienen algo de China, se cotiza
+    igual y se dice que dice la ficha de origen; como filtro contestaba "no tengo"."""
+    import respuesta as R
+    lec = _lectura([_grupo(1, "memoria ram", 1, condiciones=[{"campo": "origen", "valor": "China", "niega": True,
+                                                             "dicho": "lo menos posible de china"}])], [])
+    form = L.resolver(lec, "cotizame una memoria ram, que tenga lo menos posible de china")
+    r = R.resolver_linea(form["lineas"][0])
+    assert r["elegidos"] and not r["no_hay"]
+    assert [c for c, _ in r["no_cumple"]] == ["origen"]
