@@ -1,0 +1,76 @@
+2026-12-12 14:09:52 [info     ] catalog_loaded_from_firestore  count=880 tienda_id=verifika_prod
+PRODUCTOS tienda verifika_prod: repo 880, Firestore 880
+  solo en el repo 0: []
+  solo en Firestore 0: []
+  columnas del csv que Firestore no tiene: {}
+  campos distintos contra la fila cruda: {'descripcion': 28, 'caracteristicas_extra': 28, 'tags': 23, 'descripcion_rica': 23, 'origen': 23, 'contenido_caja': 23, 'garantia_detalle': 23}
+  campos distintos contra la fila normalizada: {'tags': 23, 'descripcion_rica': 23, 'origen': 23, 'contenido_caja': 23, 'garantia_detalle': 23}
+    tags: MON0001 MON0002 MON0003 MON0004 MON0005 MON0006 MON0007 MON0008 MON0009 MON0010 MON0011 MON0012 MON0013 MON0014 MON0015 MON0017 MON0018 MON0019 MON0020 MON0021 MON0022 MON0023 MON0024
+    descripcion_rica: MON0001 MON0002 MON0003 MON0004 MON0005 MON0006 MON0007 MON0008 MON0009 MON0010 MON0011 MON0012 MON0013 MON0014 MON0015 MON0017 MON0018 MON0019 MON0020 MON0021 MON0022 MON0023 MON0024
+    origen: MON0001 MON0002 MON0003 MON0004 MON0005 MON0006 MON0007 MON0008 MON0009 MON0010 MON0011 MON0012 MON0013 MON0014 MON0015 MON0017 MON0018 MON0019 MON0020 MON0021 MON0022 MON0023 MON0024
+    contenido_caja: MON0001 MON0002 MON0003 MON0004 MON0005 MON0006 MON0007 MON0008 MON0009 MON0010 MON0011 MON0012 MON0013 MON0014 MON0015 MON0017 MON0018 MON0019 MON0020 MON0021 MON0022 MON0023 MON0024
+    garantia_detalle: MON0001 MON0002 MON0003 MON0004 MON0005 MON0006 MON0007 MON0008 MON0009 MON0010 MON0011 MON0012 MON0013 MON0014 MON0015 MON0017 MON0018 MON0019 MON0020 MON0021 MON0022 MON0023 MON0024
+    tags MON0001: repo 'play, fhd, full hd, gamer, gaming, ips, lg, monitor, panel ips, pantalla, screen' Firestore '0p, 1920x1080, 24 pulgadas, 24 pulgadas, panel ips, full hd 1920x1080, 75hz, 24"'
+    tags MON0002: repo 'ay, gamer, gaming, ips, lg, monitor, panel ips, pantalla, qhd, screen, ultragear' Firestore '165hz, 2560x1440, 27 pulgadas, 27 pulgadas, panel ips, qhd 2560x1440, 165hz, 27"'
+    descripcion_rica MON0001: repo 'ructura en Plastico y metal. Garantia oficial 36 meses. Recomendado para Gaming.' Firestore '24mk430h'
+    descripcion_rica MON0002: repo 'ructura en Plastico y metal. Garantia oficial 36 meses. Recomendado para Gaming.' Firestore '27gp850'
+    origen MON0001: repo 'Marca LG de Corea del Sur. Fabricado en China.' Firestore '75 hz'
+    origen MON0002: repo 'Marca LG de Corea del Sur. Fabricado en China.' Firestore '27gp850 ultragear'
+    contenido_caja MON0001: repo 'Monitor, base ajustable, fuente o cable de poder, cable de video, manual' Firestore '75hz'
+    contenido_caja MON0002: repo 'Monitor, base ajustable, fuente o cable de poder, cable de video, manual' Firestore '2k'
+    garantia_detalle MON0001: repo ' tecnico autorizado en Argentina. No cubre danos por mal uso, golpes ni humedad.' Firestore 'display'
+    garantia_detalle MON0002: repo ' tecnico autorizado en Argentina. No cubre danos por mal uso, golpes ni humedad.' Firestore 'display'
+2026-12-12 14:09:53 [info     ] faq_loaded_from_firestore      count=50 tienda_id=verifika_prod
+FAQ: repo 50, Firestore 50
+  solo en el repo: []
+  solo en Firestore: []
+  asesoramiento Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  cambio_direccion Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  cambios Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  cancelacion_pedido Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  como_comprar Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  compatibilidad Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  confianza_seguridad Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  contacto_humano Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  contenido_caja Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  costo_envio Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  cuotas Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  datos_fiscales Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  defectuoso Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  descuento_transferencia Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  devoluciones Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  embalaje_envio Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  envio_exterior Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  envio_urgente Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  envios Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  envoltorio_regalo Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  especificaciones Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  fabricacion Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  factura Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  formas_contacto Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  formas_pago Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  garantia Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  garantia_como_usar Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  horarios Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  marcas_originales Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  material_composicion Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  mayoristas Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  monedas_aceptadas Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  mouse_dpi Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  origen_procedencia Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  pago_contra_entrega Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  plazo_envio Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  precios_iva Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  promociones Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  redes Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  reembolso Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  reposicion_stock Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  reservas Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  retiro_local Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  seguimiento_pedido Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  soporte_configuracion Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  stock_disponibilidad Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  teclado_mecanico_membrana Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  ubicacion Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  usados Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
+  verificacion_pagos Firestore trae ademas: ['respuesta_curada', 'tipo', 'valores', 'venta']
