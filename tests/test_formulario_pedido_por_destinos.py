@@ -88,3 +88,17 @@ def test_un_producto_nombrado_sin_grupo_pide_relectura():
     assert "producto: teclado" in L.cobertura(lec, "dos mouse, y el teclado va a Concordia.")
     lec["grupos"].append({"rubro": "teclado", "cantidad": 1, "pedazo": "el teclado"})
     assert not [f for f in L.cobertura(lec, "dos mouse, y el teclado va a Concordia.") if f.startswith("producto")]
+
+
+def test_lo_cotizado_con_destino_queda_en_la_memoria():
+    """"Pasame precio de dos mouse a Salta y una memoria a Jujuy" es un presupuesto: el turno siguiente lo tiene, y si
+    el cliente suma un teclado y el pago, sigue todo."""
+    form = {"lineas": [_linea(accion="consultar", rubro="mouse", n=1, cantidad=2, destino="Salta", consulta=["precio"]),
+                       _linea(accion="consultar", rubro="memoria ram", n=2, destino="Jujuy", consulta=["precio"])],
+            "dudas": [], "tienda": [], "pago": []}
+    res = R.armar(form, R.estado_vacio())
+    assert {p["rubro"] for p in res["estado"]["propuesta"]} == {"mouse", "memoria ram"}
+    form2 = {"lineas": [_linea(rubro="teclado", n=1, destino="Salta")], "dudas": [], "tienda": [],
+             "pago": [{"medio": "transferencia", "porcentaje": 100}]}
+    prop = R.armar(form2, res["estado"])["estado"]["propuesta"]
+    assert {p["rubro"] for p in prop} == {"mouse", "memoria ram", "teclado"}

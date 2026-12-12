@@ -107,7 +107,8 @@ def armar(form, estado=None):
                 continue
             renglones.extend([{"id": i, "cantidad": c, "destino": d} for c, d in tramos])
             if not pide:
-                consultado_por_destino.extend([{"id": i, "cantidad": c, "destino": d} for c, d in tramos])
+                consultado_por_destino.extend([{"id": i, "rubro": rub, "cantidad": c, "destino": d, "cotizado": True}
+                                               for c, d in tramos])
                 continue
             toco_pedido = True
             if linea.get("accion") == "cambiar":
@@ -435,13 +436,15 @@ def armar(form, estado=None):
     # cotizado, y "mi nombre es Julio" o "total actualizado" no la borran
     sigue = not toco_pedido and (bool(form.get("pago") or form.get("tope")) or not form.get("lineas"))
     # lo propuesto y no contestado sigue si el cliente suma cosas al mismo pedido, "el teclado va a Concordia" con
-    # destinos, pago o el total que anuncio: se agrega a la propuesta, no la reemplaza. Lo del mismo rubro, si
-    if (propuestas and propuesta_antes and not toco_pedido
-            and not any(x.get("accion") in ("quitar", "cambiar") for x in form.get("lineas") or [])
-            and (por_destinos or form.get("pago") or any(d.startswith("dijo ") for d in form.get("dudas") or []))):
-        rubros_turno = {B.n(p["rubro"]) for p in propuestas} | {B.n(x.get("rubro") or "") for x in form.get("lineas") or []}
-        propuestas = propuestas + [p for p in propuesta_antes if B.n(p["rubro"]) not in rubros_turno]
-    estado["propuesta"] = propuestas or (propuesta_antes if sigue else [])
+    # destinos, pago o el total que anuncio, o si acepta una parte de un presupuesto: se agrega, no se reemplaza. Lo
+    # del mismo rubro, si
+    tocados = {B.n(p["rubro"]) for p in propuestas} | {B.n(x.get("rubro") or "") for x in form.get("lineas") or []}
+    if (toco_pedido and any(p.get("cotizado") for p in propuesta_antes)) or (propuestas and not toco_pedido and not any(
+            x.get("accion") in ("quitar", "cambiar") for x in form.get("lineas") or []) and (por_destinos or form.get(
+            "pago") or any(d.startswith("dijo ") for d in form.get("dudas") or []))):
+        propuestas = propuestas + [p for p in propuesta_antes if B.n(p["rubro"]) not in tocados]
+    # "precio de dos mouse a Rosario" es un presupuesto: queda en la memoria aunque no se pregunte, para el turno siguiente
+    estado["propuesta"] = (propuestas + consultado_por_destino) or (propuesta_antes if sigue else [])
     for x in form.get("lineas") or []:  # lo que busco por rubro sigue valiendo: "que no sea Redragon" y "y mecanico?"
         if x.get("rubro") not in ("cualquiera", "fuera", None) and not x.get("nombrado") and x.get("accion") != "quitar":
             estado["vigentes"][x["rubro"]] = [c for c in x.get("condiciones") or [] if c.get("campo") != "otra"]
@@ -457,10 +460,10 @@ def armar(form, estado=None):
             total = sum(p["cantidad"] for p in ps)
             if len({p.get("destino") or "" for p in ps}) < 2:
                 # con varios destinos, cada cosa dice el suyo: sin el, el si del cliente no dice a donde va
-                d = ps[0].get("destino")
-                return f"{total} {f['marca']} {f['modelo']}" + (f" a {d}" if varios_destinos and d else "")
+                return f"{total} {f['marca']} {f['modelo']}" + (f" a {ps[0]['destino']}" if varios_destinos
+                                                                 and ps[0].get("destino") else "")
             return f"{total} {f['marca']} {f['modelo']}, " + ", ".join(
-                f"{p['cantidad']} a {p['destino'] or 'sin destino'}" for p in ps)
+                f"{p['cantidad']} " + (f"a {p['destino']}" if p['destino'] else "sin destino") for p in ps)
         preguntas.append("¿Te sumo al pedido " + " y ".join(_dicho(ps) for ps in juntos.values()) + "?")
     estado["pregunto"] = "; ".join([t.get("puntual") or t.get("tema") or "" for t in form.get("tienda") or []]
                                    + [f"{x.get('rubro')}: {', '.join(x.get('consulta') or [])}"
