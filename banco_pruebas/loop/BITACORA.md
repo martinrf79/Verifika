@@ -295,3 +295,11 @@ turnos cambian en el grupo para arreglar; en el simulado, Y01 t4 queda con dos L
 
 No arregla K16 t2, "dejame solo los mouse" después de consultar dos: ahí no es un cambio y la cantidad consultada no se
 guarda en la memoria. Queda anotado como pendiente.
+
+## Vuelta 13, 12-dic: el tamaño pedido justo que no se tiene se dice
+
+"El Odyssey G5 de 27 pulgadas" se buscaba como 27 o más, a propósito, y salía el G5 32 sin decir que no es de 27. Ahora,
+si el cliente dijo un número de pulgadas justo y el elegido tiene otro, se dice: "Pediste 27 pulgadas de pantalla: este
+tiene 32 pulgadas; con 27 pulgadas no lo tengo." Solo pulgadas: probado con todos los números, decía que un monitor de
+165 Hz no era de 120 Hz, y ahí más es mejor. Rejuego: 0 turnos cambian en el grupo para arreglar; en el simulado
+arregla Y18 t1. 76 tests pasan.

@@ -396,6 +396,8 @@ def catalogo(linea, filtros):
     return {"tipo": "catalogo", "texto": t, "ids": [B.ident(k) for k in ks[:n_ver]]}, pregunta
 
 
+_JUSTOS = {"pulgadas"}  # los numeros que se piden justos: mas grande es otro producto, no uno mejor
+
 # una cantidad dicha: un numero, "dos", "un par", "todas", "uno"; "el de recien" o "los mouse" no dicen cuantos
 _DICE_CANTIDAD = re.compile(r"\b(\d+|un|una|uno|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|"
                             r"docena|par|todas|todos|ambos|ambas|ambas|cada)\b")
@@ -1086,6 +1088,19 @@ def armar(form, estado=None):
             # la marca va en el nombre que se acaba de mostrar: decir que cumple es repetirla
             if ok:
                 partes.append(f"Cumple lo que pediste: {', '.join(ok)}.")
+            # un numero dicho justo, "de 27 pulgadas", se busca como "27 o mas"; si el elegido no tiene ese numero, se
+            # dice: el cliente pidio 27 y le llega el de 32. Solo donde mas no es mejor: 165 Hz cuando pidio 120 cumple
+            for c in linea.get("condiciones") or []:
+                cm = c.get("campo")
+                if cm in _JUSTOS and c.get("min") is not None and c.get("min") == c.get("max"):
+                    v = _dato(i, cm)
+                    try:
+                        distinto = v is not None and float(v) != float(c["min"])
+                    except (TypeError, ValueError):
+                        distinto = False
+                    if distinto and _rotulo(cm):
+                        partes.append(f"Pediste {_con_unidad(cm, c['min'])} de {_rotulo(cm)}: este tiene "
+                                      f"{_con_unidad(cm, v)}; con {_con_unidad(cm, c['min'])} no lo tengo.")
             o = _orden(linea)
             if r.get("por_orden") and o and o["sentido"] in ("asc", "desc") and i == r["elegidos"][0]:
                 # por que es este y no otro: "el mas liviano" se elige por el peso, y se dice
