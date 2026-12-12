@@ -146,7 +146,7 @@ def estado_vacio():
     """ultimos: lo que se le mostro en el ultimo turno con productos, para "de las que mencionaste". cliente: nombre,
     direccion y localidad, si los dio."""
     return {"pedido": [], "ofrecidos": [], "ultimos": [], "pendiente": None, "tope": None, "pago": [], "cliente": {},
-            "propuesta": [], "pregunto": "", "vigentes": {}}
+            "propuesta": [], "pregunto": "", "vigentes": {}, "dichos": []}
 
 
 def _completar(estado):
@@ -1591,8 +1591,14 @@ def turno(mensaje, estado=None, leer=None, charla=()):
         import formulario as F
         leer = F.leer_completo
     estado = estado or estado_vacio()
-    form, detalle, *_ = leer(mensaje, estado_para_lectura(estado))
+    memoria = estado_para_lectura(estado)
+    # los mensajes anteriores del cliente, solo sus palabras, van como respaldo de lo que la memoria trae: el modelo
+    # no los ve, con memoria la lectura toma solo lo que sigue a AHORA ESCRIBE
+    dichos = list(estado.get("dichos") or [])
+    texto = (" ".join(dichos) + "\nAHORA ESCRIBE: " + mensaje) if dichos and memoria else mensaje
+    form, detalle, *_ = leer(texto, memoria)
     res = armar(form or {"lineas": [], "dudas": ["las lecturas no coinciden"]}, estado)
+    res["estado"]["dichos"] = (dichos + [mensaje])[-4:]
     res["formulario"], res["detalle"] = form, detalle
     import redaccion
     if redaccion.activa():

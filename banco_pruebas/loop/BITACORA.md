@@ -322,3 +322,18 @@ repartido por destinos, se anota cada parte a su destino. Se regeneró solo el c
 ahora queda anotado a Concordia, como se le había propuesto. Rejuego: 5 turnos cambian, todos de K21 y por esa misma
 razón, ahora las cuentas separan Concordia de lo que no tiene destino. En el simulado arregla Y04: "dale, confirmame el
 total" deja el pedido por destinos con el envío. Pasan los 106 tests del banco. Con el modelo simulado, 54 de 57.
+
+## Vuelta 15, 12-dic: lo que el cliente dijo antes sigue valiendo si está en sus palabras
+
+Martín eligió el punto medio. "Busco algo para mi hijo que arranca con los jueguitos" y después "tengo hasta 60 mil": el
+uso Gaming venía de la memoria y se caía, porque "jueguitos" no está en el mensaje nuevo. Ahora el turno guarda los
+últimos cuatro mensajes del cliente, solo sus palabras, y la lectura los usa como respaldo: una condición vale si está en
+el mensaje actual o en uno anterior del cliente. El modelo no ve esos mensajes; con memoria, la lectura sigue tomando
+solo el mensaje nuevo. En los mensajes anteriores, que son más largos, el respaldo es más estricto: no cuentan palabras
+como "para" o "que". Dos tests nuevos: lo dicho antes vale, y un uso que nadie dijo se sigue descartando.
+
+Rejuego: 0 cambios en los 464 turnos. En el simulado arregla Y10 t2: muestra los 4 rubros de gaming que entran en 60 mil.
+Pasan los 108 tests del banco. Con el modelo simulado, 55 de 57.
+
+Visto de paso, sin tocar: en el mensaje actual, "para" sí cuenta como respaldo; un "para jugar" del modelo se respalda con
+el "para" de "para mi hijo". Es la misma regla de antes y no rompió nada medido, queda anotado.

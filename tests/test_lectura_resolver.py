@@ -91,3 +91,27 @@ def test_la_lectura_perfecta_de_los_casos_generados_da_todo_bien():
             malos.append((c["clave"], [x[0] for x in cas if not x[1]]))
     assert not malos, malos[:5]
     assert len(casos) == 300
+
+
+def _con_uso(dicho):
+    return _lectura([_grupo(1, "cualquiera", 1, condiciones=[{"campo": "uso", "valor": "Gaming", "dicho": dicho},
+                                                            {"campo": "precio", "max": 60000, "dicho": "hasta 60000"}])],
+                    [])
+
+
+def test_lo_que_el_cliente_dijo_antes_sigue_valiendo():
+    """12-dic, con el ok de Martin: "para que arranque con los jueguitos" y despues "tengo hasta 60000": el uso viene
+    de la memoria y tiene respaldo en el mensaje anterior del cliente."""
+    msg = "busco algo para mi hijo que arranca con los jueguitos\nAHORA ESCRIBE: tengo hasta $60.000, que me alcanza?"
+    form = L.resolver(_con_uso("jueguitos"), msg)
+    campos = {c["campo"] for li in form["lineas"] for c in li.get("condiciones") or []}
+    assert "uso" in campos
+
+
+def test_lo_que_nadie_dijo_sigue_sin_respaldo():
+    """El mensaje anterior respalda solo lo que el cliente escribio: un uso que el modelo agrega sin palabras del cliente
+    se descarta igual."""
+    msg = "busco algo para mi hijo de 12\nAHORA ESCRIBE: tengo hasta $60.000, que me alcanza?"
+    form = L.resolver(_con_uso("para jugar"), msg)
+    campos = {c["campo"] for li in form["lineas"] for c in li.get("condiciones") or []}
+    assert "uso" not in campos

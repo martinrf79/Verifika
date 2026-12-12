@@ -215,7 +215,7 @@ _VALOR_DICHO = {"marca", "origen"}
 _CONECTORES = {"con", "sin", "para", "que", "por", "los", "las", "una", "uno", "unos", "unas", "del", "mas", "muy"}
 
 
-def respaldada(c, msg, ajenas=frozenset()):
+def respaldada(c, msg, ajenas=frozenset(), estricta=False):
     """Una condicion tiene respaldo si lo que el cliente dijo esta en el mensaje: la mitad de las palabras de su dicho,
     o la raiz del valor. Lo que es otra son las palabras del cliente y queda siempre. Sin mensaje no se controla.
     ajenas: las palabras del rubro y de las otras condiciones del grupo. Una traduccion, un valor que el cliente no dijo
@@ -237,6 +237,9 @@ def respaldada(c, msg, ajenas=frozenset()):
         if not any(r in msg for r in raices):
             return False
     palabras = [w for w in F_n(c.get("dicho")).split() if len(w) >= 3]
+    if estricta:
+        # en los mensajes anteriores, mas largos, "para" o "que" estan casi siempre: cuentan solo las palabras con peso
+        palabras = [w for w in palabras if w not in _CONECTORES]
     if palabras and sum(1 for w in palabras if w[:4] in msg) >= max(1, len(palabras) / 2):
         return True
     return bool(valor) and valor[:4] in msg
@@ -300,6 +303,10 @@ def resolver(lec, mensaje=""):
     if not lec:
         return None
     msg_actual = F_n(actual(mensaje))
+    # lo que el cliente escribio antes, con sus palabras: una condicion que viene de la memoria, "para que juegue" y
+    # ahora "tengo hasta 60 mil", sigue valiendo si esta dicha en un mensaje anterior del cliente; lo que nadie dijo
+    # no tiene respaldo en ninguno de los dos
+    msg_antes = F_n(mensaje.split("AHORA ESCRIBE:")[0]) if "AHORA ESCRIBE:" in (mensaje or "") else ""
     grupos = sorted(lec.get("grupos") or [], key=lambda x: x.get("g") or 0)
     descartadas = []
     for x in grupos:
@@ -308,7 +315,8 @@ def resolver(lec, mensaje=""):
         def ajenas(c):
             otras = " ".join(F_n(o.get("dicho")) for o in conds if o is not c)
             return frozenset(w for w in (F_n(x.get("rubro")) + " " + otras).split() if len(w) >= 3)
-        buenas = [c for c in conds if respaldada(c, msg_actual, ajenas(c))]
+        buenas = [c for c in conds if respaldada(c, msg_actual, ajenas(c))
+                  or (msg_antes and respaldada(c, msg_antes, ajenas(c), estricta=True))]
         descartadas += [f"{x.get('rubro')}: {c.get('campo')} {c.get('valor') or ''}".strip()
                         for c in x.get("condiciones") or [] if c not in buenas]
         x["condiciones"] = buenas
