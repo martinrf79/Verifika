@@ -226,6 +226,11 @@ def main():
                     help="archivo donde volcar todo lo capturado")
     args = ap.parse_args()
     TOPE = args.tope
+    if args.pregunta.strip().upper().startswith("COMPARAR_FIRESTORE"):
+        # 12-dic: la tienda del repo contra la de Firestore, solo lectura; ver `comparar_firestore.py`
+        import comparar_firestore
+        comparar_firestore.comparar(args.tienda or os.environ.get("TIENDA_ID") or "verifika_prod")
+        return
 
     faltan = etapa_cero()
 
