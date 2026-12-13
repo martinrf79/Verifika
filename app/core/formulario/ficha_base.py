@@ -63,16 +63,40 @@ def _legible(c):
     return _LEGIBLE.get(c, c.replace("_", " "))
 
 
+# Columnas de texto largo: no se filtran por valor. El origen se filtra por pais, que el texto contiene.
+_LARGAS = {"nota", "contenido_caja", "garantia_detalle", "dimensiones", "extra", "puertos", "bateria", "origen"}
+_CERRADA_MAX = 12  # una columna con mas valores que esto va como texto libre: el filtro vale si el texto lo contiene
+
+
+def valores(rubro):
+    """Lo que el rubro tiene, sacado de la fuente: las columnas con su lista cerrada de valores exactos, las de texto
+    libre, las de si o no y las numericas. Es la lista que recibe Luna y la que controla el codigo, 13-dic."""
+    ks = [k for k in B.TODAS if n(k[0]) == n(rubro)]
+    cerradas, libres = {"marca": sorted({k[1] for k in ks})}, []
+    for c in B.LISTAS + B.TEXTOS:
+        if c in _LARGAS or c == "marca":
+            continue
+        vs = sorted({str(y) for k in ks for y in ((B.FUENTE[k].get(c) or []) if c in B.LISTAS
+                                                   else ([B.FUENTE[k][c]] if B.FUENTE[k].get(c) else []))})
+        if vs and len(vs) <= _CERRADA_MAX:
+            cerradas[c] = vs
+        elif vs:
+            libres.append(c)
+    si_no = [c for c in B.SI_NO if any(B.tiene_dato(B.FUENTE[k], c) for k in ks)]
+    numeros = [c for c in B.NUMEROS if any(B.tiene_dato(B.FUENTE[k], c) for k in ks)]
+    return {"cerradas": cerradas, "libres": libres, "si_no": si_no, "numeros": numeros}
+
+
 def vocabulario_texto():
-    voc = B.vocabulario()["valores"]
-    out = ["rubros: " + ", ".join(RUBROS)]
-    out.append("columnas de lista, con sus valores exactos:")
-    for c in B.LISTAS:
-        out.append(f"  {c}: " + ", ".join(voc.get(c) or []))
-    out.append("columnas de si o no: " + ", ".join(B.SI_NO))
-    out.append("columnas numericas: " + ", ".join(B.NUMEROS))
-    out.append("columnas de texto, el filtro vale si el texto contiene el valor: " + ", ".join(B.TEXTOS))
-    out.append("etiqueta: palabras que la tienda le puso a cada producto, como gamer, mecanico, inalambrico, rgb")
-    out.append("marcas: " + ", ".join(sorted({k[1] for k in B.TODAS})))
+    out = ["rubros: " + ", ".join(RUBROS), "", "por rubro, cada columna con sus valores exactos:"]
+    for r in RUBROS:
+        v = valores(r)
+        out.append(f"[{r}]")
+        out += [f"  {c}: " + " | ".join(vs) for c, vs in v["cerradas"].items()]
+        if v["libres"]:
+            out.append("  texto, el filtro vale si el texto contiene la palabra: " + ", ".join(v["libres"]))
+        out.append("  si o no: " + (", ".join(v["si_no"]) or "ninguna"))
+        out.append("  numeros: " + ", ".join(v["numeros"]))
+        out.append("  origen: el nombre de un pais, como China")
     out.append("temas de la FAQ: " + ", ".join(TEMAS))
     return "\n".join(out)

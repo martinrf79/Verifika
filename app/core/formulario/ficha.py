@@ -127,10 +127,18 @@ no lo repitas, salvo que el mensaje nuevo lo vuelva a pedir.
 - nombrados: los modelos que nombra el cliente, como los escribio. mostrados: los numeros M a los que se refiere.
   depende_de: la linea cuyo resultado necesita esta: "el cargador para la notebook mas barata" depende de la linea de la
   notebook; "de esos, el mas barato" sobre una lista del mismo mensaje.
-- filtros: lo que pide del producto, con las columnas y los valores de la tienda. Valores de lista: copiados de la lista.
-  Numeros: min y max, en las unidades de la columna; "menos de 200 mil" es precio max 200000; "30 lucas" es 30000.
-  niega: true para excluir. preferente: true si es preferencia y no exigencia, como "preferentemente Logitech" o "lo
-  menos chino posible", que es origen china con niega y preferente.
+- filtros: SOLO con las columnas del rubro en <tienda>, y el valor copiado exacto de su lista. Si el cliente lo dice
+  con otras palabras, elegi el valor de la lista que dice lo mismo: "sin cables" es conexion inalambrico, "mecanicos"
+  es switch_teclado mecanico. Si ningun valor de la lista lo dice, NO pongas filtro: va en datos "otro" con sus palabras
+  en dato_dicho, y el codigo dira que no tiene el dato. Nunca inventes un valor.
+  Si y no: valor "si" o "no". Numeros: min y max, en las unidades de la columna; "menos de 200 mil" es precio max
+  200000; "30 lucas" es 30000. origen: el nombre del pais.
+  niega: true solo si el cliente dice que NO quiere ese valor; nunca lo deduzcas de lo que pide.
+  Un tamano o una medida dicha sin numero, como grandecito, liviano o potente, es orden por la columna numerica que la
+  mide, desc o asc. Lo que ya se hablo en la charla y el mensaje nuevo sigue, como "y alguno mecanico?" despues de
+  hablar de teclados, es listar del mismo rubro con ese filtro.
+  preferente: true si es preferencia y no exigencia, como "preferentemente Logitech" o "lo menos chino posible", que es
+  origen China con niega y preferente.
   Lo que el cliente da por cierto de un producto, "el K120, que es inalambrico", va como filtro: el codigo lo verifica.
   Un sistema del cliente que esta en plataformas, como su Mac o su PS5, va como filtro de plataformas.
 - orden y cuantos: "el mas barato" es precio asc y cuantos 1; "los tres mas caros", precio desc y cuantos 3; "el mas

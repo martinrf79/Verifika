@@ -93,31 +93,24 @@ def test_una_columna_que_el_rubro_no_trae_es_no_se_puede_confirmar():
     assert "no lo puedo confirmar" in _texto(bloques)
 
 
-# Lo que Luna mando el 13-dic en la corrida l1, `luna_l1.jsonl`: el valor en otra columna, en plural, o una marca como
-# nombre. Cada valor se busca en la columna donde la fuente lo tiene.
+# Lo que Luna mando el 13-dic en la corrida l1, `luna_l1.jsonl`: valores con sus palabras, como "etiqueta inalambrico" o
+# "uso facu". Desde entonces recibe la lista cerrada de cada rubro, `ficha_base.valores`, probada con
+# `lista_cerrada.py`, y el codigo controla contra la misma fuente.
 
-def test_un_valor_en_otra_columna_o_en_plural_va_a_la_columna_de_la_fuente():
-    lec = LEC(L("listar", "teclados mecanicos", "teclado", filtros=[F("etiqueta", "mecanicos")]))
-    _, bloques, _ = _resolver(lec, {}, "x")
-    assert "No tengo" not in _texto(bloques) and "switch teclado: mecanico" in _texto(bloques)
-    lec = LEC(L("comprar", "el que sea inalambrico", "mouse", nombrados=["G305", "G203"],
-                filtros=[F("etiqueta", "inalambrico")], reparto=[R(1)]))
-    ficha, _, _ = _resolver(lec, {}, "x")
-    assert [r["producto"] for r in ficha["lineas"]] == ["mouse | Logitech | G305 Lightspeed"]
-
-
-def test_una_marca_dicha_como_nombre_es_un_filtro():
-    lec = LEC(L("listar", "auriculares JBL", "auriculares", nombrados=["JBL"]))
-    _, bloques, _ = _resolver(lec, {}, "x")
-    t = _texto(bloques)
-    assert "No encontré" not in t and "JBL Tune 510BT" in t
+def test_luna_recibe_cada_rubro_con_sus_valores_exactos():
+    t = FI.vocabulario_texto()
+    mouse = t[t.index("[mouse]"):t.index("[", t.index("[mouse]") + 1)]
+    assert "conexion:" in mouse and "inalambrico" in mouse
+    teclado = t[t.index("[teclado]"):t.index("[", t.index("[teclado]") + 1)]
+    assert "switch_teclado:" in teclado and "mecanico" in teclado
 
 
-def test_un_uso_que_ningun_producto_dice_es_no_se_puede_confirmar():
-    lec = LEC(L("listar", "auriculares para el colectivo", "auriculares", filtros=[F("uso", "colectivo")]))
-    _, bloques, _ = _resolver(lec, {}, "x")
-    t = _texto(bloques)
-    assert "No tengo" not in t and "no lo puedo confirmar" in t
+def test_un_valor_que_la_tienda_no_tiene_en_esa_columna_es_no_se_puede_confirmar():
+    for valor in ("colectivo", "oficina"):
+        lec = LEC(L("listar", f"auriculares para {valor}", "auriculares", filtros=[F("uso", valor)]))
+        _, bloques, _ = _resolver(lec, {}, "x")
+        t = _texto(bloques)
+        assert "No tengo" not in t and "no lo puedo confirmar" in t and "JBL" in t
 
 
 def test_una_marca_que_no_esta_es_no_hay():
@@ -286,3 +279,4 @@ def test_k21_siete_articulos_en_tres_destinos_hasta_el_cierre():
 def test_las_consultas_no_anotan_nada():
     for cid in ("C01", "C02", "C03", "C04", "C09", "C17", "C49", "C52"):
         assert all(not x["ficha"]["lineas"] for x in _correr(cid)), cid
+

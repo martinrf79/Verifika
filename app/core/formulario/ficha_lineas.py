@@ -8,73 +8,35 @@ import re
 
 from app.core.formulario import buscador as B
 from app.core.formulario.ficha_base import (CAMPOS, FUERA, MOSTRADO_MAX, NINGUNO, RUBROS, TODA, _k, _legible, _nombre,
-                                            _pesos, _precio, n)
+                                            _pesos, _precio, n, valores)
 
 
 # ---------------------------------------------------------------- la busqueda, por codigo
 
-# Las columnas de texto largo no sirven para ubicar un valor: cualquier palabra aparece en una nota.
-_NO_UBICAR = {"nota", "contenido_caja", "garantia_detalle", "dimensiones", "extra"}
-
-
-def _cuantos(ks, campo, valor):
-    return sum(1 for k in ks if _evaluar(k, {"campo": campo, "valor": valor}) is True)
-
-
-def _singular(v):
-    t = n(v)
-    return [x for x in dict.fromkeys([t, re.sub(r"es$", "", t), re.sub(r"s$", "", t)]) if x]
-
-
-def _ubicar(ks, valor, primero=None):
-    """La columna del rubro donde esta el valor, con la forma en que esta: el campo, el valor y cuantos productos
-    cumplen. "inalambrico" esta en conexion, "mecanicos" esta en switch_teclado como "mecanico", "JBL" es una marca."""
-    cols = [c for c in ([primero] if primero else []) + ["marca"] + B.LISTAS + B.TEXTOS if c and c not in _NO_UBICAR]
-    mejor = None
-    for c in dict.fromkeys(cols):
-        for v in _singular(valor):
-            x = _cuantos(ks, c, v)
-            if x and (mejor is None or x > mejor[2]):
-                mejor = (c, v, x)
-    return mejor
-
-
-def _acomodar(f, ks):
-    """El filtro en la columna donde la fuente tiene ese valor. Una etiqueta la tienen solo algunos productos: si el
-    valor esta en una columna de verdad, va ahi. Si no esta en ningun lado, el filtro queda como vino."""
-    c, v = f.get("campo"), f.get("valor")
-    if c in B.NUMEROS or c in B.SI_NO or v in (None, "") or not ks or isinstance(v, bool):
-        return f
-    aca = _cuantos(ks, c, v) if c in CAMPOS else 0
-    if aca and c != "etiqueta":
-        return f
-    otra = _ubicar(ks, v, None if c == "etiqueta" else c)
-    if otra and otra[2] > aca:
-        return dict(f, campo=otra[0], valor=otra[1])
-    return f
-
-
 def _filtros_validos(rubro, filtros):
-    """Los filtros que se pueden aplicar y los que no, FICHA 123 D1: un valor que la fuente no tiene, o una columna que el
-    rubro no trae, no es no hay: es no se puede confirmar. Antes, cada valor va a la columna donde la fuente lo tiene."""
+    """Los filtros que se pueden aplicar y los que no, FICHA 123 D1. Luna recibe la lista cerrada de cada rubro,
+    `ficha_base.valores`, y el codigo controla contra la misma fuente: un valor que la tienda no tiene en esa columna,
+    o una columna que el rubro no trae, no es no hay: es no se puede confirmar. Un valor que la tienda si tiene en esa
+    columna, aunque no en este rubro, es no hay. La marca es identidad: una marca que no esta, no se vende."""
     voc = B.vocabulario()["valores"]
     ks = [k for k in B.TODAS if not rubro or n(k[0]) == n(rubro)]
+    cerradas = valores(rubro)["cerradas"] if rubro in RUBROS else {}
     buenos, sin_dato = [], []
     for f in filtros or []:
-        if rubro:
-            f = _acomodar(f, ks)
-        c = f.get("campo")
-        if c not in CAMPOS or (f.get("valor") in (None, "") and f.get("min") is None and f.get("max") is None):
+        c, v = f.get("campo"), f.get("valor")
+        if c not in CAMPOS or (v in (None, "") and f.get("min") is None and f.get("max") is None):
             continue
-        if c in B.LISTAS and n(f.get("valor")) not in {n(x) for x in voc.get(c) or []}:
+        if c in B.LISTAS and n(v) not in {n(x) for x in voc.get(c) or []}:
             sin_dato.append(f)
             continue
-        if (c in B.TEXTOS and c != "marca" and isinstance(f.get("valor"), str) and n(f["valor"]) not in ("si", "no")
-                and not any(n(x) == n(f["valor"]) or B._contiene(x, f["valor"]) for x in voc.get(c) or [])):
-            # "uso colectivo": ningun producto de la tienda dice eso en esa columna. No es que no haya: la tienda no
-            # tiene ese dato, y no se puede confirmar. La marca si es identidad: una marca que no esta, no se vende.
-            sin_dato.append(f)
-            continue
+        if c in B.TEXTOS and c != "marca" and isinstance(v, str) and n(v) not in ("si", "no"):
+            if c in cerradas:
+                tiene = n(v) in {n(x) for x in voc.get(c) or []}
+            else:
+                tiene = any(n(x) == n(v) or B._contiene(x, v) for x in voc.get(c) or [])
+            if not tiene:
+                sin_dato.append(f)
+                continue
         if c != "etiqueta" and not any(B.tiene_dato(B.FUENTE[k], c) for k in ks):
             sin_dato.append(f)
             continue
@@ -281,8 +243,6 @@ class Turno:
         ks += self._de_mostrado(l.get("mostrados") or [])
         for nm in l.get("nombrados") or []:
             r = _resolver_nombre(nm, rubro)
-            if not r and rubro and _ubicar([k for k in B.TODAS if n(k[0]) == n(rubro)], nm):
-                continue  # no es un modelo sino un valor de la tienda, como una marca: lo toma _como_filtro
             if len(r) > 1:
                 vistos = [k for k in r if B.ident(k) in {m["id"] for m in self.mostrado}]
                 r = vistos[:1] if len(vistos) == 1 else r
@@ -297,25 +257,7 @@ class Turno:
         return list(dict.fromkeys(ks)), dudas
 
     # ---- una linea
-    def _como_filtro(self, l):
-        """Un nombrado que no es ningun modelo pero es un valor del rubro, como "JBL", entra como filtro."""
-        rubro = l.get("rubro") if l.get("rubro") in RUBROS else ""
-        if not rubro:
-            return l
-        ks = [k for k in B.TODAS if n(k[0]) == n(rubro)]
-        nombrados, filtros = [], list(l.get("filtros") or [])
-        for nm in l.get("nombrados") or []:
-            u = None if _resolver_nombre(nm, rubro) else _ubicar(ks, nm)
-            if u:
-                if not any(f.get("campo") == u[0] and n(f.get("valor")) == n(u[1]) for f in filtros):
-                    filtros.append({"campo": u[0], "valor": u[1], "min": None, "max": None, "niega": False,
-                                    "preferente": False})
-            else:
-                nombrados.append(nm)
-        return dict(l, nombrados=nombrados, filtros=filtros)
-
     def resolver(self, l):
-        l = self._como_filtro(l)
         tipo = l["tipo"]
         cond = l.get("condicion")
         if cond and not self._condicion(l, cond):
@@ -342,7 +284,6 @@ class Turno:
         ks, dudas = self.candidatos(l)
         rubro = l.get("rubro") if l.get("rubro") in RUBROS else ""
         buenos, sin_dato = _filtros_validos(rubro, l.get("filtros"))
-        l = dict(l, filtros=buenos + sin_dato)  # el pedido y su propuesta nombran el filtro en su columna
         nota_sin = [f"«{_nombre_filtro(f)}»" for f in sin_dato]
         if dudas and not ks:
             for nm, r in dudas:
