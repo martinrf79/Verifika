@@ -93,6 +93,62 @@ def test_una_columna_que_el_rubro_no_trae_es_no_se_puede_confirmar():
     assert "no lo puedo confirmar" in _texto(bloques)
 
 
+# Lo que Luna mando el 13-dic en la corrida l1, `luna_l1.jsonl`: el valor en otra columna, en plural, o una marca como
+# nombre. Cada valor se busca en la columna donde la fuente lo tiene.
+
+def test_un_valor_en_otra_columna_o_en_plural_va_a_la_columna_de_la_fuente():
+    lec = LEC(L("listar", "teclados mecanicos", "teclado", filtros=[F("etiqueta", "mecanicos")]))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    assert "No tengo" not in _texto(bloques) and "switch teclado: mecanico" in _texto(bloques)
+    lec = LEC(L("comprar", "el que sea inalambrico", "mouse", nombrados=["G305", "G203"],
+                filtros=[F("etiqueta", "inalambrico")], reparto=[R(1)]))
+    ficha, _, _ = _resolver(lec, {}, "x")
+    assert [r["producto"] for r in ficha["lineas"]] == ["mouse | Logitech | G305 Lightspeed"]
+
+
+def test_una_marca_dicha_como_nombre_es_un_filtro():
+    lec = LEC(L("listar", "auriculares JBL", "auriculares", nombrados=["JBL"]))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    t = _texto(bloques)
+    assert "No encontré" not in t and "JBL Tune 510BT" in t
+
+
+def test_un_uso_que_ningun_producto_dice_es_no_se_puede_confirmar():
+    lec = LEC(L("listar", "auriculares para el colectivo", "auriculares", filtros=[F("uso", "colectivo")]))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    t = _texto(bloques)
+    assert "No tengo" not in t and "no lo puedo confirmar" in t
+
+
+def test_una_marca_que_no_esta_es_no_hay():
+    lec = LEC(L("listar", "mouse marca Zorglub", "mouse", filtros=[F("marca", "Zorglub")]))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    assert "No tengo mouse" in _texto(bloques)
+
+
+def test_comprar_con_una_pregunta_para_aclarar_no_anota():
+    lec = LEC(L("comprar", "me llevo uno", "mouse", mostrados=[1], reparto=[R(1)], aclarar="¿Cuál de los dos te llevás?"))
+    ficha, bloques, _ = _resolver(lec, {"mostrado": PEDIDO["mostrado"]}, "me llevo uno")
+    assert ficha["lineas"] == [] and "¿Cuál de los dos te llevás?" in _texto(bloques)
+
+
+def test_el_equipo_del_cliente_lista_solo_con_un_filtro_de_la_tienda():
+    lec = LEC(L("compatibilidad", "la placa mas potente que aguante mi fuente de 550", "placa de video",
+                filtros=[F("fuente_recomendada_w", mx=550)], equipo_del_cliente="fuente de 550 watts"))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    t = _texto(bloques)
+    assert "no puedo confirmar" in t and "Dual RTX 4060" in t
+    lec = LEC(L("compatibilidad", "que memoria le sirve a mi notebook", "memoria ram", equipo_del_cliente="notebook"))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    assert "DDR4" not in _texto(bloques)
+
+
+def test_toda_la_tienda_sin_criterio_da_los_rubros():
+    lec = LEC(L("listar", "que tipo de productos venden", "toda la tienda"))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    assert _texto(bloques).startswith("La tienda vende:")
+
+
 def test_un_modelo_que_no_existe_se_dice_y_no_se_anota():
     lec = LEC(L("comprar", "el ZX9999", "mouse", nombrados=["ZX9999"], reparto=[R(1)]))
     ficha, bloques, _ = _resolver(lec, {}, "x")

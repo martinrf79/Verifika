@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 708. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 712. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -18,7 +18,7 @@ flowchart LR
   C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
-  C9["9 RESPUESTA Y CONTROL<br/>75 funciones"]
+  C9["9 RESPUESTA Y CONTROL<br/>79 funciones"]
   C10["10 TEXTOS Y GUARDAS<br/>17 funciones"]
   C1 --> C2 --> C3 --> C4 --> C5
   C5 --> C6
@@ -57,7 +57,7 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
-| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 24 | 79 | 8 |  | · |  |
+| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 25 | 80 | 8 |  | · |  |
 | **10** TEXTOS Y GUARDAS |  |  |  | 2 |  |  |  |  |  |  | · |
 
 ## Nivel 2 — cada caja
@@ -717,7 +717,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2447 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 79 funciones, 2518 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -737,7 +737,11 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.flujo.verificador | `_medios` | 18 | · | si |
 | core.flujo.verificador | `_de_todos` | 12 | · | si |
 | core.flujo.verificador | `verificar` | 62 | 5 | si |
-| core.formulario.ficha_lineas | `_filtros_validos` | 18 | · | si |
+| core.formulario.ficha_lineas | `_cuantos` | 2 | · | si |
+| core.formulario.ficha_lineas | `_singular` | 3 | · | si |
+| core.formulario.ficha_lineas | `_ubicar` | 11 | · | si |
+| core.formulario.ficha_lineas | `_acomodar` | 13 | · | si |
+| core.formulario.ficha_lineas | `_filtros_validos` | 26 | · | si |
 | core.formulario.ficha_lineas | `_a_dict` | 27 | · | si |
 | core.formulario.ficha_lineas | `_evaluar` | 10 | · | si |
 | core.formulario.ficha_lineas | `_resolver_nombre` | 23 | · | si |
@@ -748,7 +752,7 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.formulario.ficha_lineas | `_fila_texto` | 12 | · | si |
 | core.formulario.ficha_lineas | `_nombre_filtro` | 13 | · | si |
 | core.formulario.ficha_lineas | `_evaluacion_texto` | 8 | · | si |
-| core.formulario.ficha_lineas | `Turno` (clase) | 418 | 5 | si |
+| core.formulario.ficha_lineas | `Turno` (clase) | 452 | 5 | si |
 | core.formulario.ficha_lineas | `_pregunta_valida` | 4 | · | si |
 | core.formulario.ficha_lineas | `bloque_pedido` | 19 | 5 | si |
 | core.formulario.ficha_lineas | `bloque_cuentas` | 46 | 5 | si |
