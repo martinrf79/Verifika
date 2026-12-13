@@ -1,5 +1,7 @@
 """Diagnostico de punta a punta: charlas de vara_58 por la puerta de WhatsApp con la ficha completa.
-Graba por turno: lo que recibio Luna (sin el catalogo), lo que devolvio, el reintento, lo que hizo el codigo y lo que leyo el cliente.
+Graba por turno: lo que recibio Luna (sin la tienda), lo que devolvio en la lectura y en la redaccion, lo que resolvio el
+codigo por linea, los bloques, el pedido y lo que leyo el cliente. Desde el 13-dic, con la ficha rehecha por el contrato de
+la FICHA 123; la corrida d1 es de la ficha anterior.
 uso: python3 diag.py ETIQUETA C01,C02,...   (o 'todo')"""
 import asyncio, json, os, sys, time
 REPO = "/home/user/Verifika"
@@ -10,6 +12,15 @@ import flujo_entero as FE
 etq, pedidas = sys.argv[1], sys.argv[2]
 vara = json.load(open(REPO + "/banco_pruebas/vara_58.json", encoding="utf-8"))["charlas"]
 sel = vara if pedidas == "todo" else [c for c in vara if c["id"] in pedidas.split(",")]
+hechas = set()
+salida_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"diag_{etq}.jsonl")
+if os.path.exists(salida_):  # una corrida cortada sigue donde quedo: las charlas enteras ya grabadas no se repiten
+    filas_ = [json.loads(x) for x in open(salida_, encoding="utf-8")]
+    hechas = {c["id"] for c in sel if sum(1 for f in filas_ if f["id"] == c["id"]) == len(c["turnos"])}
+    sel = [c for c in sel if c["id"] not in hechas]
+    with open(salida_, "w", encoding="utf-8") as _f:  # lo de una charla a medias se borra: se corre entera de nuevo
+        _f.writelines(json.dumps(f, ensure_ascii=False) + "\n" for f in filas_ if f["id"] in hechas
+                      or f["id"] not in {c["id"] for c in sel})
 tope = float(os.environ.get("DOLARES") or 1.5)
 salida = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"diag_{etq}.jsonl")
 
@@ -23,18 +34,12 @@ import costo
 
 REG = {}
 _llamar = FI._llamar
-def llamar(entrada):
-    out = _llamar(entrada)
-    REG.setdefault("llamadas", []).append({"entrada_sin_catalogo": entrada.split("</catalogo>", 1)[-1][:6000], "salida": out})
+def llamar(entrada, sistema=None, esquema=None, nombre="ficha"):
+    out = _llamar(entrada, sistema, esquema, nombre)
+    REG.setdefault("llamadas", []).append({"modo": nombre, "entrada_sin_tienda": entrada.split("</tienda>", 1)[-1][:6000],
+                                           "salida": out})
     return out
 FI._llamar = llamar
-_controlar = FI.controlar
-def controlar(ficha, anterior, mensaje, dichos=""):
-    antes = json.loads(json.dumps(ficha))
-    f, extra = _controlar(ficha, anterior, mensaje, dichos)
-    REG["control"] = {"antes": antes.get("lineas"), "despues": f.get("lineas"), "extra": extra}
-    return f, extra
-FI.controlar = controlar
 
 async def _sin_aviso(*a, **k):
     return True
@@ -54,6 +59,13 @@ async def _responder_ficha(user_id, raw_message, tienda_id, conv, trace_id):
                              for h in conv.get("history") or []], "ficha": {}}
     try:
         res = await asyncio.to_thread(FI.turno, raw_message, estado)
+        d = res.get("detalle") or {}
+        REG["bloques"] = d.get("bloques")
+        REG["resultados"] = {k: {"ks": [" | ".join(x) for x in v.get("ks") or []], "ok": v.get("ok"),
+                                 "salteada": v.get("salteada"), "error": v.get("error")}
+                             for k, v in (d.get("resultados") or {}).items()}
+        REG["redaccion"] = d.get("redaccion")
+        REG["pedido"] = res["ficha"].get("lineas")
     except Exception as e:
         REG["error"] = f"{type(e).__name__}: {e}"[:300]
         raise

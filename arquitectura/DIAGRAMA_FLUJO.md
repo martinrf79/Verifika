@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 693. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 708. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -18,7 +18,7 @@ flowchart LR
   C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
-  C9["9 RESPUESTA Y CONTROL<br/>60 funciones"]
+  C9["9 RESPUESTA Y CONTROL<br/>75 funciones"]
   C10["10 TEXTOS Y GUARDAS<br/>17 funciones"]
   C1 --> C2 --> C3 --> C4 --> C5
   C5 --> C6
@@ -53,11 +53,11 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **2** PUERTA |  |  | · | 2 |  |  |  |  | 1 |  | 1 |
 | **3** MEMORIA | 2 |  |  | · |  | 2 | 3 | 1 |  | 1 | 3 |
 | **4** CONTEXTO | 2 |  |  | 9 | · |  | 19 | 10 |  |  | 3 |
-| **5** DOS LLAMADAS | 5 |  |  |  | 2 | · | 19 | 6 | 1 | 3 |  |
+| **5** DOS LLAMADAS | 6 |  |  |  | 2 | · | 18 | 5 | 1 | 5 |  |
 | **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
-| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 4 | 66 | 7 |  | · |  |
+| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 24 | 79 | 8 |  | · |  |
 | **10** TEXTOS Y GUARDAS |  |  |  | 2 |  |  |  |  |  |  | · |
 
 ## Nivel 2 — cada caja
@@ -196,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1209 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1135 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -219,26 +219,26 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.consenso | `_mayoria` | 5 | · | si |
 | core.formulario.consenso | `_votar` | 40 | · | si |
 | core.formulario.consenso | `unir_casilla` | 103 | · | si |
-| core.formulario.ficha | `n` | 3 | · | si |
-| core.formulario.ficha | `_pesos` | 2 | · | si |
-| core.formulario.ficha | `_origen_corto` | 4 | · | si |
-| core.formulario.ficha | `catalogo_texto` | 17 | · | si |
-| core.formulario.ficha | `existe` | 3 | · | si |
-| core.formulario.ficha | `_nombre` | 3 | · | si |
-| core.formulario.ficha | `_precio` | 2 | · | si |
-| core.formulario.ficha | `_llamar` | 11 | · | si |
-| core.formulario.ficha | `entrada` | 7 | · | si |
-| core.formulario.ficha | `descuadres` | 14 | · | si |
-| core.formulario.ficha | `controlar` | 32 | · | si |
+| core.formulario.ficha | `_nul` | 2 | · | si |
+| core.formulario.ficha | `_llamar` | 12 | · | si |
+| core.formulario.ficha | `_renglon_texto` | 5 | · | si |
+| core.formulario.ficha | `entrada` | 16 | · | si |
 | core.formulario.ficha | `_total_dicho` | 4 | · | si |
-| core.formulario.ficha | `_raiz` | 2 | · | si |
-| core.formulario.ficha | `_cuidar_destinos` | 27 | · | si |
-| core.formulario.ficha | `_cuantos` | 2 | · | si |
-| core.formulario.ficha | `bloque_pedido` | 17 | · | si |
-| core.formulario.ficha | `bloque_cuentas` | 45 | · | si |
-| core.formulario.ficha | `texto_valido` | 11 | · | si |
-| core.formulario.ficha | `redactar` | 18 | · | si |
-| core.formulario.ficha | `turno` | 16 | 3 | si |
+| core.formulario.ficha | `descuadres` | 8 | · | si |
+| core.formulario.ficha | `entrada_redaccion` | 5 | · | si |
+| core.formulario.ficha | `armado` | 2 | · | si |
+| core.formulario.ficha | `redactar` | 20 | · | si |
+| core.formulario.ficha | `resolver` | 40 | · | si |
+| core.formulario.ficha | `turno` | 19 | 3 | si |
+| core.formulario.ficha_base | `n` | 3 | 9 | si |
+| core.formulario.ficha_base | `_pesos` | 2 | 9 | si |
+| core.formulario.ficha_base | `_k` | 2 | 9 | si |
+| core.formulario.ficha_base | `existe` | 3 | · | ? |
+| core.formulario.ficha_base | `_nombre` | 3 | 9 | si |
+| core.formulario.ficha_base | `_precio` | 2 | 9 | si |
+| core.formulario.ficha_base | `_temas` | 3 | · | si |
+| core.formulario.ficha_base | `_legible` | 2 | 9 | si |
+| core.formulario.ficha_base | `vocabulario_texto` | 13 | · | ? |
 | core.formulario.formulario | `entrada` | 2 | · | si |
 | core.formulario.formulario | `_llamar` | 32 | · | si |
 | core.formulario.formulario | `_llamar_gemini` | 27 | · | si |
@@ -440,32 +440,32 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.flujo.tabla | `tabla` | 14 | · | si |
 | core.flujo.tabla | `ficha` | 5 | 5 | si |
 | core.formulario.buscador | `n` | 3 | 5,9 | si |
-| core.formulario.buscador | `ident` | 2 | 5,9 | si |
+| core.formulario.buscador | `ident` | 2 | 9 | si |
 | core.formulario.buscador | `_columnas` | 18 | · | si |
 | core.formulario.buscador | `_vista` | 26 | · | si |
-| core.formulario.buscador | `vocabulario` | 5 | · | si |
+| core.formulario.buscador | `vocabulario` | 5 | 5,9 | si |
 | core.formulario.buscador | `tiene_dato` | 2 | 5,9 | si |
-| core.formulario.buscador | `_contiene` | 2 | 9 | ? |
-| core.formulario.buscador | `_cumple` | 34 | · | ? |
-| core.formulario.buscador | `cumple` | 5 | 9 | ? |
-| core.formulario.buscador | `_atajo` | 8 | · | ? |
-| core.formulario.buscador | `normalizar` | 3 | 9 | ? |
-| core.formulario.buscador | `filtrar` | 7 | 9 | ? |
+| core.formulario.buscador | `_contiene` | 2 | 9 | si |
+| core.formulario.buscador | `_cumple` | 34 | · | si |
+| core.formulario.buscador | `cumple` | 5 | 9 | si |
+| core.formulario.buscador | `_atajo` | 8 | · | si |
+| core.formulario.buscador | `normalizar` | 3 | 9 | si |
+| core.formulario.buscador | `filtrar` | 7 | 9 | si |
 | core.formulario.buscador | `_tokens` | 2 | · | si |
-| core.formulario.buscador | `por_palabras` | 16 | 9 | ? |
-| core.formulario.buscador | `consultas` | 15 | · | ? |
-| core.formulario.buscador | `_vector` | 3 | · | ? |
-| core.formulario.buscador | `precargar` | 16 | · | ? |
-| core.formulario.buscador | `_guardar` | 9 | · | ? |
-| core.formulario.buscador | `_coseno` | 4 | · | ? |
-| core.formulario.buscador | `por_embeddings` | 3 | · | ? |
-| core.formulario.buscador | `nombra` | 9 | 9 | ? |
-| core.formulario.buscador | `_rangos` | 2 | · | ? |
-| core.formulario.buscador | `fila` | 14 | 9 | ? |
-| core.formulario.buscador | `_ordenar` | 18 | · | ? |
-| core.formulario.buscador | `_nombre_filtro` | 6 | · | ? |
-| core.formulario.buscador | `buscar` | 41 | 9 | ? |
-| core.formulario.buscador | `_prod` | 2 | · | - |
+| core.formulario.buscador | `por_palabras` | 16 | 9 | si |
+| core.formulario.buscador | `consultas` | 15 | · | si |
+| core.formulario.buscador | `_vector` | 3 | · | si |
+| core.formulario.buscador | `precargar` | 16 | · | si |
+| core.formulario.buscador | `_guardar` | 9 | · | si |
+| core.formulario.buscador | `_coseno` | 4 | · | si |
+| core.formulario.buscador | `por_embeddings` | 3 | · | si |
+| core.formulario.buscador | `nombra` | 9 | 9 | si |
+| core.formulario.buscador | `_rangos` | 2 | · | si |
+| core.formulario.buscador | `fila` | 14 | 9 | si |
+| core.formulario.buscador | `_ordenar` | 18 | 9 | si |
+| core.formulario.buscador | `_nombre_filtro` | 6 | · | si |
+| core.formulario.buscador | `buscar` | 41 | 9 | si |
+| core.formulario.buscador | `_prod` | 2 | 9 | si |
 | core.formulario.fuente | `nrm` | 3 | · | ? |
 | core.formulario.fuente | `_leer` | 9 | 5 | si |
 | core.formulario.fuente | `_gb` | 7 | · | si |
@@ -486,7 +486,7 @@ Los cinco nexos con sus embeddings y jev; el catalogo, la faq, el motor, los fil
 | core.formulario.libre | `decidir` | 22 | · | ? |
 | core.formulario.libre | `decidir3` | 22 | · | ? |
 | core.formulario.libre | `resolver` | 15 | 9 | ? |
-| core.formulario.otras | `_valores` | 4 | 5,9 | si |
+| core.formulario.otras | `_valores` | 4 | 9 | si |
 | core.formulario.otras | `_envio_faq` | 2 | 9 | si |
 | core.formulario.otras | `cuentas` | 52 | 9 | si |
 | core.fuente_producto | `_norm` | 3 | · | si |
@@ -685,7 +685,7 @@ El pedido que vive en el codigo, la cuenta, el envio, el reparto del pago y el e
 | core.pago_split | `lleva_descuento` | 3 | · | si |
 | core.pago_split | `_money` | 2 | · | si |
 | core.pago_split | `descuento_de` | 13 | · | si |
-| core.pago_split | `calcular_split` | 48 | 5,6,9 | si |
+| core.pago_split | `calcular_split` | 48 | 6,9 | si |
 | core.pago_split | `render_split` | 16 | · | si |
 
 ### 8 COBRO
@@ -717,7 +717,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 60 funciones, 1817 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2421 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -737,6 +737,21 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 6
 | core.flujo.verificador | `_medios` | 18 | · | si |
 | core.flujo.verificador | `_de_todos` | 12 | · | si |
 | core.flujo.verificador | `verificar` | 62 | 5 | si |
+| core.formulario.ficha_lineas | `_filtros_validos` | 18 | · | si |
+| core.formulario.ficha_lineas | `_a_dict` | 27 | · | si |
+| core.formulario.ficha_lineas | `_evaluar` | 10 | · | si |
+| core.formulario.ficha_lineas | `_resolver_nombre` | 16 | · | si |
+| core.formulario.ficha_lineas | `_filtrar` | 2 | · | si |
+| core.formulario.ficha_lineas | `_ordenar` | 2 | · | si |
+| core.formulario.ficha_lineas | `_colores` | 8 | · | si |
+| core.formulario.ficha_lineas | `_valor_texto` | 20 | · | si |
+| core.formulario.ficha_lineas | `_fila_texto` | 12 | · | si |
+| core.formulario.ficha_lineas | `_nombre_filtro` | 13 | · | si |
+| core.formulario.ficha_lineas | `_evaluacion_texto` | 7 | · | si |
+| core.formulario.ficha_lineas | `Turno` (clase) | 403 | 5 | si |
+| core.formulario.ficha_lineas | `_pregunta_valida` | 4 | · | si |
+| core.formulario.ficha_lineas | `bloque_pedido` | 19 | 5 | si |
+| core.formulario.ficha_lineas | `bloque_cuentas` | 43 | 5 | si |
 | core.formulario.linea | `_rotulo` | 2 | · | ? |
 | core.formulario.linea | `_con_unidad` | 8 | · | ? |
 | core.formulario.linea | `_frase_dato` | 6 | · | ? |
@@ -774,7 +789,7 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 6
 | core.formulario.respuesta | `armar` | 664 | · | si |
 | core.formulario.respuesta | `redactar` | 16 | 5 | si |
 | core.formulario.respuesta | `_bloque_cuentas` | 42 | · | si |
-| core.formulario.respuesta | `_envio` | 19 | 5 | si |
+| core.formulario.respuesta | `_envio` | 19 | · | si |
 | core.formulario.respuesta | `resumen` | 26 | · | si |
 | core.formulario.respuesta | `faq_texto` | 7 | · | si |
 | core.formulario.respuesta | `_pregunta` | 28 | · | si |
@@ -850,7 +865,7 @@ Los campos de la variable `memoria` que tocan las funciones de `app/`, leidos de
 | `tope` | agente.presupuesto | - |
 | `vistos` | segunda.vistos_texto, turno.responder | turno.responder |
 
-## Sin alcance desde las entradas: 81 (11 con `-`, 70 con `?`)
+## Sin alcance desde las entradas: 63 (10 con `-`, 53 con `?`)
 
 Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revisan una por una antes de borrar.
 
@@ -859,26 +874,8 @@ Ningun codigo alcanzable desde los webhooks o el orquestador las nombra. Se revi
 | - | 3 | core.estado_venta | `set_current_estado` | 7 |
 | ? | 7 | core.flujo.agente | `calcular` | 10 |
 | ? | 7 | core.flujo.interprete | `datos` | 10 |
-| ? | 6 | core.formulario.buscador | `_contiene` | 2 |
-| ? | 6 | core.formulario.buscador | `_cumple` | 34 |
-| ? | 6 | core.formulario.buscador | `cumple` | 5 |
-| ? | 6 | core.formulario.buscador | `_atajo` | 8 |
-| ? | 6 | core.formulario.buscador | `normalizar` | 3 |
-| ? | 6 | core.formulario.buscador | `filtrar` | 7 |
-| ? | 6 | core.formulario.buscador | `por_palabras` | 16 |
-| ? | 6 | core.formulario.buscador | `consultas` | 15 |
-| ? | 6 | core.formulario.buscador | `_vector` | 3 |
-| ? | 6 | core.formulario.buscador | `precargar` | 16 |
-| ? | 6 | core.formulario.buscador | `_guardar` | 9 |
-| ? | 6 | core.formulario.buscador | `_coseno` | 4 |
-| ? | 6 | core.formulario.buscador | `por_embeddings` | 3 |
-| ? | 6 | core.formulario.buscador | `nombra` | 9 |
-| ? | 6 | core.formulario.buscador | `_rangos` | 2 |
-| ? | 6 | core.formulario.buscador | `fila` | 14 |
-| ? | 6 | core.formulario.buscador | `_ordenar` | 18 |
-| ? | 6 | core.formulario.buscador | `_nombre_filtro` | 6 |
-| ? | 6 | core.formulario.buscador | `buscar` | 41 |
-| - | 6 | core.formulario.buscador | `_prod` | 2 |
+| ? | 5 | core.formulario.ficha_base | `existe` | 3 |
+| ? | 5 | core.formulario.ficha_base | `vocabulario_texto` | 13 |
 | ? | 6 | core.formulario.fuente | `nrm` | 3 |
 | ? | 6 | core.formulario.libre | `ficha_de` | 5 |
 | - | 6 | core.formulario.libre | `texto_csv` | 3 |
