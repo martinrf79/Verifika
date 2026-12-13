@@ -31,6 +31,10 @@ from app.storage import firestore_client as fc
 from app.core.formulario import ficha as FI
 from app.core.flujo import formulario_turno as FT
 import costo
+from banco_pruebas import sim_firestore as _SIM
+
+# la config de la tienda, como la tiene Firestore en produccion: la tabla de tarifas por provincia pisa a config.py
+fc.get_config = lambda key, default=None, tienda_id=None: _SIM._CONFIG.get(key, default)
 
 REG = {}
 AHORA = {}  # la charla y el turno que se estan corriendo, para la lectura perfecta

@@ -13,6 +13,19 @@ sys.path.insert(0, os.path.join(RAIZ, "banco_pruebas", "formulario"))
 import lectura as L  # noqa: E402
 import respuesta as R  # noqa: E402
 
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _tarifas_de_la_tienda(monkeypatch):
+    """El envio sale de la tabla de la tienda, como en produccion: `fixtures/config_prod.json`. Antes del 13-dic la
+    ficha leia solo config.py, 6.000 a Rosario; la tienda cobra 7.000, y el resultado dependia del orden de los tests."""
+    from app.storage import firestore_client as fc
+    sys.path.insert(0, RAIZ)
+    from banco_pruebas import sim_firestore
+    monkeypatch.setattr(fc, "get_config", lambda key, default=None, tienda_id=None: sim_firestore._CONFIG.get(key, default))
+
+
 M1 = [json.loads(x) for x in open(os.path.join(RAIZ, "banco_pruebas", "formulario", "grabado", "M1.jsonl"),
                                   encoding="utf-8")]
 
@@ -135,7 +148,7 @@ def test_lo_que_el_codigo_elige_por_un_criterio_se_propone_con_su_cuenta():
     form = {"lineas": [{**_linea("pedir", "mouse", 2, ("precio", "asc")), "destino": "Rosario"}]}
     res = R.armar(form)
     assert res["estado"]["pedido"] == [] and res["estado"]["propuesta"][0]["id"] == "mouse | Genius | DX-110"
-    assert "Rosario: productos $17.000, envío $6.000" in res["texto"] and "Total con envío: $23.000" in res["texto"]
+    assert "Rosario: productos $17.000, envío $7.000" in res["texto"] and "Total con envío: $24.000" in res["texto"]
 
 
 def test_primero_quien_es_despues_si_cumple():
@@ -197,7 +210,7 @@ def test_v1_c31_sacar_saca_lo_nombrado_no_el_rubro():
 
 def test_v1_c47_la_localidad_dicha_antes_cotiza_el_envio_exacto():
     t = _v1("C47", 2)["texto"]
-    assert "envío $9.000" in t and "Total con envío: $46.500" in t
+    assert "envío $10.000" in t and "Total con envío: $47.500" in t
 
 
 def test_v1_c55_el_otro_es_el_otro_de_lo_mostrado():
@@ -225,7 +238,7 @@ def test_el_destino_dicho_sin_productos_va_al_pedido():
     estado["pedido"] = [{"id": "mouse | Logitech | M170", "rubro": "mouse", "cantidad": 1, "destino": "",
                          "reservado": False}]
     res = R.armar(form, estado)
-    assert res["estado"]["pedido"][0]["destino"] == "Rosario" and "envío $6.000" in res["texto"]
+    assert res["estado"]["pedido"][0]["destino"] == "Rosario" and "envío $7.000" in res["texto"]
 
 
 def test_el_esquema_de_la_lectura_es_estricto():

@@ -336,3 +336,16 @@ def test_compatibilidad_sobre_varios_mostrados_evalua_todos():
     _, bloques, _ = _resolver(lec, {"mostrado": vistos}, "x")
     t = _texto(bloques)
     assert "Zeus X" in t and "G435" in t
+
+
+# ---------------------------------------------------------------- el envio, con la tabla de la tienda
+
+def test_el_envio_de_la_ficha_usa_la_tabla_de_la_tienda_como_el_cotizador(monkeypatch):
+    """La tabla de la tienda en Firestore pisa a config, como en `calculadora.cotizar_envio`. Hasta el 13-dic la ficha
+    leia solo config y cobraba 6.000 a Cordoba, Rosario y Concordia; la tienda cobra 7.500, 7.000 y 6.500."""
+    from app.core.formulario.respuesta import _envio
+    from app.storage import firestore_client as fc
+    from banco_pruebas import sim_firestore
+    # solo en esta prueba, la config de la tienda grabada de produccion, `fixtures/config_prod.json`
+    monkeypatch.setattr(fc, "get_config", lambda key, default=None, tienda_id=None: sim_firestore._CONFIG.get(key, default))
+    assert [_envio(d, 1000) for d in ("Córdoba capital", "Rosario", "Concordia", "Posadas")] == [7500, 7000, 6500, 10000]

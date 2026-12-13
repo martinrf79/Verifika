@@ -57,7 +57,7 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
-| **9** RESPUESTA Y CONTROL | 1 |  |  |  | 4 | 25 | 80 | 8 |  | · |  |
+| **9** RESPUESTA Y CONTROL |  |  |  |  | 5 | 25 | 80 | 8 |  | · |  |
 | **10** TEXTOS Y GUARDAS |  |  |  | 2 |  |  |  |  |  |  | · |
 
 ## Nivel 2 — cada caja
@@ -185,7 +185,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 | core.fuente | `_destino_estable` | 7 | · | si |
 | core.fuente | `_plazo_de` | 9 | · | si |
 | core.fuente | `_umbral_de` | 5 | · | si |
-| core.fuente | `_tabla_interior` | 12 | · | si |
+| core.fuente | `_tabla_interior` | 12 | 9 | si |
 | core.fuente | `_tarifas` | 14 | · | si |
 | core.fuente | `_fila_de` | 11 | · | si |
 | core.fuente | `cotizar_destinos` | 42 | 6 | si |
@@ -718,7 +718,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2508 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2511 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -790,7 +790,7 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.formulario.respuesta | `armar` | 664 | · | si |
 | core.formulario.respuesta | `redactar` | 16 | 5 | si |
 | core.formulario.respuesta | `_bloque_cuentas` | 42 | · | si |
-| core.formulario.respuesta | `_envio` | 19 | · | si |
+| core.formulario.respuesta | `_envio` | 22 | · | si |
 | core.formulario.respuesta | `resumen` | 26 | · | si |
 | core.formulario.respuesta | `faq_texto` | 7 | · | si |
 | core.formulario.respuesta | `_pregunta` | 28 | · | si |
@@ -830,7 +830,7 @@ Configuracion, logs, administracion de la tienda y arranque. 19 funciones, 542 l
 |---|---|---|---|---|
 | config | `_mensaje_de_la_fuente` | 7 | · | si |
 | config | `Settings` (clase) | 158 | · | si |
-| config | `get_settings` | 2 | 3,4,5,6,8,9 | si |
+| config | `get_settings` | 2 | 3,4,5,6,8 | si |
 | logger | `_gcp_fields` | 10 | · | si |
 | logger | `setup_logging` | 16 | · | si |
 | logger | `get_logger` | 2 | 7 | si |

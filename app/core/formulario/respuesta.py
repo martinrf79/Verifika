@@ -752,9 +752,12 @@ def _bloque_cuentas(renglones, estado, con_propuesta=False):
 
 def _envio(destino, subtotal):
     """El envio a un lugar, como lo cobra el bot vivo: gratis sobre el umbral, la tarifa fija de CABA y GBA, y en el
-    interior la tarifa exacta de la provincia, `ENVIO_INTERIOR_POR_PROVINCIA` de config; el rango, solo si no se sabe."""
-    from app.config import get_settings
+    interior la tarifa exacta de la provincia, con la misma tabla que el cotizador, `fuente._tabla_interior`: la de la
+    tienda en Firestore pisa a `ENVIO_INTERIOR_POR_PROVINCIA` de config. Hasta el 13-dic leia solo config, y cobraba
+    6.000 a Cordoba donde la tienda cobra 7.500. El rango, solo si no se sabe."""
     from app.core.envio import clasificar_provincia, clasificar_zona
+    from app.core.fuente import _tabla_interior
+    from app.core.formulario.buscador import TIENDA
     env = O._envio_faq()
     zona = clasificar_zona(destino)
     if zona is None:
@@ -764,7 +767,7 @@ def _envio(destino, subtotal):
     if zona in ("caba", "gba"):
         return int(env["envio_caba_gba"]["monto"])
     prov = clasificar_provincia(destino)
-    monto = get_settings().ENVIO_INTERIOR_POR_PROVINCIA.get(prov) if prov else None
+    monto = _tabla_interior(TIENDA).get(prov) if prov else None
     if monto:
         return int(monto)
     i = env["envio_interior"]
