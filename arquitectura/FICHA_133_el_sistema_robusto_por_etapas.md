@@ -74,6 +74,51 @@ Lo descartado va en la tabla de abajo, para que ninguna sesión lo vuelva a prop
 | Todas | Modelos más grandes | Probados cuatro o cinco veces; Sonnet dio parecido a Luna, 6-dic | FICHAS 100 y 102 |
 | Todas | La vara automática y el oro como decisión | Números que no coincidían con lo que leía el cliente, 11-dic | FICHA 132 sección 1 |
 
+## 4 BIS. Diagnóstico de punta a punta, 13-dic
+
+Corrida d1: las 58, las diez J, K10, K20 y K21, 105 turnos, por la puerta de WhatsApp,
+`_process_and_reply_whatsapp`, con la ficha completa de `app/core/formulario/ficha.py` y Luna real. Una corrida,
+38 centavos. Cada turno grabado con lo que recibió Luna, lo que devolvió, lo que hizo el código y lo que leyó el
+cliente: `banco_pruebas/diagnostico_13dic/diag_d1.jsonl`, se lee con `ver.py`. Revisado a mano turno por turno.
+Límite: la Firestore no se leyó desde el entorno, así que el nombre de la tienda salió por defecto.
+
+**Lo que anda.** Los pedidos de varios artículos a varios destinos: K20 y K21 arman las seis líneas bien en el
+primer turno, K20 aplica "el teclado era una memoria" y K21 sostiene el pedido siete turnos. La jerga, J01 a J09,
+llega al rubro correcto. Las cuentas, el envío por destino y el reparto del pago, puestos por el código, salen bien.
+
+**Lo que falla, por etapa, con los turnos:**
+
+1. **Organización: la ficha sólo conoce renglones de pedido.** Todo lo que no es comprar no tiene lugar.
+   - Consultas convertidas en pedido, con total y "¿a qué localidad?": C01, C04, C09, C17, C27, C38, C44, C49, C52,
+     C53, C55, K10. C49 suma tres productos al pedido por preguntar "¿tenés webcams?".
+   - Consultas que se pierden: C02, C03, C10, C11, C12, C13, C14, C19, C22, C37, C40, C41, C43, C57, C58, J10. El
+     cliente lee "Te paso cómo queda el pedido" y nada más.
+   - Pedir la lista da un solo producto: C02, C17, C27, C52.
+2. **Razonamiento: Luna elige el producto sin ver sus datos.** El catálogo que recibe trae id, precio y origen;
+   no trae conexión, color, tipo, memoria, compatibilidad, stock ni garantía. Cada condición se adivina o no se
+   contesta: C05, C06, C17, C23, C25, C28, C30, C35, C45, C46, C53. Afirma compatibilidad con Mac sin el dato, C29
+   y C36. Dice que no tiene el stock cuando la tienda lo trae, C44 y C49.
+3. **Interpretación: cambios que Luna no anota.** La corrección de destino, C34 t2; el destino que su propio texto
+   dice y la línea no, C48 t2; "el otro" sin sacar el primero, C55 t3; "el primero", C50 t3.
+4. **Control del código: las guardas pelean contra cambios correctos.** "Nada se borra en silencio" y "el destino
+   no cambia si no nombra el rubro" dependen de que la palabra del rubro esté en el mensaje: devuelven lo viejo en
+   C34 t2, C48 t2, C55 t3 y K10 t6 a t8, donde el cliente cambió, sumó o sacó algo.
+5. **Redacción: el control tira la respuesta buena.** Un texto con cualquier dígito o marca se descarta entero, y
+   también uno sin el hueco del pedido. Se pierden la corrección "es con cable" de C04, la respuesta de C03, C29,
+   C30, C33, C39, C42 y C46. El texto de Luna contradice el bloque del código en C18, C26 y C48 t2.
+6. **La fuente: la ficha no ve la FAQ.** Factura, descuentos, envío gratis, garantía y cuotas no se contestan. Y
+   las tarifas de envío de `config.py` no coinciden con las casillas de la vara: Córdoba 6.000 contra 7.500,
+   Rosario 6.000 contra 7.000, Concordia 6.000 contra 6.500. Martín decide cuál vale.
+7. **El cierre.** Con el nombre dado, K21 t5 a t7 no llega al cobro; 70 transferencia y 30 sin medio no aplica el
+   descuento.
+
+**El diagnóstico general.** La ficha resolvió la memoria del pedido y el reparto a destinos. Lo que falla está en el
+contrato: sólo tiene pedido, Luna elige productos sin datos, las guardas adivinan cambios por palabras y el control
+de la redacción es todo o nada. Es la forma de la FICHA 123 la que falta: una línea por cada cosa que pide el
+cliente, con su tipo, sus filtros, su orden y su dependencia; el código busca con `buscador.buscar` y arma un bloque
+por línea; los cambios se declaran como operaciones con la frase literal del cliente, en lugar de guardas; y Luna
+redacta uniendo bloques, con el control sólo fuera de los bloques.
+
 ## 5. La sesión que sigue
 
 1. Etapa 1 y 2: juntar mensajes reales con jerga, referencias a la charla, topes de precio y comparaciones, que la
