@@ -1,0 +1,277 @@
+From 32c09c431662c1b445eb434f6c9b9db960ab743f Mon Sep 17 00:00:00 2001
+From: martinrf79 <martinrf79@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 00:53:12 +0000
+Subject: [PATCH] Ficha: arreglos de la primera prueba por WhatsApp y estado
+ para retomar
+
+Total de articulos solo si el cliente lo escribio; un rubro no nombrado queda igual, sin destino inventado;
+articulo nuevo anotado avisando; frase de entrada sin cortar; precio por par y total por renglon.
+Sin subir el techo de lineas. arquitectura/ESTADO_FICHA.md dice por donde seguir.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/core/formulario/ficha.py   | 76 ++++++++++++++++++----------------
+ arquitectura/DIAGRAMA_FLUJO.md | 13 +++---
+ arquitectura/ESTADO_FICHA.md   | 30 ++++++++++++++
+ 3 files changed, 78 insertions(+), 41 deletions(-)
+ create mode 100644 arquitectura/ESTADO_FICHA.md
+
+diff --git a/app/core/formulario/ficha.py b/app/core/formulario/ficha.py
+index 1b5a7e5..1f7c0aa 100644
+--- a/app/core/formulario/ficha.py
++++ b/app/core/formulario/ficha.py
+@@ -131,8 +131,9 @@ En cada turno lees la charla ENTERA y devolves la FICHA COMPLETA del pedido como
+   uno con elegido_por propuesto: el mas barato del rubro, salvo que el cliente haya puesto una condicion, por ejemplo
+   menos partes chinas, que se mira en "fabricado en". Si ya habias propuesto uno y el cliente lo acepto o pidio
+   ordenar, pasa a elegido_por cliente.
+-- Si el cliente nombra algo que no estaba en lo que pidio antes, como un teclado que no estaba en la lista, anotalo y
+-  pregunta si es correcto. Si dice cuantos articulos son en total, ponelo en total_anunciado.
++- Si el cliente nombra algo que no estaba en lo que pidio antes, como un teclado que no estaba en la lista, anotalo con
++  su destino y en el texto avisa que lo sumaste, sin preguntar si lo queres: el cliente lo saca si no va.
++- total_anunciado: solo si el cliente escribio el numero total, como "6 articulos". Si no lo escribio, null.
+ - Destinos: reparti como lo dijo el cliente. Lo que queda sin destino despues de repartir lo nombrado va al destino
+   que el cliente dio para "los otros", "el resto" o "lo demas", aunque la cuenta no cierre exacta. Solo si no hay
+   ninguna pista deja destino null y pregunta.
+@@ -174,7 +175,7 @@ def entrada(charla, ficha_anterior, mensaje):
+
+ # ---------------------------------------------------------------- el control del codigo
+
+-def descuadres(ficha):
++def descuadres(ficha, charla_cliente=""):
+     """Lo que no cierra entre las lineas y lo que el cliente pidio: unidades por rubro y total anunciado."""
+     out = []
+     suma = {}
+@@ -185,12 +186,12 @@ def descuadres(ficha):
+         if suma.get(r, 0) != int(c.get("cantidad") or 0):
+             out.append(f"{c['rubro']}: el cliente quiere {c['cantidad']} y las lineas suman {suma.get(r, 0)}")
+     total = sum(suma.values())
+-    if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
++    if _total_dicho(ficha.get("total_anunciado"), charla_cliente) and ficha["total_anunciado"] != total:
+         out.append(f"el cliente dijo {ficha['total_anunciado']} articulos en total y las lineas suman {total}")
+     return out
+
+
+-def controlar(ficha, anterior, mensaje):
++def controlar(ficha, anterior, mensaje, charla_cliente=""):
+     """Devuelve la ficha controlada y las preguntas que agrega el codigo."""
+     extra = []
+     lineas = []
+@@ -218,51 +219,51 @@ def controlar(ficha, anterior, mensaje):
+     lineas = _cuidar_destinos(lineas, anterior, msg, extra)
+     ficha["lineas"] = lineas
+     total = sum(int(l.get("cantidad") or 0) for l in lineas)
+-    if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
++    if _total_dicho(ficha.get("total_anunciado"), charla_cliente) and ficha["total_anunciado"] != total:
+         extra.append(f"Me dijiste {_cuantos(ficha['total_anunciado'])} artículos y tengo anotados "
+                      f"{_cuantos(total)}. ¿Me decís cuál falta o sobra?")
+     return ficha, extra
+
+
++_NUMEROS = "cero un dos tres cuatro cinco seis siete ocho nueve diez".split()
++
++
++def _total_dicho(total, charla_cliente):
++    """El total cuenta solo si el cliente lo escribio, como 6 articulos o los seis productos."""
++    num = f"{total}|{_NUMEROS[total]}" if total and total < 11 else str(total)
++    return bool(total) and bool(re.search(rf"\b({num}) (articulos|productos|cosas|items|unidades)\b", n(charla_cliente)))
++
++
+ def _raiz(rubro):
+     return n(rubro)[:5]
+
+
+ def _cuidar_destinos(lineas, anterior, msg, extra):
+-    """Un destino ya anotado no cambia si el cliente no nombro ese rubro en el mensaje nuevo."""
++    """Un rubro que el cliente no nombro en el mensaje nuevo queda con los mismos destinos, y lo que no tenia destino
++    sigue sin destino. Solo "los otros", "el resto" o "lo demas" le dan destino a lo que faltaba."""
+     viejas = [v for v in (anterior or {}).get("lineas") or [] if v.get("producto")]
++    al_resto = re.search(r"\b(otros|otras|resto|demas)\b", msg)
+     cuidados = []
+     for r in sorted({_raiz(v.get("rubro")) for v in viejas}):
+         if not r or r in msg:
+             continue
+         de_r = [l for l in lineas if _raiz(l.get("rubro")) == r]
+         antes, ahora = {}, {}
+-        for v in viejas:
+-            if _raiz(v.get("rubro")) == r and v.get("destino"):
+-                antes[n(v["destino"])] = antes.get(n(v["destino"]), 0) + int(v.get("cantidad") or 0)
+-        for l in de_r:
+-            if l.get("destino"):
+-                ahora[n(l["destino"])] = ahora.get(n(l["destino"]), 0) + int(l.get("cantidad") or 0)
+-        if all(ahora.get(d, 0) >= c for d, c in antes.items()):
++        for x, lista in ((antes, [v for v in viejas if _raiz(v.get("rubro")) == r]), (ahora, de_r)):
++            for l in lista:
++                x[n(l.get("destino"))] = x.get(n(l.get("destino")), 0) + int(l.get("cantidad") or 0)
++        if antes == ahora:
++            continue
++        sin_antes = {d: c for d, c in antes.items() if d}
++        if al_resto and all(ahora.get(d, 0) >= c for d, c in sin_antes.items()) and sum(ahora.values()) == sum(antes.values()):
+             continue
+-        sobra = {d: c - antes.get(d, 0) for d, c in ahora.items() if c > antes.get(d, 0)}
+-        nombres = {n(l["destino"]): l["destino"] for l in de_r if l.get("destino")}
+         cliente = any(l.get("elegido_por") == "cliente" for l in de_r)
+-        repuestas = []
+-        for v in viejas:
+-            if _raiz(v.get("rubro")) != r:
+-                continue
+-            v = dict(v, elegido_por="cliente" if cliente else v.get("elegido_por"))
+-            if not v.get("destino"):
+-                d = next((d for d, c in sobra.items() if c > 0), None)
+-                if d:
+-                    sobra[d] -= 1
+-                    v["destino"] = nombres[d]
+-            repuestas.append(v)
++        repuestas = [dict(v, elegido_por="cliente" if cliente else v.get("elegido_por")) for v in viejas
++                     if _raiz(v.get("rubro")) == r]
+         lineas = [l for l in lineas if _raiz(l.get("rubro")) != r] + repuestas
+         cuidados.append(repuestas[0]["que"])
+     if cuidados:
+-        extra.append(f"Dejo {' y '.join(cuidados)} con el destino que ya tenían. Si querés cambiarlo, decime.")
++        extra.append(f"Dejo {' y '.join(cuidados)} como estaba. Si querés cambiarlo, decime.")
+     return lineas
+
+
+@@ -282,7 +283,8 @@ def bloque_pedido(lineas):
+         for l in ls:
+             if l.get("producto"):
+                 marca = "" if l.get("elegido_por") == "cliente" else " (propuesto)"
+-                out.append(f"- {l['cantidad']} {_nombre(l['producto'])}, {_pesos(_precio(l['producto']))} c/u{marca}")
++                c, pu = int(l["cantidad"] or 0), _precio(l["producto"])
++                out.append(f"- {c} {_nombre(l['producto'])}, {_pesos(pu)} c/u" + (f", {_pesos(c * pu)} los {c}" if c > 1 else "") + marca)
+             else:
+                 out.append(f"- {l['cantidad']} {l['que']}: falta elegir el modelo")
+     return "\n".join(out)
+@@ -296,7 +298,11 @@ def bloque_cuentas(lineas, pago):
+     sub = {}
+     for l in con:
+         sub[l.get("destino") or ""] = sub.get(l.get("destino") or "", 0) + _precio(l["producto"]) * l["cantidad"]
+-    out, total = [], 0
++    cant = {}
++    for l in con:
++        cant[l["producto"]] = cant.get(l["producto"], 0) + int(l["cantidad"] or 0)
++    out, total = ["Por producto: " + "; ".join(f"{c} {_nombre(p)}, {_pesos(c * _precio(p))}" for p, c in cant.items())
++                  + f". Total de productos: {_pesos(sum(sub.values()))}."], 0
+     for d, s in sub.items():
+         if not d:
+             out.append(f"Sin destino: productos {_pesos(s)}, el envío cuando me digas a dónde va.")
+@@ -309,7 +315,7 @@ def bloque_cuentas(lineas, pago):
+         else:
+             out.append(f"{d}: productos {_pesos(s)}, envío {e}.")
+             total += s
+-    out.append(f"Total general: {_pesos(total)}.")
++    out.append(f"Total del pedido con envíos: {_pesos(total)}.")
+     partes = [p for p in pago or [] if p.get("porcentaje")]
+     if partes and all(p.get("medio") for p in partes):
+         from app.core.pago_split import calcular_split
+@@ -358,7 +364,7 @@ def redactar(ficha, extra):
+         marcas = [m for m in ("{PEDIDO}", "{CUENTAS}") if m in t]
+         i = min(t.index(m) for m in marcas)
+         j = max(t.rindex(m) + len(m) for m in marcas)
+-        entrada_ = re.sub(r"[\s,:;.]*\b(y|con|las cuentas)?[\s,:;.]*$", "", t[:i], flags=re.I).strip()
++        entrada_ = re.sub(r"([\s,:;.]*\b(y|e|con|las|cuentas)\b)*[\s,:;.]*$", "", t[:i], flags=re.I).strip()
+         resto = re.sub(r"^[\s,:;.]+", "", t[j:]).strip()
+         partes = [entrada_ + ":" if entrada_ else "", pedido, cuentas, resto] + extra
+         texto = "\n\n".join(x for x in partes if x)
+@@ -375,14 +381,14 @@ def turno(mensaje, estado=None, leer=None):
+     estado = estado or {}
+     charla = [tuple(x) for x in estado.get("charla") or []]
+     anterior = estado.get("ficha") or {}
+-    pedido = entrada(charla, anterior, mensaje)
++    dichos, pedido = " ".join(t for q, t in charla if q == "Cliente") + " " + mensaje, entrada(charla, anterior, mensaje)
+     ficha = (leer or _llamar)(pedido)
+-    malos = descuadres(ficha)
++    malos = descuadres(ficha, dichos)
+     if malos:  # una sola revision: el modelo ve lo que no cierra y rehace la ficha
+         ficha = (leer or _llamar)(pedido + "\n<control>\nTu ficha anterior no cierra: " + "; ".join(malos)
+                                   + ". Volve a contar con las palabras del cliente y devolve la ficha completa corregida."
+                                   "\n</control>")
+-    ficha, extra = controlar(ficha, anterior, mensaje)
++    ficha, extra = controlar(ficha, anterior, mensaje, dichos)
+     texto = redactar(ficha, extra)
+     charla = (charla + [("Cliente", mensaje), ("Tienda", texto)])[-TURNOS * 2:]
+     return {"texto": texto, "estado": {"charla": [list(x) for x in charla], "ficha": ficha}, "ficha": ficha}
+diff --git a/arquitectura/DIAGRAMA_FLUJO.md b/arquitectura/DIAGRAMA_FLUJO.md
+index aeb19ec..7d4a7f3 100644
+--- a/arquitectura/DIAGRAMA_FLUJO.md
++++ b/arquitectura/DIAGRAMA_FLUJO.md
+@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
+
+ Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
+
+-Funciones y clases de nivel superior: 692. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
++Funciones y clases de nivel superior: 693. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+
+ ## Nivel 1 — el turno
+
+@@ -14,7 +14,7 @@ flowchart LR
+   C2["2 PUERTA<br/>3 funciones"]
+   C3["3 MEMORIA<br/>43 funciones"]
+   C4["4 CONTEXTO<br/>41 funciones"]
+-  C5["5 DOS LLAMADAS<br/>75 funciones"]
++  C5["5 DOS LLAMADAS<br/>76 funciones"]
+   C6["6 BUSCAR<br/>241 funciones"]
+   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
+   C8["8 COBRO<br/>20 funciones"]
+@@ -196,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
+
+ ### 5 DOS LLAMADAS
+
+-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 75 funciones, 1209 lineas.
++La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1209 lineas.
+
+ | modulo | funcion | lineas | nombrada desde las cajas | alcance |
+ |---|---|---|---|---|
+@@ -230,11 +230,12 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
+ | core.formulario.ficha | `entrada` | 7 | · | si |
+ | core.formulario.ficha | `descuadres` | 14 | · | si |
+ | core.formulario.ficha | `controlar` | 32 | · | si |
++| core.formulario.ficha | `_total_dicho` | 4 | · | si |
+ | core.formulario.ficha | `_raiz` | 2 | · | si |
+-| core.formulario.ficha | `_cuidar_destinos` | 36 | · | si |
++| core.formulario.ficha | `_cuidar_destinos` | 27 | · | si |
+ | core.formulario.ficha | `_cuantos` | 2 | · | si |
+-| core.formulario.ficha | `bloque_pedido` | 16 | · | si |
+-| core.formulario.ficha | `bloque_cuentas` | 41 | · | si |
++| core.formulario.ficha | `bloque_pedido` | 17 | · | si |
++| core.formulario.ficha | `bloque_cuentas` | 45 | · | si |
+ | core.formulario.ficha | `texto_valido` | 11 | · | si |
+ | core.formulario.ficha | `redactar` | 18 | · | si |
+ | core.formulario.ficha | `turno` | 16 | 3 | si |
+diff --git a/arquitectura/ESTADO_FICHA.md b/arquitectura/ESTADO_FICHA.md
+new file mode 100644
+index 0000000..ed91824
+--- /dev/null
++++ b/arquitectura/ESTADO_FICHA.md
+@@ -0,0 +1,30 @@
++# Estado de la ficha completa — 12-dic-2026, 22 hs
++
++Para retomar en una sesion nueva. Lo que se lee aca vale hasta que un mensaje real por WhatsApp diga otra cosa.
++
++## Que contesta hoy el bot
++
++- Cada mensaje de WhatsApp lo contesta `app/core/formulario/ficha.py`, con la llave `FORMULARIO_MOTOR=ficha`, que es el valor por defecto en `app/config.py`. Con `viejo` vuelve la lectura de antes.
++- Si la ficha falla en un turno, contesta el formulario viejo.
++- Una sola llamada a Luna por turno con la charla entera, hasta 40 turnos, y el pedido entero rehecho. Si las unidades no cierran con lo que pidio el cliente, una sola revision.
++- El codigo controla productos, destinos y cuentas. El modelo escribe la frase de entrada con los huecos PEDIDO y CUENTAS; los numeros los pone el codigo.
++
++## Lo que se arreglo despues de la primera prueba por WhatsApp
++
++1. El total de articulos cuenta solo si el cliente lo escribio, como 6 articulos.
++2. Un rubro que el cliente no nombra queda igual; lo que no tenia destino sigue sin destino. Solo "los otros", "el resto" o "lo demas" le dan destino.
++3. Un articulo nuevo se anota avisando, sin preguntar si lo quiere.
++4. La frase de entrada no queda cortada en "y:".
++5. Total por renglon con mas de una unidad, linea Por producto con el precio de cada par, y Total del pedido con envios.
++
++## Lo que falta
++
++- Probar por WhatsApp los mismos mensajes de la charla del 12-dic a las 21:25 y leerlos con `/logs sev=INFO fresh=1h limit=300` en el issue 31.
++- Con un articulo sin destino, Total del pedido con envios suma ese articulo sin envio. Corregir la frase.
++- Sacar la lectura y el armado viejos del formulario cuando la ficha ande, para bajar el techo de lineas: hoy esta en 12.868, justo en el limite.
++- Latencia: un turno con revision tardo 23 segundos; sin revision, 5.
++
++## Como se trabaja
++
++- Pruebas de punta a punta: `/sonda FLUJO_ENTERO 1 FICHA proveedor=openai` en el issue 31.
++- Cambios a main con deploy: un `.patch` de `git format-patch` en `archivo/parches/`.
+--
+2.43.0
