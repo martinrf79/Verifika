@@ -718,7 +718,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2471 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2508 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -749,7 +749,7 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.formulario.ficha_lineas | `_fila_texto` | 12 | · | si |
 | core.formulario.ficha_lineas | `_nombre_filtro` | 13 | · | si |
 | core.formulario.ficha_lineas | `_evaluacion_texto` | 8 | · | si |
-| core.formulario.ficha_lineas | `Turno` (clase) | 431 | 5 | si |
+| core.formulario.ficha_lineas | `Turno` (clase) | 468 | 5 | si |
 | core.formulario.ficha_lineas | `_pregunta_valida` | 4 | · | si |
 | core.formulario.ficha_lineas | `bloque_pedido` | 19 | 5 | si |
 | core.formulario.ficha_lineas | `bloque_cuentas` | 46 | 5 | si |

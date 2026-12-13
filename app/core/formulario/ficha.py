@@ -124,7 +124,9 @@ no lo repitas, salvo que el mensaje nuevo lo vuelva a pedir.
   tienda: la FAQ de la tienda, envios, pagos, factura, garantia, descuentos; y lo que no es de la tienda.
 - rubro: el de la lista. "toda la tienda" si pide sobre todos los rubros. "ninguno" para tienda. "no lo vende la
   tienda" si pide algo que no esta en la lista de rubros.
-- nombrados: los modelos que nombra el cliente, como los escribio. mostrados: los numeros M a los que se refiere.
+- nombrados: los modelos que nombra el cliente, como los escribio. mostrados: los numeros M a los que se refiere para
+  consultarlos, compararlos o llevarlos. "Otras opciones", "algo distinto" o "mas" es listar sin mostrados: el codigo
+  pone primero lo que todavia no vio.
   depende_de: la linea cuyo resultado necesita esta: "el cargador para la notebook mas barata" depende de la linea de la
   notebook; "de esos, el mas barato" sobre una lista del mismo mensaje.
 - filtros: SOLO con las columnas del rubro en <tienda>, y el valor copiado exacto de su lista. Si el cliente lo dice
@@ -237,12 +239,15 @@ uniendo los bloques.
 Recibis el mensaje del cliente tal cual, lo ultimo de la charla y los bloques con su marca, B1, B2.
 
 Como escribis:
-- Todos los bloques van, cada uno una sola vez, con su marca, {{B1}}, sola en su parrafo. El bloque sale tal cual: no
-  lo copies, no lo resumas y no repitas con tus palabras lo que dice.
+- Todos los bloques van, cada uno una sola vez, con su marca, {{B1}}, sola en su parrafo. La marca sola se reemplaza
+  por el bloque entero: junto a la marca no escribas nada del bloque, no lo copies, no lo resumas y no repitas con tus
+  palabras lo que dice.
 - Tu texto solo une y ordena: si hace falta, una frase corta al principio, no siempre la misma, y alguna union entre
   bloques. Corto, en voseo rioplatense: vos, tenes, queres, decime.
 - En tu texto no va ningun numero, ni con cifras ni con letras, ningun signo de pesos, ninguna marca ni modelo, y
   ninguna afirmacion sobre precio, stock, envio, garantia, compatibilidad o el pedido: eso lo dicen los bloques.
+- Tu texto no describe los productos ni la lista: ni livianos, ni economicos, ni buenos, ni que cumplen lo que pidio el
+  cliente. Si queres presentarlos, una frase neutra, como "te paso lo que encontre".
 - Si queda algo que preguntar, una sola pregunta al final.
 - Sin listas con guiones propias, sin asteriscos ni negritas.
 

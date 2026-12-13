@@ -205,7 +205,13 @@ class Turno:
         self.preguntas = []
         self.cambio_pedido = False
         self.pide_total = False
-        self.lineas = {l["id"]: l for l in lectura.get("lineas") or []}
+        self.lineas = {}
+        for l in lectura.get("lineas") or []:
+            # dos lineas con el mismo id no se pisan: la segunda se renombra y no hereda dependencias de nadie
+            i = l.get("id") or f"L{len(self.lineas) + 1}"
+            while i in self.lineas:
+                i += "b"
+            self.lineas[i] = dict(l, id=i)
         self.para_cambiar = {o.get("linea") for o in lectura.get("operaciones") or [] if o.get("op") == "cambiar"}
 
     # ---- lo mostrado, numerado
@@ -252,6 +258,9 @@ class Turno:
             if not r:
                 dudas.append((nm, []))
         dep = l.get("depende_de")
+        # "si no le sirve la DDR4, que otra hay": depende de esa linea por la condicion, no toma sus productos
+        if dep and dep == (l.get("condicion") or {}).get("linea"):
+            dep = None
         if dep in self.res and l["tipo"] != "compatibilidad" and not ks:
             ks += [k for k in self.res[dep]["ks"] if not rubro or n(k[0]) == n(rubro)]
         return list(dict.fromkeys(ks)), dudas
@@ -321,6 +330,10 @@ class Turno:
                 self._bloque(l, f"Para «{l['frase']}» no puedo confirmar la condición: la tienda no tiene ese dato.")
             return bool(ref and ref.get("ok") is True)
         if t == "si_no_cumple":
+            # "si no le sirve, que otra hay": si la tienda no puede confirmar, la lista se muestra igual, porque
+            # mostrar no compra nada. Una compra solo se hace cuando se sabe que no cumple.
+            if l["tipo"] != "comprar" and ref and ref.get("ok") is None and not ref.get("salteada"):
+                return True
             return bool(ref and ref.get("ok") is False)
         if t == "si_total_no_supera" and cond.get("monto"):
             rubro = l.get("rubro") if l.get("rubro") in RUBROS else ""
@@ -358,6 +371,11 @@ class Turno:
         elif pref:
             base = con_pref
         lista = _ordenar(base, orden)
+        if tipo == "listar" and not orden and not l.get("cuantos") and not ks:
+            # sin orden ni cantidad pedida, primero lo que el cliente todavia no vio: "pasame otras opciones" no
+            # repite lo ya mostrado. Con orden no: "el mas barato" es el mas barato aunque ya lo haya visto.
+            vistos = {m["id"] for m in self.mostrado}
+            lista = [k for k in lista if B.ident(k) not in vistos] + [k for k in lista if B.ident(k) in vistos]
         if nota_sin:
             notas.append("Sobre " + ", ".join(nota_sin) + ": la tienda no tiene ese dato, no lo puedo confirmar.")
         if not lista and ks:
@@ -434,6 +452,18 @@ class Turno:
             # el equipo del cliente no esta en la fuente: no se afirma nada, FICHA 123 seccion 4. Si pregunta por un
             # producto de la tienda, van sus datos de compatibilidad para que el cliente los compare con su equipo.
             ks, _ = self.candidatos(dict(l, tipo="consultar"))
+            rubro = l.get("rubro") if l.get("rubro") in RUBROS else ""
+            buenos, sin_dato = _filtros_validos(rubro, l.get("filtros")) if rubro else ([], [])
+            exig = [f for f in buenos if not f.get("preferente")]
+            if ks and exig:
+                # lo que el cliente dijo de su equipo con un valor de la tienda, como "placa DDR5", se verifica contra el
+                # producto: eso si lo sabe la tienda
+                evs = [_evaluar(ks[0], f) for f in exig]
+                if all(e is not None for e in evs):
+                    self.res[l["id"]] = {"ks": ks[:1], "ok": all(evs)}
+                    self._bloque(l, f"Con lo que me dijiste de tu {l['equipo_del_cliente']}, el {ks[0][1]} {ks[0][2]}: "
+                                    + "; ".join(_evaluacion_texto(ks[0], f) for f in exig) + ".")
+                    return
             t = (f"Con lo que sé de tu {l['equipo_del_cliente']} no puedo confirmar si te sirve: la tienda no tiene sus "
                  f"datos. Si me decís el modelo exacto o qué ranuras y conexiones tiene, lo busco.")
             for k in ks[:2]:
@@ -441,9 +471,7 @@ class Turno:
                                                                          "no_compatible") if B.tiene_dato(B.FUENTE[k], c)]
                 if datos:
                     t += f"\nLo que dice la tienda del {k[1]} {k[2]}: " + "; ".join(datos) + "."
-            rubro = l.get("rubro") if l.get("rubro") in RUBROS else ""
-            buenos, sin_dato = _filtros_validos(rubro, l.get("filtros")) if rubro else ([], [])
-            if not ks and [f for f in buenos if not f.get("preferente")]:
+            if not ks and exig:
                 # sin un producto de la tienda nombrado, y con un filtro que la tienda si puede aplicar, como la fuente
                 # recomendada de 550 W, se lista lo que lo cumple: el aviso de arriba queda. Sin filtro no se lista:
                 # memorias de escritorio para "mi notebook" serian una respuesta falsa.
@@ -464,7 +492,8 @@ class Turno:
         ref = ks[0]
         if not rubro or n(rubro) == n(ref[0]):
             buenos, _ = _filtros_validos(ref[0], l.get("filtros"))
-            return self._sobre_productos(dict(l, tipo="consultar"), [ref], buenos, [])
+            # "alguno sirve para la play 5?" sobre los mostrados: se evaluan todos, no el primero
+            return self._sobre_productos(dict(l, tipo="consultar"), [k for k in ks if n(k[0]) == n(ref[0])], buenos, [])
         from app.core import compatibilidad as C
         comp, incomp, sin = [], [], 0
         for j in _ordenar([j for j in B.CLAVES if n(j[0]) == n(rubro)], l.get("orden")):
@@ -531,7 +560,15 @@ class Turno:
         ya = {(r.get("producto"), n(r.get("destino")), int(r.get("cantidad") or 0)) for r in self.pedido}
         if all((x["producto"], n(x["destino"]), x["cantidad"]) in ya for x in nuevos):
             return
-        self.pedido += nuevos
+        for x in nuevos:
+            # "sumame 3 de esos": el mismo producto, color y destino que ya esta anotado suma a ese renglon, asi el
+            # pedido tiene un renglon por producto y destino y "mejor 2" despues cambia uno solo
+            igual = next((r for r in self.pedido if r.get("producto") == x["producto"]
+                          and n(r.get("destino")) == n(x["destino"]) and n(r.get("color")) == n(x["color"])), None)
+            if igual:
+                igual["cantidad"] = int(igual["cantidad"] or 0) + x["cantidad"]
+            else:
+                self.pedido.append(x)
         self.cambio_pedido = True
         if not nombrado:
             self._mostrar([k])

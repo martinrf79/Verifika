@@ -73,13 +73,30 @@ def porque(entrada, lec, malos):
     """Se le pregunta a Luna por que eligio esos valores."""
     from openai import OpenAI
     cli = OpenAI(api_key=(os.environ.get("OPENAI_API_KEY") or "").split()[0], timeout=120, max_retries=1)
-    q = (f"{entrada}\n\nTu lectura fue:\n{json.dumps(lec, ensure_ascii=False)}\n\nEstos filtros no estan en la lista del "
-         f"rubro: {malos}. En dos o tres lineas: por que pusiste esos valores, y que en las instrucciones o en la lista te "
-         f"llevo a eso.")
+    if isinstance(malos, list) and malos:
+        q = (f"{entrada}\n\nTu lectura fue:\n{json.dumps(lec, ensure_ascii=False)}\n\nEstos filtros no estan en la lista "
+             f"del rubro: {malos}. En dos o tres lineas: por que pusiste esos valores, y que en las instrucciones o en la "
+             f"lista te llevo a eso.")
+    else:
+        q = (f"{entrada}\n\nTu lectura fue:\n{json.dumps(lec, ensure_ascii=False)}\n\nEn tres o cuatro lineas: por que "
+             f"leiste asi el mensaje nuevo, el tipo de cada linea, el reparto, las operaciones y los filtros, y que en las "
+             f"instrucciones te llevo a eso.")
     r = cli.responses.create(model=FI.MODELO, instructions=SISTEMA, input=q, reasoning={"effort": FI.ESFUERZO})
     FI.LLAMADAS.append({"modelo": FI.MODELO, "entrada": r.usage.input_tokens, "salida": r.usage.output_tokens,
                         "seg": 0, "modo": "porque"})
     return r.output_text.strip()
+
+
+def lectura_txt(lec):
+    """La lectura entera, corta: cada linea con tipo, rubro, referencias, reparto y aclarar, y las operaciones."""
+    out = []
+    for l in lec.get("lineas") or []:
+        out.append(f"{l['id']} {l['tipo']} {l['rubro']} nom={l.get('nombrados')} mos={l.get('mostrados')}"
+                   f" dep={l.get('depende_de')} orden={l.get('orden')} rep={[(r['cantidad'], r['destino']) for r in l.get('reparto') or []]}"
+                   f" cond={l.get('condicion')} temas={l.get('temas')} aclarar={l.get('aclarar')}")
+    out += [f"OP {o['op']} R{o.get('renglon')} cant={o.get('cantidad')} dest={o.get('destino')} linea={o.get('linea')}"
+            f" frase={o.get('frase')!r}" for o in lec.get("operaciones") or []]
+    return "\n      ".join(out)
 
 
 def filtros_txt(lec):
@@ -116,6 +133,8 @@ if __name__ == "__main__":
                 print("  luna:", filtros_txt(lec))
                 print("  perf:", filtros_txt(perf))
                 print("  fuera de la lista:", malos or "ninguno")
+                print("  luna entera:", lectura_txt(lec))
+                print("  perf entera:", lectura_txt(perf))
                 for b in fila["bloques"]:
                     print("  |", b.replace("\n", " / ")[:260])
                 if preguntar and (malos or "--porque-todo" in sys.argv):

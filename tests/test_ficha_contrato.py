@@ -280,3 +280,59 @@ def test_las_consultas_no_anotan_nada():
     for cid in ("C01", "C02", "C03", "C04", "C09", "C17", "C49", "C52"):
         assert all(not x["ficha"]["lineas"] for x in _correr(cid)), cid
 
+
+
+# ---------------------------------------------------------------- lo visto con Luna de a diez, 13-dic, cerrada_e a g
+
+def test_sumar_el_mismo_producto_va_al_mismo_renglon():
+    lec = LEC(L("comprar", "sumame 3 de esos", "mouse", mostrados=[1], filtros=[F("color", "Negro")], reparto=[R(3)]))
+    ficha, _, _ = _resolver(lec, PEDIDO, "sumame 3 de esos")
+    assert [r["cantidad"] for r in ficha["lineas"]] == [5]
+
+
+def test_listar_sin_orden_pone_primero_lo_que_no_vio():
+    vistos = [{"n": i + 1, "id": f"mouse | Logitech | {m}"} for i, m in enumerate(["M170", "M220 Silent"])]
+    lec = LEC(L("listar", "pasame otras opciones", "mouse"))
+    _, bloques, _ = _resolver(lec, {"mostrado": vistos}, "pasame otras opciones")
+    assert "M170" not in _texto(bloques)
+    lec = LEC(L("listar", "el mas barato", "mouse", o={"orden": {"campo": "precio", "sentido": "asc"}, "cuantos": 1}))
+    _, bloques, _ = _resolver(lec, {"mostrado": vistos}, "el mas barato")
+    assert "Genius DX-110" in _texto(bloques)
+
+
+def test_el_equipo_del_cliente_dicho_con_un_valor_de_la_tienda_se_verifica():
+    lec = LEC(L("compatibilidad", "le sirve a mi placa DDR5", "memoria ram", nombrados=["Kingston Fury Beast DDR4 16GB"],
+                filtros=[F("conecta_por", "ranura_ddr5")], equipo_del_cliente="placa DDR5"),
+              dict(L("listar", "que otra hay", "memoria ram", filtros=[F("conecta_por", "ranura_ddr5")]),
+                   condicion={"tipo": "si_no_cumple", "linea": "L1", "monto": None}, depende_de="L1"))
+    _, bloques, _ = _resolver(lec, {}, "x")
+    t = _texto(bloques)
+    assert "«conexión ranura ddr5»: no" in t and "DDR5 5600" in t
+
+
+def test_si_no_cumple_sin_poder_confirmar_lista_pero_no_compra():
+    base = L("compatibilidad", "si no le sirve a mi pc", "memoria ram", nombrados=["Kingston Fury Beast DDR4 16GB"],
+             equipo_del_cliente="pc")
+    cond = {"tipo": "si_no_cumple", "linea": "L1", "monto": None}
+    _, bloques, _ = _resolver(LEC(base, dict(L("listar", "que otra hay", "memoria ram"), condicion=cond)), {}, "x")
+    assert "Memoria ram: tengo" in _texto(bloques)
+    ficha, _, _ = _resolver(LEC(base, dict(L("comprar", "comprame otra", "memoria ram", reparto=[R(1)]), condicion=cond)),
+                            {}, "x")
+    assert ficha["lineas"] == []
+
+
+def test_dos_lineas_con_el_mismo_id_no_se_pisan():
+    lec = LEC(L("listar", "parlantes", "parlante"), L("listar", "webcams", "webcam"))
+    for l in lec["lineas"]:
+        l["id"] = "L1"
+    _, bloques, _ = _resolver(lec, {}, "x")
+    assert "Parlante:" in _texto(bloques) and "Webcam:" in _texto(bloques)
+
+
+def test_compatibilidad_sobre_varios_mostrados_evalua_todos():
+    vistos = [{"n": 1, "id": "auriculares | Redragon | Zeus X"}, {"n": 2, "id": "auriculares | Logitech | G435"}]
+    lec = LEC(L("compatibilidad", "alguno sirve para la play 5", "auriculares", mostrados=[1, 2],
+                filtros=[F("plataformas", "ps5")]))
+    _, bloques, _ = _resolver(lec, {"mostrado": vistos}, "x")
+    t = _texto(bloques)
+    assert "Zeus X" in t and "G435" in t
