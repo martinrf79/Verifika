@@ -50,6 +50,13 @@ cambio. Se trabaja sobre el bot del banco, `banco_pruebas/formulario/`, no sobre
 `arquitectura/FICHA_132_luna_redacta_sin_llenar_datos.md`: Luna redacta y no llena ningún dato; el código pone los datos
 y decide la plata, el stock y el pedido. Los tests de la batería quedan como candado de lo que ya anda.
 
+**El plan desde el 13-dic, Martín: el sistema robusto por etapas y el registro de lo que funciona.** Producción queda
+como estaba. En el banco se rearma el sistema etapa por etapa: traducción, interpretación, subpreguntas, razonamiento y
+orden, y redacción, que es la FICHA 132. Se empieza por la traducción y la interpretación. Lo que mejor funciona en
+cada etapa, medido con tres corridas, se sube al registro de la sección 4 de la FICHA 133,
+`arquitectura/FICHA_133_el_sistema_robusto_por_etapas.md`; lo descartado también, para no volver a proponerlo. Las
+propuestas de afuera no se descartan a la primera: se prueban.
+
 ### El flujo de un mensaje, desde el 17-nov
 
 Por orden de Martín, el turno lo contesta el flujo nuevo de dos llamadas, `app/core/flujo/nuevo/`, FICHA 101. El agente
