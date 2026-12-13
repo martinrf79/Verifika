@@ -75,7 +75,9 @@ def _evaluar(k, f):
 
 
 def _resolver_nombre(texto, rubro):
-    """Los modelos que el texto nombra. Primero por codigo exacto; si ninguno, el mas parecido por palabras."""
+    """Los modelos que el texto nombra. Primero por codigo exacto; si no, gana el que tiene mas palabras de su marca y
+    modelo en el texto, con al menos un codigo con cifras: "Kingston Fury Beast DDR4 16GB" es la DDR4 3200 16GB y no
+    la DDR5 5600 16GB. Empatados, son todos: se pregunta."""
     ks = [k for k in B.TODAS if (not rubro or rubro in (TODA, NINGUNO, FUERA) or n(k[0]) == n(rubro))]
     exactos = [k for k in ks if B.nombra(texto, k)]
     # "G502 Hero" nombra el G502 Hero y el G502 X por el codigo: gana el que tiene todas sus palabras en el texto
@@ -85,11 +87,16 @@ def _resolver_nombre(texto, rubro):
         return enteros
     if exactos:
         return exactos
-    puntos = B.por_palabras(texto, ks)
+    palabras = set(n(texto).split())
+    puntos = {}
+    for k in ks:
+        ws = set(n(f"{k[1]} {k[2]}").split())
+        if any(any(c.isdigit() for c in w) for w in ws & palabras):
+            puntos[k] = len(ws & palabras) - 0.01 * len(ws - palabras)
     if not puntos:
         return []
     mejor = max(puntos.values())
-    return [k for k, s in puntos.items() if s == mejor and s >= 3][:3]
+    return [k for k, x in puntos.items() if x == mejor][:3]
 
 
 def _filtrar(ks, filtros):
@@ -164,12 +171,13 @@ def _nombre_filtro(f):
 
 
 def _evaluacion_texto(k, f):
+    """Si el producto cumple lo que pidio o dio por cierto el cliente, y el dato real de la tienda."""
     r = _evaluar(k, f)
     real = _valor_texto(k, f["campo"]) if f["campo"] != "etiqueta" else ""
     pedido = _nombre_filtro(f)
     if r is None:
-        return f"{pedido}: la tienda no lo informa para el {k[1]} {k[2]}"
-    return (f"{pedido}: {'sí' if r else 'no'}" + (f", {_legible(f['campo'])}: {real}" if real else ""))
+        return f"«{pedido}»: la tienda no lo informa"
+    return f"«{pedido}»: {'sí' if r else 'no'}" + (f" ({_legible(f['campo'])}: {real})" if real else "")
 
 
 class Turno:
@@ -243,6 +251,10 @@ class Turno:
         cond = l.get("condicion")
         if cond and not self._condicion(l, cond):
             self.res[l["id"]] = {"ks": [], "ok": None, "salteada": True}
+            return
+        if l.get("aclarar") and not (l.get("nombrados") or l.get("mostrados")) and tipo != "tienda":
+            # lo que no se puede saber sin preguntar: no se anota ni se busca, se pregunta
+            self.res[l["id"]] = {"ks": [], "ok": None}
             return
         if tipo == "tienda":
             return self._tienda(l)
@@ -404,10 +416,18 @@ class Turno:
 
     def _compatibilidad(self, l):
         if l.get("equipo_del_cliente"):
-            self.res[l["id"]] = {"ks": [], "ok": None}
-            self._bloque(l, f"Con lo que sé de tu {l['equipo_del_cliente']} no puedo confirmar qué te sirve: la "
-                            f"tienda no tiene sus datos. Si me decís el modelo exacto o qué ranuras y conexiones "
-                            f"tiene, lo busco.")
+            # el equipo del cliente no esta en la fuente: no se afirma nada, FICHA 123 seccion 4. Si pregunta por un
+            # producto de la tienda, van sus datos de compatibilidad para que el cliente los compare con su equipo.
+            ks, _ = self.candidatos(dict(l, tipo="consultar"))
+            t = (f"Con lo que sé de tu {l['equipo_del_cliente']} no puedo confirmar si te sirve: la tienda no tiene sus "
+                 f"datos. Si me decís el modelo exacto o qué ranuras y conexiones tiene, lo busco.")
+            for k in ks[:2]:
+                datos = [f"{_legible(c)}: {_valor_texto(k, c)}" for c in ("conecta_por", "plataformas", "requiere",
+                                                                         "no_compatible") if B.tiene_dato(B.FUENTE[k], c)]
+                if datos:
+                    t += f"\nLo que dice la tienda del {k[1]} {k[2]}: " + "; ".join(datos) + "."
+            self.res[l["id"]] = {"ks": ks, "ok": None}
+            self._bloque(l, t)
             return
         ks, _ = self.candidatos(dict(l, tipo="consultar"))
         if not ks and l.get("depende_de") in self.res:
@@ -464,6 +484,8 @@ class Turno:
             partes.append(faq_texto(O._POR_TEMA[t]).strip())
         if "otro" in (l.get("datos") or []) and not partes:
             partes.append(f"Sobre «{l.get('dato_dicho') or l['frase']}»: la tienda no tiene ese dato.")
+        if not partes and l.get("rubro") == TODA:
+            partes.append("La tienda vende: " + ", ".join(RUBROS) + ".")
         if not partes:
             partes.append(f"Sobre «{l['frase']}»: eso no lo puedo contestar desde la tienda.")
         self.res[l["id"]] = {"ks": [], "ok": True}
@@ -511,6 +533,7 @@ class Turno:
             if o.get("op") == "confirmar" and o.get("renglon") is None:
                 for r in self.pedido:
                     r["elegido_por"] = "cliente"
+                self.cambio_pedido = True
                 continue
             if not palabras or not palabras <= msg:
                 self.preguntas.append("No me quedó claro qué querés cambiar del pedido: ¿me lo decís de nuevo?")
@@ -636,7 +659,10 @@ def bloque_cuentas(lineas, pago, tope=None):
         out.append(f"Entra en tu tope de {_pesos(tope)}." if total <= tope else
                    f"Se pasa de tu tope de {_pesos(tope)} por {_pesos(total - tope)}.")
     partes = [p for p in pago or [] if p.get("porcentaje")]
-    if partes and all(p.get("medio") for p in partes):
+    if partes and any(p.get("medio") for p in partes):
+        # la parte sin medio dicho va como "medio a definir": no lleva el descuento de la transferencia, y la parte
+        # que si es transferencia lo lleva, como en "70 por ciento transferencia" y el resto sin decir
+        partes = [dict(p, medio=p.get("medio") or "medio a definir") for p in partes]
         from app.core.pago_split import calcular_split
         from app.core.formulario.otras import _valores
         vd = _valores("descuento_transferencia")

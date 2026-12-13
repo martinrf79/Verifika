@@ -196,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1135 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1128 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -224,12 +224,12 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.ficha | `_renglon_texto` | 5 | · | si |
 | core.formulario.ficha | `entrada` | 16 | · | si |
 | core.formulario.ficha | `_total_dicho` | 4 | · | si |
-| core.formulario.ficha | `descuadres` | 8 | · | si |
+| core.formulario.ficha | `descuadre` | 7 | · | si |
 | core.formulario.ficha | `entrada_redaccion` | 5 | · | si |
 | core.formulario.ficha | `armado` | 2 | · | si |
 | core.formulario.ficha | `redactar` | 20 | · | si |
-| core.formulario.ficha | `resolver` | 40 | · | si |
-| core.formulario.ficha | `turno` | 19 | 3 | si |
+| core.formulario.ficha | `resolver` | 39 | · | si |
+| core.formulario.ficha | `turno` | 14 | 3 | si |
 | core.formulario.ficha_base | `n` | 3 | 9 | si |
 | core.formulario.ficha_base | `_pesos` | 2 | 9 | si |
 | core.formulario.ficha_base | `_k` | 2 | 9 | si |
@@ -717,7 +717,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2421 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2447 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -740,18 +740,18 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.formulario.ficha_lineas | `_filtros_validos` | 18 | · | si |
 | core.formulario.ficha_lineas | `_a_dict` | 27 | · | si |
 | core.formulario.ficha_lineas | `_evaluar` | 10 | · | si |
-| core.formulario.ficha_lineas | `_resolver_nombre` | 16 | · | si |
+| core.formulario.ficha_lineas | `_resolver_nombre` | 23 | · | si |
 | core.formulario.ficha_lineas | `_filtrar` | 2 | · | si |
 | core.formulario.ficha_lineas | `_ordenar` | 2 | · | si |
 | core.formulario.ficha_lineas | `_colores` | 8 | · | si |
 | core.formulario.ficha_lineas | `_valor_texto` | 20 | · | si |
 | core.formulario.ficha_lineas | `_fila_texto` | 12 | · | si |
 | core.formulario.ficha_lineas | `_nombre_filtro` | 13 | · | si |
-| core.formulario.ficha_lineas | `_evaluacion_texto` | 7 | · | si |
-| core.formulario.ficha_lineas | `Turno` (clase) | 403 | 5 | si |
+| core.formulario.ficha_lineas | `_evaluacion_texto` | 8 | · | si |
+| core.formulario.ficha_lineas | `Turno` (clase) | 418 | 5 | si |
 | core.formulario.ficha_lineas | `_pregunta_valida` | 4 | · | si |
 | core.formulario.ficha_lineas | `bloque_pedido` | 19 | 5 | si |
-| core.formulario.ficha_lineas | `bloque_cuentas` | 43 | 5 | si |
+| core.formulario.ficha_lineas | `bloque_cuentas` | 46 | 5 | si |
 | core.formulario.linea | `_rotulo` | 2 | · | ? |
 | core.formulario.linea | `_con_unidad` | 8 | · | ? |
 | core.formulario.linea | `_frase_dato` | 6 | · | ? |

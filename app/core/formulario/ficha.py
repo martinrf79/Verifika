@@ -211,14 +211,13 @@ def _total_dicho(total, charla_cliente):
     return bool(total) and bool(re.search(rf"\b({num}) (articulos|productos|cosas|items|unidades)\b", n(charla_cliente)))
 
 
-def descuadres(lectura, mensaje):
-    """El total que escribio el cliente contra las unidades de las lineas de comprar del mensaje."""
+def descuadre(lectura, pedido, mensaje):
+    """El total de articulos que escribio el cliente contra las unidades del pedido despues del turno."""
     total = lectura.get("total_anunciado")
-    if not _total_dicho(total, mensaje):
-        return []
-    suma = sum(int(r.get("cantidad") or 0) for l in lectura.get("lineas") or [] if l["tipo"] == "comprar"
-               for r in l.get("reparto") or [])
-    return [f"el cliente dijo {total} articulos en total y las lineas de comprar suman {suma}"] if suma != total else []
+    suma = sum(int(r.get("cantidad") or 0) for r in pedido)
+    if _total_dicho(total, mensaje) and suma != total:
+        return f"Me dijiste {total} artículos y anoté {suma}. ¿Me decís cuál falta o sobra?"
+    return None
 
 
 # ---------------------------------------------------------------- la redaccion: Luna une los bloques
@@ -313,10 +312,9 @@ def resolver(lectura, anterior, mensaje):
             bloques.append({"tipo": "cierre", "linea": None,
                             "texto": f"Pedido confirmado a nombre de {ficha['nombre_cliente']}. "
                                      f"Para pagar: {get_settings().DEMO_LINK_PAGO}"})
-    ultimas = descuadres(lectura, mensaje)
-    if ultimas:
-        preguntas.append(f"Me dijiste {lectura['total_anunciado']} artículos y anoté "
-                         f"{sum(int(r['cantidad']) for r in T.pedido)}. ¿Me decís cuál falta o sobra?")
+    falta = descuadre(lectura, T.pedido, mensaje)
+    if falta:
+        preguntas.append(falta)
     if preguntas:
         bloques.append({"tipo": "pregunta", "texto": " ".join(preguntas[:2]), "linea": None})
     return ficha, bloques, {"resultados": T.res, "preguntas": preguntas}
@@ -331,11 +329,6 @@ def turno(mensaje, estado=None, leer=None):
     llamar = leer or _llamar
     pedido = entrada(charla, anterior, mensaje)
     lectura = llamar(pedido, SISTEMA, ESQUEMA, "ficha")
-    malos = descuadres(lectura, mensaje)
-    if malos:  # una sola revision: Luna ve lo que no cierra y rehace la lectura
-        lectura = llamar(pedido + "\n<control>\nTu lectura no cierra: " + "; ".join(malos)
-                         + ". Volve a contar con las palabras del cliente y devolve la lectura corregida.\n</control>",
-                         SISTEMA, ESQUEMA, "ficha")
     ficha, bloques, detalle = resolver(lectura, anterior, mensaje)
     texto, det_r = redactar(mensaje, charla, bloques, llamar)
     charla = (charla + [("Cliente", mensaje), ("Tienda", texto)])[-TURNOS * 2:]

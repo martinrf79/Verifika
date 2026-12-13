@@ -33,7 +33,36 @@ from app.core.flujo import formulario_turno as FT
 import costo
 
 REG = {}
+AHORA = {}  # la charla y el turno que se estan corriendo, para la lectura perfecta
 _llamar = FI._llamar
+if os.environ.get("FICHA_LECTURA") == "perfecta":
+    # Sin gasto: la lectura es la escrita a mano en lecturas_perfectas.py, con los M y R pasados a numero leyendo lo
+    # que recibiria Luna; la redaccion pone todos los bloques con sus marcas. Mide el codigo, no a Luna.
+    import re as _re
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from lecturas_perfectas import LECTURAS
+
+    def _numero(patron, filas):
+        """El numero de la fila que nombra el patron; "mouse#2" es la segunda que lo nombra."""
+        pat, _, cual = str(patron).partition("#")
+        hallados = [num for num, texto in filas if pat.lower() in texto.lower()]
+        cual = int(cual or 1)
+        return hallados[cual - 1] if len(hallados) >= cual else None
+
+    def _perfecta(entrada, sistema=None, esquema=None, nombre="ficha"):
+        if nombre != "ficha":
+            ids = _re.findall(r"^B(\d+):", entrada.split("<bloques>", 1)[-1], _re.M)
+            return {"texto": "Te cuento.\n\n" + "\n\n".join("{{B%s}}" % i for i in ids)}
+        lec = json.loads(json.dumps(LECTURAS[AHORA["id"]][AHORA["turno"]]))
+        mos = [(int(m), t) for m, t in _re.findall(r"^M(\d+): (.+)$", entrada.split("<mostrado>", 1)[-1].split("</mostrado>")[0], _re.M)]
+        ren = [(int(r), t) for r, t in _re.findall(r"^R(\d+): (.+)$", entrada.split("<pedido_anotado>", 1)[-1].split("</pedido_anotado>")[0], _re.M)]
+        for l in lec["lineas"]:
+            l["mostrados"] = [x for x in (_numero(m, mos[::-1]) for m in l["mostrados"]) if x is not None]
+        for o in lec["operaciones"]:
+            if o["renglon"] is not None:
+                o["renglon"] = _numero(o["renglon"], ren)
+        return lec
+    _llamar = _perfecta
 def llamar(entrada, sistema=None, esquema=None, nombre="ficha"):
     out = _llamar(entrada, sistema, esquema, nombre)
     REG.setdefault("llamadas", []).append({"modo": nombre, "entrada_sin_tienda": entrada.split("</tienda>", 1)[-1][:6000],
@@ -80,7 +109,7 @@ async def charla(c, fh):
     con = FE.Conector()
     M.get_whatsapp_connector_for_tienda = lambda *a, **k: con
     for i, t in enumerate(c["turnos"]):
-        REG.clear(); con.mandado.clear()
+        REG.clear(); con.mandado.clear(); AHORA.update(id=c["id"], turno=i)
         t0 = time.time()
         await M._process_and_reply_whatsapp("verifika_prod", user, t["texto"], "token_falso", "id_falso")
         fila = {"id": c["id"], "clase": c.get("clase"), "turno": i, "cliente": t["texto"],
