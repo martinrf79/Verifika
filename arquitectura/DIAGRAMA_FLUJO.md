@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 692. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 693. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -14,7 +14,7 @@ flowchart LR
   C2["2 PUERTA<br/>3 funciones"]
   C3["3 MEMORIA<br/>43 funciones"]
   C4["4 CONTEXTO<br/>41 funciones"]
-  C5["5 DOS LLAMADAS<br/>75 funciones"]
+  C5["5 DOS LLAMADAS<br/>76 funciones"]
   C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
@@ -196,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 75 funciones, 1209 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 76 funciones, 1209 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -230,11 +230,12 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.ficha | `entrada` | 7 | · | si |
 | core.formulario.ficha | `descuadres` | 14 | · | si |
 | core.formulario.ficha | `controlar` | 32 | · | si |
+| core.formulario.ficha | `_total_dicho` | 4 | · | si |
 | core.formulario.ficha | `_raiz` | 2 | · | si |
-| core.formulario.ficha | `_cuidar_destinos` | 36 | · | si |
+| core.formulario.ficha | `_cuidar_destinos` | 27 | · | si |
 | core.formulario.ficha | `_cuantos` | 2 | · | si |
-| core.formulario.ficha | `bloque_pedido` | 16 | · | si |
-| core.formulario.ficha | `bloque_cuentas` | 41 | · | si |
+| core.formulario.ficha | `bloque_pedido` | 17 | · | si |
+| core.formulario.ficha | `bloque_cuentas` | 45 | · | si |
 | core.formulario.ficha | `texto_valido` | 11 | · | si |
 | core.formulario.ficha | `redactar` | 18 | · | si |
 | core.formulario.ficha | `turno` | 16 | 3 | si |

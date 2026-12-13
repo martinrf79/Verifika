@@ -131,8 +131,9 @@ En cada turno lees la charla ENTERA y devolves la FICHA COMPLETA del pedido como
   uno con elegido_por propuesto: el mas barato del rubro, salvo que el cliente haya puesto una condicion, por ejemplo
   menos partes chinas, que se mira en "fabricado en". Si ya habias propuesto uno y el cliente lo acepto o pidio
   ordenar, pasa a elegido_por cliente.
-- Si el cliente nombra algo que no estaba en lo que pidio antes, como un teclado que no estaba en la lista, anotalo y
-  pregunta si es correcto. Si dice cuantos articulos son en total, ponelo en total_anunciado.
+- Si el cliente nombra algo que no estaba en lo que pidio antes, como un teclado que no estaba en la lista, anotalo con
+  su destino y en el texto avisa que lo sumaste, sin preguntar si lo queres: el cliente lo saca si no va.
+- total_anunciado: solo si el cliente escribio el numero total, como "6 articulos". Si no lo escribio, null.
 - Destinos: reparti como lo dijo el cliente. Lo que queda sin destino despues de repartir lo nombrado va al destino
   que el cliente dio para "los otros", "el resto" o "lo demas", aunque la cuenta no cierre exacta. Solo si no hay
   ninguna pista deja destino null y pregunta.
@@ -174,7 +175,7 @@ def entrada(charla, ficha_anterior, mensaje):
 
 # ---------------------------------------------------------------- el control del codigo
 
-def descuadres(ficha):
+def descuadres(ficha, charla_cliente=""):
     """Lo que no cierra entre las lineas y lo que el cliente pidio: unidades por rubro y total anunciado."""
     out = []
     suma = {}
@@ -185,12 +186,12 @@ def descuadres(ficha):
         if suma.get(r, 0) != int(c.get("cantidad") or 0):
             out.append(f"{c['rubro']}: el cliente quiere {c['cantidad']} y las lineas suman {suma.get(r, 0)}")
     total = sum(suma.values())
-    if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
+    if _total_dicho(ficha.get("total_anunciado"), charla_cliente) and ficha["total_anunciado"] != total:
         out.append(f"el cliente dijo {ficha['total_anunciado']} articulos en total y las lineas suman {total}")
     return out
 
 
-def controlar(ficha, anterior, mensaje):
+def controlar(ficha, anterior, mensaje, charla_cliente=""):
     """Devuelve la ficha controlada y las preguntas que agrega el codigo."""
     extra = []
     lineas = []
@@ -218,10 +219,19 @@ def controlar(ficha, anterior, mensaje):
     lineas = _cuidar_destinos(lineas, anterior, msg, extra)
     ficha["lineas"] = lineas
     total = sum(int(l.get("cantidad") or 0) for l in lineas)
-    if ficha.get("total_anunciado") and ficha["total_anunciado"] != total:
+    if _total_dicho(ficha.get("total_anunciado"), charla_cliente) and ficha["total_anunciado"] != total:
         extra.append(f"Me dijiste {_cuantos(ficha['total_anunciado'])} artículos y tengo anotados "
                      f"{_cuantos(total)}. ¿Me decís cuál falta o sobra?")
     return ficha, extra
+
+
+_NUMEROS = "cero un dos tres cuatro cinco seis siete ocho nueve diez".split()
+
+
+def _total_dicho(total, charla_cliente):
+    """El total cuenta solo si el cliente lo escribio, como 6 articulos o los seis productos."""
+    num = f"{total}|{_NUMEROS[total]}" if total and total < 11 else str(total)
+    return bool(total) and bool(re.search(rf"\b({num}) (articulos|productos|cosas|items|unidades)\b", n(charla_cliente)))
 
 
 def _raiz(rubro):
@@ -229,40 +239,31 @@ def _raiz(rubro):
 
 
 def _cuidar_destinos(lineas, anterior, msg, extra):
-    """Un destino ya anotado no cambia si el cliente no nombro ese rubro en el mensaje nuevo."""
+    """Un rubro que el cliente no nombro en el mensaje nuevo queda con los mismos destinos, y lo que no tenia destino
+    sigue sin destino. Solo "los otros", "el resto" o "lo demas" le dan destino a lo que faltaba."""
     viejas = [v for v in (anterior or {}).get("lineas") or [] if v.get("producto")]
+    al_resto = re.search(r"\b(otros|otras|resto|demas)\b", msg)
     cuidados = []
     for r in sorted({_raiz(v.get("rubro")) for v in viejas}):
         if not r or r in msg:
             continue
         de_r = [l for l in lineas if _raiz(l.get("rubro")) == r]
         antes, ahora = {}, {}
-        for v in viejas:
-            if _raiz(v.get("rubro")) == r and v.get("destino"):
-                antes[n(v["destino"])] = antes.get(n(v["destino"]), 0) + int(v.get("cantidad") or 0)
-        for l in de_r:
-            if l.get("destino"):
-                ahora[n(l["destino"])] = ahora.get(n(l["destino"]), 0) + int(l.get("cantidad") or 0)
-        if all(ahora.get(d, 0) >= c for d, c in antes.items()):
+        for x, lista in ((antes, [v for v in viejas if _raiz(v.get("rubro")) == r]), (ahora, de_r)):
+            for l in lista:
+                x[n(l.get("destino"))] = x.get(n(l.get("destino")), 0) + int(l.get("cantidad") or 0)
+        if antes == ahora:
             continue
-        sobra = {d: c - antes.get(d, 0) for d, c in ahora.items() if c > antes.get(d, 0)}
-        nombres = {n(l["destino"]): l["destino"] for l in de_r if l.get("destino")}
+        sin_antes = {d: c for d, c in antes.items() if d}
+        if al_resto and all(ahora.get(d, 0) >= c for d, c in sin_antes.items()) and sum(ahora.values()) == sum(antes.values()):
+            continue
         cliente = any(l.get("elegido_por") == "cliente" for l in de_r)
-        repuestas = []
-        for v in viejas:
-            if _raiz(v.get("rubro")) != r:
-                continue
-            v = dict(v, elegido_por="cliente" if cliente else v.get("elegido_por"))
-            if not v.get("destino"):
-                d = next((d for d, c in sobra.items() if c > 0), None)
-                if d:
-                    sobra[d] -= 1
-                    v["destino"] = nombres[d]
-            repuestas.append(v)
+        repuestas = [dict(v, elegido_por="cliente" if cliente else v.get("elegido_por")) for v in viejas
+                     if _raiz(v.get("rubro")) == r]
         lineas = [l for l in lineas if _raiz(l.get("rubro")) != r] + repuestas
         cuidados.append(repuestas[0]["que"])
     if cuidados:
-        extra.append(f"Dejo {' y '.join(cuidados)} con el destino que ya tenían. Si querés cambiarlo, decime.")
+        extra.append(f"Dejo {' y '.join(cuidados)} como estaba. Si querés cambiarlo, decime.")
     return lineas
 
 
@@ -282,7 +283,8 @@ def bloque_pedido(lineas):
         for l in ls:
             if l.get("producto"):
                 marca = "" if l.get("elegido_por") == "cliente" else " (propuesto)"
-                out.append(f"- {l['cantidad']} {_nombre(l['producto'])}, {_pesos(_precio(l['producto']))} c/u{marca}")
+                c, pu = int(l["cantidad"] or 0), _precio(l["producto"])
+                out.append(f"- {c} {_nombre(l['producto'])}, {_pesos(pu)} c/u" + (f", {_pesos(c * pu)} los {c}" if c > 1 else "") + marca)
             else:
                 out.append(f"- {l['cantidad']} {l['que']}: falta elegir el modelo")
     return "\n".join(out)
@@ -296,7 +298,11 @@ def bloque_cuentas(lineas, pago):
     sub = {}
     for l in con:
         sub[l.get("destino") or ""] = sub.get(l.get("destino") or "", 0) + _precio(l["producto"]) * l["cantidad"]
-    out, total = [], 0
+    cant = {}
+    for l in con:
+        cant[l["producto"]] = cant.get(l["producto"], 0) + int(l["cantidad"] or 0)
+    out, total = ["Por producto: " + "; ".join(f"{c} {_nombre(p)}, {_pesos(c * _precio(p))}" for p, c in cant.items())
+                  + f". Total de productos: {_pesos(sum(sub.values()))}."], 0
     for d, s in sub.items():
         if not d:
             out.append(f"Sin destino: productos {_pesos(s)}, el envío cuando me digas a dónde va.")
@@ -309,7 +315,7 @@ def bloque_cuentas(lineas, pago):
         else:
             out.append(f"{d}: productos {_pesos(s)}, envío {e}.")
             total += s
-    out.append(f"Total general: {_pesos(total)}.")
+    out.append(f"Total del pedido con envíos: {_pesos(total)}.")
     partes = [p for p in pago or [] if p.get("porcentaje")]
     if partes and all(p.get("medio") for p in partes):
         from app.core.pago_split import calcular_split
@@ -358,7 +364,7 @@ def redactar(ficha, extra):
         marcas = [m for m in ("{PEDIDO}", "{CUENTAS}") if m in t]
         i = min(t.index(m) for m in marcas)
         j = max(t.rindex(m) + len(m) for m in marcas)
-        entrada_ = re.sub(r"[\s,:;.]*\b(y|con|las cuentas)?[\s,:;.]*$", "", t[:i], flags=re.I).strip()
+        entrada_ = re.sub(r"([\s,:;.]*\b(y|e|con|las|cuentas)\b)*[\s,:;.]*$", "", t[:i], flags=re.I).strip()
         resto = re.sub(r"^[\s,:;.]+", "", t[j:]).strip()
         partes = [entrada_ + ":" if entrada_ else "", pedido, cuentas, resto] + extra
         texto = "\n\n".join(x for x in partes if x)
@@ -375,14 +381,14 @@ def turno(mensaje, estado=None, leer=None):
     estado = estado or {}
     charla = [tuple(x) for x in estado.get("charla") or []]
     anterior = estado.get("ficha") or {}
-    pedido = entrada(charla, anterior, mensaje)
+    dichos, pedido = " ".join(t for q, t in charla if q == "Cliente") + " " + mensaje, entrada(charla, anterior, mensaje)
     ficha = (leer or _llamar)(pedido)
-    malos = descuadres(ficha)
+    malos = descuadres(ficha, dichos)
     if malos:  # una sola revision: el modelo ve lo que no cierra y rehace la ficha
         ficha = (leer or _llamar)(pedido + "\n<control>\nTu ficha anterior no cierra: " + "; ".join(malos)
                                   + ". Volve a contar con las palabras del cliente y devolve la ficha completa corregida."
                                   "\n</control>")
-    ficha, extra = controlar(ficha, anterior, mensaje)
+    ficha, extra = controlar(ficha, anterior, mensaje, dichos)
     texto = redactar(ficha, extra)
     charla = (charla + [("Cliente", mensaje), ("Tienda", texto)])[-TURNOS * 2:]
     return {"texto": texto, "estado": {"charla": [list(x) for x in charla], "ficha": ficha}, "ficha": ficha}
