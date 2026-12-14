@@ -113,3 +113,32 @@ corrida por el flujo entero.
 Las reglas, el generador y el test son archivos nuevos del banco y de `tests/`: se borran sin tocar el bot. Cada
 arreglo es un commit propio en `app/core/formulario/` y se revierte con git. Nada de esto deploya hasta que Martín dé
 el ok del push, porque la ficha no está en el camino de producción.
+
+## 7. Lo hecho el 14-dic: los cinco arreglos y la corrida c2
+
+Cada arreglo está en la causa, en `app/core/formulario/`, y cubre la clase, no el caso:
+
+1. Una compra con su rubro y sus unidades dichas entra al pedido, propuesta, aunque traiga algo para aclarar; la pregunta
+   va igual. Sin unidades, "¿lo sumo?", o con un producto nombrado, "¿cuál de los dos?", se pregunta y no se anota.
+2. Cada producto que elige una compra entra al pedido con el reparto entero: los dos más baratos son dos renglones, y lo
+   nombrado o tomado de lo mostrado entra entero. Si hay menos de los pedidos, lo dice.
+3. Al final de cada turno, `unificar_destinos` junta los destinos que difieren en mayúsculas, acentos o espacios, y los
+   renglones iguales: entre por comprar o por la operación destino, el envío se cobra una vez. Reemplaza al juntado
+   que hacía comprar.
+4. Un listar con un criterio nuevo sobre un rubro ya mostrado nombra primero cuáles de los ya vistos lo cumplen, y
+   después lista los que no vio.
+5. `pago_incompleto`: con una parte del pago sin medio, o partes que no suman el total, no se cierra y se pregunta.
+
+La corrida c2, por `_process_and_reply_whatsapp`, las mismas 31 charlas J y K: 60 turnos, cambiaron 12, ninguno pasó
+de bien a mal, y los ocho turnos de los defectos quedaron bien. K21 ya no cierra: pregunta el destino de una memoria que
+la lectura del turno 1 dejó sin destino. Cuatro lecturas se rehicieron porque el pedido que recibe Luna cambió: K20 t2,
+K21 t2, t3 y t4 a t7 aceptadas sin cambio.
+
+Lo que queda controlado, `tests/test_ficha_jk.py`, sin modelo y en segundos: las 31 charlas por WhatsApp con sus
+lecturas fijas, y una charla corta por defecto, con las cinco propiedades sobre cada turno. Con el código de antes, la
+misma prueba marca los cinco defectos. Cada lectura vale solo para la entrada contra la que se escribió,
+`entradas_claude.json`: si un cambio del código cambia lo que recibe Luna, la prueba para en ese turno, y se revisa con
+`ver_cambio.py` y `aceptar.py`; la corrida entera la sigue `seguir_c2.sh`.
+
+Espera a Martín: el techo de líneas de `app/`. Tenía 2 de margen y los arreglos suman 37 netas; sin subirlo o borrar
+código viejo, la batería no pasa.

@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 709. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 711. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -14,11 +14,11 @@ flowchart LR
   C2["2 PUERTA<br/>3 funciones"]
   C3["3 MEMORIA<br/>43 funciones"]
   C4["4 CONTEXTO<br/>41 funciones"]
-  C5["5 DOS LLAMADAS<br/>77 funciones"]
+  C5["5 DOS LLAMADAS<br/>78 funciones"]
   C6["6 BUSCAR<br/>241 funciones"]
   C7["7 PEDIDO Y CUENTA<br/>156 funciones"]
   C8["8 COBRO<br/>20 funciones"]
-  C9["9 RESPUESTA Y CONTROL<br/>75 funciones"]
+  C9["9 RESPUESTA Y CONTROL<br/>76 funciones"]
   C10["10 TEXTOS Y GUARDAS<br/>17 funciones"]
   C1 --> C2 --> C3 --> C4 --> C5
   C5 --> C6
@@ -57,7 +57,7 @@ Cada celda cuenta cuantas funciones de la caja de la fila nombran a una funcion 
 | **6** BUSCAR | 2 |  |  | 22 | 6 |  | · | 8 |  |  | 6 |
 | **7** PEDIDO Y CUENTA | 1 |  |  | 18 | 6 |  | 145 | · |  | 1 | 3 |
 | **8** COBRO | 2 |  |  | 6 |  |  |  | 4 | · |  | 3 |
-| **9** RESPUESTA Y CONTROL |  |  |  |  | 5 | 25 | 80 | 8 |  | · |  |
+| **9** RESPUESTA Y CONTROL |  |  |  |  | 5 | 26 | 80 | 8 |  | · |  |
 | **10** TEXTOS Y GUARDAS |  |  |  | 2 |  |  |  |  |  |  | · |
 
 ## Nivel 2 — cada caja
@@ -196,7 +196,7 @@ Lo que ve el modelo: reglas, mapa de la tabla, lo que el cliente dijo, lo que la
 
 ### 5 DOS LLAMADAS
 
-La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 77 funciones, 1145 lineas.
+La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y el turno. 78 funciones, 1157 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -225,10 +225,11 @@ La llamada 0 que separa y traduce, la segunda que retoca y manda los comandos, y
 | core.formulario.ficha | `entrada` | 16 | · | si |
 | core.formulario.ficha | `_total_dicho` | 4 | · | si |
 | core.formulario.ficha | `descuadre` | 7 | · | si |
+| core.formulario.ficha | `pago_incompleto` | 9 | · | si |
 | core.formulario.ficha | `entrada_redaccion` | 5 | · | si |
 | core.formulario.ficha | `armado` | 2 | · | si |
 | core.formulario.ficha | `redactar` | 20 | · | si |
-| core.formulario.ficha | `resolver` | 39 | · | si |
+| core.formulario.ficha | `resolver` | 42 | · | si |
 | core.formulario.ficha | `turno` | 14 | 3 | si |
 | core.formulario.ficha_base | `n` | 3 | 9 | si |
 | core.formulario.ficha_base | `_pesos` | 2 | 9 | si |
@@ -718,7 +719,7 @@ El link de pago, los datos de transferencia, el lead y el aviso al dueno. 20 fun
 
 ### 9 RESPUESTA Y CONTROL
 
-La respuesta atada, el verificador y los controles de lo que el modelo omitio. 75 funciones, 2511 lineas.
+La respuesta atada, el verificador y los controles de lo que el modelo omitio. 76 funciones, 2547 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -749,8 +750,9 @@ La respuesta atada, el verificador y los controles de lo que el modelo omitio. 7
 | core.formulario.ficha_lineas | `_fila_texto` | 12 | · | si |
 | core.formulario.ficha_lineas | `_nombre_filtro` | 13 | · | si |
 | core.formulario.ficha_lineas | `_evaluacion_texto` | 8 | · | si |
-| core.formulario.ficha_lineas | `Turno` (clase) | 468 | 5 | si |
+| core.formulario.ficha_lineas | `Turno` (clase) | 486 | 5 | si |
 | core.formulario.ficha_lineas | `_pregunta_valida` | 4 | · | si |
+| core.formulario.ficha_lineas | `unificar_destinos` | 18 | · | si |
 | core.formulario.ficha_lineas | `bloque_pedido` | 19 | 5 | si |
 | core.formulario.ficha_lineas | `bloque_cuentas` | 46 | 5 | si |
 | core.formulario.linea | `_rotulo` | 2 | · | ? |

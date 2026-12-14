@@ -272,8 +272,13 @@ class Turno:
         if cond and not self._condicion(l, cond):
             self.res[l["id"]] = {"ks": [], "ok": None, "salteada": True}
             return
-        if l.get("aclarar") and tipo != "tienda" and (tipo == "comprar" or not (l.get("nombrados") or l.get("mostrados"))):
-            # lo que no se puede saber sin preguntar: no se anota ni se busca, se pregunta
+        nombra = l.get("nombrados") or l.get("mostrados")
+        unidades = any(int(r.get("cantidad") or 0) > 0 for r in l.get("reparto") or [])
+        if l.get("aclarar") and tipo != "tienda" and (
+                not nombra if tipo != "comprar" else (nombra or not unidades or l.get("rubro") not in RUBROS)):
+            # lo que no se puede saber sin preguntar: no se anota ni se busca, se pregunta. Una compra de un rubro con
+            # sus unidades dichas si se anota, propuesta, y la pregunta va igual: la duda es de otra cosa, FICHA 134
+            # defecto 1. Sin unidades, "¿lo sumo?", o con un producto nombrado, "¿cuál de los dos?", no se anota
             self.res[l["id"]] = {"ks": [], "ok": None}
             return
         if (tipo in ("listar", "consultar") and l.get("rubro") == TODA and not l.get("orden") and not l.get("filtros")
@@ -309,7 +314,10 @@ class Turno:
         if tipo == "consultar" and not ks and (l.get("datos") or []) == ["total_del_pedido"]:
             self.res[l["id"]] = {"ks": [], "ok": True}
             return
-        # listar, comprar, o consultar sin producto: se busca
+        # listar, comprar, o consultar sin producto: se busca. Comprar lo que nombro o eligio de lo mostrado lleva todos
+        # esos productos, no el primero, FICHA 134 defecto 2
+        if tipo == "comprar" and not l.get("cuantos") and ks and (l.get("nombrados") or l.get("mostrados")):
+            l = dict(l, cuantos=len(ks))
         elegidos, texto = self._buscar(l, rubro, ks, buenos, nota_sin)
         self.res[l["id"]] = {"ks": elegidos, "ok": bool(elegidos)}
         if tipo == "comprar":
@@ -371,11 +379,20 @@ class Turno:
         elif pref:
             base = con_pref
         lista = _ordenar(base, orden)
+        ya_vistos = ""
         if tipo == "listar" and not orden and not l.get("cuantos") and not ks:
             # sin orden ni cantidad pedida, primero lo que el cliente todavia no vio: "pasame otras opciones" no
             # repite lo ya mostrado. Con orden no: "el mas barato" es el mas barato aunque ya lo haya visto.
             vistos = {m["id"] for m in self.mostrado}
             lista = [k for k in lista if B.ident(k) not in vistos] + [k for k in lista if B.ident(k) in vistos]
+            # con un criterio nuevo, "alguno sirve para la play?", se contesta primero por lo que ya vio de ese rubro,
+            # y despues van los que no vio: sirve para "alguno de esos" y para "otras opciones", FICHA 134 defecto 4
+            vistos_rubro = [_k(m["id"]) for m in self.mostrado if _k(m["id"]) in B.FUENTE
+                            and (not rubro or n(_k(m["id"])[0]) == n(rubro))]
+            if buenos and vistos_rubro:
+                cumplen = [k for k in vistos_rubro if k in set(base)]
+                ya_vistos = ("De los que ya te mostré, cumplen: " + ", ".join(f"{k[1]} {k[2]}" for k in cumplen) + "."
+                             if cumplen else "De los que ya te mostré, ninguno cumple con eso.")
         if nota_sin:
             notas.append("Sobre " + ", ".join(nota_sin) + ": la tienda no tiene ese dato, no lo puedo confirmar.")
         if not lista and ks:
@@ -408,7 +425,7 @@ class Turno:
         cab += f": tengo {len(lista)}" + (f", te paso {len(elegidos)}" if len(lista) > len(elegidos) else "") + "."
         filas = "\n".join(f"- {_fila_texto(k, campos)}" for k in elegidos)
         extra = self._dato_otro(l)
-        return elegidos, "\n".join(x for x in [cab, filas, " ".join(notas), extra] if x)
+        return elegidos, "\n".join(x for x in [ya_vistos, cab, filas, " ".join(notas), extra] if x)
 
     def _dato_otro(self, l):
         if "otro" in (l.get("datos") or []):
@@ -549,38 +566,39 @@ class Turno:
         if not elegidos:
             self._bloque(l, nota or f"Para «{l['frase']}» no encontré un producto.")
             return
-        k = elegidos[0]
-        color = next((f["valor"] for f in l.get("filtros") or [] if f["campo"] == "color" and not f.get("niega")
-                      and f.get("valor") and n(f["valor"]) in {n(c) for c in B.FUENTE[k]["color"]}), None)
+        # cada producto elegido lleva el reparto entero: "los dos mas baratos" son dos renglones, FICHA 134 defecto 2
         reparto = [r for r in l.get("reparto") or [] if int(r.get("cantidad") or 0) > 0] or [{"cantidad": 1, "destino": None}]
         elegido = "cliente" if nombrado else "propuesto"
-        nuevos = [{"que": l["reescrita"] or l["frase"], "rubro": k[0], "producto": B.ident(k), "elegido_por": elegido,
-                   "cantidad": int(r["cantidad"]), "destino": r.get("destino"), "color": color} for r in reparto]
+        nuevos = []
+        for k in elegidos:
+            color = next((f["valor"] for f in l.get("filtros") or [] if f["campo"] == "color" and not f.get("niega")
+                          and f.get("valor") and n(f["valor"]) in {n(c) for c in B.FUENTE[k]["color"]}), None)
+            nuevos += [{"que": l["reescrita"] or l["frase"], "rubro": k[0], "producto": B.ident(k), "elegido_por": elegido,
+                        "cantidad": int(r["cantidad"]), "destino": r.get("destino"), "color": color} for r in reparto]
+        pedidos = int(l.get("cuantos") or 1)
+        if len(elegidos) < pedidos:
+            nota = " ".join(x for x in [nota, f"Pediste {pedidos} y encontré {len(elegidos)} que cumplen."] if x)
         # lo mismo que ya esta anotado, con el mismo producto, cantidad y destino, es repetirlo: no se suma dos veces
         ya = {(r.get("producto"), n(r.get("destino")), int(r.get("cantidad") or 0)) for r in self.pedido}
         if all((x["producto"], n(x["destino"]), x["cantidad"]) in ya for x in nuevos):
             return
-        for x in nuevos:
-            # "sumame 3 de esos": el mismo producto, color y destino que ya esta anotado suma a ese renglon, asi el
-            # pedido tiene un renglon por producto y destino y "mejor 2" despues cambia uno solo
-            igual = next((r for r in self.pedido if r.get("producto") == x["producto"]
-                          and n(r.get("destino")) == n(x["destino"]) and n(r.get("color")) == n(x["color"])), None)
-            if igual:
-                igual["cantidad"] = int(igual["cantidad"] or 0) + x["cantidad"]
-            else:
-                self.pedido.append(x)
+        # "sumame 3 de esos": el mismo producto, color y destino ya anotado se junta en su renglon al final del turno,
+        # en `unificar_destinos`, asi "mejor 2" despues cambia uno solo
+        self.pedido += nuevos
         self.cambio_pedido = True
         if not nombrado:
-            self._mostrar([k])
+            self._mostrar(elegidos)
             crit = []
             if l.get("orden"):
                 crit.append(f"por {_legible(l['orden']['campo'])}")
             elif not [f for f in l.get("filtros") or [] if f["campo"] != "color"]:
                 crit.append("el más barato")
-            fs = [f for f in l.get("filtros") or [] if f["campo"] != "color" and _evaluar(k, f) is True]
+            fs = [f for f in l.get("filtros") or [] if f["campo"] != "color"
+                  and all(_evaluar(k, f) is True for k in elegidos)]
             if fs:
                 crit.append("con " + " y ".join(f"«{_nombre_filtro(f)}»" for f in fs))
-            t = f"Para «{l['frase']}» te propongo el {k[1]} {k[2]}, {_pesos(B.FUENTE[k]['precio'])}"
+            t = f"Para «{l['frase']}» te propongo " + " y ".join(
+                f"el {k[1]} {k[2]}, {_pesos(B.FUENTE[k]['precio'])}" for k in elegidos)
             t += (f", {' '.join(crit)}" if crit else "") + "."
             self._bloque(l, " ".join(x for x in [t, nota] if x), "propuesta")
         elif nota:
@@ -658,7 +676,7 @@ class Turno:
         nuevos = self.pedido[len(self.ant.get("lineas") or []):]
         self.pedido = self.pedido[:len(self.ant.get("lineas") or [])]
         self.operaciones()
-        self.pedido += nuevos
+        self.pedido = unificar_destinos(self.pedido + nuevos)
 
 
 _NO_VOSEO = re.compile(r"\b(usted|ustedes|desea|indique|confirme|elija|digame|dígame|prefiere|tú|tienes|quieres|"
@@ -672,6 +690,26 @@ def _pregunta_valida(t):
 
 
 # ---------------------------------------------------------------- el pedido y las cuentas, de la ficha anterior
+
+def unificar_destinos(pedido):
+    """Un destino escrito de dos formas, Concordia y concordia, o Córdoba y Cordoba, es uno: queda la primera forma que
+    se anoto, y los renglones del mismo producto, color y destino se juntan en uno, asi el envio se cobra una vez.
+    FICHA 134 defecto 3. Corre al final de cada turno, sobre todo el pedido: lo cubre entre por donde entre el destino."""
+    forma, out = {}, []
+    for r in pedido:
+        r = dict(r)
+        if r.get("destino"):
+            r["destino"] = forma.setdefault(n(r["destino"]), r["destino"].strip())
+        igual = next((x for x in out if x.get("producto") and x.get("producto") == r.get("producto")
+                      and n(x.get("destino")) == n(r.get("destino")) and n(x.get("color")) == n(r.get("color"))), None)
+        if igual:
+            igual["cantidad"] = int(igual["cantidad"] or 0) + int(r["cantidad"] or 0)
+            if r.get("elegido_por") == "cliente":
+                igual["elegido_por"] = "cliente"
+        else:
+            out.append(r)
+    return out
+
 
 def bloque_pedido(lineas):
     if not lineas:

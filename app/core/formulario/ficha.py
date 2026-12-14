@@ -230,6 +230,17 @@ def descuadre(lectura, pedido, mensaje):
     return None
 
 
+def pago_incompleto(pago):
+    """La pregunta que falta para cerrar con el pago repartido, o None. Una parte sin medio, o partes que no suman el
+    total, no se cierran: FICHA 134 defecto 5. Sin reparto dicho, el medio se elige en el link y se cierra."""
+    partes = [p for p in pago or [] if p.get("porcentaje")]
+    sin, suma = [p for p in partes if not p.get("medio")], sum(float(p["porcentaje"]) for p in partes)
+    if sin:
+        return "Para cerrar, ¿con qué medio pagás " + " y ".join(f"el {p['porcentaje']:g}%" for p in sin) + "?"
+    if partes and abs(suma - 100) > 0.01:
+        return f"Para cerrar, el pago que me dijiste suma {suma:g}%: ¿cómo repartís el total?"
+
+
 # ---------------------------------------------------------------- la redaccion: Luna une los bloques
 
 SISTEMA_R = """Sos el vendedor de una tienda de tecnologia de Argentina y le contestas a un cliente por WhatsApp.
@@ -317,8 +328,11 @@ def resolver(lectura, anterior, mensaje):
     if cerrar:
         from app.config import get_settings
         sin_destino = [r for r in T.pedido if not r.get("destino")]
+        falta_pago = pago_incompleto(ficha["pago"])
         if sin_destino:
             preguntas.append("Para cerrar, ¿a qué localidad va lo que no tiene destino?")
+        elif falta_pago:
+            preguntas.append(falta_pago)
         elif not ficha["nombre_cliente"]:
             preguntas.append("Para cerrar, ¿a nombre de quién hago el pedido?")
         else:

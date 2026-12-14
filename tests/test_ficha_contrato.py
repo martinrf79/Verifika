@@ -273,7 +273,8 @@ def test_k21_siete_articulos_en_tres_destinos_hasta_el_cierre():
         cuenta[r["rubro"]] = cuenta.get(r["rubro"], 0) + r["cantidad"]
     assert cuenta == {"auriculares": 2, "mouse": 2, "memoria ram": 2, "teclado": 1}
     assert all(r["destino"] for r in final)
-    assert "Pedido confirmado a nombre de Julio" in s[-1]["texto"]
+    # FICHA 134 defecto 5: con el 30 por ciento sin medio no se cierra, se pregunta el medio
+    assert "Pedido confirmado" not in s[-1]["texto"] and "¿con qué medio pagás el 30%?" in s[-1]["texto"]
 
 
 def test_las_consultas_no_anotan_nada():

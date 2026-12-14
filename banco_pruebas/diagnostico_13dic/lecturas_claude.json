@@ -2677,47 +2677,17 @@
   "total_anunciado": null
  },
  "K20 t2": {
-  "lineas": [
+  "lineas": [],
+  "operaciones": [
    {
-    "id": "L1",
-    "frase": "si, el teclado era una memoria",
-    "reescrita": "las dos memorias ram con las menos partes chinas posibles, una a Concordia y otra a Posadas",
-    "tipo": "comprar",
-    "rubro": "memoria ram",
-    "nombrados": [],
-    "mostrados": [],
-    "depende_de": null,
-    "filtros": [
-     {
-      "campo": "origen",
-      "valor": "China",
-      "min": null,
-      "max": null,
-      "niega": true,
-      "preferente": true
-     }
-    ],
-    "orden": null,
-    "cuantos": null,
-    "datos": [],
-    "dato_dicho": null,
-    "temas": [],
-    "equipo_del_cliente": null,
-    "reparto": [
-     {
-      "cantidad": 1,
-      "destino": "Concordia"
-     },
-     {
-      "cantidad": 1,
-      "destino": "Posadas"
-     }
-    ],
-    "condicion": null,
-    "aclarar": null
+    "op": "destino",
+    "renglon": 6,
+    "cantidad": null,
+    "destino": "Concordia",
+    "linea": null,
+    "frase": "el teclado era una memoria"
    }
   ],
-  "operaciones": [],
   "pago": [],
   "nombre_cliente": null,
   "tope": null,
@@ -2922,40 +2892,6 @@
     ],
     "condicion": null,
     "aclarar": null
-   },
-   {
-    "id": "L2",
-    "frase": "lo demas esta bien",
-    "reescrita": "las dos memorias ram con las menos partes chinas posibles, a Posadas",
-    "tipo": "comprar",
-    "rubro": "memoria ram",
-    "nombrados": [],
-    "mostrados": [],
-    "depende_de": null,
-    "filtros": [
-     {
-      "campo": "origen",
-      "valor": "China",
-      "min": null,
-      "max": null,
-      "niega": true,
-      "preferente": true
-     }
-    ],
-    "orden": null,
-    "cuantos": null,
-    "datos": [],
-    "dato_dicho": null,
-    "temas": [],
-    "equipo_del_cliente": null,
-    "reparto": [
-     {
-      "cantidad": 2,
-      "destino": "Posadas"
-     }
-    ],
-    "condicion": null,
-    "aclarar": null
    }
   ],
   "operaciones": [],
@@ -3098,7 +3034,7 @@
     "renglon": 5,
     "cantidad": null,
     "destino": null,
-    "linea": "L3",
+    "linea": "L4",
     "frase": "quiero los mas economicos de cada clase"
    },
    {
@@ -3107,6 +3043,14 @@
     "cantidad": null,
     "destino": null,
     "linea": "L4",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 7,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L3",
     "frase": "quiero los mas economicos de cada clase"
    }
   ],

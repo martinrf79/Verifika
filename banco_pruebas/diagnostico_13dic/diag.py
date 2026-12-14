@@ -10,10 +10,10 @@ os.chdir(REPO)
 import flujo_entero as FE
 
 etq, pedidas = sys.argv[1], sys.argv[2]
-vara = json.load(open(REPO + "/banco_pruebas/vara_58.json", encoding="utf-8"))["charlas"]
+vara = json.load(open(os.environ.get("DIAG_VARA") or REPO + "/banco_pruebas/vara_58.json", encoding="utf-8"))["charlas"]
 sel = vara if pedidas == "todo" else [c for c in vara if c["id"] in pedidas.split(",")]
 hechas = set()
-salida_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"diag_{etq}.jsonl")
+salida_ = os.environ.get("DIAG_SALIDA") or os.path.join(os.path.dirname(os.path.abspath(__file__)), f"diag_{etq}.jsonl")
 if os.path.exists(salida_):  # una corrida cortada sigue donde quedo: las charlas enteras ya grabadas no se repiten
     filas_ = [json.loads(x) for x in open(salida_, encoding="utf-8")]
     hechas = {c["id"] for c in sel if sum(1 for f in filas_ if f["id"] == c["id"]) == len(c["turnos"])}
@@ -22,7 +22,7 @@ if os.path.exists(salida_):  # una corrida cortada sigue donde quedo: las charla
         _f.writelines(json.dumps(f, ensure_ascii=False) + "\n" for f in filas_ if f["id"] in hechas
                       or f["id"] not in {c["id"] for c in sel})
 tope = float(os.environ.get("DOLARES") or 1.5)
-salida = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"diag_{etq}.jsonl")
+salida = salida_
 
 os.environ["FORMULARIO_USUARIOS"] = "*"
 import app.main as M
@@ -72,7 +72,7 @@ elif os.environ.get("FICHA_LECTURA") == "claude":
     # entrada que se escribe en pendiente_claude.txt, y escribe su salida en lecturas_claude.json. Si falta la del
     # turno, la corrida se corta ahi y se vuelve a correr cuando esta escrita. La redaccion pone los bloques juntos:
     # mide la lectura, el codigo, el orden y si se contesta todo, no la redaccion de Luna.
-    _ARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lecturas_claude.json")
+    _ARCH = os.environ.get("DIAG_LECTURAS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "lecturas_claude.json")
 
     def _claude(entrada, sistema=None, esquema=None, nombre="ficha"):
         if nombre != "ficha":
@@ -80,6 +80,16 @@ elif os.environ.get("FICHA_LECTURA") == "claude":
             return {"texto": "\n\n".join("{{B%s}}" % i for i in ids)}
         hechas = json.load(open(_ARCH, encoding="utf-8")) if os.path.exists(_ARCH) else {}
         clave = f"{AHORA['id']} t{AHORA['turno'] + 1}"
+        # una lectura vale solo para la entrada contra la que se escribio, 14-dic: si un arreglo del codigo cambio el
+        # pedido o lo mostrado que recibe Luna, la corrida para en ese turno y la lectura se vuelve a hacer
+        _ENT = os.path.join(os.path.dirname(_ARCH), os.path.basename(_ARCH).replace("lecturas", "entradas"))
+        entradas = json.load(open(_ENT, encoding="utf-8")) if os.path.exists(_ENT) else {}
+        ahora = entrada.split("</tienda>", 1)[-1][:6000]
+        if clave in hechas and clave in entradas and entradas[clave] != ahora:
+            with open(os.path.join(os.path.dirname(_ARCH), "pendiente_claude.txt"), "w", encoding="utf-8") as f:
+                f.write(clave + " CAMBIO LA ENTRADA\n" + entrada.split("</tienda>", 1)[-1])
+            print("CAMBIO", clave, flush=True)
+            os._exit(3)
         if clave not in hechas:
             with open(os.path.join(os.path.dirname(_ARCH), "pendiente_claude.txt"), "w", encoding="utf-8") as f:
                 f.write(clave + "\n" + entrada.split("</tienda>", 1)[-1])
@@ -120,6 +130,7 @@ async def _responder_ficha(user_id, raw_message, tienda_id, conv, trace_id):
                              for k, v in (d.get("resultados") or {}).items()}
         REG["redaccion"] = d.get("redaccion")
         REG["pedido"] = res["ficha"].get("lineas")
+        REG["pago"] = res["ficha"].get("pago")
     except Exception as e:
         REG["error"] = f"{type(e).__name__}: {e}"[:300]
         raise
