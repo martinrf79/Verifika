@@ -1,0 +1,149 @@
+{
+ "resultados": [
+  {
+   "caso": "R01",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|posadas": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|concordia": 1
+   },
+   "segundos": [
+    14.4,
+    6.9
+   ]
+  },
+  {
+   "caso": "R02",
+   "vuelta": 1,
+   "bien": false,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|concordia": 1
+   },
+   "segundos": [
+    8.7,
+    5.5
+   ]
+  },
+  {
+   "caso": "F03",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "mouse|rosario": 2,
+    "mouse|mendoza": 1,
+    "teclado|mendoza": 2,
+    "auriculares|rosario": 1
+   },
+   "segundos": [
+    4.5,
+    4.1
+   ]
+  },
+  {
+   "caso": "F04",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "memoria ram|salta": 2,
+    "ssd|jujuy": 1,
+    "mouse|salta": 1
+   },
+   "segundos": [
+    4.2,
+    4.5
+   ]
+  },
+  {
+   "caso": "F05",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "teclado|rosario": 2,
+    "mouse|rosario": 1,
+    "auriculares|cordoba": 1
+   },
+   "segundos": [
+    5.0,
+    3.1
+   ]
+  },
+  {
+   "caso": "M01",
+   "vuelta": 1,
+   "bien": false,
+   "anotado": {
+    "auriculares|posadas": 2,
+    "mouse|posadas": 2,
+    "memoria ram|posadas": 2,
+    "teclado|posadas": 1
+   },
+   "segundos": [
+    6.5,
+    8.3
+   ]
+  },
+  {
+   "caso": "F06",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|neuquen": 1,
+    "auriculares|cipolletti": 1,
+    "memoria ram|neuquen": 1,
+    "memoria ram|cipolletti": 2
+   },
+   "segundos": [
+    4.7
+   ]
+  },
+  {
+   "caso": "K20",
+   "vuelta": 1,
+   "bien": false,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "memoria ram|concordia": 1
+   },
+   "segundos": [
+    10.9,
+    6.1
+   ]
+  },
+  {
+   "caso": "K21",
+   "vuelta": 1,
+   "bien": true,
+   "anotado": {
+    "auriculares|cordoba capital": 1,
+    "auriculares|posadas": 1,
+    "mouse|cordoba capital": 1,
+    "mouse|concordia": 1,
+    "memoria ram|posadas": 2,
+    "teclado|concordia": 1
+   },
+   "segundos": [
+    7.3,
+    5.0,
+    9.8,
+    4.4,
+    1.2,
+    5.0,
+    4.8
+   ]
+  }
+ ],
+ "gasto": 0.06666424999999998
+}
