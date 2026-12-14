@@ -4,7 +4,7 @@ codigo por linea, los bloques, el pedido y lo que leyo el cliente. Desde el 13-d
 la FICHA 123; la corrida d1 es de la ficha anterior.
 uso: python3 diag.py ETIQUETA C01,C02,...   (o 'todo')"""
 import asyncio, json, os, sys, time
-REPO = "/home/user/Verifika"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, REPO); sys.path.insert(0, REPO + "/banco_pruebas")
 os.chdir(REPO)
 import flujo_entero as FE

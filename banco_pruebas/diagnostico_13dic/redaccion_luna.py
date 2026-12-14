@@ -7,7 +7,7 @@ Se muestra lo que lee el cliente, si salio la redaccion de Luna o el armado, y p
     python3 redaccion_luna.py ETIQUETA K21:2,C17:0
 """
 import json, os, sys
-REPO = "/home/user/Verifika"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, REPO); sys.path.insert(0, REPO + "/banco_pruebas"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 from app.core.formulario import ficha as FI

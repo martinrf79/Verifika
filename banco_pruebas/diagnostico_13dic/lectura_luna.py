@@ -9,7 +9,7 @@ pedido que queda y los productos que muestra cada una. La comparacion marca; la 
     GRABADA=l1 python3 lectura_luna.py l1r todo            sin clave: las lecturas de Luna grabadas en luna_l1.jsonl
 """
 import json, os, re, sys, time
-REPO = "/home/user/Verifika"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, REPO); sys.path.insert(0, REPO + "/banco_pruebas"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 from app.core.formulario import ficha as FI
