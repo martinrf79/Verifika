@@ -46,21 +46,13 @@ async def cerrojo(clave):
             _CERROJOS.pop(clave, None)
 
 
-def _charla(history):
-    return [("Cliente" if h.get("role") == "user" else "Tienda", h.get("content") or "") for h in history[-4:]]
-
-
 async def responder(user_id, raw_message, tienda_id, conv, trace_id):
     """El texto y el estado nuevo, o None si el formulario fallo y el turno tiene que seguir por el respaldo."""
     try:
         from app.core.formulario import fuente
         fuente.DE_FIRESTORE = True  # los productos de Firestore; vale para la primera carga, la que arma el indice
         estado = json.loads(conv.get("formulario_estado") or "null")
-        if (get_settings().FORMULARIO_MOTOR or "ficha") == "ficha":
-            return await _con_ficha(raw_message, estado, conv, trace_id)
-        from app.core.formulario import respuesta as R
-        res = await asyncio.to_thread(R.turno, raw_message, estado, None, _charla(conv.get("history") or []))
-        return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
+        return await _con_ficha(raw_message, estado, conv, trace_id)
     except Exception as e:  # noqa: BLE001 — el cliente recibe la respuesta del flujo de respaldo
         log.error("formulario_error", trace_id=trace_id, user_id=user_id, error=str(e)[:300])
         return None

@@ -80,3 +80,36 @@ def cuentas(renglones, pago=None):
                             "descuento": p["descuento_ars"]} for p in s["partes"]]
             out["total_a_pagar"] = s["total_final_ars"]
     return out
+
+
+def envio(destino, subtotal):
+    """El envio a un lugar, como lo cobra el bot vivo: gratis sobre el umbral, la tarifa fija de CABA y GBA, y en el
+    interior la tarifa exacta de la provincia, con la misma tabla que el cotizador, `fuente._tabla_interior`: la de la
+    tienda en Firestore pisa a `ENVIO_INTERIOR_POR_PROVINCIA` de config. El rango, solo si no se sabe. Venia de
+    `respuesta.py`, archivado el 14-dic en `archivo/formulario_viejo_14dic/`."""
+    from app.core.envio import clasificar_provincia, clasificar_zona
+    from app.core.fuente import _tabla_interior
+    from app.core.formulario.ficha_base import _pesos
+    env = _envio_faq()
+    zona = clasificar_zona(destino)
+    if zona is None:
+        return "no reconozco el lugar: decime la provincia o el código postal"
+    if subtotal > env["envio_gratis"]["umbral_ars"]:
+        return 0
+    if zona in ("caba", "gba"):
+        return int(env["envio_caba_gba"]["monto"])
+    prov = clasificar_provincia(destino)
+    monto = _tabla_interior(B.TIENDA).get(prov) if prov else None
+    if monto:
+        return int(monto)
+    i = env["envio_interior"]
+    return f"entre {_pesos(i['monto_min'])} y {_pesos(i['monto_max'])}, según la localidad"
+
+
+def faq_texto(f):
+    """La respuesta curada con sus valores puestos, como la usa el bot vivo; si no se puede, la respuesta seca."""
+    from app.core.curadas import estampar_valores
+    cur = f.get("respuesta_curada")
+    if cur and "{{" in cur:
+        cur = estampar_valores(cur, f)
+    return cur or f["respuesta"]

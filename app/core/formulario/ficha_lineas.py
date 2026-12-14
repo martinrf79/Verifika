@@ -537,7 +537,6 @@ class Turno:
 
     def _tienda(self, l):
         from app.core.formulario import otras as O
-        from app.core.formulario.respuesta import faq_texto, _envio
         temas = [t for t in l.get("temas") or [] if t in O._POR_TEMA]
         destinos = [r.get("destino") for r in l.get("reparto") or [] if r.get("destino")]
         partes = []
@@ -545,13 +544,13 @@ class Turno:
             sub = sum(_precio(r["producto"]) * int(r["cantidad"] or 0) for r in self.pedido if r.get("producto"))
             umbral = O._envio_faq()["envio_gratis"]["umbral_ars"]
             for d in destinos:
-                e = _envio(d, sub)
+                e = O.envio(d, sub)
                 t = f"Envío a {d}: " + ("gratis" if e == 0 else _pesos(e) if isinstance(e, int) else e)
                 partes.append(t + (f", con tu pedido de {_pesos(sub)}" if sub else "")
                               + f". Es gratis en compras de más de {_pesos(umbral)}.")
             temas = [t for t in temas if t not in ("costo_envio",)]
         for t in temas:
-            partes.append(faq_texto(O._POR_TEMA[t]).strip())
+            partes.append(O.faq_texto(O._POR_TEMA[t]).strip())
         if "otro" in (l.get("datos") or []) and not partes:
             partes.append(f"Sobre «{l.get('dato_dicho') or l['frase']}»: la tienda no tiene ese dato.")
         if not partes and l.get("rubro") == TODA:
@@ -733,7 +732,7 @@ def bloque_pedido(lineas):
 
 
 def bloque_cuentas(lineas, pago, tope=None):
-    from app.core.formulario.respuesta import _envio
+    from app.core.formulario.otras import envio as _envio
     con = [l for l in lineas if l.get("producto")]
     if not con:
         return ""

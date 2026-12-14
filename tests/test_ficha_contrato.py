@@ -344,7 +344,7 @@ def test_compatibilidad_sobre_varios_mostrados_evalua_todos():
 def test_el_envio_de_la_ficha_usa_la_tabla_de_la_tienda_como_el_cotizador(monkeypatch):
     """La tabla de la tienda en Firestore pisa a config, como en `calculadora.cotizar_envio`. Hasta el 13-dic la ficha
     leia solo config y cobraba 6.000 a Cordoba, Rosario y Concordia; la tienda cobra 7.500, 7.000 y 6.500."""
-    from app.core.formulario.respuesta import _envio
+    from app.core.formulario.otras import envio as _envio
     from app.storage import firestore_client as fc
     from banco_pruebas import sim_firestore
     # solo en esta prueba, la config de la tienda grabada de produccion, `fixtures/config_prod.json`

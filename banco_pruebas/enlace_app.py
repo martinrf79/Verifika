@@ -14,11 +14,9 @@ import sys
 
 BANCO = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(BANCO)
-CARPETA = {"buscador": "flujo/herramientas", "fuente": "flujo/conceptos", "otras": "flujo/herramientas",
-           "formulario": "formulario", "lectura": "formulario", "consenso": "formulario", "respuesta": "formulario",
-           "libre": "formulario", "redaccion": "formulario"}
-for _p in (os.path.join(BANCO, "flujo", "conceptos"), os.path.join(BANCO, "flujo", "herramientas"),
-           os.path.join(BANCO, "formulario"), REPO):
+# el formulario viejo y su banco se archivaron el 14-dic en `archivo/formulario_viejo_14dic/`
+CARPETA = {"buscador": "flujo/herramientas", "fuente": "flujo/conceptos", "otras": "flujo/herramientas"}
+for _p in (os.path.join(BANCO, "flujo", "conceptos"), os.path.join(BANCO, "flujo", "herramientas"), REPO):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 

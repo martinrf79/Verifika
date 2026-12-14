@@ -157,18 +157,17 @@ def main():
     os.environ["FORMULARIO_USUARIOS"] = "*"
     con_ficha = "FICHA" in [x.upper() for x in partes[1:]]
     # la ficha completa, `banco_pruebas/ficha.py`: entra en el mismo lugar que el formulario, `formulario_turno.responder`
-    print("con la ficha completa" if con_ficha else "con el formulario")
+    print("con la ficha completa")  # el formulario viejo se archivo el 14-dic: los dos caminos son la ficha
     from app.config import get_settings
     get_settings.cache_clear() if hasattr(get_settings, "cache_clear") else None
     import app.main as M
     import app.core.notificador as N
     from app.storage import firestore_client as fc
-    from app.core.formulario import formulario as F
     from app.core.formulario import ficha as FI
     import costo
 
     def gastado():
-        return sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in F.LLAMADAS + FI.LLAMADAS)
+        return sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in FI.LLAMADAS)
 
     async def _sin_aviso(*a, **k):
         print("aviso al encargado: no se manda en la prueba")
@@ -185,16 +184,6 @@ def main():
         d.update({"history": history, "summary": summary, **{k: v for k, v in campos.items() if v is not None}})
     fc.get_conversation, fc.save_conversation = _leer, _guardar
     fc.reset_conversation = lambda user_id, tienda_id=None: charlas.pop(user_id, None)
-    from app.core.formulario import respuesta as R
-    turno_real = R.turno
-
-    def _turno(*a, **k):
-        res = turno_real(*a, **k)
-        det = res.get("detalle") or {}
-        print("LECTURA: " + json.dumps({"formulario": res.get("formulario"), "cobertura": det.get("cobertura")},
-                                       ensure_ascii=False)[:3000])
-        return res
-    R.turno = _turno
     if con_ficha:
         from app.core.flujo import formulario_turno as FT
 

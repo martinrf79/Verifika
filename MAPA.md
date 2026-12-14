@@ -93,9 +93,9 @@ en las mismas charlas. Un archivo por paso; todo se califica sin gasto desde `gr
 | --- | --- |
 | Producción: charlas reales, invariantes, `agente_turno` | `banco_pruebas/produccion.py` |
 | El diseño del arnés: las dos fuentes de verdad, qué es correcto, los siete pasos de un mensaje y el orden de construcción | `arquitectura/ARNES.md` |
-| La ficha que contesta WhatsApp con `FORMULARIO_MOTOR=ficha`, rehecha el 13-dic con el contrato de la FICHA 123: la lectura por líneas y operaciones y la redacción por bloques, el código que resuelve cada línea y lo común | `app/core/formulario/ficha.py`, `ficha_lineas.py`, `ficha_base.py` |
+| La ficha que contesta WhatsApp a los clientes de `FORMULARIO_USUARIOS`, rehecha el 13-dic con el contrato de la FICHA 123: la lectura por líneas y operaciones y la redacción por bloques, el código que resuelve cada línea y lo común | `app/core/formulario/ficha.py`, `ficha_lineas.py`, `ficha_base.py` |
 | El diagnóstico de punta a punta por la puerta de WhatsApp, turno por turno | `banco_pruebas/diagnostico_13dic/diag.py` y `ver.py` |
-| La prueba del formulario, 6-dic, aparte de todo: una sola llamada llena el pedido entero, con su oro, su vara y la línea de base de Luna; se lee su README | `banco_pruebas/formulario/` |
+| El formulario viejo de la FICHA 129, con su banco, su oro y su vara, archivado el 14-dic: no lo usa nadie; se vuelve con git | `archivo/formulario_viejo_14dic/` |
 | Las 26 charlas por el flujo nuevo con las piezas grabadas, sin modelo: la vara del bot | `banco_pruebas/flujo/segunda.py`, `tests/test_flujo_nuevo.py` |
 | El candado: las charlas reales grabadas con SQL, sin modelo, los turnos que andaban no cambian | `banco_pruebas/examen_real/candado.py`, `tests/test_candado_examen.py` |
 | El diagrama del flujo: las funciones de `app/` en cajas numeradas, el cableado real entre cajas y la memoria; lo genera el código y un test lo cuida | `banco_pruebas/diagrama.py`, `arquitectura/DIAGRAMA_FLUJO.md`, `tests/test_diagrama.py` |
