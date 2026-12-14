@@ -1,0 +1,24 @@
+
+========================================================================
+ETAPA 0  ENTORNO, antes de tocar nada
+========================================================================
+raiz del repo: /home/runner/work/Verifika/Verifika
+python: 3.11.18
+clave de modelo presente: si, largo 53
+  GEMINI_MODEL = gemini-3.1-flash-lite
+  GEMINI_BASE_URL = https://generativelanguage.googleapis.com/v1beta/openai/
+  TIENDA_ID = verifika_prod
+  DECISOR_MODEL = <no existe>
+  DECISOR_BASE_URL = <no existe>
+  HISTORY_LIMIT = 10
+firestore_client importado
+NO SE PUDIERON LEER LOS VEINTE TIPOS: ImportError("cannot import name 'tipos' from 'app.core' (/home/runner/work/Verifika/Verifika/app/core/__init__.py)")
+
+FALTANTES QUE VAN A ENSUCIAR LA MEDICION:
+  - los veinte tipos
+Traceback (most recent call last):
+  File "/home/runner/work/Verifika/Verifika/banco_pruebas/sonda_turno.py", line 324, in <module>
+    main()
+  File "/home/runner/work/Verifika/Verifika/banco_pruebas/sonda_turno.py", line 252, in main
+    from app.core import numeros as NU
+ImportError: cannot import name 'numeros' from 'app.core' (/home/runner/work/Verifika/Verifika/app/core/__init__.py)
