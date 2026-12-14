@@ -48,6 +48,29 @@ Lo de esta ficha no repite eso:
 3. Se prueban con lecturas generadas en cantidad, además de las fijas, para despertar las reglas que las charlas no
    despiertan.
 
+## 3 BIS. Todas las pruebas, desde adentro del flujo del mensaje
+
+Martín, 14-dic: toda prueba de código, de procesos o de funciones se hace desde adentro del flujo del mensaje, no
+llamando a una pieza suelta desde afuera. Es como se hizo la corrida c1, y es lo que deja ver las fallas como pasan.
+
+1. **La puerta es la de WhatsApp.** Cada mensaje entra por `app.main._process_and_reply_whatsapp`, con el estado de la
+   charla guardado entre turnos, como uno real. Nunca se llama a `ficha.resolver`, a `Turno` ni a una herramienta
+   suelta para dar algo por probado.
+2. **Lo único que se reemplaza es el modelo.** En el lugar de la llamada a Luna, `ficha._llamar`, entra la lectura:
+   la escrita por Claude, la generada o la grabada de Luna. Todo lo demás corre igual que en el bot: el código que
+   resuelve las líneas, el pedido, las cuentas, el envío, el pago, el cierre y lo que se manda al cliente. Se hace con
+   el modo de `banco_pruebas/diagnostico_13dic/diag.py`, que ya graba por turno lo que recibió Luna, lo que devolvió,
+   lo que hizo el código y lo que leyó el cliente.
+3. **Las reglas leen lo que el flujo grabó.** La lectura, el pedido antes y después, los resultados por línea, los
+   bloques y el texto que salió, de cada turno. No recalculan nada por su cuenta.
+4. **Las charlas son de varios turnos.** Las lecturas generadas se arman como charlas enteras, para que la memoria del
+   pedido, los cambios y el cierre se prueben pasando de un turno al otro.
+5. **Lo que no se puede reemplazar se dice.** La red de WhatsApp y la Firestore no se tocan: la configuración de la
+   tienda va simulada, como en c1, y el informe de cada corrida lo aclara.
+
+Una pieza se puede probar sola para encontrar dónde nace una falla, pero un arreglo se da por bueno solo con la
+corrida por el flujo entero.
+
 ## 4. Los pasos, en orden
 
 1. **Las reglas, escritas antes de tocar el código.** Un archivo nuevo en el banco, `banco_pruebas/reglas_datos.py`,
@@ -66,9 +89,10 @@ Lo de esta ficha no repite eso:
 3. **El generador.** `banco_pruebas/generar_lecturas.py`: arma lecturas al azar con el esquema de `ficha.ESQUEMA` y la
    tienda real. Varía cantidades, rubros, destinos con otra escritura, repreguntas, `cuantos`, mostrados, quitar,
    cambiar y volver a poner, y pagos con y sin medio, en charlas de varios turnos. Con semilla fija, para repetir una
-   falla. Pasa cada lectura por `ficha.resolver` y aplica las reglas. Sin modelo y sin gasto.
-4. **La compuerta.** Un test, `tests/test_reglas_datos.py`, que corre el generador con un número fijo de lecturas y
-   las grabadas. Los cinco defectos entran como `xfail(strict=True)` con motivo `PLAN:`, cada uno con la lectura
+   falla. Cada charla generada entra por la puerta de WhatsApp, con la lectura en el lugar de Luna, como dice la
+   sección 3 bis, y las reglas se aplican a lo que grabó el flujo. Sin modelo y sin gasto.
+4. **La compuerta.** Un test, `tests/test_reglas_datos.py`, que corre por el flujo entero el generador con un número
+   fijo de charlas y las lecturas grabadas. Los cinco defectos entran como `xfail(strict=True)` con motivo `PLAN:`, cada uno con la lectura
    generada más chica que lo rompe.
 5. **Los cinco arreglos, uno por commit.** Cada uno en la causa, en `app/core/formulario/`. Un arreglo entra solo si
    su xfail pasa y ninguna otra regla se rompe con todas las lecturas, generadas y grabadas.
