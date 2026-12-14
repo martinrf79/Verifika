@@ -13,4 +13,5 @@ Lo que hay acá, con las mismas rutas que tenían:
 - `tests/`: sus pruebas, 88 funciones de prueba.
 
 Para volver: `git log --follow` sobre cualquiera de estos archivos da el commit que los movió, y `git revert` lo
-deshace. El modo ARNES de la sonda, `.github/workflows/sonda.yml`, apunta al banco archivado y no corre.
+deshace. El modo ARNES de la sonda, `.github/workflows/sonda.yml`, que corria este banco, desde el 14-dic corre la
+ficha con Luna por `banco_pruebas/diagnostico_13dic/diag.py`.
