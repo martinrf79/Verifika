@@ -36,18 +36,18 @@ name: sonda y vara
 #   tienda   TIENDA_ID a usar. Default verifika_prod
 #   tope     caracteres por valor impreso en cada etapa. Default 2500
 #
-# TERCER PEDIDO, 11-dic-2026, por orden de Martin: el arnes con el modelo
-# enchufable.
+# TERCER PEDIDO, 11-dic-2026, por orden de Martin, rehecho el 14-dic: el arnes
+# es la ficha con Luna, por la puerta de WhatsApp.
 #
-#   /arnes casos=K07|0,P129|2   un turno del arnes de arquitectura/ARNES.md,
-#                       banco_pruebas/formulario/sonda_arnes.py: que recibio el
-#                       modelo, que devolvio en cada lectura, que hizo el codigo
-#                       y que leyo el cliente. Los casos son los 30 mensajes
-#                       reales; los que traen charla se juegan turno por turno.
-#                       Tambien acepta un mensaje libre despues de los pares.
-#   proveedor  gemini, el default, con GEMINI_API_KEY_PROD; openai, la Luna,
-#              con el secreto OPENAI_API_KEY; cada clave entra solo si se usa
-#   modelo     para cambiar el del proveedor
+#   /arnes casos=K07,K21        las charlas de banco_pruebas/vara_58.json, enteras,
+#                       por banco_pruebas/diagnostico_13dic/diag.py: que recibio
+#                       Luna, que devolvio, que hizo el codigo y que leyo el
+#                       cliente, turno por turno. Sin casos, la lista de charlas.
+#                       Un mensaje libre despues de /arnes se juega como charla
+#                       de un turno. El arnes del formulario viejo se archivo el
+#                       14-dic en archivo/formulario_viejo_14dic/.
+#   proveedor  siempre openai, la Luna, con el secreto OPENAI_API_KEY
+#   modelo     para cambiar el de la ficha, FICHA_MODELO
 #   dolares    tope de gasto de la corrida. Default 0.50, maximo 1
 # No usa Google ni Firestore: lee la tienda de data/clientes/.
 
@@ -116,6 +116,8 @@ jobs:
           [ "$TOPE" -gt 20000 ] && TOPE=20000
           PROVEEDOR=$(leer proveedor | tr -dc 'a-z')
           case "$PROVEEDOR" in openai|openrouter) ;; *) PROVEEDOR=gemini ;; esac
+          # el arnes es la ficha, que solo habla con Luna
+          [ "$MODO" = "arnes" ] && PROVEEDOR=openai
           MODELO=$(leer modelo | tr -dc 'A-Za-z0-9._/-')
           CASOS=$(leer casos | tr -dc 'A-Za-z0-9|,_-')
           DOLARES=$(leer dolares | tr -dc '0-9.')
@@ -200,14 +202,21 @@ jobs:
             echo "La corrida va a salir sin modelo y NO mide el codigo."
           fi
           if [ "$MODO" = "arnes" ]; then
-            echo "MODO ARNES: banco_pruebas/formulario/sonda_arnes.py"
-            ARGS=(--proveedor "$PROVEEDOR" --largo "$TOPE" --tope "$DOLARES" --json salida.json)
-            [ -n "$MODELO" ] && ARGS+=(--modelo "$MODELO")
-            [ -n "$CASOS" ] && ARGS+=(--casos "$CASOS")
-            [ -n "$PREGUNTA" ] && ARGS+=("$PREGUNTA")
-            [ -z "$CASOS" ] && [ -z "$PREGUNTA" ] && ARGS+=(--lista)
-            python3 banco_pruebas/formulario/sonda_arnes.py "${ARGS[@]}" \
-              > sonda.txt 2>&1 || true
+            echo "MODO ARNES: la ficha con Luna por la puerta de WhatsApp, banco_pruebas/diagnostico_13dic/diag.py"
+            IDS=$(printf '%s' "$CASOS" | sed -E 's/\|[0-9]+//g')
+            if [ -n "$PREGUNTA" ] && [ -z "$IDS" ]; then
+              python3 -c 'import json, os; json.dump({"charlas": [{"id": "LIBRE", "turnos": [{"texto": os.environ["PREGUNTA"]}]}]}, open("libre.json", "w"), ensure_ascii=False)'
+              export DIAG_VARA="$PWD/libre.json"
+              IDS=LIBRE
+            fi
+            if [ -z "$IDS" ]; then
+              python3 -c 'import json; print("Charlas para casos=: " + ",".join(c["id"] for c in json.load(open("banco_pruebas/vara_58.json"))["charlas"]))' > sonda.txt
+            else
+              [ -n "$MODELO" ] && export FICHA_MODELO="$MODELO"
+              DIAG_SALIDA="$PWD/salida.json" python3 banco_pruebas/diagnostico_13dic/diag.py sonda "$IDS" \
+                > sonda.txt 2>&1 || true
+              [ -f salida.json ] && python3 banco_pruebas/diagnostico_13dic/ver.py salida.json >> sonda.txt 2>&1 || true
+            fi
           elif [ "$MODO" = "vara" ]; then
             echo "MODO VARA: los casos de banco_llamada_uno.py"
             python3 banco_pruebas/banco_llamada_uno.py --json salida.json \
