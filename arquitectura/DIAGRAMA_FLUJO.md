@@ -4,7 +4,7 @@ Lo escribe `python3 banco_pruebas/diagrama.py` leyendo `app/`. `tests/test_diagr
 
 Limites: analisis estatico. Una referencia es un nombre que aparece en el codigo, no una llamada probada. Lo que se llama por `getattr`, o por texto, no se ve. Columna ALCANCE: `si` = alguna entrada la alcanza; `?` = ninguna la alcanza pero su nombre aparece escrito en otra parte de `app/`, hay que mirarla; `-` = ninguna la alcanza y su nombre no aparece en ningun otro lado de `app/`. Un `-` no prueba que sobre: puede usarla un script o un test.
 
-Funciones y clases de nivel superior: 629. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
+Funciones y clases de nivel superior: 631. Entradas: `process_message`, `_declarar_config_efectiva`, `_precalentar_cache`, `health`, `health_tienda`, `root`, `telegram_webhook`, `upload_catalog`, `upload_faq`, `whatsapp_verify`, `whatsapp_webhook`
 
 ## Nivel 1 — el turno
 
@@ -12,7 +12,7 @@ Funciones y clases de nivel superior: 629. Entradas: `process_message`, `_declar
 flowchart LR
   C1["1 CANAL<br/>17 funciones"]
   C2["2 PUERTA<br/>3 funciones"]
-  C3["3 MEMORIA<br/>42 funciones"]
+  C3["3 MEMORIA<br/>44 funciones"]
   C4["4 CONTEXTO<br/>41 funciones"]
   C5["5 DOS LLAMADAS<br/>47 funciones"]
   C6["6 BUSCAR<br/>235 funciones"]
@@ -98,7 +98,7 @@ Antes del turno: anti-jailbreak y la palabra de reset. 3 funciones, 66 lineas.
 
 ### 3 MEMORIA
 
-Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 42 funciones, 448 lineas.
+Cargar y guardar la charla: historial, memoria del agente, estado del pedido, firestore. 44 funciones, 459 lineas.
 
 | modulo | funcion | lineas | nombrada desde las cajas | alcance |
 |---|---|---|---|---|
@@ -118,7 +118,9 @@ Cargar y guardar la charla: historial, memoria del agente, estado del pedido, fi
 | core.flujo.formulario_turno | `activo_para` | 3 | · | si |
 | core.flujo.formulario_turno | `cerrojo` | 11 | · | si |
 | core.flujo.formulario_turno | `responder` | 10 | · | si |
-| core.flujo.formulario_turno | `_con_ficha` | 10 | · | si |
+| core.flujo.formulario_turno | `_con_ficha` | 13 | · | si |
+| core.flujo.formulario_turno | `_llamadas_del_turno` | 5 | · | si |
+| core.flujo.formulario_turno | `_json_corto` | 3 | · | si |
 | core.flujo.formulario_turno | `_charla_entera` | 2 | · | si |
 | core.flujo.formulario_turno | `guardar` | 6 | · | si |
 | core.flujo.turno | `procesar_turno` | 6 | 2 | si |
