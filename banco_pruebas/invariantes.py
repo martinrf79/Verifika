@@ -46,6 +46,10 @@ def pago_parcial(mensaje: str) -> int | None:
     m = _RE_PAGO_PARCIAL.search(mensaje or "")
     return _plata(m.group("monto")) if m else None
 
+# El renglon del pedido de la ficha, 14-dic: "- 1 Redragon Zeus X, $57.500 c/u (propuesto)". El mismo producto en dos
+# destinos es el mismo renglon calcado bajo dos encabezados, y es plata correcta, como el de la cuenta vieja.
+_RE_RENGLON_FICHA = re.compile(r"^\s*-\s*\d+\s+.+,\s*\$[\d\.]+\s*c/u")
+
 _RE_SUBTOTAL = re.compile(r"^\s*subtotal\s*:\s*\$([\d\.]+)\s*$",
                           re.IGNORECASE | re.MULTILINE)
 _RE_TOTAL = re.compile(r"^\s*total\s*:\s*\$([\d\.]+)\s*$",
@@ -277,7 +281,7 @@ def nada_se_dice_dos_veces(mensaje: str) -> list:
         # otro por el TEXTO es imposible; por la ARITMETICA es trivial, y de eso
         # ya se ocupa `subtotal_no_suma`, que en el caso legitimo cierra y en el
         # duplicado no. Cada cosa la decide quien puede probarla.
-        if _RE_ITEM.match(linea):
+        if _RE_ITEM.match(linea) or _RE_RENGLON_FICHA.match(linea):
             continue
         vistas[clave] = vistas.get(clave, 0) + 1
     repetidas = [k for k, v in vistas.items() if v > 1]
@@ -356,8 +360,10 @@ def sin_encabezado_sin_nada_abajo(mensaje: str) -> list:
     for i, l in enumerate(lineas):
         if not re.match(r"^\s*[^\n]{3,60}:\s*$", l):
             continue
-        sig = next((x for x in lineas[i + 1:] if x.strip()), "")
-        if not sig or re.match(r"^\s*[^\n]{3,60}:\s*$", sig):
+        # Un titulo puede tener debajo otros titulos con su lista, como "Tu pedido:" y "Envío a Córdoba:": queda
+        # huerfano solo si despues no viene ningun renglon que no sea titulo.
+        sig = next((x for x in lineas[i + 1:] if x.strip() and not re.match(r"^\s*[^\n]{3,60}:\s*$", x)), "")
+        if not sig:
             return [_falla("encabezado_huerfano",
                            f"'{l.strip()}' no tiene nada abajo")]
     return []

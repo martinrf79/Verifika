@@ -64,10 +64,25 @@ async def _con_ficha(raw_message, estado, conv, trace_id):
     from app.core.formulario import ficha as FI
     if not (estado or {}).get("charla"):
         estado = {"charla": [list(x) for x in _charla_entera(conv.get("history") or [])], "ficha": {}}
+    antes = FI.LLAMADAS[-1] if FI.LLAMADAS else None
     res = await asyncio.to_thread(FI.turno, raw_message, estado)
+    det = res.get("detalle") or {}
     log.info("ficha_turno", trace_id=trace_id, lineas=len(res["ficha"].get("lineas") or []),
-             llamada=FI.LLAMADAS[-1] if FI.LLAMADAS else None)
+             llamadas=_llamadas_del_turno(FI.LLAMADAS, antes), mensaje=raw_message[:2000],
+             lectura=_json_corto(det.get("lectura")), bloques=_json_corto(det.get("bloques")))
     return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
+
+
+def _llamadas_del_turno(todas, antes):
+    """Las llamadas al modelo de este turno, la lectura y la redaccion: las que vienen despues de la ultima del turno
+    anterior. Con dos clientes a la vez en la misma instancia se pueden mezclar; cada una dice su modo."""
+    idx = next((i for i in range(len(todas) - 1, -1, -1) if todas[i] is antes), -1) if antes is not None else -1
+    return todas[idx + 1:][-4:]
+
+
+def _json_corto(x, tope=20000):
+    """Lo que leyo Luna y lo que puso el codigo, como texto, para que el log diga de quien es cada falla."""
+    return json.dumps(x, ensure_ascii=False, default=str)[:tope] if x is not None else None
 
 
 def _charla_entera(history):

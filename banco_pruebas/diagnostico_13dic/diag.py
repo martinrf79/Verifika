@@ -29,7 +29,6 @@ import app.main as M
 import app.core.notificador as N
 from app.storage import firestore_client as fc
 from app.core.formulario import ficha as FI
-from app.core.flujo import formulario_turno as FT
 import costo
 from banco_pruebas import sim_firestore as _SIM
 
@@ -116,13 +115,15 @@ def _guardar(user_id, history, summary="", tienda_id=None, **campos):
 fc.save_conversation = _guardar
 fc.reset_conversation = lambda user_id, tienda_id=None: charlas.pop(user_id, None)
 
-async def _responder_ficha(user_id, raw_message, tienda_id, conv, trace_id):
-    estado = json.loads(conv.get("formulario_estado") or "null") or {}
-    if not estado.get("charla"):
-        estado = {"charla": [["Cliente" if h.get("role") == "user" else "Tienda", h.get("content") or ""]
-                             for h in conv.get("history") or []], "ficha": {}}
+# El turno entra por la funcion real del bot, `formulario_turno.responder`, la misma que el log de produccion; solo se
+# envuelve la ficha para grabar lo que hizo el codigo. Los productos, de la Firestore simulada con la copia del repo.
+_SIM.install()
+_turno_real = FI.turno
+
+
+def _turno_grabado(raw_message, estado):
     try:
-        res = await asyncio.to_thread(FI.turno, raw_message, estado)
+        res = _turno_real(raw_message, estado)
         d = res.get("detalle") or {}
         REG["bloques"] = d.get("bloques")
         REG["resultados"] = {k: {"ks": [" | ".join(x) for x in v.get("ks") or []], "ok": v.get("ok"),
@@ -134,8 +135,8 @@ async def _responder_ficha(user_id, raw_message, tienda_id, conv, trace_id):
     except Exception as e:
         REG["error"] = f"{type(e).__name__}: {e}"[:300]
         raise
-    return res["texto"], json.dumps(res["estado"], ensure_ascii=False)
-FT.responder = _responder_ficha
+    return res
+FI.turno = _turno_grabado
 
 def gastado():
     return sum(costo.dolares(x["entrada"], x["salida"], x["modelo"]) for x in FI.LLAMADAS)

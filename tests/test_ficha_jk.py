@@ -40,7 +40,15 @@ def _correr(tmp_path, ids, vara=None, lecturas=None):
     corte = [x for x in r.stdout.splitlines() if x.startswith(("CAMBIO", "FALTA"))]
     assert not corte, f"la corrida paro en {corte}: la entrada de Luna cambio, revisar con ver_cambio.py"
     assert r.returncode == 0 and "FIN" in r.stdout, r.stdout[-2000:] + r.stderr[-2000:]
-    return [json.loads(x) for x in open(salida, encoding="utf-8")]
+    filas = [json.loads(x) for x in open(salida, encoding="utf-8")]
+    # la funcion real del bot contesto cada turno, sin caer al respaldo, y el log de cada uno dice lo que leyo Luna y lo
+    # que puso el codigo: es lo que separa en produccion una falla de Luna de una del codigo
+    log = [json.loads(x) for x in (r.stdout + r.stderr).splitlines() if x.startswith("{") and '"event"' in x]
+    assert not [e for e in log if e["event"] in ("formulario_error", "whatsapp_processing_error")]
+    fichas = [e for e in log if e["event"] == "ficha_turno"]
+    frenados = [e for e in log if e["event"] == "antijailbreak_bloqueo"]  # K14: no llega a la ficha, y esta bien
+    assert len(fichas) + len(frenados) == len(filas) and all(e.get("lectura") and e.get("bloques") and e.get("mensaje") for e in fichas)
+    return filas
 
 
 # ---------------------------------------------------------------- las cinco propiedades, sobre lo que grabo el flujo

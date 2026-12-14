@@ -51,6 +51,24 @@ def test_un_turno_que_se_cayo_se_dice():
     assert "no llego a `flujo_turno`" in t and "flujo_segunda_error RateLimitError" in t
 
 
+def test_el_turno_de_la_ficha_separa_lo_de_luna_de_lo_del_codigo():
+    """Desde el 14-dic la ficha deja en el log lo que leyo Luna y lo que puso el codigo, como lo escribe
+    `app/core/flujo/formulario_turno.py`: la pelicula muestra las dos cosas por separado."""
+    import json
+    lectura = {"lineas": [{"id": "L1", "tipo": "comprar", "rubro": "teclado", "frase": "el teclado va a cordoba",
+                           "reparto": [{"cantidad": 1, "destino": "Córdoba"}], "filtros": []}],
+               "operaciones": [], "pago": [{"medio": "transferencia", "porcentaje": 70}]}
+    evs = [{"event": "message_received", "trace_id": "f1", "msg_preview": "el teclado va a cordoba"},
+           {"event": "ficha_turno", "trace_id": "f1", "lectura": json.dumps(lectura),
+            "bloques": json.dumps([{"tipo": "cuentas", "texto": "Córdoba: productos $12.000, envío $7.500"}]),
+            "llamadas": [{"modo": "ficha", "entrada": 13000, "salida": 900, "seg": 8.1}]}]
+    t = "\n".join(pelicula(evs))
+    assert "LUNA      L1 comprar teclado «el teclado va a cordoba» · 1 a Córdoba" in t
+    assert "LUNA      pago [('transferencia', 70)]" in t
+    assert "CODIGO    Córdoba: productos $12.000, envío $7.500" in t
+    assert "LLAMADA   ficha · 13000+900 tokens · 8.1 s" in t and "no llego" not in t
+
+
 def test_sin_eventos_no_hay_pelicula():
     """Una ventana sin turnos no imprime un titulo vacio."""
     assert pelicula([]) == []

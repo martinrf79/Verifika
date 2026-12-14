@@ -444,11 +444,16 @@ def informe(revisadas: list, meta: dict | None = None) -> str:
 EVENTOS_PELICULA = (
     "message_received", "antijailbreak_bloqueo", "flujo_llamada0", "flujo_jev", "flujo_nexos", "flujo_segunda",
     "flujo_turno", "flujo_llamada0_error", "flujo_jev_error", "flujo_nexos_error", "flujo_segunda_error",
-    "flujo_comando_error", "agente_lead_error", "agente_cobro_error", "flujo_guardar_error")
+    "flujo_comando_error", "agente_lead_error", "agente_cobro_error", "flujo_guardar_error",
+    "ficha_turno", "formulario_error", "formulario_guardar_error", "reset_code")
+
+# Desde el 14-dic la ficha contesta por `flujo/formulario_turno.py` y deja un renglon `ficha_turno` con el mensaje, lo
+# que leyo Luna, los bloques que puso el codigo y las llamadas: con eso se separa una falla de Luna de una del codigo.
 
 # Los renglones que avisan que algo fallo: la pelicula los muestra con su error.
 AVISOS = ("antijailbreak_bloqueo", "flujo_llamada0_error", "flujo_jev_error", "flujo_nexos_error", "flujo_segunda_error",
-          "flujo_comando_error", "agente_lead_error", "agente_cobro_error", "flujo_guardar_error")
+          "flujo_comando_error", "agente_lead_error", "agente_cobro_error", "flujo_guardar_error",
+          "formulario_error", "formulario_guardar_error")
 
 # Cuantos turnos se cuentan por defecto. Tres alcanzan para una prueba por
 # WhatsApp; el informe de arriba sigue midiendo la ventana entera.
@@ -532,11 +537,50 @@ def pelicula(eventos: list, turnos: int = TURNOS_PELICULA) -> list:
                            + (f" · {e.get('seg')} s" if e.get("seg") is not None else ""))
                 if e.get("hallazgos"):
                     out.append("  VERIFICO  " + str(e["hallazgos"]) + " · salio el texto del codigo")
+            elif ev == "ficha_turno":
+                out += _renglones_ficha(e)
             elif ev in AVISOS:
                 out.append(f"  AVISO     {ev} " + str(e.get("error") or e.get("motivo") or e.get("cita") or "")[:160])
-        if not any(e.get("event") == "flujo_turno" for e in evs) and \
+        if not any(e.get("event") in ("flujo_turno", "ficha_turno", "reset_code") for e in evs) and \
                 not any(e.get("event") == "antijailbreak_bloqueo" for e in evs):
             out.append("  (este turno no llego a `flujo_turno`: se cayo antes de contestar)")
+    return out
+
+
+def _renglones_ficha(e: dict) -> list:
+    """El turno de la ficha: lo que leyo Luna, linea por linea, lo que puso el codigo y las llamadas."""
+    out = []
+    try:
+        lec = json.loads(e.get("lectura") or "null") or {}
+    except ValueError:
+        lec = {}
+        out.append("  LUNA      (la lectura vino cortada en el log)")
+    for l in lec.get("lineas") or []:
+        rep = ", ".join(f"{r.get('cantidad')} a {r.get('destino') or 'sin destino'}" for r in l.get("reparto") or [])
+        extra = [f"filtros {[(f.get('campo'), f.get('valor')) for f in l['filtros']]}" if l.get("filtros") else "",
+                 f"orden {l['orden']}" if l.get("orden") else "", f"aclarar {l['aclarar']!r}" if l.get("aclarar") else "",
+                 f"condicion {l['condicion']!r}" if l.get("condicion") else ""]
+        out.append(f"  LUNA      {l.get('id')} {l.get('tipo')} {l.get('rubro')} «{l.get('frase')}»"
+                   + (f" · {rep}" if rep else "") + "".join(f" · {x}" for x in extra if x))
+    for o in lec.get("operaciones") or []:
+        out.append(f"  LUNA      operacion {o.get('op')} R{o.get('renglon')} «{o.get('frase')}»"
+                   + (f" · destino {o['destino']}" if o.get("destino") else ""))
+    if lec.get("pago"):
+        out.append("  LUNA      pago " + str([(p.get("medio"), p.get("porcentaje")) for p in lec["pago"]]))
+    otros = {k: lec[k] for k in ("tope", "total_anunciado", "nombre_cliente", "quiere_cerrar") if lec.get(k)}
+    if otros:
+        out.append(f"  LUNA      {otros}")
+    try:
+        bloques = json.loads(e.get("bloques") or "null") or []
+    except ValueError:
+        bloques = []
+    for b in bloques:
+        txt = b.get("texto") if isinstance(b, dict) else b
+        out.append("  CODIGO    " + str(txt)[:240].replace("\n", " | "))
+    for c in e.get("llamadas") or ([e["llamada"]] if e.get("llamada") else []):
+        out.append(f"  LLAMADA   {c.get('modo')} · {_n(c.get('entrada'))}+{_n(c.get('salida'))} tokens · {c.get('seg')} s")
+    if not e.get("lectura"):
+        out.append("  (el log de este turno es de antes de que guardara la lectura de Luna)")
     return out
 
 
