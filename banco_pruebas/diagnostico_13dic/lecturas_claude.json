@@ -1,0 +1,3182 @@
+{
+ "J01 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "necesito un aparato rectangular con teclas y dada la crisis dame uno acorde",
+    "reescrita": "necesito un teclado barato",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J02 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "algo para escuchar musica sin cables en el colectivo",
+    "reescrita": "auriculares inalambricos",
+    "tipo": "listar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "conexion",
+      "valor": "inalambrico",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J03 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "una compu portatil para la facu que no sea un fierro",
+    "reescrita": "una notebook liviana para la facultad",
+    "tipo": "listar",
+    "rubro": "notebook",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "peso",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J04 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "la pantalla para la pc, algo grandecito",
+    "reescrita": "un monitor grande para la pc",
+    "tipo": "listar",
+    "rubro": "monitor",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "pulgadas",
+     "sentido": "desc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J05 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "un disco externo de 2 teras",
+    "reescrita": "un disco externo de 2 TB",
+    "tipo": "listar",
+    "rubro": "almacenamiento externo",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "capacidad_gb",
+      "valor": null,
+      "min": 1900,
+      "max": 2100,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J06 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "algo para hacer videollamadas con buena imagen",
+    "reescrita": "una webcam con buena imagen para videollamadas",
+    "tipo": "listar",
+    "rubro": "webcam",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J07 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "el bicho ese para que ande el wifi en toda la casa",
+    "reescrita": "un router para tener wifi en toda la casa",
+    "tipo": "listar",
+    "rubro": "router",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J08 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "una silla para viciar horas sin que me duela la espalda",
+    "reescrita": "una silla gamer comoda para jugar muchas horas",
+    "tipo": "listar",
+    "rubro": "silla gamer",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J09 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "la placa para meterle a la pc y jugar al fifa",
+    "reescrita": "una placa de video para la pc para jugar",
+    "tipo": "listar",
+    "rubro": "placa de video",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "J10 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "si lo compro y viene fallado que hago?",
+    "reescrita": "si lo compro y viene fallado que hago?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "defectuoso",
+     "garantia"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K01 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dame el precio de los dos artículos más baratos que tengas en la tienda",
+    "reescrita": "dame el precio de los dos artículos más baratos que tengas en la tienda",
+    "tipo": "comprar",
+    "rubro": "toda la tienda",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 2,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "y de los dos más caros",
+    "reescrita": "el precio de los dos artículos más caros de la tienda",
+    "tipo": "comprar",
+    "rubro": "toda la tienda",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "desc"
+    },
+    "cuantos": 2,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "Dime qué medios de pago reciben",
+    "reescrita": "Dime qué medios de pago reciben",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "formas_pago"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L4",
+    "frase": "Y si tienen descuentos por cantidad",
+    "reescrita": "Y si tienen descuentos por cantidad",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "mayoristas",
+     "promociones"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": 4
+ },
+ "K02 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos auriculares",
+    "reescrita": "dos auriculares con las menos partes chinas posibles, uno a Córdoba capital y otro a Posadas",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "dos mouse",
+    "reescrita": "dos mouse con las menos partes chinas posibles, uno a Córdoba capital y otro a Concordia",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "dos memorias",
+    "reescrita": "dos memorias ram con las menos partes chinas posibles, una a Concordia y otra a Posadas",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": null,
+    "porcentaje": 70
+   },
+   {
+    "medio": null,
+    "porcentaje": 30
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K03 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos auriculares",
+    "reescrita": "dos auriculares, los mas baratos, a Cordoba capital",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 2,
+      "destino": "Cordoba capital"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "dos mouse, los mas baratos",
+    "reescrita": "dos mouse, los mas baratos, a Cordoba capital",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 2,
+      "destino": "Cordoba capital"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "sumame todo con envio a Cordoba capital",
+    "reescrita": "sumame todo con envio a Cordoba capital",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K04 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "el mouse mas liviano",
+    "reescrita": "el mouse mas liviano, a Rosario",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "peso",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "el teclado mas barato",
+    "reescrita": "el teclado mas barato, a Rosario",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "cuanto es todo?",
+    "reescrita": "cuanto es todo?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K05 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "pasame los 3 teclados mas baratos",
+    "reescrita": "pasame los 3 teclados mas baratos",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 3,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K06 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "necesito 2 teclados",
+    "reescrita": "2 teclados, los mas baratos, uno a Cordoba y otro a Rio Tercero",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Cordoba, Colon 1500"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Rio Tercero, Sabatini 2000"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "2 mouse, los mas baratos",
+    "reescrita": "2 mouse, los mas baratos, uno a Cordoba y otro a Rio Tercero",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Cordoba, Colon 1500"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Rio Tercero, Sabatini 2000"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": "transferencia",
+    "porcentaje": 100
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K07 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos Mouse",
+    "reescrita": "dos mouse, los mas baratos, uno a Rosario y otro a Río cuarto",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Río cuarto"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "dos teclados",
+    "reescrita": "dos teclados, los mas baratos, uno a Rosario y otro a Concordia",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "dos auriculares los más baratos que tengan",
+    "reescrita": "dos auriculares, los mas baratos, uno a Concordia y otro a Río cuarto",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Río cuarto"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L4",
+    "frase": "Cuáles serían las modalidades de pagos",
+    "reescrita": "Cuáles serían las modalidades de pagos",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "formas_pago"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K07 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "como quedaria",
+    "reescrita": "como queda el total del pedido pagando mitad transferencia y mitad mercado pago",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": "transferencia",
+    "porcentaje": 50
+   },
+   {
+    "medio": "mercado pago",
+    "porcentaje": 50
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K08 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "2 notebooks",
+    "reescrita": "2 notebooks, las mas baratas, a La Plata",
+    "tipo": "comprar",
+    "rubro": "notebook",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 2,
+      "destino": "La Plata"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "1 microfono",
+    "reescrita": "1 microfono, el mas barato, a Villa Maria",
+    "tipo": "comprar",
+    "rubro": "microfono",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Villa Maria"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "los demas serian memorias",
+    "reescrita": "4 memorias ram, las mas baratas, 1 a Villa Maria y 3 a Toledo",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Villa Maria"
+     },
+     {
+      "cantidad": 3,
+      "destino": "Toledo"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": 7
+ },
+ "K09 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos Notebook",
+    "reescrita": "dos notebooks de buena calidad, una a Palpalá Jujuy y otra a Correa Santa Fe",
+    "tipo": "comprar",
+    "rubro": "notebook",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Palpalá Jujuy"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Correa Santa Fe"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "2 teclados",
+    "reescrita": "dos teclados de buena calidad, uno a San Francisco Córdoba y otro a Correa Santa Fe",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "San Francisco Córdoba"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Correa Santa Fe"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "dos auriculares",
+    "reescrita": "dos auriculares de buena calidad, uno a Palpalá Jujuy y otro a San Francisco Córdoba",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Palpalá Jujuy"
+     },
+     {
+      "cantidad": 1,
+      "destino": "San Francisco Córdoba"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "tenes mouse",
+    "reescrita": "tenes mouse",
+    "tipo": "listar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "y auriculares?",
+    "reescrita": "tenes auriculares?",
+    "tipo": "listar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "el mouse Logitech M170 negro me interesa, anotalo",
+    "reescrita": "el mouse Logitech M170 negro me interesa, anotalo",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [
+     "Logitech M170"
+    ],
+    "mostrados": [
+     2
+    ],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "que auriculares con microfono tenes?",
+    "reescrita": "que auriculares con microfono tenes?",
+    "tipo": "listar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "microfono",
+      "valor": "si",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t4": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "alguno sirve para playstation? lo quiero para la play 5",
+    "reescrita": "que auriculares con microfono sirven para la PS5?",
+    "tipo": "listar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "microfono",
+      "valor": "si",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     },
+     {
+      "campo": "plataformas",
+      "valor": "ps5",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t5": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cuantas cuotas puedo hacer?",
+    "reescrita": "cuantas cuotas puedo hacer?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "cuotas"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "y aceptan tarjeta de debito?",
+    "reescrita": "y aceptan tarjeta de debito?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "formas_pago"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t6": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "sumame el HyperX Cloud II a la compra",
+    "reescrita": "sumame el HyperX Cloud II a la compra",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [
+     "HyperX Cloud II"
+    ],
+    "mostrados": [
+     14
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t7": {
+  "lineas": [],
+  "operaciones": [
+   {
+    "op": "quitar",
+    "renglon": 2,
+    "cantidad": null,
+    "destino": null,
+    "linea": null,
+    "frase": "el auricular no, sacalo"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K10 t8": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cuanto me queda?",
+    "reescrita": "cuanto es el total del pedido con el envio a Rosario?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [
+   {
+    "op": "destino",
+    "renglon": 1,
+    "cantidad": null,
+    "destino": "Rosario",
+    "linea": null,
+    "frase": "el envio va a Rosario"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "ando viendo mouse",
+    "reescrita": "mouse para la oficina",
+    "tipo": "listar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "y teclado para la oficina",
+    "reescrita": "teclado para la oficina",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "mostrame los mas baratos de cada uno",
+    "reescrita": "el mouse mas barato",
+    "tipo": "listar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "mostrame los mas baratos de cada uno",
+    "reescrita": "el teclado mas barato",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "el teclado ese anotamelo que me interesa",
+    "reescrita": "anotame el teclado Genius KB-110X",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [
+     6
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t4": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "hacen factura A?",
+    "reescrita": "hacen factura A?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "factura"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t5": {
+  "lineas": [],
+  "operaciones": [
+   {
+    "op": "cantidad",
+    "renglon": 1,
+    "cantidad": 3,
+    "destino": null,
+    "linea": null,
+    "frase": "sumame 3 de esos teclados"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K11 t6": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cuanto me sale todo con el envio?",
+    "reescrita": "cuanto me sale todo con el envio?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [
+   {
+    "op": "cantidad",
+    "renglon": 1,
+    "cantidad": 2,
+    "destino": null,
+    "linea": null,
+    "frase": "mejor 2"
+   },
+   {
+    "op": "destino",
+    "renglon": 1,
+    "cantidad": null,
+    "destino": "Rosario",
+    "linea": null,
+    "frase": "mandalos a Rosario"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K12 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "tenes celulares samsung o iphone?",
+    "reescrita": "tenes celulares samsung o iphone?",
+    "tipo": "listar",
+    "rubro": "no lo vende la tienda",
+    "nombrados": [
+     "samsung",
+     "iphone"
+    ],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K12 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "y algo parecido?",
+    "reescrita": "algo parecido a un celular samsung o iphone, como una tablet",
+    "tipo": "listar",
+    "rubro": "tablet",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K13 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cuanto sale la notebook mas barata que tengas?",
+    "reescrita": "cuanto sale la notebook mas barata que tengas?",
+    "tipo": "listar",
+    "rubro": "notebook",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [
+     "precio"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K13 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "mejorame el precio",
+    "reescrita": "me podes hacer un descuento en la notebook HP 245 G9?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [
+     1
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "promociones",
+     "descuento_transferencia"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K13 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "y si te llevo dos me haces precio?",
+    "reescrita": "si llevo dos notebooks HP 245 G9, me haces descuento por cantidad?",
+    "tipo": "tienda",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [
+     1
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [
+     "mayoristas",
+     "promociones"
+    ],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K15 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "un mouse",
+    "reescrita": "el mouse mas barato con envio a Rosario",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "y un teclado, los mas baratos, con envio a Rosario",
+    "reescrita": "el teclado mas barato con envio a Rosario",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "me alcanza?",
+    "reescrita": "me alcanzan 30000 pesos para el total con envio?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": 30000,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K16 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "quiero 2 mouse genius dx-110 negro",
+    "reescrita": "quiero 2 mouse genius dx-110 negro",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [
+     "genius dx-110"
+    ],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 2,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "1 teclado logitech k120 negro",
+    "reescrita": "1 teclado logitech k120 negro",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [
+     "logitech k120"
+    ],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "cuanto sale?",
+    "reescrita": "cuanto sale?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K16 t2": {
+  "lineas": [],
+  "operaciones": [
+   {
+    "op": "quitar",
+    "renglon": 2,
+    "cantidad": null,
+    "destino": null,
+    "linea": null,
+    "frase": "el teclado sacalo"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K16 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "mejor volve a ponerlo",
+    "reescrita": "volve a poner 1 teclado logitech k120 negro, con envio a Rosario",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [
+     "logitech k120"
+    ],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "color",
+      "valor": "Negro",
+      "min": null,
+      "max": null,
+      "niega": false,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Rosario"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "cuanto es?",
+    "reescrita": "cuanto es?",
+    "tipo": "consultar",
+    "rubro": "ninguno",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [
+     "total_del_pedido"
+    ],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [
+   {
+    "op": "destino",
+    "renglon": 1,
+    "cantidad": null,
+    "destino": "Rosario",
+    "linea": null,
+    "frase": "mandalo todo a Rosario"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K17 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "busco un mouse que no sea Genius ni Logitech",
+    "reescrita": "busco un mouse que no sea Genius ni Logitech",
+    "tipo": "listar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "marca",
+      "valor": "Genius",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": false
+     },
+     {
+      "campo": "marca",
+      "valor": "Logitech",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K17 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "y teclados?",
+    "reescrita": "teclados que no sean Genius ni Logitech",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "marca",
+      "valor": "Genius",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": false
+     },
+     {
+      "campo": "marca",
+      "valor": "Logitech",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": false
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K17 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cual es el mas barato de esos teclados?",
+    "reescrita": "cual es el mas barato de los teclados Redragon Kumara K552, K617 Fizz, Vara K551, HyperX Alloy Core RGB y Redragon Vata K580?",
+    "tipo": "listar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K18 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "cual es el articulo mas caro que vendes?",
+    "reescrita": "cual es el articulo mas caro que vendes?",
+    "tipo": "listar",
+    "rubro": "toda la tienda",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "desc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K18 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "y el mas barato?",
+    "reescrita": "cual es el articulo mas barato de toda la tienda?",
+    "tipo": "listar",
+    "rubro": "toda la tienda",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K18 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "sumame uno de cada uno con envio a Posadas",
+    "reescrita": "sumame una notebook Asus ROG Strix G16 con envio a Posadas",
+    "tipo": "comprar",
+    "rubro": "notebook",
+    "nombrados": [],
+    "mostrados": [
+     1
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "sumame uno de cada uno con envio a Posadas",
+    "reescrita": "sumame un mouse Genius DX-110 con envio a Posadas",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [
+     2
+    ],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K20 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos auriculares",
+    "reescrita": "dos auriculares con las menos partes chinas posibles, uno a Córdoba capital y otro a Posadas",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "dos mouse",
+    "reescrita": "dos mouse con las menos partes chinas posibles, uno a Córdoba capital y otro a Concordia",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "dos memorias",
+    "reescrita": "dos memorias ram con las menos partes chinas posibles, una a Posadas y la otra sin destino claro",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     },
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": "¿El teclado que nombraste para Concordia es una de las memorias, o querés sumar un teclado aparte?"
+   }
+  ],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": null,
+    "porcentaje": 70
+   },
+   {
+    "medio": null,
+    "porcentaje": 30
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K20 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "si, el teclado era una memoria",
+    "reescrita": "las dos memorias ram con las menos partes chinas posibles, una a Concordia y otra a Posadas",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K19 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "Tenes catalogo? que tipo de productos venden?",
+    "reescrita": "que rubros de productos vende la tienda?",
+    "tipo": "listar",
+    "rubro": "toda la tienda",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K21 t1": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "dos auriculares",
+    "reescrita": "dos auriculares con las menos partes chinas posibles, uno a Córdoba capital y otro a Posadas",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "dos mouse",
+    "reescrita": "dos mouse con las menos partes chinas posibles, uno a Córdoba capital y otro a Concordia",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Córdoba capital"
+     },
+     {
+      "cantidad": 1,
+      "destino": "Concordia"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "dos memorias",
+    "reescrita": "dos memorias ram con las menos partes chinas posibles, una a Posadas y la otra sin destino claro",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "Posadas"
+     },
+     {
+      "cantidad": 1,
+      "destino": null
+     }
+    ],
+    "condicion": null,
+    "aclarar": "¿El teclado que nombraste para Concordia es una de las memorias, o querés sumar un teclado aparte?"
+   }
+  ],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": null,
+    "porcentaje": 70
+   },
+   {
+    "medio": null,
+    "porcentaje": 30
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K21 t2": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "el teclado va a concordia",
+    "reescrita": "un teclado con las menos partes chinas posibles, a Concordia",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 1,
+      "destino": "concordia"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "lo demas esta bien",
+    "reescrita": "las dos memorias ram con las menos partes chinas posibles, a Posadas",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [
+     {
+      "campo": "origen",
+      "valor": "China",
+      "min": null,
+      "max": null,
+      "niega": true,
+      "preferente": true
+     }
+    ],
+    "orden": null,
+    "cuantos": null,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [
+     {
+      "cantidad": 2,
+      "destino": "Posadas"
+     }
+    ],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": 7
+ },
+ "K21 t3": {
+  "lineas": [
+   {
+    "id": "L1",
+    "frase": "quiero los mas economicos de cada clase",
+    "reescrita": "los auriculares mas baratos",
+    "tipo": "comprar",
+    "rubro": "auriculares",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L2",
+    "frase": "quiero los mas economicos de cada clase",
+    "reescrita": "el mouse mas barato",
+    "tipo": "comprar",
+    "rubro": "mouse",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L3",
+    "frase": "quiero los mas economicos de cada clase",
+    "reescrita": "el teclado mas barato",
+    "tipo": "comprar",
+    "rubro": "teclado",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   },
+   {
+    "id": "L4",
+    "frase": "quiero los mas economicos de cada clase",
+    "reescrita": "la memoria ram mas barata",
+    "tipo": "comprar",
+    "rubro": "memoria ram",
+    "nombrados": [],
+    "mostrados": [],
+    "depende_de": null,
+    "filtros": [],
+    "orden": {
+     "campo": "precio",
+     "sentido": "asc"
+    },
+    "cuantos": 1,
+    "datos": [],
+    "dato_dicho": null,
+    "temas": [],
+    "equipo_del_cliente": null,
+    "reparto": [],
+    "condicion": null,
+    "aclarar": null
+   }
+  ],
+  "operaciones": [
+   {
+    "op": "cambiar",
+    "renglon": 1,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L1",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 2,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L1",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 3,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L2",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 4,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L2",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 5,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L3",
+    "frase": "quiero los mas economicos de cada clase"
+   },
+   {
+    "op": "cambiar",
+    "renglon": 6,
+    "cantidad": null,
+    "destino": null,
+    "linea": "L4",
+    "frase": "quiero los mas economicos de cada clase"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K21 t4": {
+  "lineas": [],
+  "operaciones": [
+   {
+    "op": "confirmar",
+    "renglon": null,
+    "cantidad": null,
+    "destino": null,
+    "linea": null,
+    "frase": "Sip"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ },
+ "K21 t5": {
+  "lineas": [],
+  "operaciones": [],
+  "pago": [],
+  "nombre_cliente": "Julio",
+  "tope": null,
+  "quiere_cerrar": true,
+  "total_anunciado": null
+ },
+ "K21 t6": {
+  "lineas": [],
+  "operaciones": [
+   {
+    "op": "confirmar",
+    "renglon": null,
+    "cantidad": null,
+    "destino": null,
+    "linea": null,
+    "frase": "Si"
+   }
+  ],
+  "pago": [],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": true,
+  "total_anunciado": null
+ },
+ "K21 t7": {
+  "lineas": [],
+  "operaciones": [],
+  "pago": [
+   {
+    "medio": "transferencia",
+    "porcentaje": 70
+   },
+   {
+    "medio": null,
+    "porcentaje": 30
+   }
+  ],
+  "nombre_cliente": null,
+  "tope": null,
+  "quiere_cerrar": false,
+  "total_anunciado": null
+ }
+}

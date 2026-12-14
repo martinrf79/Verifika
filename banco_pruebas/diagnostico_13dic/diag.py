@@ -67,6 +67,27 @@ if os.environ.get("FICHA_LECTURA") == "perfecta":
                 o["renglon"] = _numero(o["renglon"], ren)
         return lec
     _llamar = _perfecta
+elif os.environ.get("FICHA_LECTURA") == "claude":
+    # Sin gasto: Claude hace de Luna en la lectura, 14-dic, pedido de Martin. Lee solo lo que recibiria Luna, la
+    # entrada que se escribe en pendiente_claude.txt, y escribe su salida en lecturas_claude.json. Si falta la del
+    # turno, la corrida se corta ahi y se vuelve a correr cuando esta escrita. La redaccion pone los bloques juntos:
+    # mide la lectura, el codigo, el orden y si se contesta todo, no la redaccion de Luna.
+    _ARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lecturas_claude.json")
+
+    def _claude(entrada, sistema=None, esquema=None, nombre="ficha"):
+        if nombre != "ficha":
+            ids = re.findall(r"^B(\d+):", entrada.split("<bloques>", 1)[-1], re.M)
+            return {"texto": "\n\n".join("{{B%s}}" % i for i in ids)}
+        hechas = json.load(open(_ARCH, encoding="utf-8")) if os.path.exists(_ARCH) else {}
+        clave = f"{AHORA['id']} t{AHORA['turno'] + 1}"
+        if clave not in hechas:
+            with open(os.path.join(os.path.dirname(_ARCH), "pendiente_claude.txt"), "w", encoding="utf-8") as f:
+                f.write(clave + "\n" + entrada.split("</tienda>", 1)[-1])
+            print("FALTA", clave, flush=True)
+            os._exit(3)
+        return json.loads(json.dumps(hechas[clave]))
+    import re
+    _llamar = _claude
 def llamar(entrada, sistema=None, esquema=None, nombre="ficha"):
     out = _llamar(entrada, sistema, esquema, nombre)
     REG.setdefault("llamadas", []).append({"modo": nombre, "entrada_sin_tienda": entrada.split("</tienda>", 1)[-1][:6000],
