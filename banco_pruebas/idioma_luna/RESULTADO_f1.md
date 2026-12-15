@@ -44,3 +44,33 @@ forma preguntó.
 
 Una sola corrida por forma, diez preguntas. Ninguna fila entra al registro de la FICHA 133 hasta que lo que gane se
 repita dos veces más y se pruebe sobre turnos que hoy andan bien.
+
+# Corridas f2a, f2b y f2c: orden y ejemplos juntos, 15-dic-2026
+
+Tres corridas sobre las diez, y en la primera cinco turnos que andaban bien el 14-dic. Gasto: 9 centavos.
+
+| Pregunta | f2a | f2b | f2c |
+|---|---|---|---|
+| K20 | a medias | bien | mal, pierde una memoria |
+| K06 | bien | bien | mal, sin destinos |
+| K07 | bien | bien | bien |
+| K04 | mal, listar | bien | bien |
+| C31 | bien | bien | bien |
+| K11 | bien | bien | bien |
+| K12 | bien | bien | bien |
+| J08 | mal, compra | mal, compra | bien |
+| Z01 t4 | bien | bien | bien |
+| C55 t2 | mal, nada | bien | mal, nada |
+| **Total** | **6,5** | **9** | **7** |
+
+Los cinco que andaban, C50 t3, C53 t2, K10 t7, K16 t3 y Z02 t1, siguieron bien en f2a.
+
+## Lo que queda firme
+
+- **Estables en las tres:** K07, C31, K11, K12 y Z01. K11 y K12 estaban mal con la entrada de hoy: los arreglan los
+  ejemplos del uso que no está en la lista y de lo que la tienda no vende.
+- **Varían de corrida a corrida, con cualquier forma:** el reparto de los mensajes largos, K20 y K06; comprar contra listar,
+  K04 y J08; y opinar sin pedir nada, C55. La misma forma da bien y mal: no lo decide la forma de la entrada sino la
+  inestabilidad de Luna. Por eso la diferencia de f1 entre formas en esas preguntas es, en parte, ruido.
+- Lo que varía es justo lo que la FICHA 135 sección 8 pide como herramientas: contar y repartir con el código verificando
+  la suma, y el tipo compra, pregunta u opina como campo aparte.

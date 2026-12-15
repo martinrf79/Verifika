@@ -64,6 +64,7 @@ Lo descartado va en la tabla de abajo, para que ninguna sesión lo vuelva a prop
 | Etapa | Proceso o configuración | Con qué charlas se probó | Resultado en casilleros | Corrida o commit |
 | --- | --- | --- | --- | --- |
 | 5. Redacción | Datos puestos por el código, nunca por Luna | Diez charlas del 11-dic, siete corridas | Cero errores donde el dato lo puso el código | `banco_pruebas/experimento_redaccion/` |
+| 2. Interpretación | Ejemplos de lectura en el sistema de la ficha: el uso que no está en la lista y lo que la tienda no vende | K11 y K12, tres corridas, 15-dic | Bien en las tres; con la entrada de hoy, mal | `banco_pruebas/idioma_luna/RESULTADO_f1.md`, f2a a f2c |
 
 ### 4.2 Lo probado y descartado
 
@@ -73,6 +74,8 @@ Lo descartado va en la tabla de abajo, para que ninguna sesión lo vuelva a prop
 | 2 | Léxico de condiciones arreglado por clase | No generalizó en D011 a D040, 30-nov | FICHA 116 y FICHA 118 |
 | Todas | Modelos más grandes | Probados cuatro o cinco veces; Sonnet dio parecido a Luna, 6-dic | FICHAS 100 y 102 |
 | Todas | La vara automática y el oro como decisión | Números que no coincidían con lo que leía el cliente, 11-dic | FICHA 132 sección 1 |
+| 2 | La entrada a Luna en tablas o en JSON | Sin mejora sobre la de hoy en diez preguntas, una corrida, 15-dic | `banco_pruebas/idioma_luna/RESULTADO_f1.md` |
+| 2 | Cambiar la forma de la entrada para el reparto de mensajes largos y el tipo compra o lista | Varía de corrida a corrida con cualquier forma; va a herramientas, FICHA 135 sección 8 | `banco_pruebas/idioma_luna/RESULTADO_f1.md` |
 
 ## 4 BIS. Diagnóstico de punta a punta, 13-dic
 

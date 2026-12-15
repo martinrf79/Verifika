@@ -167,7 +167,17 @@ def f_ejemplos(entrada, sistema):
     return entrada, sistema + EJEMPLOS
 
 
-FORMAS = {"base": f_base, "json": f_json, "tabla": f_tabla, "orden": f_orden, "ejemplos": f_ejemplos}
+def f_orden_ejemplos(entrada, sistema):
+    """Las dos que mejor dieron en f1, juntas: el orden arreglo el reparto, los ejemplos el tipo de pedido."""
+    ent, sis = f_orden(entrada, sistema)
+    return ent, sis + EJEMPLOS
+
+
+FORMAS = {"base": f_base, "json": f_json, "tabla": f_tabla, "orden": f_orden, "ejemplos": f_ejemplos,
+          "orden_ejemplos": f_orden_ejemplos}
+
+# Turnos que andaban bien con Luna el 14-dic, para ver que una forma nueva no los rompa
+ANDABAN = [("C50", 2), ("C53", 1), ("K10", 6), ("K16", 2), ("Z02", 0)]
 
 # ── el flujo ───────────────────────────────────────────────────────────────────
 
@@ -255,7 +265,12 @@ async def pregunta(c, hasta, forma, etq):
 
 def main():
     etq, formas = sys.argv[1], sys.argv[2].split(",")
-    preg = PREGUNTAS if len(sys.argv) < 4 else [(x.split(":")[0], int(x.split(":")[1])) for x in sys.argv[3].split(",")]
+    if len(sys.argv) < 4:
+        preg = PREGUNTAS
+    elif sys.argv[3] in ("andaban", "todas"):
+        preg = ANDABAN if sys.argv[3] == "andaban" else PREGUNTAS + ANDABAN
+    else:
+        preg = [(x.split(":")[0], int(x.split(":")[1])) for x in sys.argv[3].split(",")]
     tope = float(os.environ.get("DOLARES") or 0.15)
     vara = {c["id"]: c for c in json.load(open(REPO + "/banco_pruebas/diagnostico_14dic/vara_luna.json",
                                                 encoding="utf-8"))["charlas"]}
