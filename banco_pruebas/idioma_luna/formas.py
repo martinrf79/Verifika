@@ -173,11 +173,203 @@ def f_orden_ejemplos(entrada, sistema):
     return ent, sis + EJEMPLOS
 
 
-FORMAS = {"base": f_base, "json": f_json, "tabla": f_tabla, "orden": f_orden, "ejemplos": f_ejemplos,
-          "orden_ejemplos": f_orden_ejemplos}
-
 # Turnos que andaban bien con Luna el 14-dic, para ver que una forma nueva no los rompa
 ANDABAN = [("C50", 2), ("C53", 1), ("K10", 6), ("K16", 2), ("Z02", 0)]
+
+# ── ejemplos a medida, herramienta 1 ───────────────────────────────────────────
+# El banco son las lecturas correctas escritas a mano, `diagnostico_13dic/lecturas_perfectas.py`, sobre las charlas de
+# vara_58. Quedan afuera las charlas que se prueban aca y K21, que repite el mensaje de K20: Luna nunca ve como ejemplo
+# la lectura de la pregunta que contesta. Por mensaje nuevo, el codigo elige las tres mas parecidas por embeddings.
+_EXCLUIDAS = {c for c, _ in PREGUNTAS + ANDABAN} | {"K21"}
+_BANCO = []
+
+
+# Las seis clases de EJEMPLOS escritas como lecturas, para el banco: las clases que las charlas de vara_58 no traen,
+# como opinar sin pedir o el uso que no esta en la lista. El banco crece por clase; el prompt sigue con tres.
+_CLASES = [
+    {"id": "clase 1", "mensaje": "quiero 3 parlantes, dos a Salta y uno a Jujuy, y una webcam tambien a Jujuy", "antes": [],
+     "lectura": {"lineas": [
+         {"frase": "3 parlantes, dos a Salta y uno a Jujuy", "tipo": "comprar", "rubro": "parlante",
+          "reparto": [{"cantidad": 2, "destino": "Salta"}, {"cantidad": 1, "destino": "Jujuy"}]},
+         {"frase": "una webcam tambien a Jujuy", "tipo": "comprar", "rubro": "webcam",
+          "reparto": [{"cantidad": 1, "destino": "Jujuy"}]}]}},
+    {"id": "clase 2", "mensaje": "me gusta la primera, que resolucion tiene?", "antes": ["que webcams tenes?"],
+     "lectura": {"lineas": [{"frase": "me gusta la primera, que resolucion tiene?", "tipo": "consultar",
+                             "rubro": "webcam", "mostrados": ["la primera webcam mostrada"], "datos": ["resolucion"]}]}},
+    {"id": "clase 4", "mensaje": "si pago la mitad con transferencia y la mitad con tarjeta, cuanto me queda?",
+     "antes": ["sumame el monitor y la webcam"],
+     "lectura": {"lineas": [{"frase": "cuanto me queda?", "tipo": "tienda", "rubro": "ninguno",
+                             "datos": ["total_del_pedido"], "temas": ["descuento_transferencia", "formas_pago"]}],
+                 "pago": [{"medio": "transferencia", "porcentaje": 50}, {"medio": "tarjeta", "porcentaje": 50}]}},
+    {"id": "clase 5", "mensaje": "tenes consolas?", "antes": [],
+     "lectura": {"lineas": [{"frase": "tenes consolas?", "tipo": "listar", "rubro": "no lo vende la tienda"}]}},
+    {"id": "clase 6", "mensaje": "busco un teclado para la oficina", "antes": [],
+     "lectura": {"lineas": [{"frase": "busco un teclado para la oficina", "tipo": "listar", "rubro": "teclado",
+                             "datos": ["otro"], "dato_dicho": "para la oficina"}]}},
+    {"id": "clase 7", "mensaje": "sumame un monitor y una webcam, y si pasa de 200 mil saca la webcam", "antes": [],
+     "lectura": {"lineas": [
+         {"id": "L1", "frase": "una webcam", "tipo": "comprar", "rubro": "webcam",
+          "reparto": [{"cantidad": 1, "destino": None}],
+          "condicion": {"tipo": "si_total_no_supera", "linea": "L1", "monto": 200000}},
+         {"frase": "un monitor", "tipo": "comprar", "rubro": "monitor", "reparto": [{"cantidad": 1, "destino": None}]}]}},
+]
+
+
+def _banco():
+    if _BANCO:
+        return _BANCO
+    if os.environ.get("BANCO_CLASES"):
+        _BANCO.extend(json.loads(json.dumps(_CLASES)))
+    sys.path.insert(0, os.path.join(REPO, "banco_pruebas/diagnostico_13dic"))
+    from lecturas_perfectas import LECTURAS
+    vara = {c["id"]: c for c in json.load(open(REPO + "/banco_pruebas/vara_58.json", encoding="utf-8"))["charlas"]}
+    for cid, lecs in LECTURAS.items():
+        if cid in _EXCLUIDAS or cid not in vara:
+            continue
+        for i, lec in enumerate(lecs):
+            antes = [t["texto"] for t in vara[cid]["turnos"][:i]][-2:]
+            _BANCO.append({"id": f"{cid} t{i + 1}", "mensaje": vara[cid]["turnos"][i]["texto"], "antes": antes,
+                           "lectura": lec})
+    cache = os.path.join(AQUI, "banco_vectores.json")
+    vec = json.load(open(cache, encoding="utf-8")) if os.path.exists(cache) else {}
+    faltan = [b["mensaje"] for b in _BANCO if b["mensaje"] not in vec]
+    if faltan:
+        vec.update(dict(zip(faltan, _vectores(faltan))))
+        json.dump(vec, open(cache, "w", encoding="utf-8"), ensure_ascii=False)
+    for b in _BANCO:
+        b["v"] = vec[b["mensaje"]]
+    return _BANCO
+
+
+def _vectores(textos):
+    from openai import OpenAI
+    cli = OpenAI(api_key=(os.environ.get("OPENAI_API_KEY") or "").split()[0], timeout=60)
+    out = []
+    for i in range(0, len(textos), 90):
+        out += [d.embedding for d in cli.embeddings.create(model="text-embedding-3-small", input=textos[i:i + 90]).data]
+    return out
+
+
+def _coseno(a, b):
+    import math
+    return sum(x * y for x, y in zip(a, b)) / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+
+def _corta(lec):
+    """La lectura sin los campos vacios, para que el ejemplo sea corto."""
+    def limpio(d):
+        return {k: v for k, v in d.items() if v not in (None, [], "", False) and k != "id"}
+    out = {"lineas": [limpio(l) for l in lec.get("lineas") or []]}
+    for k in ("operaciones", "pago", "nombre_cliente", "tope", "quiere_cerrar", "total_anunciado"):
+        if lec.get(k) not in (None, [], False):
+            out[k] = [limpio(o) for o in lec[k]] if k == "operaciones" else lec[k]
+    return out
+
+
+def f_a_medida(entrada, sistema, cuantos=3):
+    msj = _partes(entrada)["mensaje_nuevo_del_cliente"]
+    q = _vectores([msj])[0]
+    elegidos = sorted(_banco(), key=lambda b: -_coseno(q, b["v"]))[:cuantos]
+    REG["ejemplos"] = [b["id"] for b in elegidos]
+    t = ["", "", "EJEMPLOS de lecturas correctas de mensajes parecidos, de otros clientes. Muestran como se lee esa clase de "
+         "mensaje; no copies sus productos ni sus destinos. En los ejemplos, mostrados y renglones van por nombre; vos "
+         "usa los numeros M y R de tu entrada."]
+    for i, b in enumerate(elegidos, 1):
+        antes = f" Antes el cliente habia dicho: {' / '.join(b['antes'])}." if b["antes"] else ""
+        t.append(f"\n{i}.{antes} Mensaje: \"{b['mensaje']}\"\n   Lectura: {json.dumps(_corta(b['lectura']), ensure_ascii=False)}")
+    return entrada, sistema + "\n".join(t)
+
+
+# ── nada del mensaje queda sin leer, herramienta 2 ─────────────────────────────
+# El codigo no interpreta: junta los numeros y los lugares de la tabla de envios que trae el mensaje, y controla que
+# cada uno este usado en algun campo de la lectura. Si falta algo, o la lectura quedo vacia, vuelve una vez a Luna con
+# el motivo, FICHA 135 seccion 5.
+def _lugares():
+    from app.core import envio as E
+    return sorted(set(E._PROVINCIAS_INTERIOR) | set(E._CIUDADES_INTERIOR) | set(E._PARTIDOS_GBA)
+                  | set(E._CIUDAD_PROVINCIA), key=len, reverse=True)
+
+
+_PALABRAS = {"dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
+             "veinte": 20, "treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80,
+             "noventa": 90, "cien": 100}
+
+
+def _nrm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t or "").lower())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+
+def _numeros(t):
+    out = []
+    for m in re.finditer(r"(?<![\w.,])(\d+(?:[.,]\d+)*)(\s*(mil|lucas|k)\b)?(?![\w])", t):
+        v = float(m.group(1).replace(".", "").replace(",", "."))
+        v = v * 1000 if m.group(3) else v
+        if v != 1:
+            out.append((m.group(0).strip(), v))
+    for m in re.finditer(r"\b(" + "|".join(_PALABRAS) + r")\b(\s+mil\b)?", t):
+        out.append((m.group(0), _PALABRAS[m.group(1)] * (1000 if m.group(2) else 1)))
+    return out
+
+
+def _sin_leer(lec, msj):
+    t = _nrm(msj)
+    usados_v, textos = set(), []
+    for l in lec.get("lineas") or []:
+        reps = l.get("reparto") or []
+        usados_v |= {r.get("cantidad") for r in reps} | {sum(r.get("cantidad") or 0 for r in reps), l.get("cuantos")}
+        textos += [r.get("destino") for r in reps] + list(l.get("nombrados") or [])
+        for f in l.get("filtros") or []:
+            usados_v |= {f.get("min"), f.get("max")}
+        if l.get("condicion"):
+            usados_v.add(l["condicion"].get("monto"))
+    for o in lec.get("operaciones") or []:
+        usados_v |= {o.get("cantidad")}
+        textos.append(o.get("destino"))
+    usados_v |= {p.get("porcentaje") for p in lec.get("pago") or []} | {lec.get("tope"), lec.get("total_anunciado")}
+    usados_v.add(len([l for l in lec.get("lineas") or [] if l.get("rubro") not in (None, "ninguno")]))  # "los dos a Rosario"
+    textos = _nrm(" | ".join(str(x) for x in textos if x))
+    faltan = [dicho for dicho, v in _numeros(t) if v not in usados_v and dicho not in textos]
+    resto = t
+    for lugar in _lugares():
+        if re.search(rf"\b{re.escape(lugar)}\b", resto):
+            resto = re.sub(rf"\b{re.escape(lugar)}\b", " ", resto)
+            if lugar not in textos:
+                faltan.append(lugar)
+    hay_lugar = any(re.search(rf"\b{re.escape(x)}\b", t) for x in _lugares())
+    if hay_lugar and any(r.get("destino") in (None, "") for l in lec.get("lineas") or [] if l.get("tipo") == "comprar"
+                         for r in l.get("reparto") or []):
+        faltan.append("hay unidades sin destino, y el mensaje dice destinos")
+    vacia = not (lec.get("lineas") or lec.get("operaciones") or lec.get("pago") or lec.get("nombre_cliente")
+                 or lec.get("quiere_cerrar"))
+    return faltan, vacia
+
+
+def revisar(entrada, sistema, esquema, nombre, out):
+    msj = _partes(entrada)["mensaje_nuevo_del_cliente"]
+    faltan, vacia = _sin_leer(out, msj)
+    REG["revision"] = {"faltan": faltan, "vacia": vacia}
+    if not faltan and not vacia:
+        return out
+    motivo = []
+    if faltan:
+        motivo.append("Tu lectura no usa esto que dijo el cliente: " + ", ".join(f"«{x}»" for x in faltan) +
+                      ". Cada numero y cada lugar del mensaje tiene que quedar en algun campo: una cantidad del reparto, "
+                      "un destino, un monto, un porcentaje o un filtro. Si el mensaje se contradice y no se puede saber, "
+                      "pone aclarar en la linea.")
+    if vacia:
+        motivo.append("Tu lectura quedo vacia. Cada mensaje del cliente pide, pregunta, opina, cambia o confirma algo: "
+                      "leelo de nuevo con la charla.")
+    REG["primera"] = out
+    out2 = _real(entrada + "\n<revision_de_tu_lectura>\n" + "\n".join(motivo) + "\n</revision_de_tu_lectura>",
+                 sistema, esquema, nombre)
+    REG["revision"]["despues"] = dict(zip(("faltan", "vacia"), _sin_leer(out2, msj)))
+    return out2
+
+
+FORMAS = {"base": f_base, "json": f_json, "tabla": f_tabla, "orden": f_orden, "ejemplos": f_ejemplos,
+          "orden_ejemplos": f_orden_ejemplos, "a_medida": f_a_medida, "a_medida_cobertura": f_a_medida}
 
 # ── el flujo ───────────────────────────────────────────────────────────────────
 
@@ -204,6 +396,8 @@ def llamar(entrada, sistema=None, esquema=None, nombre="ficha"):
     t0 = time.time()
     try:
         out = _real(ent, sis, esquema, nombre)
+        if AHORA["forma"].endswith("_cobertura"):
+            out = revisar(ent, sis, esquema, nombre, out)
     except Exception as e:  # una forma que Luna no acepta queda anotada y el turno sigue con nada
         REG["error"] = f"{type(e).__name__}: {e}"[:300]
         raise

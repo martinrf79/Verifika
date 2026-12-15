@@ -65,6 +65,8 @@ Lo descartado va en la tabla de abajo, para que ninguna sesión lo vuelva a prop
 | --- | --- | --- | --- | --- |
 | 5. Redacción | Datos puestos por el código, nunca por Luna | Diez charlas del 11-dic, siete corridas | Cero errores donde el dato lo puso el código | `banco_pruebas/experimento_redaccion/` |
 | 2. Interpretación | Ejemplos de lectura en el sistema de la ficha: el uso que no está en la lista y lo que la tienda no vende | K11 y K12, tres corridas, 15-dic | Bien en las tres; con la entrada de hoy, mal | `banco_pruebas/idioma_luna/RESULTADO_f1.md`, f2a a f2c |
+| 2. Interpretación | Ejemplos a medida: el código elige por embeddings las tres lecturas correctas más parecidas de un banco por clase | Las diez del 14-dic, seis corridas | K04, K06, K07 y J08 bien en las seis; con la clase en el banco, K11, K12 y Z01 nueve de nueve | `banco_pruebas/idioma_luna/RESULTADO_f1.md`, m1, m2 y c1 |
+| 2. Interpretación | Control de que cada número y lugar del mensaje esté usado en la lectura, como aviso | Lecturas de f1, f2 y m1 | Marca todas las malas de K20, K06, K04, C31 y C55, ninguna buena | `formas.py`, `_sin_leer` |
 
 ### 4.2 Lo probado y descartado
 
@@ -76,6 +78,7 @@ Lo descartado va en la tabla de abajo, para que ninguna sesión lo vuelva a prop
 | Todas | La vara automática y el oro como decisión | Números que no coincidían con lo que leía el cliente, 11-dic | FICHA 132 sección 1 |
 | 2 | La entrada a Luna en tablas o en JSON | Sin mejora sobre la de hoy en diez preguntas, una corrida, 15-dic | `banco_pruebas/idioma_luna/RESULTADO_f1.md` |
 | 2 | Cambiar la forma de la entrada para el reparto de mensajes largos y el tipo compra o lista | Varía de corrida a corrida con cualquier forma; va a herramientas, FICHA 135 sección 8 | `banco_pruebas/idioma_luna/RESULTADO_f1.md` |
+| 2 | Devolverle a Luna la lectura con el motivo, una vez | C31 y C55 salieron iguales en cinco de cinco revisiones, 15-dic | `banco_pruebas/idioma_luna/RESULTADO_f1.md`, c1 |
 
 ## 4 BIS. Diagnóstico de punta a punta, 13-dic
 

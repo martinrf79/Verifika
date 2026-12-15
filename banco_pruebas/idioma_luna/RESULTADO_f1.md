@@ -74,3 +74,41 @@ Los cinco que andaban, C50 t3, C53 t2, K10 t7, K16 t3 y Z02 t1, siguieron bien e
   inestabilidad de Luna. Por eso la diferencia de f1 entre formas en esas preguntas es, en parte, ruido.
 - Lo que varía es justo lo que la FICHA 135 sección 8 pide como herramientas: contar y repartir con el código verificando
   la suma, y el tipo compra, pregunta u opina como campo aparte.
+
+# Herramienta 1: ejemplos a medida, corridas m1, m2 y c1, 15-dic-2026
+
+Por mensaje, el código elige por embeddings las tres lecturas correctas más parecidas de un banco y se las da a Luna
+como ejemplos. El banco son las lecturas escritas a mano de `diagnostico_13dic/lecturas_perfectas.py`, sin las
+charlas que se prueban ni K21, que repite el mensaje de K20. En m2 y c1 el banco suma seis clases escritas como
+lecturas, `_CLASES`: las que vara_58 no trae, como el uso que no está en la lista o lo que la tienda no vende.
+
+| Pregunta | m1a | m1b | m1c | c1a | c1b | c1c |
+|---|---|---|---|---|---|---|
+| K20 | mal | mal | bien | bien | bien | a medias |
+| K06 | bien | bien | bien | bien | bien | bien |
+| K07 | bien | bien | bien | bien | bien | bien |
+| K04 | bien | bien | bien | bien | bien | bien |
+| C31 | mal | mal | bien | mal | mal | mal |
+| K11 | mal | bien | mal | bien | bien | bien |
+| K12 | a medias | bien | a medias | bien | bien | bien |
+| J08 | bien | bien | bien | bien | bien | bien |
+| Z01 t4 | bien | bien | mal | bien | bien | bien |
+| C55 t2 | mal | mal | mal | mal | mal | mal |
+
+m2, solo K11, K12 y Z01 con las clases en el banco, tres corridas: bien las nueve. Los cinco que andaban siguieron
+bien en m1a y c1a.
+
+**Lo firme:** K04, K06, K07 y J08, que variaban con todas las formas de f1 y f2, salen bien en las seis corridas. Cuando el
+banco trae un ejemplo de la clase, Luna lee igual cada vez: K11, K12 y Z01 nueve de nueve con las clases.
+
+# Herramienta 2: nada del mensaje queda sin leer, corridas c1
+
+El código junta los números del mensaje y los lugares de la tabla de envíos, `app/core/envio.py`, y controla que cada uno
+esté usado en la lectura; también la lectura vacía y las unidades sin destino cuando el mensaje dice destinos. Si falta
+algo, la lectura vuelve una vez a Luna con el motivo.
+
+- **Detecta:** contra todas las lecturas grabadas de f1, f2 y m1, marca todas las malas de K20, K06, K04, C31 y C55, y
+  ninguna buena.
+- **Devolverle el motivo a Luna no arregla:** C31 volvió dos veces con «300 mil» sin usar y C55 tres veces vacía, y la
+  segunda lectura salió igual. En c1c la condición vino sin línea y el código no la aplicó.
+- Lo que sirve es el aviso: cuando marca, el bot tiene que preguntarle al cliente, no seguir con la lectura.
